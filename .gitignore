@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.part
+data/raw/citizen-grievances.csv.gz
+data/processed/
+# never commit files with personal data
+*.kml
+*ward 24*.csv
+*ward 98*.csv
+*.pt
+*.pth

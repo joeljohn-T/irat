@@ -1,0 +1,199 @@
+ward_no,map_name,complaint_name,how_matched
+1,Kempegowda Ward,Kempegowda Ward,name
+2,Chowdeswari Ward,Chowdeshwari Ward,name
+3,Atturu,Someshwara,zone and elimination (names differ)
+4,Yelahanka Satellite Town,Yelahanka old Satellite Town,name
+5,Jakkuru,Jakkur,name
+6,Thanisandra,Thanisandra,name
+7,Byatarayanapura,Byatarayanapura,name
+8,Kodigehalli,Kodigehalli,name
+9,Vidyaranyapura,Vidyaranyapura,name
+10,Dodda Bommasandra,Doddabommasandra,name
+11,Kuvempu Nagar,Kuvempu Nagar,name
+12,Shettihalli,Shettyhalli,name
+13,Mallasandra,Mallasandra,name
+14,Bagalakunte,Bagalagunte,name
+15,T Dasarahalli,T-Dasarahalli,name
+16,Jalahalli,Jalahalli,name
+17,J P Park,J.P.Park,name
+18,Radhakrishna Temple Ward,Radhakrishna Temple,name
+19,Sanjaya Nagar,Sanjay Nagar,name
+20,Ganga Nagar,Ganga Nagar,name
+21,Hebbala,Hebbal,name
+22,Vishwanath Nagenahalli,Vishwanathnagenahalli,name
+23,Nagavara,Nagavara,name
+24,HBR Layout,HBR Layout,name
+25,Horamavu,Horamavu,name
+26,Ramamurthy Nagar,Ramamurthy Nagar,name
+27,Banasavadi,Banaswadi,name
+28,Kammanahalli,Kammanahalli,name
+29,Kacharkanahalli,Kacharakanahalli,name
+30,Kadugondanahalli,Kadugondanahalli,name
+31,Kushal Nagar,Kushal Nagar,name
+32,Kaval Bairasandra,Kavalbyrasandra,name
+33,Manorayanapalya,Manorayanapalya,name
+34,Gangenahalli,Gangenahalli,name
+35,Aramane Nagara,Aramane Nagar,name
+36,Mattikere,Mathikere,name
+37,Yeshwanthpura,Yeshwanthpur,name
+38,HMT Ward,H.M.T,name
+39,Chokkasandra,Chokkasandra,name
+40,Dodda Bidarakallu,Dodda Bidarkallu,name
+41,Peenya Industrial Area,Peenya Industrial Area,name
+42,Lakshmi Devi Nagar,Lakshmidevi Nagar,name
+43,Nandini Layout,Nandini Layout,name
+44,Marappana Palya,Marappana Palya,name
+45,Malleswaram,Malleshwaram,name
+46,Jayachamarajendra Nagar,Jayachamarajendra Nagar,name
+47,Devara Jeevanahalli,Devarajeevanahalli,name
+48,Muneshwara Nagar,Muneshwara Nagar,name
+49,Lingarajapura,Lingarajapuram,name
+50,Benniganahalli,Benniganahalli,name
+51,Vijnanapura,Vijanapura,name
+52,K R Puram,K.R.Puram,name
+53,Basavanapura,Basavanapura,name
+54,Hudi,Hoodi,name
+55,Devasandra,Devasandra,name
+56,A Narayanapura,A.Narayanapura,name
+57,C V Raman Nagar,C.V.Raman Nagar,name
+58,New Tippasandara,Newthippasandra,name
+59,Maruthi Seva Nagar,Maruthi Seva Nagar,name
+60,Sagayarapuram,Sagayapuram,name
+61,S K Garden,S.K.Garden,name
+62,Ramaswamy Palya,Ramaswamy Palya,name
+63,Jayamahal,Jayamahal,name
+64,Rajamahal Guttahalli,Rajamahal,name
+65,Kadu Malleshwar Ward,Subedarapalya,zone and elimination (names differ)
+66,Subramanya Nagar,Subramanya Nagar,name
+67,Nagapura,Nagapura,name
+68,Mahalakshimpuram,Mahalakshmipuram,name
+69,Laggere,Laggere,name
+70,Rajagopal Nagar,Rajagopala Nagar,name
+71,Hegganahalli,Hegganahalli,name
+72,Herohalli,Herohalli,name
+73,Kottegepalya,Kottigepalya,name
+74,Shakthi Ganapathi Nagar,Shakthiganapathi Nagar,name
+75,Shankar Matt,Shankaramata,name
+76,Gayithri Nagar,Gayathri Nagar,name
+77,Dattatreya Temple,Dattathreya Temple,name
+78,Pulikeshinagar,Pulikeshi Nagar,name
+79,Sarvagna Nagar,Sarvagna Nagar,name
+80,Hoysala Nagar,Hoysala Nagar,name
+81,Vijnana Nagar,Vignana Nagar,name
+82,Garudachar Playa,Garudacharpalya,name
+83,Kadugodi,Kadugodi,name
+84,Hagadur,Hagadooru,name
+85,Dodda Nekkundi,Doddanekkundi,name
+86,Marathahalli,Marathalli,name
+87,HAL Airport,HAL Airport,name
+88,Jeevanbhima Nagar,Jeevanbhima Nagar,name
+89,Jogupalya,Jogupalya,name
+90,Halsoor,Ulsoor,name
+91,Bharathi Nagar,Bharathi Nagar,name
+92,Shivaji Nagar,Shivaji Nagar,name
+93,Vasanth Nagar,Vasanth Nagar,name
+94,Gandhinagar,Gandhi Nagar,name
+95,Subhash Nagar,Subhash Nagar,name
+96,Okalipuram,Okalipuram,name
+97,Dayananda Nagar,Dayananda Nagar,name
+98,Prakash Nagar,Prakash Nagar,name
+99,Rajaji Nagar,Rajaji Nagar,name
+100,Basaveshwara Nagar,Basaveshwara Nagar,name
+101,Kamakshipalya,Kamakshipalya,name
+102,Vrisabhavathi Nagar,Vrushabhavati Nagar,name
+103,Kaveripura,Kaveripura,name
+104,Govindaraja Nagar,Govindraja Nagara,name
+105,Agrahara Dasarahalli,Agrahara Dasarahalli,name
+106,Dr. Raj Kumar Ward,Dr.Rajkumar Ward,name
+107,Shivanagara,Shiva Nagar,name
+108,Sriramamandir,Sri Rammandira,name
+109,Chickpete,Chikpete,name
+110,Sampangiram Nagar,Sampangiram Nagar,name
+111,Shantala Nagar,Shanthala Nagar,name
+112,Domlur,Domlur,name
+113,Konena Agrahara,Konena Agrahara,name
+114,Agaram,Agaram,name
+115,Vannarpet,Vannarpet,name
+116,Nilasandra,Neelasandra,name
+117,Shanthi Nagar,Shanthi Nagar,name
+118,Sudham Nagara,Sudam Nagar,name
+119,Dharmaraya Swamy Temple,Dharmarayaswamy Temple Ward,name
+120,Cottonpete,Cottonpet,name
+121,Binnipete,Binnipet,name
+122,Kempapura Agrahara,Kempapura Agrahara,name
+123,Vijayanagar,Vijay Nagar,name
+124,Hosahalli,Hosahalli,name
+125,Marenahalli,Marenahalli,name
+126,Maruthi Mandir ward,Maruthi Mandira Ward,name
+127,Mudalapalya,Moodalapalya,name
+128,Nagarabhavi,Nagarabhavi,name
+129,Jnana Bharathi ward,Jnanabharathi Ward,name
+130,Ullalu,Ullalu,name
+131,Nayandahalli,Nayandanahalli,name
+132,Attiguppe,Attiguppe,name
+133,Hampi Nagar,Hampi Nagar,name
+134,Bapuji Nagar,Bapuji Nagar,name
+135,Padarayanapura,Padarayanapura,name
+136,Jagajivanaramnagar,Jagajeevanram Nagar,name
+137,Rayapuram,Rayapuram,name
+138,Chalavadipalya,Chalavadipalya,name
+139,K R Market,K.R.Market,name
+140,Chamrajapet,Chamrajpet,name
+141,Azad Nagar,Azad Nagar,name
+142,Sunkenahalli,Sunkenahalli,name
+143,Vishveshwara Puram,Visvesvarapuram,name
+144,Siddapura,Siddapura,name
+145,Hombegowda Nagara,Hombegowda Nagar,name
+146,Lakkasandra,Lakkasandra,name
+147,Adugodi,Adugodi,name
+148,Ejipura,Ejipura,name
+149,Varthuru,Varthur,name
+150,Bellanduru,Bellandur,name
+151,Koramangala,Koramangala,name
+152,Suddagunte Palya,Sudduguntepalya,name
+153,Jayanagar,Jayangar,name
+154,Basavanagudi,Basavanagudi,name
+155,Hanumanth Nagar,Hanumantha Nagar,name
+156,Srinagar,Sri Nagar,name
+157,Gali Anjenaya Temple ward,Gali Anjaneya Swamy Temple Ward,name
+158,Deepanjali Nagar,Deepanjali Nagar,name
+159,Kengeri,Kengeri,name
+160,Rajarajeshwari Nagar,Rajarajeshwari Nagar,name
+161,Hosakerehalli,Hosakerehalli,name
+162,Girinagar,Giri Nagar,name
+163,Katriguppe,Katriguppe,name
+164,Vidyapeeta ward,Vidyapeetha,name
+165,Ganesh Mandir ward,Ganeshmandira Ward,name
+166,Karisandra,Karisandra,name
+167,Yediyur,Yadiyuru,name
+168,Pattabhiram Nagar,Pattabhiram Nagar,name
+169,Byrasandra,Byrasandra,name
+170,Jayanagar East,Jayanagar East,name
+171,Gurappanapalya,Gurappanapalya,name
+172,Madivala,Madiwala,name
+173,Jakkasandra,Jakkasandra,name
+174,HSR Layout,HSR Layout,name
+175,Bommanahalli,Bommanahalli,name
+176,BTM Layout,BTM Layout,name
+177,J P Nagar,J.P.Nagar,name
+178,Sarakki,Sarakki,name
+179,Shakambari Nagar,Shakambari Nagar,name
+180,Banashankari Temple ward,Banashankari Temple Ward,name
+181,Kumaraswamy Layout,Kumaraswamy Layout,name
+182,Padmanabha Nagar,Padmanabha Nagar,name
+183,Chikkalsandra,Chikkalasandra,name
+184,Uttarahalli,Uttarahalli,name
+185,Yelchenahalli,Yelachenahalli,name
+186,Jaraganahalli,Jaraganahalli,name
+187,Puttenahalli,Puttenahalli,name
+188,Bilekhalli,Bilekahalli,name
+189,Hongasandra,Hongasandra,name
+190,Mangammanapalya,Mangammanapalya,name
+191,Singasandra,Singasandra,name
+192,Begur,Begur,name
+193,Arakere,Arakere,name
+194,Gottigere,Gottigere,name
+195,Konankunte,Konanakunte,name
+196,Anjanapura,Anjanapur,name
+197,Vasanthpura,Vasanthapura,name
+198,Hemmigepura,Hemmigepura,name
