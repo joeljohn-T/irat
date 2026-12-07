@@ -1,0 +1,7 @@
+split,scoring,name,ap50,ap50_95
+val,standard,linear_crack,32.47,12.95
+val,standard,alligator_crack,63.95,30.48
+val,standard,pothole,44.01,16.83
+test,standard,linear_crack,31.19,13.35
+test,standard,alligator_crack,64.71,27.45
+test,standard,pothole,40.81,15.50

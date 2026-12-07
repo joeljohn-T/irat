@@ -1,0 +1,7 @@
+split,conf,name,precision,recall
+val,0.3,linear_crack,52.67,27.32
+val,0.3,alligator_crack,63.67,59.62
+val,0.3,pothole,56.08,39.52
+test,0.3,linear_crack,54.76,24.52
+test,0.3,alligator_crack,66.73,63.43
+test,0.3,pothole,55.29,35.22
