@@ -14,7 +14,9 @@
 #   but filters them with the unsorted scores, so it can drop good boxes. Script 04
 #   was scored that way. It only matters when some boxes score below 0.001, so the
 #   effect may be zero. Here RT-DETR is scored both ways on validation, to measure
-#   it, and only the corrected way on test.
+#   it, and only the corrected way on test. If the bug moved validation mAP@0.5 by
+#   more than RTDETR_GAP_LIMIT points, the script STOPS before the test images,
+#   because RT-DETR may need retraining first. To go on anyway, set the limit to 100.
 #
 # HOW TO RUN (Kaggle, accelerator "GPU T4 x2", Internet on; only one GPU is used)
 #   Inputs: intelligent-road-quality-assessment-dataset, trained-models, and
@@ -67,6 +69,7 @@ SPEED_WARMUP, SPEED_IMAGES, SPEED_ROUNDS = 10, 100, 3
 MODELS = ["yolov8s", "yolo11s", "rtdetr-l"]
 YOLOV8S_SHA256 = "8031a5df3448aaddb11f45a3a2aafe05ecc93f5c28576854edee5699aed93d2f"
 YOLOV8S = {"val": (46.81, 20.09), "test": (45.57, 18.77)}   # script 03, mAP@0.5 and mAP@0.5:0.95 [Measured]
+RTDETR_GAP_LIMIT = 1.0                      # percentage points (a judgement, not a standard)
 TOLERANCE = 0.30                            # percentage points, for GPU differences (same as script 03)
 problems = []
 
@@ -134,6 +137,17 @@ def curves_at(box, thresholds):
 def keep_above(sorted_output, conf):
     """Filter each image's boxes with their OWN confidence (the step ultralytics 8.4.26 gets wrong)."""
     return [{k: v[o["conf"] > conf] for k, v in o.items()} for o in sorted_output]
+
+
+def bug_effect(with_bug, corrected):
+    """What the RT-DETR scoring bug did to validation mAP@0.5 (%), and whether to stop before the test images."""
+    gap = corrected - with_bug
+    text = f"RT-DETR BUG EFFECT on validation mAP@0.5: {with_bug:.2f}% with the bug, {corrected:.2f}% corrected ({gap:+.2f}). "
+    if abs(gap) > RTDETR_GAP_LIMIT:
+        return text + "LARGE: decide about retraining before using the test images.", True
+    if abs(gap) >= 0.005:
+        return text + "SMALL: use the corrected number everywhere and say so in the paper.", False
+    return text + "NONE: the recorded number stands.", False
 
 
 def corrected_rtdetr_validator():
@@ -304,7 +318,9 @@ def main():
             check(abs(got - old) <= TOLERANCE, f"{name}: validation {k} {got:.2f}% (recorded {old:.2f}%)")
         if name.startswith("rtdetr"):
             val_rows.append(dict(row(name, "val", m), model=f"{name} (as shipped, with the bug)"))
+            with_bug = m.box.map50 * 100
             m = score(name, "val")
+            effect, too_large = bug_effect(with_bug, m.box.map50 * 100)
         val_rows.append(row(name, "val", m))
 
         p, r = curves_at(m.box, SWEEP)
@@ -326,6 +342,10 @@ def main():
     pd.DataFrame(sweep_rows).to_csv(out / "threshold_sweep_validation.csv", index=False)
     if problems:
         sys.exit("A model did not give its recorded validation score. Stopped BEFORE the test images. Paste the lines above.")
+
+    if too_large:
+        print("\nVALIDATION, standard scoring [Measured]\n" + val_rows.round(2).to_string(index=False))
+        sys.exit(effect + " Stopped BEFORE the test images. Paste everything from VALIDATION to here.")
 
     # Size after the validation pass, when layers are fused: the same way script 04 counted 9.4 and 32.0 million
     size = {name: dict(params_million=sum(p.numel() for p in models[name].model.parameters()) / 1e6,
@@ -360,6 +380,7 @@ def main():
 
     (out / "comparison_info.json").write_text(json.dumps(dict(
         ultralytics=ultralytics.__version__, torch=torch.__version__, gpu=gpu, split_sha256=sid, weights_sha256=wanted,
+        rtdetr_bug_effect=effect,
         rtdetr_scoring="corrected: boxes filtered with their own confidence", problems=problems), indent=2))
 
     # ---------------- 5. report ----------------
@@ -372,6 +393,7 @@ def main():
     print(f"SPLIT ID {sid[:16]}   ultralytics {ultralytics.__version__}   torch {torch.__version__}   {gpu}")
     print("All numbers below are [Measured]. Accuracy in %.")
     show("1. VALIDATION (770 images), standard scoring", val_rows)
+    print("   " + effect)
     show("2. THRESHOLDS CHOSEN ON VALIDATION (highest F1). 0.30 in config.py is NOT changed by this script", chosen)
     show("3. TEST (772 images, each model once), standard scoring", test_rows)
     print("   precision_best_f1 and recall_best_f1 sit at the best point of the test curve itself. Use table 4 for the paper's P and R.")

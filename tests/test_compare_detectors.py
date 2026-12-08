@@ -67,6 +67,13 @@ def test_rtdetr_filter_keeps_the_confident_boxes():
     assert out[0]["conf"].tolist() == [0.9, 0.2] and out[0]["cls"].tolist() == [2, 0]
 
 
+@pytest.mark.parametrize("corrected,word,stop", [(53.12, "NONE", False), (53.60, "SMALL", False), (52.60, "SMALL", False),
+                                                 (54.50, "LARGE", True), (51.00, "LARGE", True)])
+def test_bug_effect_decides_whether_to_stop_before_the_test_images(corrected, word, stop):
+    text, too_large = t5.bug_effect(53.12, corrected)
+    assert word in text and too_large is stop
+
+
 def test_weights_are_matched_by_content_not_by_folder(tmp_path):
     import hashlib
     (tmp_path / "a").mkdir(), (tmp_path / "b").mkdir()
