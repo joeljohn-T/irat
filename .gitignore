@@ -10,3 +10,5 @@ data/processed/
 *ward 98*.csv
 *.pt
 *.pth
+# project notes, kept on the laptop only
+docs/
