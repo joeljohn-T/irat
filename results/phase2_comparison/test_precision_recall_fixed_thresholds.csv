@@ -1,0 +1,37 @@
+model,threshold,conf,class,precision,recall,f1
+yolov8s,config 0.30,0.30,linear_crack,54.76,24.52,33.87
+yolov8s,config 0.30,0.30,alligator_crack,66.73,63.43,65.04
+yolov8s,config 0.30,0.30,pothole,55.29,35.22,43.03
+yolov8s,config 0.30,0.30,mean of classes,58.93,41.06,47.32
+yolov8s,best overall on val,0.29,linear_crack,54.37,25.95,35.13
+yolov8s,best overall on val,0.29,alligator_crack,65.44,63.72,64.57
+yolov8s,best overall on val,0.29,pothole,53.90,35.25,42.62
+yolov8s,best overall on val,0.29,mean of classes,57.90,41.64,47.44
+yolov8s,best pothole on val,0.23,linear_crack,43.50,30.70,35.99
+yolov8s,best pothole on val,0.23,alligator_crack,59.75,65.62,62.54
+yolov8s,best pothole on val,0.23,pothole,48.28,39.40,43.39
+yolov8s,best pothole on val,0.23,mean of classes,50.51,45.24,47.31
+yolo11s,config 0.30,0.30,linear_crack,53.04,24.05,33.09
+yolo11s,config 0.30,0.30,alligator_crack,68.37,59.18,63.45
+yolo11s,config 0.30,0.30,pothole,60.29,33.08,42.72
+yolo11s,config 0.30,0.30,mean of classes,60.57,38.77,46.42
+yolo11s,best overall on val,0.26,linear_crack,45.42,26.33,33.34
+yolo11s,best overall on val,0.26,alligator_crack,62.94,63.26,63.10
+yolo11s,best overall on val,0.26,pothole,54.26,37.19,44.13
+yolo11s,best overall on val,0.26,mean of classes,54.21,42.26,46.86
+yolo11s,best pothole on val,0.21,linear_crack,39.39,30.38,34.30
+yolo11s,best pothole on val,0.21,alligator_crack,56.73,66.51,61.23
+yolo11s,best pothole on val,0.21,pothole,47.82,40.00,43.56
+yolo11s,best pothole on val,0.21,mean of classes,47.98,45.63,46.37
+rtdetr-l,config 0.30,0.30,linear_crack,27.29,48.99,35.06
+rtdetr-l,config 0.30,0.30,alligator_crack,42.46,70.23,52.93
+rtdetr-l,config 0.30,0.30,pothole,37.97,54.33,44.70
+rtdetr-l,config 0.30,0.30,mean of classes,35.91,57.85,44.23
+rtdetr-l,best overall on val,0.60,linear_crack,51.75,36.08,42.51
+rtdetr-l,best overall on val,0.60,alligator_crack,66.20,59.07,62.43
+rtdetr-l,best overall on val,0.60,pothole,63.87,37.96,47.62
+rtdetr-l,best overall on val,0.60,mean of classes,60.61,44.37,50.86
+rtdetr-l,best pothole on val,0.51,linear_crack,42.79,41.77,42.27
+rtdetr-l,best pothole on val,0.51,alligator_crack,60.16,63.72,61.89
+rtdetr-l,best pothole on val,0.51,pothole,55.96,43.88,49.19
+rtdetr-l,best pothole on val,0.51,mean of classes,52.97,49.79,51.12

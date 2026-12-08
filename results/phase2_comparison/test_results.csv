@@ -1,0 +1,4 @@
+model,map50,map50_95,precision_best_f1,recall_best_f1,ap50_linear_crack,ap50_alligator_crack,ap50_pothole,params_million,gflops
+yolov8s,45.57,18.77,54.00,42.92,31.19,64.71,40.81,11.13,28.44
+yolo11s,45.76,19.74,54.22,42.24,30.50,65.68,41.11,9.41,21.30
+rtdetr-l,47.27,18.63,53.01,49.19,36.41,62.01,43.39,31.99,105.34

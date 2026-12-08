@@ -1,0 +1,4 @@
+model,best_conf_overall,f1_overall,f1_overall_at_030,best_conf_pothole,f1_pothole,f1_pothole_at_030
+yolov8s,0.29,48.24,47.98,0.23,47.60,46.37
+yolo11s,0.26,49.22,48.91,0.21,52.03,48.91
+rtdetr-l,0.60,56.34,48.89,0.51,55.40,48.36

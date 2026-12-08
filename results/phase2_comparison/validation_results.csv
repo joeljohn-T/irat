@@ -1,0 +1,5 @@
+model,map50,map50_95,precision_best_f1,recall_best_f1,ap50_linear_crack,ap50_alligator_crack,ap50_pothole
+yolov8s,46.81,20.09,52.40,45.26,32.47,63.95,44.01
+yolo11s,47.53,19.75,55.25,45.02,30.69,65.58,46.32
+rtdetr-l_uncorrected_filter,53.12,22.01,62.80,51.07,42.87,65.39,51.09
+rtdetr-l_corrected_filter,53.12,22.01,62.80,51.07,42.87,65.39,51.09

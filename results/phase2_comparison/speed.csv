@@ -1,0 +1,4 @@
+model,images,mean_ms,median_ms,p95_ms,fps,batch16_preprocess_ms,batch16_inference_ms,batch16_postprocess_ms
+yolov8s,300,20.24,20.13,21.31,49.40,0.80,10.94,0.64
+yolo11s,300,18.39,18.38,19.49,54.38,0.84,11.58,0.70
+rtdetr-l,300,70.40,70.12,72.87,14.21,0.79,37.25,0.60
