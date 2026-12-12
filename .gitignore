@@ -12,3 +12,5 @@ data/processed/
 *.pth
 # project notes, kept on the laptop only
 docs/
+# RoadSens-4M downloads and videos (large; video frames not cleared for print)
+data/raw/roadsens4m/
