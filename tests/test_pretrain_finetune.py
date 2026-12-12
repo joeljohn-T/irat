@@ -81,3 +81,145 @@ def test_codes_and_time_estimate():
     assert b.pretrain_hours(300, fraction=0.25, epochs=30) == pytest.approx(10.0)
     with pytest.raises(ValueError):
         b.pretrain_hours(300, fraction=0)
+
+
+# ---------------- figshare source (12 Dec 2026: the S3 country zips return HTTP 403) ----------------
+def test_country_filter_reads_only_the_five_train_folders():
+    names = ["RDD2022/Japan/train/images/Japan_000001.jpg",
+             "RDD2022/Japan/train/annotations/xmls/Japan_000001.xml",
+             "RDD2022/Japan/test/images/Japan_010600.jpg",
+             "RDD2022/India/train/images/India_000001.jpg",
+             "RDD2022/India/train/annotations/xmls/India_000001.xml",
+             "RDD2022/China_Drone/train/images/China_Drone_000001.jpg",
+             "RDD2022/China_MotorBike/train/images/China_MotorBike_000001.jpg",
+             "RDD2022/China_MotorBike/test/images/China_MotorBike_001977.jpg",
+             "Czech/train/images/Czech_000001.jpg",                       # no leading folder
+             "RDD2022/Japan_extra/train/images/Japan_x.jpg"]              # not the Japan folder
+    assert b.country_members(names, "Japan") == names[:2]
+    assert b.country_members(names, "China_MotorBike") == [names[6]]
+    assert b.country_members(names, "Czech") == [names[8]]
+    picked = [n for c in b.COUNTRIES for n in b.country_members(names, c)]
+    assert not any(x in n for n in picked for x in ("India", "China_Drone", "/test/"))
+    for bad in ("India", "China_Drone"):
+        with pytest.raises(ValueError):
+            b.country_members(names, bad)
+
+
+def test_figshare_source_constants():
+    assert b.RDD_URL == "https://ndownloader.figshare.com/files/38030910"
+    assert b.RDD_BYTES == 13_264_172_619 and len(b.RDD_MD5) == 32
+    assert sorted(b.EXPECTED_TRAIN) == sorted(b.COUNTRIES)
+    assert sum(b.EXPECTED_TRAIN.values()) == 28278
+
+
+def test_md5_of(tmp_path):
+    p = tmp_path / "x.bin"
+    p.write_bytes(b"abc")
+    assert b.md5_of(p, chunk=2) == "900150983cd24fb0d6963f7d28e17f72"
+
+
+def _fake_rdd_zip(path):
+    import cv2
+    import numpy as np
+    import zipfile
+    def jpg(k):                                                    # every image different
+        return cv2.imencode(".jpg", np.full((40, 80, 3), 10 + 10 * k, np.uint8))[1].tobytes()
+    xml = XML.replace("<width>200</width><height>100</height>", "<width>80</width><height>40</height>")
+    xml = xml.replace("<xmax>200</xmax><ymax>100</ymax>", "<xmax>80</xmax><ymax>40</ymax>")
+    with zipfile.ZipFile(path, "w") as z:
+        for j, c in enumerate(["Japan", "Czech", "Norway", "United_States", "China_MotorBike", "India", "China_Drone"]):
+            for i in range(2):
+                z.writestr(f"RDD2022/{c}/train/images/{c}_{i:06d}.jpg", jpg(2 * j + i))
+                z.writestr(f"RDD2022/{c}/train/annotations/xmls/{c}_{i:06d}.xml", xml)
+            if c != "China_Drone":
+                z.writestr(f"RDD2022/{c}/test/images/{c}_{9:06d}.jpg", jpg(20))
+
+
+def test_prepare_end_to_end_on_a_fake_zip(tmp_path, monkeypatch):
+    pytest.importorskip("cv2")
+    import json
+    import zipfile
+    (tmp_path / "input" / "rdd").mkdir(parents=True)
+    _fake_rdd_zip(tmp_path / "input" / "rdd" / b.RDD_ZIP)
+    for k, v in dict(INPUT=tmp_path / "input", TMP=tmp_path / "tmp", WORK=tmp_path / "work",
+                     TESTING=True, problems=[]).items():
+        monkeypatch.setattr(b, k, v)
+    (tmp_path / "work").mkdir()
+    manifest, out = b.prepare()
+    assert b.problems == []
+    with zipfile.ZipFile(out) as z:
+        imgs = [n for n in z.namelist() if n.startswith("images/train/")]
+        m = json.loads(z.read("manifest.json"))
+    assert len(imgs) == 10                                           # 5 countries x 2 train images
+    assert not any(x in n for n in imgs for x in ("India", "China_Drone", "000009"))
+    assert sorted(m["countries"]) == sorted(b.COUNTRIES)
+    assert all(v["images"] == 2 and v["test_files_skipped"] == 1 for v in m["countries"].values())
+    assert (tmp_path / "input" / "rdd" / b.RDD_ZIP).exists()         # an input copy is never deleted
+
+
+def _serve(handler):
+    import http.server
+    import threading
+    srv = http.server.HTTPServer(("127.0.0.1", 0), handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, f"http://127.0.0.1:{srv.server_port}/f"
+
+
+def test_download_resumes_after_a_broken_connection(tmp_path, monkeypatch):
+    import http.server
+    data = bytes(range(256)) * 400
+    calls = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            rng = self.headers.get("Range")
+            calls.append(rng)
+            if rng is None:                                   # first try: connection breaks half-way
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data[:len(data) // 2])
+                self.wfile.flush()
+                self.connection.close()
+                return
+            start = int(rng.split("=")[1].rstrip("-"))
+            self.send_response(206)
+            self.send_header("Content-Length", str(len(data) - start))
+            self.end_headers()
+            self.wfile.write(data[start:])
+
+    monkeypatch.setattr(b.time, "sleep", lambda s: None)
+    srv, url = _serve(H)
+    try:
+        p = tmp_path / "f.zip"
+        assert b.download(url, p, size=len(data)) == len(data)
+        assert p.read_bytes() == data
+        assert calls[0] is None and calls[1] == f"bytes={len(data) // 2}-"
+    finally:
+        srv.shutdown()
+
+
+def test_download_stops_at_once_on_403(tmp_path, monkeypatch):
+    import http.server
+    calls = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def log_message(self, *a):
+            pass
+
+        def do_GET(self):
+            calls.append(1)
+            self.send_response(403)
+            self.end_headers()
+
+    monkeypatch.setattr(b.time, "sleep", lambda s: None)
+    srv, url = _serve(H)
+    try:
+        with pytest.raises(RuntimeError, match="HTTP 403"):
+            b.download(url, tmp_path / "f.zip", size=10)
+        assert len(calls) == 1
+    finally:
+        srv.shutdown()

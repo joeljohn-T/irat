@@ -8,11 +8,16 @@
 #   ce7bd7818deff77b). India validation picks nothing new: it only scores.
 #   China_Drone is left out (top-down drone view). No India image is used in
 #   pretraining. The India test images are never copied or read.
-#     MODE = "prepare" : CPU only, Internet on. Downloads the five country zips
-#                        from the official RDD2022 source (CC BY-SA 4.0),
+#     MODE = "prepare" : CPU only, Internet on. Downloads the full RDD2022 zip
+#                        once from the authors' figshare record 21431547
+#                        (13.26 GB, MD5 checked; the old per-country S3 zips
+#                        return HTTP 403). Reads ONLY the train folders of the
+#                        five countries straight from that zip (India,
+#                        China_Drone and every test folder are never read),
 #                        shrinks every image to 640 px on its long side
-#                        (training is at 640 anyway), converts the labels and
-#                        saves ONE zip as notebook output. No GPU hours used.
+#                        (training is at 640 anyway), converts the labels,
+#                        saves ONE zip as notebook output and deletes the big
+#                        zip. No GPU hours used.
 #     MODE = "trial"   : GPU. Pretrains 3 epochs on a quarter of the images,
 #                        fine-tunes 3 epochs, then estimates the full time.
 #     MODE = "full"    : GPU. Pretrains PRETRAIN_EPOCHS, fine-tunes 100 epochs.
@@ -25,7 +30,8 @@
 #
 # HOW TO RUN (Kaggle)
 #   1. prepare: new notebook, accelerator NONE, Internet on, MODE = "prepare",
-#      Save Version > Save & Run All (about 30 to 60 min, estimate).
+#      Save Version > Save & Run All (about 30 to 60 min, estimate; needs
+#      about 20 GB free in /tmp, checked before the download).
 #   2. trial  : new notebook, accelerator "GPU T4 x2", Internet on. Inputs:
 #      intelligent-road-quality-assessment-dataset AND the prepare notebook's
 #      output (Add Input > Notebook Output Files). MODE = "trial". Run the cell.
@@ -33,7 +39,9 @@
 #      Only after the trial's estimate has been checked against the GPU hours left.
 #
 # EXPECTED
-#   prepare: per-country image and box counts, ALL CHECKS PASSED.
+#   prepare: MD5 OK, per-country image and box counts (train images: Japan
+#            10506, Norway 8161, United_States 4805, Czech 2829,
+#            China_MotorBike 1977; total 28278), ALL CHECKS PASSED.
 #   trial  : split ID ce7bd7818deff77b, a time estimate (about 5 GPU hours).
 #   full   : India validation mAP@0.5 and pothole AP@0.5 beside YOLO11s
 #            (47.53% and 46.32%), standard scoring.
@@ -53,6 +61,7 @@ import sys
 import threading
 import time
 import traceback
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -82,9 +91,14 @@ EXPECTED_BOXES = {"train": 5398, "val": 725}
 # Pretraining countries. China_Drone is left out on purpose (drone view, not a vehicle view).
 COUNTRIES = ["Japan", "Czech", "Norway", "United_States", "China_MotorBike"]
 LEFT_OUT = ["India", "China_Drone"]
-URL_BASE = os.environ.get("IRAT_RDD_URL",
-                          "https://bigdatacup.s3.ap-northeast-1.amazonaws.com/2022/CRDDC2022/RDD2022/"
-                          "Country_Specific_Data_CRDDC2022/")
+# Source: figshare record 21431547 (RDD2022 authors), one zip with plain country folders inside.
+RDD_URL = os.environ.get("IRAT_RDD_URL", "https://ndownloader.figshare.com/files/38030910")
+RDD_ZIP = "RDD2022_released_through_CRDDC2022.zip"
+RDD_BYTES = 13_264_172_619
+RDD_MD5 = "b62bd51d2ffcfaa76c60f234f0cc2bb3"
+# Train images per country in the authors' file list (File_List_CRDDC_RDD2022.txt) [Measured].
+EXPECTED_TRAIN = {"Japan": 10506, "Czech": 2829, "Norway": 8161, "United_States": 4805, "China_MotorBike": 1977}
+NEED_GB = 20                                # 13.3 GB zip + shrunk images + room
 PACKED = "rdd2022_pretrain_640.zip"         # what "prepare" saves and the GPU modes look for
 LONG_SIDE = 640                             # = training image size
 
@@ -195,6 +209,24 @@ def pair_members(names):
     return {s: (xmls[s], imgs[s]) for s in sorted(xmls) if s in imgs}
 
 
+def country_members(names, country):
+    """Member names of the full RDD2022 zip -> only those under <country>/train/ (with or without a
+    leading folder such as RDD2022/). The country must be a whole folder name, so "China_MotorBike"
+    never matches "China_Drone" and nothing matches India. Test folders are never returned."""
+    if country in LEFT_OUT:
+        raise ValueError(f"{country} must not be used for pretraining")
+    folder = re.compile(rf"(?:^|/){re.escape(country)}/train/", re.I)
+    return [n for n in names if folder.search(n) and not re.search(r"(?:^|/)test/", n, re.I)]
+
+
+def md5_of(path, chunk=1 << 24):
+    h = hashlib.md5()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(chunk), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
 def out_stem(country, stem):
     """Pretraining file names always start with the country, so they can never clash with India files."""
     return stem if stem.lower().startswith(country.lower()) else f"{country}_{stem}"
@@ -207,36 +239,54 @@ def pretrain_hours(trial_sec_per_epoch, fraction=TRIAL_FRACTION, epochs=PRETRAIN
 
 
 # ---------------- prepare: download, shrink, convert, pack ----------------
-def download(url, path):
+def download(url, path, size=None, attempts=6):
+    """Resumes with a Range request after a broken connection (figshare re-signs its link each time).
+    Stops at once on HTTP 401/403/404: retrying cannot fix those."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    for attempt in range(1, 4):
+    for attempt in range(1, attempts + 1):
+        have = path.stat().st_size if path.exists() else 0
+        if size and have == size:
+            return have
         try:
-            with urllib.request.urlopen(url, timeout=120) as r, open(path, "wb") as f:
-                want = int(r.headers.get("Content-Length") or -1)
-                shutil.copyfileobj(r, f, 1 << 22)
-            got = path.stat().st_size
-            if want in (-1, got):
-                return got
-            print(f"  size {got} != {want}, retrying")
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            if have:
+                req.add_header("Range", f"bytes={have}-")
+            with urllib.request.urlopen(req, timeout=120) as r:
+                resumed = have and r.status == 206
+                print(f"  attempt {attempt}: HTTP {r.status}, " + (f"resuming at {have / 1e9:.2f} GB" if resumed else "from the start"))
+                with open(path, "ab" if resumed else "wb") as f:
+                    shutil.copyfileobj(r, f, 1 << 22)
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 404):
+                raise RuntimeError(f"HTTP {e.code} from {url}: the download is refused. Paste this line back.")
+            print(f"  attempt {attempt}: HTTP {e.code}")
         except Exception as e:
             print(f"  attempt {attempt}: {type(e).__name__}: {str(e)[:200]}")
+        got = path.stat().st_size if path.exists() else 0
+        if got and (size is None or got == size):
+            return got
+        if size and got > size:
+            path.unlink()                               # corrupt: start again
         time.sleep(10 * attempt)
-    raise RuntimeError(f"could not download {url}")
+    raise RuntimeError(f"could not download {url} after {attempts} attempts")
 
 
-def country_zip(country):
-    """A mirror under INPUT is used if present; otherwise the official zip is downloaded."""
-    local = sorted(INPUT.glob(f"**/RDD2022_{country}.zip"))
+def rdd_zip():
+    """The full RDD2022 zip. A copy under INPUT (for example a Kaggle dataset) is used if present;
+    otherwise it is downloaded from figshare. Returns (path, downloaded)."""
+    local = sorted(INPUT.glob(f"**/{RDD_ZIP}"))
     if local:
+        print(f"using {local[0]}")
         return local[0], False
-    path = TMP / "zips" / f"RDD2022_{country}.zip"
-    free = shutil.disk_usage(TMP).free / 1e9
-    print(f"\n{country}: downloading (free disk {free:.0f} GB) ...")
-    if not TESTING and free < 15:                   # Norway is 9.9 GB, plus room for the shrunk images
-        sys.exit(f"Only {free:.0f} GB free in {TMP}; need about 15 GB. Paste this line back.")
+    path = TMP / "zips" / RDD_ZIP
+    path.parent.mkdir(parents=True, exist_ok=True)
+    free = shutil.disk_usage(path.parent).free / 1e9
+    print(f"\ndownloading {RDD_ZIP} from {RDD_URL} (free disk {free:.0f} GB) ...")
+    if not TESTING and free < NEED_GB:
+        sys.exit(f"Only {free:.0f} GB free in {path.parent}; need about {NEED_GB} GB. Paste this line back.")
     t = time.time()
-    n = download(URL_BASE + f"RDD2022_{country}.zip", path)
-    print(f"  {n / 1e9:.2f} GB in {time.time() - t:.0f} s")
+    n = download(RDD_URL, path, None if TESTING else RDD_BYTES)
+    print(f"  {n / 1e9:.2f} GB in {(time.time() - t) / 60:.1f} min")
     return path, True
 
 
@@ -249,14 +299,30 @@ def prepare():
         (pack / kind / "train").mkdir(parents=True)
     check(not set(COUNTRIES) & set(LEFT_OUT), f"countries {COUNTRIES}; left out {LEFT_OUT}")
 
-    manifest = dict(countries={}, image_sha256=[], long_side=LONG_SIDE, source=URL_BASE, licence="CC BY-SA 4.0")
+    manifest = dict(countries={}, image_sha256=[], long_side=LONG_SIDE,
+                    source=f"figshare 21431547 ({RDD_URL}), {RDD_ZIP}, MD5 {RDD_MD5}",
+                    licence="CC BY-SA 4.0 (RDD2022 GitHub page; the figshare record states none)")
+    path, downloaded = rdd_zip()
+    if not TESTING:
+        size = path.stat().st_size
+        check(size == RDD_BYTES, f"zip size {size} bytes (figshare {RDD_BYTES})")
+        t = time.time()
+        md5 = md5_of(path)
+        if not check(md5 == RDD_MD5, f"zip MD5 {md5} (figshare {RDD_MD5}), {time.time() - t:.0f} s"):
+            sys.exit("The zip is damaged or not the figshare file. Stopped. Paste the lines above.")
+    with zipfile.ZipFile(path) as z:
+        all_names = z.namelist()
+    print(f"{len(all_names)} members in the zip")
+
     for country in COUNTRIES:
-        path, downloaded = country_zip(country)
         t0 = time.time()
-        with zipfile.ZipFile(path) as z:
-            names = z.namelist()
+        names = country_members(all_names, country)
         pairs = pair_members(names)
-        n_test = sum(1 for n in names if re.search(r"(?:^|/)test/", n, re.I))
+        n_test = sum(1 for n in all_names
+                     if re.search(rf"(?:^|/){re.escape(country)}/test/", n, re.I) and not n.endswith("/"))
+        if not TESTING:
+            check(len(pairs) == EXPECTED_TRAIN[country],
+                  f"{country}: {len(pairs)} labelled train images (authors' file list {EXPECTED_TRAIN[country]})")
         local = threading.local()
 
         def one(stem):
@@ -303,9 +369,10 @@ def prepare():
               f"shrunk {info['shrunk']}, test files left out {n_test}, {info['seconds']} s")
         check(len(ok) > 0, f"{country}: images found")
         check(not info["skipped"], f"{country}: {len(info['skipped'])} images could not be read")
-        if downloaded:
-            path.unlink()                               # keep the disk free for the next country
 
+    if downloaded:
+        path.unlink()                                   # 13 GB: free the disk before packing
+        print(f"deleted {path}")
     names = [p.stem for p in (pack / "images" / "train").iterdir()]
     check(len(names) == len(set(names)), "no two pretraining images share a name")
     check(not any(n.lower().startswith(("india", "china_drone")) for n in names), "no India or China_Drone file name")
@@ -492,6 +559,7 @@ def main():
         print(f"{'TOTAL':16} {sum(v['images'] for v in c.values()):>7} {tot['linear_crack']:>7} "
               f"{tot['alligator_crack']:>9} {tot['pothole']:>8}")
         print(f"packed: {packed} ({packed.stat().st_size / 1e9:.2f} GB) in {(time.time() - t) / 60:.0f} min")
+        print("source: " + manifest["source"])
         print("left out: " + ", ".join(LEFT_OUT) + "; test folders never used")
         print("\nPROBLEMS: " + ("none" if not problems else "; ".join(problems)))
         print("ALL CHECKS PASSED" if not problems else "RESULT: look at the PROBLEM lines")
