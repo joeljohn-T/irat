@@ -6,6 +6,8 @@
 #   10.6084/m9.figshare.30341143) has enough clearly visible asphalt potholes
 #   for the tracking test and camera + IMU fusion.
 #     labels : downloads the two label zips from figshare (about 255 MB),
+#              unpacks them and the .rar files inside them (Windows tar.exe,
+#              else 7-Zip) into data\processed\roadsens4m_check\unpacked,
 #              lists what is inside, and counts pothole EVENTS (start to end),
 #              not 0.01 s rows. Writes events.csv and sessions.csv.
 #     frames : downloads one session's video from its Google Drive link and
@@ -45,6 +47,8 @@ import csv
 import io
 import os
 import re
+import shutil
+import subprocess
 import sys
 import time
 import zipfile
@@ -66,6 +70,7 @@ RAW_DATA_NOTE = ("The raw data (with the camera folders) is hosted outside figsh
 ROW_GAP_S = 0.05            # rows are 0.01 s apart; a gap above this starts a new event
 MAX_EVENT_S = 15.0          # a labelled pothole longer than this is flagged, not dropped
 BEFORE_S, AFTER_S, STEP_S = 2.0, 0.5, 0.25
+MAX_TILES = 36              # long stretches get a wider step so one sheet stays readable
 CROP_TOP = 0.30             # drop the top 30% of each frame (sky); the road is below
 TILE_W, COLUMNS = 720, 3
 ALIGN_EVENTS = 3            # bump events on the alignment sheet
@@ -144,15 +149,31 @@ def parse_links(text):
     return out
 
 
+def press_rows(times, texts, durations):
+    """The real button presses: rows with a press duration. annotation_text is carried
+    forward on every row from a start press to its end press, so labelled rows are not presses."""
+    keep = [(t, x) for t, x, d in zip(times, texts, durations) if d == d and str(d).strip() not in ("", "nan")]
+    return [t for t, _ in keep], [x for _, x in keep]
+
+
+def drive_id(url):
+    """Google Drive share link -> file id ('' if none). Works for /file/d/ID/..., ?id=ID and open?id=ID."""
+    m = re.search(r"/file/d/([\w-]{10,})", url) or re.search(r"[?&]id=([\w-]{10,})", url)
+    return m.group(1) if m else ""
+
+
 def norm(s):
     return re.sub(r"[^a-z0-9]", "", str(s).lower())
 
 
-def sample_times(start, end, before=BEFORE_S, after=AFTER_S, step=STEP_S):
-    """Sensor times to look at for one event, never below 0."""
-    if step <= 0:
-        raise ValueError("step must be above 0")
-    t, out = max(0.0, start - before), []
+def sample_times(start, end, before=BEFORE_S, after=AFTER_S, step=STEP_S, max_n=MAX_TILES):
+    """Sensor times to look at for one event, never below 0, at most max_n of them
+    (a long labelled stretch gets a wider step instead of a huge sheet)."""
+    if step <= 0 or max_n < 2:
+        raise ValueError("step must be above 0 and max_n at least 2")
+    t = max(0.0, start - before)
+    step = max(step, (end + after - t) / (max_n - 1))
+    out = []
     while t <= end + after + 1e-9:
         out.append(round(t, 3))
         t += step
@@ -173,6 +194,87 @@ def download(url, path, size):
             for chunk in r.iter_content(1 << 20):
                 f.write(chunk)
     tmp.replace(path)
+
+
+# ---------------- unpacking (the figshare zips hold .rar files) ----------------
+class DirArchive:
+    """A folder that answers namelist / open / read like zipfile.ZipFile."""
+    def __init__(self, root):
+        self.root = Path(root)
+
+    def namelist(self):
+        return [p.relative_to(self.root).as_posix() for p in sorted(self.root.rglob("*"))
+                if p.is_file() and p.name != UNPACKED_MARK]
+
+    def open(self, name):
+        return open(self.root / name, "rb")
+
+    def read(self, name):
+        return (self.root / name).read_bytes()
+
+
+UNPACKED_MARK = ".unpacked"
+
+
+def is_first_rar(path):
+    """True for x.rar and x.part1.rar (or part01); False for later volumes, which unpack with part 1."""
+    m = re.search(r"\.part(\d+)\.rar$", path.name, re.I)
+    return path.suffix.lower() == ".rar" and (m is None or int(m.group(1)) == 1)
+
+
+def rar_tools():
+    """Commands that can unpack .rar, best first. Windows 10/11 tar.exe (bsdtar) reads RAR and RAR5."""
+    cands = []
+    if os.environ.get("SystemRoot"):
+        cands.append([str(Path(os.environ["SystemRoot"]) / "System32" / "tar.exe"), "-xf", "{rar}", "-C", "{dest}"])
+    for exe in (shutil.which("7z"), r"C:\Program Files\7-Zip\7z.exe", r"C:\Program Files (x86)\7-Zip\7z.exe"):
+        if exe:
+            cands.append([exe, "x", "-y", "-o{dest}", "{rar}"])
+    for exe in (shutil.which("unrar"), shutil.which("bsdtar")):
+        if exe:
+            cands.append([exe, "x", "-o+", "{rar}", "{dest}" + os.sep] if "unrar" in exe.lower()
+                         else [exe, "-xf", "{rar}", "-C", "{dest}"])
+    return [c for c in cands if Path(c[0]).is_file()]
+
+
+def extract_rar(rar, dest):
+    dest.mkdir(parents=True, exist_ok=True)
+    tried = []
+    for cmd in rar_tools():
+        cmd = [part.replace("{rar}", str(rar)).replace("{dest}", str(dest)) for part in cmd]
+        try:
+            res = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+        except OSError as e:
+            tried.append(f"{Path(cmd[0]).name}: {e}")
+            continue
+        if res.returncode == 0 and any(p.is_file() for p in dest.rglob("*")):
+            return Path(cmd[0]).name
+        tried.append(f"{Path(cmd[0]).name}: {(res.stderr or res.stdout).strip()[:150]}")
+    raise RuntimeError(f"could not unpack {rar.name}; " +
+                       ("tried " + " | ".join(tried) if tried else "no tool found (install 7-Zip)"))
+
+
+def unpack(zpath, dest, extract=extract_rar):
+    """Zip -> folder, with every .rar inside unpacked into a folder of the same name
+    (rars inside rars too). Done once; a marker file skips it next time."""
+    mark = dest / UNPACKED_MARK
+    if not mark.exists():
+        if dest.exists():
+            shutil.rmtree(dest)                     # half-finished earlier attempt
+        with zipfile.ZipFile(zpath) as z:
+            z.extractall(dest)
+        seen = set()
+        while True:
+            rars = [p for p in sorted(dest.rglob("*")) if p.is_file() and is_first_rar(p) and p not in seen]
+            if not rars:
+                break
+            for p in rars:
+                seen.add(p)
+                out = p.parent / re.sub(r"(\.part\d+)?\.rar$", "", p.name, flags=re.I)
+                tool = extract(p, out)
+                print(f"   unpacked {p.relative_to(dest).as_posix()} with {tool}")
+        mark.write_text("ok")
+    return DirArchive(dest)
 
 
 # ---------------- stage 1: labels ----------------
@@ -201,9 +303,14 @@ def stage_labels():
             check(False, f"{name} did not download: {type(e).__name__}: {str(e)[:200]}")
             continue
         if check(path.stat().st_size == size, f"{name}: {path.stat().st_size:,} bytes (figshare {size:,})"):
-            zips[name] = zipfile.ZipFile(path)
+            dest = OUT / "unpacked" / path.stem
+            print(f"unpacking {name} to {dest} (free disk {shutil.disk_usage(OUT).free / 1e9:.0f} GB) ...")
+            try:
+                zips[name] = unpack(path, dest)
+            except Exception as e:
+                check(False, f"{name} did not unpack: {type(e).__name__}: {str(e)[:300]}")
     if not zips:
-        sys.exit("Nothing downloaded. Paste the lines above.")
+        sys.exit("Nothing downloaded or unpacked. Paste the lines above.")
 
     print("\nWHAT IS INSIDE (folder -> files, 2 levels)")
     members = {}
@@ -241,16 +348,17 @@ def stage_labels():
                 continue
             cols = list(head.columns)
             tcol = next((c for c in cols if c.lower() == "seconds_elapsed"), None)
-            lcols = [c for c in cols if any(w in c.lower() for w in LABEL_WORDS) and c != tcol]
+            pcol = next((c for c in cols if "press_duration" in c.lower()), None)
+            lcols = [c for c in cols if any(w in c.lower() for w in LABEL_WORDS) and c not in (tcol, pcol)]
             if not tcol or not lcols:
                 continue
             key = (zname, session_key(n, per_folder[str(Path(n).parent)]))
-            df = read_csv_member(z, n, usecols=[tcol] + lcols)
-            if "annotation_text" in [c.lower() for c in lcols] and len(df) < 5000:   # button-press file
-                lc = next(c for c in lcols if c.lower() == "annotation_text")
-                presses_by_session[key] = (df[tcol].tolist(), df[lc].astype(str).tolist())
-                examples.setdefault("presses: " + lc, df[lc].astype(str).value_counts().head(15))
-                continue
+            df = read_csv_member(z, n, usecols=[tcol] + lcols + ([pcol] if pcol else []))
+            tl = next((c for c in lcols if c.lower() == "annotation_text"), None)
+            if pcol and tl:                          # presses = rows with a press duration (cross-check)
+                pt, px = press_rows(df[tcol].tolist(), df[tl].astype(str).tolist(), df[pcol].tolist())
+                presses_by_session[key] = (pt, px)
+                examples.setdefault(f"{zname} presses: {tl}", pd.Series(px, dtype=str).value_counts().head(15))
             for lc in lcols:
                 vals = df[lc].astype(str)
                 if not vals.str.contains("pothole|bump", case=False).any():
@@ -313,7 +421,10 @@ def stage_labels():
     print(f"pothole events {len(pot)}   bump events {sum(1 for e in events if e['kind'] == 'bump')}")
     if pot:
         d = sorted(e["duration_s"] for e in pot)
-        print(f"pothole event length s: shortest {d[0]:.2f}, median {d[len(d) // 2]:.2f}, longest {d[-1]:.2f}")
+        print(f"pothole event length s: shortest {d[0]:.2f}, median {d[len(d) // 2]:.2f}, longest {d[-1]:.2f}, "
+              f"total {sum(d):.0f}")
+        print(f"pothole events longer than {MAX_EVENT_S:.0f} s (a stretch of road, not one pothole): "
+              f"{sum(1 for x in d if x > MAX_EVENT_S)}")
     top = sorted(sessions.values(), key=lambda s: (-s["pothole_events"], s["session"]))[:10]
     print("sessions with the most pothole events: " + ", ".join(f"{s['session']} ({s['pothole_events']})" for s in top))
     disagree = [s["session"] for s in sessions.values() if s["press_check"].startswith("presses")]
@@ -354,14 +465,28 @@ def get_video(url, folder):
     if "/folders/" in url:
         gdown.download_folder(url, output=str(folder), quiet=False)
     else:
-        gdown.download(url, output=os.path.join(str(folder), ""), quiet=False, fuzzy=True)
+        fid = drive_id(url)
+        if not fid:
+            raise RuntimeError(f"no Google Drive file id in {url}")
+        gdown.download(f"https://drive.google.com/uc?id={fid}", os.path.join(str(folder), ""), quiet=False)
     have = [p for p in folder.rglob("*") if p.suffix.lower() in (".mp4", ".mov", ".mkv", ".avi")]
     return max(have, key=lambda p: p.stat().st_size) if have else None
 
 
-def grab_frames(path, wanted):
-    """Read the video in order and keep, for each wanted time, the first frame at or after it.
-    Frame times are the stored ones (CAP_PROP_POS_MSEC), never frame number / fps."""
+def shrink(frame):
+    """Crop the sky off and resize to one sheet tile at once, so a 4K frame (25 MB) is
+    kept as about 0.6 MB. Keeping hundreds of full 4K frames ran a laptop out of memory."""
+    import cv2
+    h, w = frame.shape[:2]
+    crop = frame[int(h * CROP_TOP):, :]
+    th = max(1, round(crop.shape[0] * TILE_W / max(1, crop.shape[1])))
+    return cv2.resize(crop, (TILE_W, th), interpolation=cv2.INTER_AREA)
+
+
+def grab_frames(path, wanted, keep=shrink):
+    """Read the video in order and keep, for each wanted time, the first frame at or after it
+    (passed through `keep`, which shrinks it). Frame times are the stored ones
+    (CAP_PROP_POS_MSEC), never frame number / fps."""
     import cv2
     cap = cv2.VideoCapture(str(path))
     if not cap.isOpened():
@@ -378,6 +503,8 @@ def grab_frames(path, wanted):
         last_t = t
         if t + 1e-6 >= targets[i]:
             ok, frame = cap.retrieve()
+            if ok:
+                frame = keep(frame)
             while i < len(targets) and targets[i] <= t + 1e-6:
                 if ok:
                     got[targets[i]] = (t, frame)
@@ -392,11 +519,10 @@ def make_sheet(tiles, title, path):
     if not tiles:
         return False
     imgs = []
-    for label, frame in tiles:
-        h, w = frame.shape[:2]
-        crop = frame[int(h * CROP_TOP):, :]
-        th = max(1, round(crop.shape[0] * TILE_W / max(1, crop.shape[1])))
-        crop = cv2.resize(crop, (TILE_W, th), interpolation=cv2.INTER_AREA)
+    for label, frame in tiles:                 # frames arrive already shrunk (see shrink)
+        crop = frame.copy()                    # one frame can serve two times: never draw on the shared one
+        if crop.shape[1] != TILE_W:
+            crop = shrink(crop)
         cv2.rectangle(crop, (0, 0), (TILE_W, 34), (0, 0, 0), -1)
         cv2.putText(crop, label, (8, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.75, (255, 255, 255), 2, cv2.LINE_AA)
         imgs.append(crop)
