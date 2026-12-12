@@ -223,3 +223,39 @@ def test_download_stops_at_once_on_403(tmp_path, monkeypatch):
         assert len(calls) == 1
     finally:
         srv.shutdown()
+
+
+def test_prepare_reads_an_extracted_copy_the_same_way(tmp_path, monkeypatch):
+    """Kaggle unzips an uploaded zip: the extracted folder must give the same result as the zip."""
+    pytest.importorskip("cv2")
+    import json
+    import zipfile
+    zip_path = tmp_path / "fake.zip"
+    _fake_rdd_zip(zip_path)
+    with zipfile.ZipFile(zip_path) as z:
+        z.extractall(tmp_path / "input" / "rdd2022-figshare")
+    for k, v in dict(INPUT=tmp_path / "input", TMP=tmp_path / "tmp", WORK=tmp_path / "work",
+                     TESTING=True, problems=[]).items():
+        monkeypatch.setattr(b, k, v)
+    (tmp_path / "work").mkdir()
+    assert b.rdd_folder() == tmp_path / "input" / "rdd2022-figshare" / "RDD2022"
+    manifest, out = b.prepare()
+    assert b.problems == []
+    with zipfile.ZipFile(out) as z:
+        imgs = [n for n in z.namelist() if n.startswith("images/train/")]
+        m = json.loads(z.read("manifest.json"))
+    assert len(imgs) == 10
+    assert not any(x in n for n in imgs for x in ("India", "China_Drone", "000009"))
+    assert all(v["images"] == 2 and v["test_files_skipped"] == 1 for v in m["countries"].values())
+    assert "extracted copy" in m["source"]
+
+
+def test_no_folder_when_a_country_is_missing(tmp_path, monkeypatch):
+    for c in ["Japan", "Czech", "Norway", "United_States"]:                   # China_MotorBike missing
+        (tmp_path / "RDD2022" / c / "train" / "annotations" / "xmls").mkdir(parents=True)
+    monkeypatch.setattr(b, "INPUT", tmp_path)
+    assert b.rdd_folder() is None
+    (tmp_path / "RDD2022" / "China_MotorBike" / "train" / "annotations" / "xmls").mkdir(parents=True)
+    assert b.rdd_folder() == tmp_path / "RDD2022"
+    (tmp_path / "RDD2022" / "a.txt").write_text("x")
+    assert "a.txt" in b.list_files(tmp_path / "RDD2022")

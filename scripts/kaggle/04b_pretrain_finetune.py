@@ -29,7 +29,10 @@
 #   differ (pretrained here instead of COCO).
 #
 # HOW TO RUN (Kaggle)
-#   1. prepare: new notebook, accelerator NONE, Internet on, MODE = "prepare",
+#   1. prepare: figshare's bot check blocks downloads from Kaggle (HTTP 403, 12 Dec 2026),
+#      so download the zip in a browser, upload it as a private Kaggle dataset and add
+#      it as an input (Kaggle unzips it; the extracted folder is read the same way).
+#      New notebook, accelerator NONE, Internet on, MODE = "prepare",
 #      Save Version > Save & Run All (about 30 to 60 min, estimate; needs
 #      about 20 GB free in /tmp, checked before the download).
 #   2. trial  : new notebook, accelerator "GPU T4 x2", Internet on. Inputs:
@@ -258,7 +261,9 @@ def download(url, path, size=None, attempts=6):
                     shutil.copyfileobj(r, f, 1 << 22)
         except urllib.error.HTTPError as e:
             if e.code in (401, 403, 404):
-                raise RuntimeError(f"HTTP {e.code} from {url}: the download is refused. Paste this line back.")
+                raise RuntimeError(f"HTTP {e.code} from {url}: the download is refused (figshare's bot check "
+                                   "blocks scripts). Download the zip in a browser, add it as a Kaggle dataset "
+                                   "input and run again. Paste this line back.")
             print(f"  attempt {attempt}: HTTP {e.code}")
         except Exception as e:
             print(f"  attempt {attempt}: {type(e).__name__}: {str(e)[:200]}")
@@ -269,6 +274,21 @@ def download(url, path, size=None, attempts=6):
             path.unlink()                               # corrupt: start again
         time.sleep(10 * attempt)
     raise RuntimeError(f"could not download {url} after {attempts} attempts")
+
+
+def rdd_folder():
+    """An extracted RDD2022 copy under INPUT: the folder that holds all five pretraining countries,
+    each with train/annotations/xmls. None if there is no such folder."""
+    for xmls in sorted(INPUT.glob("**/Japan/train/annotations/xmls")):
+        root = xmls.parents[3]
+        if all((root / c / "train" / "annotations" / "xmls").is_dir() for c in COUNTRIES):
+            return root
+    return None
+
+
+def list_files(root):
+    """Every file under root as a relative path with "/" (the same form as zip member names)."""
+    return sorted(p.relative_to(root).as_posix() for p in Path(root).rglob("*") if p.is_file())
 
 
 def rdd_zip():
@@ -302,17 +322,26 @@ def prepare():
     manifest = dict(countries={}, image_sha256=[], long_side=LONG_SIDE,
                     source=f"figshare 21431547 ({RDD_URL}), {RDD_ZIP}, MD5 {RDD_MD5}",
                     licence="CC BY-SA 4.0 (RDD2022 GitHub page; the figshare record states none)")
-    path, downloaded = rdd_zip()
-    if not TESTING:
-        size = path.stat().st_size
-        check(size == RDD_BYTES, f"zip size {size} bytes (figshare {RDD_BYTES})")
-        t = time.time()
-        md5 = md5_of(path)
-        if not check(md5 == RDD_MD5, f"zip MD5 {md5} (figshare {RDD_MD5}), {time.time() - t:.0f} s"):
-            sys.exit("The zip is damaged or not the figshare file. Stopped. Paste the lines above.")
-    with zipfile.ZipFile(path) as z:
-        all_names = z.namelist()
-    print(f"{len(all_names)} members in the zip")
+    folder = None if sorted(INPUT.glob(f"**/{RDD_ZIP}")) else rdd_folder()
+    if folder is not None:
+        # Kaggle unzips an uploaded zip, so the dataset copy arrives as folders. The MD5 can only be
+        # checked on the zip itself (before upload); here the per-country counts are the check.
+        print(f"using the extracted RDD2022 folder {folder} (Kaggle dataset copy of the figshare zip)")
+        path, downloaded = None, False
+        all_names = list_files(folder)
+        manifest["source"] += f"; read from the extracted copy {folder}"
+    else:
+        path, downloaded = rdd_zip()
+        if not TESTING:
+            size = path.stat().st_size
+            check(size == RDD_BYTES, f"zip size {size} bytes (figshare {RDD_BYTES})")
+            t = time.time()
+            md5 = md5_of(path)
+            if not check(md5 == RDD_MD5, f"zip MD5 {md5} (figshare {RDD_MD5}), {time.time() - t:.0f} s"):
+                sys.exit("The zip is damaged or not the figshare file. Stopped. Paste the lines above.")
+        with zipfile.ZipFile(path) as z:
+            all_names = z.namelist()
+    print(f"{len(all_names)} files in the source")
 
     for country in COUNTRIES:
         t0 = time.time()
@@ -326,10 +355,13 @@ def prepare():
         local = threading.local()
 
         def one(stem):
-            if not hasattr(local, "z"):
-                local.z = zipfile.ZipFile(path)
             xml_name, img_name = pairs[stem]
-            xml, raw = local.z.read(xml_name), local.z.read(img_name)
+            if folder is not None:
+                xml, raw = (folder / xml_name).read_bytes(), (folder / img_name).read_bytes()
+            else:
+                if not hasattr(local, "z"):
+                    local.z = zipfile.ZipFile(path)
+                xml, raw = local.z.read(xml_name), local.z.read(img_name)
             img = cv2.imdecode(np.frombuffer(raw, np.uint8), cv2.IMREAD_COLOR)
             if img is None:
                 return dict(skipped=stem)
