@@ -259,3 +259,103 @@ def test_no_folder_when_a_country_is_missing(tmp_path, monkeypatch):
     assert b.rdd_folder() == tmp_path / "RDD2022"
     (tmp_path / "RDD2022" / "a.txt").write_text("x")
     assert "a.txt" in b.list_files(tmp_path / "RDD2022")
+
+
+def test_inputs_behind_a_symbolic_link_are_found(tmp_path, monkeypatch):
+    """Kaggle mounts each input as a link; from Python 3.13 a plain "**" glob does not enter it."""
+    real = tmp_path / "real" / "RDD2022_released_through_CRDDC2022" / "RDD2022"
+    for c in b.COUNTRIES:
+        (real / c / "train" / "annotations" / "xmls").mkdir(parents=True)
+    (tmp_path / "real" / b.PACKED).write_text("x")
+    (tmp_path / "input").mkdir()
+    try:
+        (tmp_path / "input" / "rdd2022-figshare-zip").symlink_to(tmp_path / "real", target_is_directory=True)
+    except OSError:
+        pytest.skip("this system cannot make symbolic links")
+    monkeypatch.setattr(b, "INPUT", tmp_path / "input")
+    assert b.rdd_folder() == tmp_path / "input" / "rdd2022-figshare-zip" / "RDD2022_released_through_CRDDC2022" / "RDD2022"
+    assert len(b.input_glob(f"**/{b.PACKED}")) == 1
+
+
+def test_input_search_finds_deep_files_and_folders(tmp_path, monkeypatch):
+    """Kaggle layout from the 12 Dec log: /kaggle/input/datasets/<user>/<name>/..."""
+    deep = tmp_path / "datasets" / "joeljohn77" / "rdd2022-figshare-zip" / "RDD2022_released_through_CRDDC2022" / "RDD2022"
+    for c in b.COUNTRIES + ["India"]:
+        (deep / c / "train" / "annotations" / "xmls").mkdir(parents=True)
+    (tmp_path / "datasets" / "x" / "y").mkdir(parents=True)
+    (tmp_path / "datasets" / "x" / "y" / b.PACKED).write_text("z")
+    (tmp_path / "datasets" / "x" / "y" / ("not_" + b.PACKED)).write_text("z")
+    monkeypatch.setattr(b, "INPUT", tmp_path)
+    assert b.rdd_folder() == deep
+    assert b.input_glob(f"**/{b.PACKED}") == [tmp_path / "datasets" / "x" / "y" / b.PACKED]
+    assert b.input_glob("**/India/train/annotations/xmls") == [deep / "India" / "train" / "annotations" / "xmls"]
+    assert b.input_glob("**/Japan_extra/train") == []
+    with pytest.raises(ValueError):
+        b.input_glob("India/train")
+    b.show_input()                                                      # must not fail
+
+
+def test_prepare_reads_the_doubled_country_folders(tmp_path, monkeypatch):
+    """Kaggle layout from the 12 Dec console check: RDD2022/<country>/<country>/train/... The counts
+    must be the same as for the plain layout, and India and China_Drone must stay out."""
+    pytest.importorskip("cv2")
+    import json
+    import zipfile
+    zip_path = tmp_path / "fake.zip"
+    _fake_rdd_zip(zip_path)
+    root = tmp_path / "input" / "datasets" / "joeljohn77" / "rdd2022-figshare-zip" / "RDD2022_released_through_CRDDC2022" / "RDD2022"
+    with zipfile.ZipFile(zip_path) as z:
+        for n in z.namelist():
+            c, rest = n.split("/", 2)[1], n.split("/", 2)[2]          # RDD2022/<c>/<rest>
+            out = root / c / c / rest
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(z.read(n))
+    for k, v in dict(INPUT=tmp_path / "input", TMP=tmp_path / "tmp", WORK=tmp_path / "work",
+                     TESTING=True, problems=[]).items():
+        monkeypatch.setattr(b, k, v)
+    (tmp_path / "work").mkdir()
+    assert b.rdd_folder() == root
+    assert b.country_train(root, "Japan") == root / "Japan" / "Japan" / "train"
+    manifest, out = b.prepare()
+    assert b.problems == []
+    with zipfile.ZipFile(out) as z:
+        imgs = [n for n in z.namelist() if n.startswith("images/train/")]
+        m = json.loads(z.read("manifest.json"))
+    assert len(imgs) == 10                                           # 5 countries x 2 train images
+    assert not any(x in n for n in imgs for x in ("India", "China_Drone", "000009"))
+    assert all(v["images"] == 2 and v["test_files_skipped"] == 1 for v in m["countries"].values())
+
+
+def test_doubled_layout_still_needs_all_five_countries(tmp_path, monkeypatch):
+    root = tmp_path / "RDD2022"
+    for c in ["Japan", "Czech", "Norway", "United_States"]:                   # China_MotorBike missing
+        (root / c / c / "train" / "annotations" / "xmls").mkdir(parents=True)
+    (root / "China_Drone" / "China_Drone" / "train" / "annotations" / "xmls").mkdir(parents=True)
+    monkeypatch.setattr(b, "INPUT", tmp_path)
+    assert b.rdd_folder() is None                                    # China_Drone is no stand-in
+    assert b.country_train(root, "China_MotorBike") is None
+    (root / "China_MotorBike" / "China_MotorBike" / "train" / "annotations" / "xmls").mkdir(parents=True)
+    assert b.rdd_folder() == root
+
+
+def test_list_files_enters_linked_folders(tmp_path):
+    (tmp_path / "real" / "Japan" / "train").mkdir(parents=True)
+    (tmp_path / "real" / "Japan" / "train" / "a.xml").write_text("x")
+    (tmp_path / "top").mkdir()
+    try:
+        (tmp_path / "top" / "Japan").symlink_to(tmp_path / "real" / "Japan", target_is_directory=True)
+    except OSError:
+        pytest.skip("this system cannot make symbolic links")
+    assert b.list_files(tmp_path / "top") == ["Japan/train/a.xml"]
+
+
+def test_listing_shows_real_counts_at_the_depth_limit(tmp_path, monkeypatch, capsys):
+    """The 12 Dec log showed "RDD2022/ [0 folders, 0 files]" at the last level although it held 7 folders."""
+    deep = tmp_path / "a" / "b" / "RDD2022"
+    for c in ["Japan", "Czech"]:
+        (deep / c / "x").mkdir(parents=True)
+    monkeypatch.setattr(b, "INPUT", tmp_path)
+    b.show_input(depth=3)
+    out = capsys.readouterr().out
+    assert "a/b/RDD2022/  [2 folders, 0 files] (not listed deeper)" in out
+    assert "Japan" not in out

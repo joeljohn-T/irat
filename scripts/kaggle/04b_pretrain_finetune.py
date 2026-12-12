@@ -276,28 +276,84 @@ def download(url, path, size=None, attempts=6):
     raise RuntimeError(f"could not download {url} after {attempts} attempts")
 
 
+def input_glob(pattern):
+    """Paths under INPUT that end with the part after "**/" (for example "**/India/train/annotations/xmls").
+    Walks with os.walk and follows links: Kaggle mounts inputs under /kaggle/input/datasets/<user>/<name>
+    on a file system where Path.glob("**/...") found nothing (12 Dec 2026)."""
+    if not pattern.startswith("**/"):
+        raise ValueError("pattern must start with **/")
+    tail = pattern[3:].strip("/")
+    hits = []
+    for dirpath, dirnames, filenames in os.walk(INPUT, followlinks=True):
+        rel = Path(dirpath).relative_to(INPUT).as_posix()
+        for name in dirnames + filenames:
+            r = f"{rel}/{name}" if rel != "." else name
+            if r == tail or r.endswith("/" + tail):
+                hits.append(Path(dirpath) / name)
+    return sorted(hits)
+
+
+def show_input(depth=8, limit=80):
+    """Print the folders under INPUT (to `depth` levels), so a failed search can be diagnosed from the log.
+    Counts are taken before the depth cut, so a folder at the last level shows its real contents."""
+    print(f"folders under {INPUT} (up to {depth} levels):")
+    shown = 0
+    for dirpath, dirnames, filenames in os.walk(INPUT, followlinks=True):
+        rel = Path(dirpath).relative_to(INPUT)
+        n_dirs = len(dirnames)
+        cut = len(rel.parts) >= depth and n_dirs > 0
+        if len(rel.parts) >= depth:
+            dirnames[:] = []
+        if shown < limit:
+            link = " (link)" if Path(dirpath).is_symlink() else ""
+            more = " (not listed deeper)" if cut else ""
+            print(f"  {rel.as_posix()}/{link}  [{n_dirs} folders, {len(filenames)} files]{more}")
+            shown += 1
+
+
+def country_train(root, country):
+    """The <country>/train folder under root, or None. Accepts root/<country>/train and the doubled
+    root/<country>/<country>/train that the figshare zip has once Kaggle unpacks it (12 Dec 2026:
+    RDD2022/Japan/Japan/train/...)."""
+    for folder in (Path(root) / country / "train", Path(root) / country / country / "train"):
+        if (folder / "annotations" / "xmls").is_dir():
+            return folder
+    return None
+
+
 def rdd_folder():
-    """An extracted RDD2022 copy under INPUT: the folder that holds all five pretraining countries,
-    each with train/annotations/xmls. None if there is no such folder."""
-    for xmls in sorted(INPUT.glob("**/Japan/train/annotations/xmls")):
-        root = xmls.parents[3]
-        if all((root / c / "train" / "annotations" / "xmls").is_dir() for c in COUNTRIES):
-            return root
+    """An extracted RDD2022 copy under INPUT: the nearest folder that holds all five pretraining
+    countries, each with train/annotations/xmls (directly or one country folder deeper).
+    None if there is no such folder."""
+    for xmls in input_glob("**/Japan/train/annotations/xmls"):
+        for root in xmls.parents[3:]:               # parents[3] = folder above <Japan>/; then its parents
+            if root == INPUT.parent:
+                break
+            if all(country_train(root, c) is not None for c in COUNTRIES):
+                return root
     return None
 
 
 def list_files(root):
-    """Every file under root as a relative path with "/" (the same form as zip member names)."""
-    return sorted(p.relative_to(root).as_posix() for p in Path(root).rglob("*") if p.is_file())
+    """Every file under root as a relative path with "/" (the same form as zip member names).
+    os.walk with links followed: Path.rglob does not enter Kaggle's linked input folders."""
+    root = Path(root)
+    out = []
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=True):
+        rel = Path(dirpath).relative_to(root)
+        out += [(rel / f).as_posix() for f in filenames]
+    return sorted(out)
 
 
 def rdd_zip():
     """The full RDD2022 zip. A copy under INPUT (for example a Kaggle dataset) is used if present;
     otherwise it is downloaded from figshare. Returns (path, downloaded)."""
-    local = sorted(INPUT.glob(f"**/{RDD_ZIP}"))
+    local = input_glob(f"**/{RDD_ZIP}")
     if local:
         print(f"using {local[0]}")
         return local[0], False
+    print(f"no RDD2022 zip or extracted folder found under {INPUT}")
+    show_input()
     path = TMP / "zips" / RDD_ZIP
     path.parent.mkdir(parents=True, exist_ok=True)
     free = shutil.disk_usage(path.parent).free / 1e9
@@ -322,7 +378,7 @@ def prepare():
     manifest = dict(countries={}, image_sha256=[], long_side=LONG_SIDE,
                     source=f"figshare 21431547 ({RDD_URL}), {RDD_ZIP}, MD5 {RDD_MD5}",
                     licence="CC BY-SA 4.0 (RDD2022 GitHub page; the figshare record states none)")
-    folder = None if sorted(INPUT.glob(f"**/{RDD_ZIP}")) else rdd_folder()
+    folder = None if input_glob(f"**/{RDD_ZIP}") else rdd_folder()
     if folder is not None:
         # Kaggle unzips an uploaded zip, so the dataset copy arrives as folders. The MD5 can only be
         # checked on the zip itself (before upload); here the per-country counts are the check.
@@ -422,7 +478,7 @@ def prepare():
 
 # ---------------- GPU modes ----------------
 def unpack():
-    hits = sorted(INPUT.glob(f"**/{PACKED}"))
+    hits = input_glob(f"**/{PACKED}")
     if not hits:
         sys.exit(f"Could not find {PACKED} under {INPUT}. Run MODE = \"prepare\" first and add its output as an input.")
     pack = TMP / "pretrain"
@@ -439,7 +495,7 @@ def unpack():
 
 def prepare_india():
     """Script 04's India preparation, plus a hash of every train/val image (to prove none is in pretraining)."""
-    hits = sorted(INPUT.glob("**/India/train/annotations/xmls"))
+    hits = input_glob("**/India/train/annotations/xmls")
     if not hits:
         sys.exit(f"Could not find the RDD2022 India labels under {INPUT}. Add the dataset named at the top as an input.")
     xml_dir = hits[0]
