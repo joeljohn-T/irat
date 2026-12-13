@@ -1,0 +1,10 @@
+clip,session,use,start_s,end_s,length_s,sensor_length_s,labelled_pothole_s,labelled_bump_s,pothole_events,drive_id
+T1,101,tuning,141.5,201.5,60.0,315.3,31.88,0.0,7,1Ax4RtNDLjs20YtPuVM3cw6CiPf2NjqIS
+T2,101,tuning,226.5,286.5,60.0,315.3,27.34,2.63,9,1Ax4RtNDLjs20YtPuVM3cw6CiPf2NjqIS
+X1,89,test,114.5,174.5,60.0,244.0,37.63,5.45,3,1Lkj66X1OJafV7RLXc5sJuh8IhhKOV5r8
+X2,90,test,240.5,300.5,60.0,317.0,33.24,0.0,3,1a_B722H5ucwl0dGFrpMur2K6AasA5rIm
+X3,95,test,30.5,90.5,60.0,259.9,49.8,4.75,3,1BwuV4D54VZ5ZueBWZktiGKVo8XNHLZkm
+X4,96,test,0.0,60.0,60.0,100.8,27.24,16.66,2,1_OyRC4PdNx5x_aT8EooxPJXcfJ38VCNX
+X5,97,test,33.0,93.0,60.0,345.6,60.0,0.0,1,1r-iogWaiEVrZvN2_JbsZ5pO1EMyg7waD
+X6,103,test,72.0,132.0,60.0,132.3,22.43,1.74,7,1pJ5df6DOzDvBahvz-0_bS-gColVG0ZPA
+G1,100,test_good_road,36.5,96.5,60.0,187.6,0,0.0,0,1AzlZL04jkHa59iSXX35yArbkDk8qgvjl
