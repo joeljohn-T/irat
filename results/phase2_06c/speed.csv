@@ -1,0 +1,5 @@
+imgsz,precision,runs,total_median_ms,total_mean_ms,total_p95_ms,inference_median_ms
+640,FP32,200,13.46,13.54,14.3,9.69
+960,FP32,200,28.92,28.91,30.06,21.82
+640,FP16,200,13.47,13.58,14.36,9.79
+960,FP16,200,28.79,28.87,30.22,21.94
