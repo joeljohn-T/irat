@@ -31,7 +31,9 @@ def test_clip_list_rebuilds_from_labels():
     for r in csv.DictReader(open(EVENTS_CSV, encoding="utf-8")):
         (pot if r["kind"] == "pothole" else bump).setdefault(int(r["session"]), []).append(
             (float(r["start_s"]), float(r["end_s"])))
-    assert d.pick_clips(pot, bump, d.SESSION_LENGTH) == d.CLIPS
+    assert d.pick_clips(pot, bump, d.SESSION_LENGTH, missing=d.MISSING_VIDEO) == d.CLIPS
+    first = d.pick_clips(pot, bump, d.SESSION_LENGTH)            # the list agreed before the videos were checked
+    assert [c[1] for c in first if c[2] == "test"] == [89, 90, 95, 96, 97, 103]
     assert all(s not in pot for s in d.GOOD_POOL)                 # good-road pool has no pothole label
 
 
@@ -43,6 +45,7 @@ def test_drive_ids_match_video_links():
         ids[int(r["session_id"])] = r["video_url"].split("/d/")[1].split("/")[0]
     for s, i in d.DRIVE_ID.items():
         assert ids[s] == i
+    assert not set(d.MISSING_VIDEO) & set(d.DRIVE_ID)
 
 
 def test_clip_list_rules():
@@ -97,6 +100,9 @@ def test_pick_clips_is_fixed_by_seed():
     assert a != d.pick_clips(pot, {}, lengths, seed=7)
     assert [c[0] for c in a] == ["T1", "T2", "X1", "X2", "X3", "X4", "X5", "X6", "G1"]
     assert {c[1] for c in a if c[2] == "test"} == {89, 90, 95, 96, 97, 103}
+    b = d.pick_clips(pot, {}, lengths, missing=[90, 97])
+    assert [c[1] for c in b if c[2] == "test"] == [89, 91, 95, 96, 102, 103]   # slots X2 and X5 refilled
+    assert [c[0] for c in b] == [c[0] for c in a]
 
 
 def test_slots():
@@ -124,3 +130,28 @@ def test_sheets_road_band_and_sessions():
     by = d.clips_by_session(d.CLIPS)
     assert list(by) == sorted(by) and [c[0] for c in by[101]] == ["T1", "T2"]
     assert sum(len(v) for v in by.values()) == 9 and len(by) == 8
+
+
+def test_turn_sideways_frames_upright():
+    assert d.turn_for(2160, 3840, 50, 200) == "none"               # portrait stays as it is
+    assert d.turn_for(3840, 2160, 141, 64) == "cw"                  # sky on the left (sessions 89, 95, 100)
+    assert d.turn_for(3840, 2160, 40, 190) == "ccw"
+    with pytest.raises(ValueError):
+        d.turn_for(3840, 2160, 90, 90)
+    np = pytest.importorskip("numpy")
+    pytest.importorskip("cv2")
+    up = np.zeros((40, 20, 3), np.uint8)                            # portrait: sky (bright) on top
+    up[:10] = 255
+    side = np.rot90(up, 1).copy()                                   # stored sideways: sky on the left
+    assert side.shape[:2] == (20, 40) and side[:, :5].mean() > side[:, -5:].mean()
+    t = d.turn_for(side.shape[1], side.shape[0], side[:, :6].mean(), side[:, -6:].mean())
+    assert t == "cw" and (d.upright(side, t) == up).all()
+    other = np.rot90(up, -1).copy()                                 # sky on the right
+    t = d.turn_for(other.shape[1], other.shape[0], other[:, :6].mean(), other[:, -6:].mean())
+    assert t == "ccw" and (d.upright(other, t) == up).all()
+
+
+def test_run_sessions_are_in_the_clip_list():
+    assert set(d.RUN_SESSIONS) <= {c[1] for c in d.CLIPS}
+    assert d.RUN_SESSIONS == [89, 91, 95, 100, 102]
+    assert not set(d.MISSING_VIDEO) & {c[1] for c in d.CLIPS}

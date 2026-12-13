@@ -24,7 +24,9 @@
 #   only, never for the paper.
 #
 # HOW TO RUN (Kaggle)
-#   New notebook, accelerator None (CPU only), Internet on. No inputs needed.
+#   New notebook, accelerator None (CPU only), Internet on. No inputs needed,
+#   except when Google Drive refuses a video: then upload it as a private
+#   dataset with the file named <session>.mp4 (e.g. 90.mp4) and add it.
 #   Save Version > Save & Run All (about 30 to 45 min, estimate: 8 downloads
 #   of about 2 GB and about 37,000 4K frames decoded).
 #
@@ -39,6 +41,22 @@
 # PASTE BACK
 #   Everything from "SUMMARY" to the end, or the first error with the 20
 #   lines above it.
+#
+# VERSION 2 (13 Dec 2026, after Version 1 on Kaggle)
+#   Version 1: sessions 89, 95 and 100 decode as 3840 x 2160 (portrait video
+#   stored on its side: sky on the left, bonnet on the right), so the road
+#   band was cut across a sideways frame; sessions 90 and 97 did not download
+#   (0 MB from Google Drive). Fixes: a landscape frame is turned upright
+#   (the brighter side, the sky, goes to the top; decided on the first frame
+#   of each session and printed); RUN_SESSIONS limits a run to the sessions
+#   that still need sheets; a video can also come from a Kaggle dataset file
+#   named <session>.mp4 (e.g. 90.mp4) when Google Drive refuses it.
+#   Sessions 90 and 97: their Google Drive files no longer exist (Drive page
+#   "the file you have requested does not exist", 13 Dec 2026), so X2 and X5
+#   were redrawn (agreed with Joel): random.Random(42).sample of the pool
+#   sessions whose videos still exist (91, 94, 98, 102), 2 of them -> 91, 102.
+#   X2 = session 91, X5 = session 102; the other clips are unchanged.
+#   Output of version 2: /kaggle/working/phase2_06d_v2/.
 # ---------------------------------------------------------------------------
 import json
 import math
@@ -56,7 +74,8 @@ TESTING = os.environ.get("IRAT_TEST") == "1"        # small fake videos on a CPU
 WORK = Path(os.environ.get("IRAT_WORK", "/kaggle/working"))
 TMP = Path(os.environ.get("IRAT_TMP", "/tmp/irat"))  # videos go here, not into the saved output
 VIDEO_DIR = os.environ.get("IRAT_VIDEO_DIR")         # testing: <session>.mp4 files here
-OUT = WORK / "phase2_06d"
+INPUT = Path(os.environ.get("IRAT_INPUT", "/kaggle/input"))
+OUT = WORK / "phase2_06d_v2"
 
 CLIP_S = 60.0                               # clip length [Assumed]
 GRID_S = 0.5                                # clip starts tried every 0.5 s
@@ -65,6 +84,10 @@ TEST_POOL = [89, 90, 91, 94, 95, 96, 97, 98, 102, 103]   # Drive videos with pot
 GOOD_POOL = [88, 92, 100]                   # no pothole events; 93 is 74% bump, 99 has no sensor data
 N_TEST = 6
 TUNING_SESSION = 101
+# Version 1 made good sheets for T1, T2 (101), X4 (96) and X6 (103); version 2 runs the rest.
+RUN_SESSIONS = [int(x) for x in os.environ.get("IRAT_SESSIONS", "89,91,95,100,102").split(",")]
+MISSING_VIDEO = [90, 97]                    # Drive files deleted (checked 13 Dec 2026)
+SIDE_FRACTION = 0.15                        # strips compared to find the sky in a sideways frame
 
 ROAD_TOP, ROAD_BOTTOM = 0.38, 0.83          # road band, fraction of the frame height (06c)
 STEP_S = 0.25                               # 4 tiles per second
@@ -78,15 +101,16 @@ SESSION_LENGTH = {88: 148.6, 89: 244.0, 90: 317.0, 91: 199.4, 92: 111.5, 93: 164
                   95: 259.9, 96: 100.8, 97: 345.6, 98: 298.4, 100: 187.6, 101: 315.3, 102: 238.4,
                   103: 132.3}
 # Google Drive file ids, from data/raw/roadsens4m/Video_Links.txt (sessions in the clip list).
-DRIVE_ID = {89: "1Lkj66X1OJafV7RLXc5sJuh8IhhKOV5r8", 90: "1a_B722H5ucwl0dGFrpMur2K6AasA5rIm",
+DRIVE_ID = {89: "1Lkj66X1OJafV7RLXc5sJuh8IhhKOV5r8", 91: "1I24cFOnSFLy80GKoC_fwPkzm8EU3rQA3",
             95: "1BwuV4D54VZ5ZueBWZktiGKVo8XNHLZkm", 96: "1_OyRC4PdNx5x_aT8EooxPJXcfJ38VCNX",
-            97: "1r-iogWaiEVrZvN2_JbsZ5pO1EMyg7waD", 100: "1AzlZL04jkHa59iSXX35yArbkDk8qgvjl",
+            102: "1AqDkaVHaZNPESzmi5krE3h9hGxUVSFK5", 100: "1AzlZL04jkHa59iSXX35yArbkDk8qgvjl",
             101: "1Ax4RtNDLjs20YtPuVM3cw6CiPf2NjqIS", 103: "1pJ5df6DOzDvBahvz-0_bS-gColVG0ZPA"}
 # The fixed clip list (= data/reference/tracking_clips.csv). (clip, session, use, start_s, end_s)
+# X2 and X5 replaced 13 Dec 2026 (sessions 90 and 97 have no video any more; see version 2 above).
 CLIPS = [("T1", 101, "tuning", 141.5, 201.5), ("T2", 101, "tuning", 226.5, 286.5),
-         ("X1", 89, "test", 114.5, 174.5), ("X2", 90, "test", 240.5, 300.5),
+         ("X1", 89, "test", 114.5, 174.5), ("X2", 91, "test", 139.0, 199.0),
          ("X3", 95, "test", 30.5, 90.5), ("X4", 96, "test", 0.0, 60.0),
-         ("X5", 97, "test", 33.0, 93.0), ("X6", 103, "test", 72.0, 132.0),
+         ("X5", 102, "test", 124.0, 184.0), ("X6", 103, "test", 72.0, 132.0),
          ("G1", 100, "test_good_road", 36.5, 96.5)]
 LABEL_FIELDS = ["clip", "session", "pothole_id", "first_s", "last_s", "place", "water", "sure", "note"]
 problems = []
@@ -130,14 +154,22 @@ def best_window(events, length, clip=CLIP_S, grid=GRID_S, most=True, avoid=()):
 
 
 def pick_clips(potholes, bumps, lengths, seed=SEED, test_pool=TEST_POOL, good_pool=GOOD_POOL,
-               n_test=N_TEST, tuning=TUNING_SESSION):
+               n_test=N_TEST, tuning=TUNING_SESSION, missing=()):
     """The clip list. potholes/bumps: {session: [(start, end), ...]}. Two tuning clips from the
     tuning session (most pothole time, then the most among windows not overlapping the first);
     n_test test sessions drawn at random (fixed seed) from test_pool, one clip each (most pothole
-    time); one good-road session drawn from good_pool with the same generator (least bump time)."""
+    time); one good-road session drawn from good_pool with the same generator (least bump time).
+    Drawn test sessions listed in `missing` (video gone) are replaced, keeping their clip slot, by a
+    second draw random.Random(seed).sample(pool sessions not drawn and not missing, number missing),
+    sorted and given to the missing slots in session order."""
     rng = random.Random(seed)
     test = sorted(rng.sample(sorted(test_pool), n_test))
     good = rng.choice(sorted(good_pool))
+    gone = [s for s in test if s in missing]
+    if gone:
+        spare = sorted(s for s in test_pool if s not in test and s not in missing)
+        new = sorted(random.Random(seed).sample(spare, len(gone)))
+        test = [new[gone.index(s)] if s in gone else s for s in test]
     out = []
     a, b = best_window(potholes.get(tuning, []), lengths[tuning])
     out.append(("T1", tuning, "tuning", a, b))
@@ -164,6 +196,24 @@ def slot_of(t, start, end, step=STEP_S):
     if t < start - 1e-9 or t >= end - 1e-9:
         return None
     return int((t - start + 1e-9) // step)
+
+
+def turn_for(width, height, left_mean, right_mean):
+    """How to turn a decoded frame upright: 'none' for portrait; for a sideways (landscape) frame the
+    brighter side is the sky and goes to the top: 'cw' if the sky is on the left, 'ccw' if on the right."""
+    if height >= width:
+        return "none"
+    if left_mean == right_mean:
+        raise ValueError("cannot tell which side is the sky")
+    return "cw" if left_mean > right_mean else "ccw"
+
+
+def upright(frame, turn):
+    """Apply turn_for's answer to a frame."""
+    import cv2
+    if turn == "none":
+        return frame
+    return cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE if turn == "cw" else cv2.ROTATE_90_COUNTERCLOCKWISE)
 
 
 def road_rows(h, top=ROAD_TOP, bottom=ROAD_BOTTOM):
@@ -225,6 +275,10 @@ def get_video(session):
     """Path to the session's video: a test file, or a Google Drive download into TMP."""
     if VIDEO_DIR:
         return Path(VIDEO_DIR) / f"{session}.mp4", "testing"
+    have = [p for p in (Path(dp) / f for dp, _, fs in os.walk(INPUT, followlinks=True) for f in fs)
+            if p.name == f"{session}.mp4"] if INPUT.exists() else []
+    if have:
+        return have[0], "Kaggle input"
     TMP.mkdir(parents=True, exist_ok=True)
     path = TMP / f"{session}.mp4"
     try:
@@ -308,6 +362,12 @@ def read_session(session, video, clips):
                 if not ok:
                     info["bad_frames"] += 1
                 else:
+                    if "turn" not in info:
+                        w = frame.shape[1]
+                        k = max(1, int(w * SIDE_FRACTION))
+                        info["turn"] = turn_for(w, frame.shape[0], float(frame[:, :k].mean()), float(frame[:, -k:].mean()))
+                        info["decoded"] = [frame.shape[1], frame.shape[0]]
+                    frame = upright(frame, info["turn"])
                     info.setdefault("shape", list(frame.shape))
                     y0, y1 = road_rows(frame.shape[0])
                     band = frame[y0:y1]
@@ -340,7 +400,9 @@ def main():
 
     clip_rows, frame_rows, session_rows = [], [], []
     t_all = time.time()
-    for session, cs in clips_by_session(clips).items():
+    run = {s: cs for s, cs in clips_by_session(clips).items() if s in RUN_SESSIONS}
+    check(sorted(run) == sorted(RUN_SESSIONS), f"sessions to run: {sorted(run)}")
+    for session, cs in run.items():
         print(f"\nsession {session}: clips {', '.join(c[0] for c in cs)}")
         video, source = get_video(session)
         if video is None:
@@ -354,8 +416,10 @@ def main():
             video.unlink(missing_ok=True)                          # free the disk for the next video
         dur = info.get("frames_header", 0) / info["fps"] if info.get("fps") else 0.0
         shape = info.get("shape", [0, 0, 0])
+        dec = info.get("decoded", [0, 0])
         print(f"  {source}: {mb:.0f} MB, header {info.get('fps', 0):.2f} fps, {info.get('frames_header', 0)} frames "
-              f"(about {dur:.1f} s), decoded {shape[1]} x {shape[0]}, {info['read']} frames read in "
+              f"(about {dur:.1f} s), decoded {dec[0]} x {dec[1]}, turned {info.get('turn', '-')}, "
+              f"used {shape[1]} x {shape[0]}, {info['read']} frames read in "
               f"{info.get('wall_s', 0):.0f} s")
         check(info["opened"], f"session {session}: OpenCV opened the video")
         check(TESTING or (shape[1], shape[0]) == (EXPECT_W, EXPECT_H),
@@ -370,6 +434,7 @@ def main():
                                  frames_header=info.get("frames_header", 0), video_s_header=round(dur, 2),
                                  sensor_s=SESSION_LENGTH[session], frames_read=info["read"], last_t=info["last_t"],
                                  backwards=info["backwards"], bad_frames=info["bad_frames"],
+                                 decoded_w=dec[0], decoded_h=dec[1], turn=info.get("turn", ""),
                                  width=shape[1], height=shape[0], read_s=info.get("wall_s", 0)))
 
         for c in cs:
@@ -420,16 +485,16 @@ def main():
             z.write(OUT / p, p)
     shutil.rmtree(sheets_dir)                                  # the zip holds them; one copy in the output
     done = [r for r in clip_rows if r["status"] == "done"]
-    expect_sheets = sum(len(sheet_groups(len(slot_times(c[3], c[4])))) for c in clips)
+    expect_sheets = sum(len(sheet_groups(len(slot_times(c[3], c[4])))) for c in clips if c[1] in RUN_SESSIONS)
     check(n_jpg == expect_sheets, f"{n_jpg} sheets in the zip (expected {expect_sheets})")
-    summary = dict(clips=clip_rows, sessions=session_rows, clip_s=CLIP_S, step_s=STEP_S, road_band=[ROAD_TOP, ROAD_BOTTOM],
+    summary = dict(version=2, run_sessions=RUN_SESSIONS, clips=clip_rows, sessions=session_rows, clip_s=CLIP_S, step_s=STEP_S, road_band=[ROAD_TOP, ROAD_BOTTOM],
                    tile_w=TILE_W, per_sheet=COLUMNS * ROWS, seed=SEED, opencv=cv2.__version__,
                    wall_min=round((time.time() - t_all) / 60, 1), zip_mb=round(zpath.stat().st_size / 1e6, 1),
                    problems=problems, labels="frame times and checks Measured; clip length Assumed")
     (OUT / "summary_06d.json").write_text(json.dumps(summary, indent=2, default=str))
 
     print("\n\nSUMMARY (06d)  [RoadSens-4M; labels CC BY 4.0; video frames not cleared for print]")
-    print(f"clips {len(done)} of {len(clips)} done, {len(session_rows)} videos read, {(time.time() - t_all) / 60:.1f} min, "
+    print(f"clips {len(done)} of {sum(c[1] in RUN_SESSIONS for c in clips)} run this time done, {len(session_rows)} videos read, {(time.time() - t_all) / 60:.1f} min, "
           f"opencv {cv2.__version__}")
     print(f"{'clip':<4} {'sess':>4} {'use':<15} {'start-end s':>13} {'frames':>6} {'tiles':>7} {'sheets':>6} {'max gap s':>9}")
     for r in clip_rows:
@@ -438,10 +503,10 @@ def main():
             continue
         print(f"{r['clip']:<4} {r['session']:>4} {r['use']:<15} {r['start_s']:>6}-{r['end_s']:<6} {r['frames']:>6} "
               f"{r['tiles']:>3}/{r['tiles_expected']:<3} {r['sheets']:>6} {r['max_frame_gap_s']:>9}")
-    print(f"\n{'sess':>4} {'MB':>5} {'fps':>6} {'video s':>8} {'sensor s':>8} {'diff s':>7} {'read':>6} {'read s':>6}")
+    print(f"\n{'sess':>4} {'MB':>5} {'fps':>6} {'video s':>8} {'sensor s':>8} {'diff s':>7} {'read':>6} {'read s':>6} {'turn':>5}")
     for r in session_rows:
         print(f"{r['session']:>4} {r['mb']:>5} {r['fps_header']:>6} {r['video_s_header']:>8} {r['sensor_s']:>8} "
-              f"{r['video_s_header'] - r['sensor_s']:>+7.1f} {r['frames_read']:>6} {r['read_s']:>6}")
+              f"{r['video_s_header'] - r['sensor_s']:>+7.1f} {r['frames_read']:>6} {r['read_s']:>6} {r['turn']:>5}")
     print(f"\nzip: {zpath.name}, {n_jpg} sheets, {zpath.stat().st_size / 1e6:.1f} MB")
     print(f"PROBLEMS: " + ("none" if not problems else "; ".join(problems)))
     print(f"Files saved in {OUT}")
