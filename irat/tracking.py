@@ -33,6 +33,29 @@ def iou_matrix(a, b):
     return out
 
 
+def drop_inside(dets, frac=0.7):
+    """Drop a box when more than `frac` of its area lies inside a box with a higher score (the detector's
+    IoU filter keeps a small box inside a big one, which then becomes a second track on one pothole).
+    dets: [(box, score)]. Order of the boxes kept is unchanged."""
+    if not 0 < frac <= 1:
+        raise ValueError("frac must be in (0, 1]")
+    keep = []
+    for i, (b, s) in enumerate(dets):
+        area = max(0.0, b[2] - b[0]) * max(0.0, b[3] - b[1])
+        inside = False
+        for j, (c, r) in enumerate(dets):
+            if j == i or (r, -j) <= (s, -i):              # only a stronger box (ties: earlier box wins)
+                continue
+            ix = max(0.0, min(b[2], c[2]) - max(b[0], c[0]))
+            iy = max(0.0, min(b[3], c[3]) - max(b[1], c[1]))
+            if area > 0 and ix * iy / area > frac:
+                inside = True
+                break
+        if not inside:
+            keep.append((b, s))
+    return keep
+
+
 def place_of(cx, width):
     """left / centre / right third of the frame width for a box centre x (thirds as on the 06d sheets)."""
     if width <= 0:
@@ -128,7 +151,8 @@ class Track:
         self.hits.append((frame, t, tuple(box), score))
 
 
-def bytetrack(frames, high=0.30, low=0.10, max_lost=30, match_high=0.8, match_low=0.5, match_new=0.7):
+def bytetrack(frames, high=0.30, low=0.10, max_lost=30, match_high=0.8, match_low=0.5, match_new=0.7,
+              confirm_within=1):
     """Run the tracker over one clip.
 
     frames: list of (frame_no, t, [(box, score), ...]) for EVERY frame of the clip in order (frames with
@@ -136,14 +160,17 @@ def bytetrack(frames, high=0.30, low=0.10, max_lost=30, match_high=0.8, match_lo
     low: weaker boxes down to this score can only extend an existing track (second association).
     max_lost: frames a track may go unmatched before it ends. match_*: largest 1 - IoU accepted in the
     first association, the second one, and for unconfirmed tracks. A track is kept only once it is
-    matched on a second frame (confirmed). Returns the confirmed tracks as dicts.
+    matched again within confirm_within frames of its last box (confirmed); confirm_within=1 means the
+    very next frame (ByteTrack default). Returns the confirmed tracks as dicts.
     """
     if not 0 <= low <= high <= 1:
         raise ValueError("need 0 <= low <= high <= 1")
     if max_lost < 0:
         raise ValueError("max_lost must not be negative")
+    if confirm_within < 1:
+        raise ValueError("confirm_within must be at least 1")
     kf = Kalman()
-    active, lost, done = [], [], []
+    active, lost, done, pending = [], [], [], []
     next_id = 1
     prev = None
     for k, (fno, t, dets) in enumerate(frames):
@@ -154,7 +181,7 @@ def bytetrack(frames, high=0.30, low=0.10, max_lost=30, match_high=0.8, match_lo
         hi = [d for d in dets if d[1] >= high]
         lo = [d for d in dets if d[1] < high]
         confirmed = [x for x in active if x.confirmed]
-        unconfirmed = [x for x in active if not x.confirmed]
+        unconfirmed = [x for x in active if not x.confirmed] + pending
         pool = confirmed + lost
         for x in pool + unconfirmed:
             x.predict()
@@ -179,7 +206,9 @@ def bytetrack(frames, high=0.30, low=0.10, max_lost=30, match_high=0.8, match_lo
         for i, j in pairs3:
             unconfirmed[i].add(hi_left[j][0], hi_left[j][1], fno, t)
             unconfirmed[i].confirmed = True
-        keep_unconf = {id(unconfirmed[i]) for i, _ in pairs3}   # unmatched unconfirmed tracks are dropped
+        keep_unconf = {id(unconfirmed[i]) for i, _ in pairs3}
+        # unmatched unconfirmed tracks wait up to confirm_within frames for a second box, then are dropped
+        pending = [x for x in unconfirmed if id(x) not in keep_unconf and fno - x.last_frame < confirm_within]
         # 4) new tracks from strong boxes nobody took
         new = []
         for j in free_h2:
@@ -214,6 +243,13 @@ def track_row(tid, hits):
                 max_score=max(h[3] for h in hits), boxes=[h[2] for h in hits], scores=[h[3] for h in hits])
 
 
+def track_places(boxes, width):
+    """Every third of the frame that any of a track's boxes is centred in."""
+    if not boxes:
+        raise ValueError("track has no boxes")
+    return {place_of((b[0] + b[2]) / 2, width) for b in boxes}
+
+
 def track_place(boxes, width):
     """Most common third of the frame over a track's boxes (box centres); a tie goes to the box
     nearest the car (the lowest box edge, largest y2)."""
@@ -241,19 +277,25 @@ def overlap_s(a0, a1, b0, b1, tol=0.0):
     return None if hi < lo else hi - lo
 
 
-def assign(tracks, potholes, tol=0.25, use_place=True):
+def assign(tracks, potholes, tol=0.25, use_place=True, place_rule="majority"):
     """Each track -> the labelled pothole it belongs to, or None.
 
     tracks: dicts with id, t0, t1, place. potholes: dicts with pothole_id, first_s, last_s, place, sure
     (bool). A track can belong to a pothole when its time span overlaps the label's span (widened by
-    tol) and, if use_place, the place agrees. Several candidates: the longest overlap wins, then a sure
+    tol) and, if use_place, the place agrees: place_rule "majority" compares the track's majority third
+    (tr["place"]); "any" accepts any third one of its boxes was in (tr["places"]). Several candidates: the longest overlap wins, then a sure
     pothole, then the earlier label."""
     out = {}
     for tr in tracks:
         best = None
         for p in potholes:
-            if use_place and tr["place"] != p["place"]:
-                continue
+            if use_place:
+                if place_rule == "majority" and tr["place"] != p["place"]:
+                    continue
+                if place_rule == "any" and p["place"] not in tr["places"]:
+                    continue
+                if place_rule not in ("majority", "any"):
+                    raise ValueError(f"unknown place_rule {place_rule!r}")
             o = overlap_s(tr["t0"], tr["t1"], p["first_s"], p["last_s"], tol)
             if o is None:
                 continue
@@ -327,6 +369,24 @@ def choose_low(results, uses):
             raise ValueError(f"no clips for threshold {low}")
     cost = {low: tuning_cost(add_up(list(by_clip.values()))) for low, by_clip in results.items()}
     best = min(cost, key=lambda low: (cost[low], -low))
+    return best, cost
+
+
+def choose_setting(results, uses):
+    """results: {setting name: {clip: score_clip result}}, in the order the settings were listed.
+    Only tuning clips may be given (raises otherwise). Lowest tuning_cost wins; a tie goes to the
+    setting listed first (list the simpler settings first)."""
+    if not results:
+        raise ValueError("no settings tried")
+    for name, by_clip in results.items():
+        bad = [c for c in by_clip if uses.get(c) != "tuning"]
+        if bad:
+            raise ValueError(f"clips {bad} are not tuning clips; test clips must never be used for tuning")
+        if not by_clip:
+            raise ValueError(f"no clips for setting {name}")
+    cost = {name: tuning_cost(add_up(list(by_clip.values()))) for name, by_clip in results.items()}
+    order = list(results)
+    best = min(order, key=lambda n: (cost[n], order.index(n)))
     return best, cost
 
 

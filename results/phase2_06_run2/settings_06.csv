@@ -1,0 +1,6 @@
+setting,inside_filter,place_rule,confirm_within,sure,caught_sure,missed_sure,false_tracks,duplicate_tracks,tracks,tracks_on_unsure,cost
+run 1 rules,False,majority,1,30,23,7,19,18,75,15,44
+any third,False,any,1,30,25,5,16,23,75,11,44
+confirm within 5,False,majority,5,30,23,7,21,22,82,16,50
+inside filter,True,majority,1,30,22,8,18,15,69,14,41
+inside filter + any third,True,any,1,30,25,5,16,17,69,11,38

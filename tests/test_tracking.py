@@ -126,6 +126,36 @@ def test_track_place_majority_and_tie():
         tk.track_place([], 2160)
 
 
+def test_confirm_within_lets_a_flickering_box_count():
+    on = lambda i: (i, i / 30, [((900, 100 + 8 * i, 1020, 160 + 8 * i), 0.6)])
+    off = lambda i: (i, i / 30, [])
+    fr = [off(0), on(1), off(2), on(3), off(4), on(5)] + [off(i) for i in range(6, 12)]
+    assert tk.bytetrack(fr, confirm_within=1) == []                         # never seen on two frames in a row
+    tr = tk.bytetrack(fr, confirm_within=2)
+    assert len(tr) == 1 and tr[0]["frames"] == 3
+    with pytest.raises(ValueError):
+        tk.bytetrack(fr, confirm_within=0)
+
+
+def test_drop_inside():
+    big, small, apart = (0, 0, 100, 100), (10, 10, 40, 40), (500, 0, 600, 100)
+    assert tk.drop_inside([(big, 0.5), (small, 0.4), (apart, 0.3)]) == [(big, 0.5), (apart, 0.3)]
+    assert tk.drop_inside([(big, 0.4), (small, 0.5)]) == [(big, 0.4), (small, 0.5)]   # stronger small box kept
+    half = (50, 0, 150, 100)                                                       # 50% inside: kept
+    assert len(tk.drop_inside([(big, 0.5), (half, 0.4)])) == 2
+    same = [(big, 0.5), (big, 0.5)]
+    assert tk.drop_inside(same) == [(big, 0.5)]                                    # exact copy: one kept
+    assert tk.drop_inside([]) == []
+    with pytest.raises(ValueError):
+        tk.drop_inside([(big, 0.5)], frac=0)
+
+
+def test_track_places():
+    assert tk.track_places([(0, 0, 100, 50), (1000, 0, 1100, 50), (10, 0, 90, 50)], 2160) == {"left", "centre"}
+    with pytest.raises(ValueError):
+        tk.track_places([], 2160)
+
+
 # ---------------------------------------------------------------- matching and scoring
 def test_overlap():
     assert tk.overlap_s(1, 2, 1.5, 3) == pytest.approx(0.5)
@@ -149,6 +179,14 @@ def test_assign_time_and_place():
     a = tk.assign(tr, POT)
     assert a == {1: "X1-01", 2: "X1-02", 3: None, 4: None}
     assert tk.assign(tr, POT, use_place=False)[3] == "X1-03"
+
+
+def test_assign_any_place_rule():
+    tr = [dict(id=1, t0=20.2, t1=20.8, place="left", places={"left", "right"})]
+    assert tk.assign(tr, POT)[1] is None                                       # majority third: left
+    assert tk.assign(tr, POT, place_rule="any")[1] == "X1-03"                  # one box was right
+    with pytest.raises(ValueError):
+        tk.assign(tr, POT, place_rule="nearest")
 
 
 def test_assign_tie_prefers_sure():
@@ -203,6 +241,23 @@ def test_choose_low_only_on_tuning_clips():
             tk.choose_low({0.1: {"T1": good, clip: good}}, uses)
     with pytest.raises(ValueError):
         tk.choose_low({}, uses)
+
+
+def test_choose_setting_only_on_tuning_clips_and_tie_goes_first():
+    uses = {"T1": "tuning", "T2": "tuning", "X1": "test"}
+    good = tk.score_clip([dict(id=1)], POT[:1], {1: "X1-01"})
+    bad = tk.score_clip([dict(id=1)], POT[:1], {1: None})
+    best, cost = tk.choose_setting({"simple": {"T1": good}, "fancy": {"T1": good}, "worse": {"T1": bad}}, uses)
+    assert best == "simple" and cost["worse"] == 2
+    with pytest.raises(ValueError):
+        tk.choose_setting({"a": {"T1": good, "X1": good}}, uses)
+    with pytest.raises(ValueError):
+        tk.choose_setting({}, uses)
+
+
+def test_settings_list_starts_with_run_1_rules():
+    assert s06.SETTINGS[0] == ("run 1 rules", False, "majority", 1)
+    assert len({x[0] for x in s06.SETTINGS}) == len(s06.SETTINGS)
 
 
 # ---------------------------------------------------------------- end to end on one fake clip
@@ -277,4 +332,4 @@ def test_06e_turn_and_band_as_06d():
     for args in [(2160, 3840, 1, 2), (3840, 2160, 200, 50), (3840, 2160, 50, 200)]:
         assert s06e.turn_for(*args) == s06d.turn_for(*args)
     assert s06e.road_rows(3840) == s06d.road_rows(3840) == (1459, 3187)
-    assert s06e.DETECT_FLOOR <= min(s06.LOW_GRID) and s06.HIGH == 0.30
+    assert s06e.DETECT_FLOOR <= s06.LOW and s06.HIGH == s06.LOW == 0.30
