@@ -1,0 +1,326 @@
+# ---------------------------------------------------------------------------
+# IRAT major project | Phase 2 (tracking) | Tier 1 | script 06 (laptop)
+#
+# WHAT IT DOES
+#   Turns per-frame pothole boxes into pothole tracks and scores them against the hand labels.
+#   1. Reads the boxes saved by the Kaggle pass (scripts/kaggle/06e_tracking_detect.py) and joins
+#      its frames to 06d's frame_times.csv on (clip, frame): same frames, same times.
+#   2. Tracker: ByteTrack-style (irat/tracking.py). A track starts only from a box at conf 0.30
+#      (YOLO_CONF) and continues on boxes down to LOW (second association). Must be matched on a
+#      second frame to count; ends after 30 frames (about 1 s) unmatched.
+#   3. LOW is tuned on T1 and T2 ONLY (grid 0.10 to 0.30): smallest missed sure + false tracks +
+#      duplicate tracks; a tie goes to the higher value. Test clips are never used for tuning
+#      (choose_low refuses them). LOW is NOT written to irat/config.py: discuss first.
+#   4. Match: a track belongs to a labelled pothole if its time span overlaps first_s..last_s
+#      (widened by 0.25 s, one sheet tile) and its place (left / centre / right third, majority of
+#      its boxes) agrees. Several candidates: longest overlap, then sure, then earlier.
+#      A track on an UNSURE pothole is neither a hit nor a false track. G1 has no potholes, so
+#      every G1 track is false. A track that ends before the car reaches the pothole still counts
+#      (only overlap is needed, 06c).
+#   5. Per clip and for X1-X6 together: sure potholes caught / missed, false tracks, duplicate
+#      tracks per caught pothole, count error (tracks - sure; "outside" = distance from the range
+#      sure .. sure + unsure). Baseline: count by adding up per-frame boxes at conf 0.30.
+#      Sensitivity: the same with place ignored (time only).
+#
+# HOW TO RUN (laptop, from D:\irat-major)
+#   First run scripts/kaggle/06e_tracking_detect.py on Kaggle and unzip its Output to
+#   data\processed\roadsens4m_check\06e\ (CSVs in ...\06e\phase2_06e\).
+#   .venv\Scripts\python scripts\06_tracking.py
+#   Tests: .venv\Scripts\python -m pytest -q tests\test_tracking.py
+#
+# EXPECTED
+#   Join checks OK (16,200 or so frames, 0 time differences over 2 ms), tuning table for T1+T2,
+#   chosen LOW, per-clip table, X1-X6 totals (sure caught out of 68), G1 false tracks, then
+#   ALL CHECKS PASSED. Output: results\phase2_06\ (tracks_06.csv, potholes_06.csv, clips_06.csv,
+#   tuning_06.csv, summary_06.json). Under a minute.
+#
+# PASTE BACK
+#   Everything from "SUMMARY" to the end, or the first error with the 20 lines above it.
+# ---------------------------------------------------------------------------
+import csv
+import importlib.util
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from irat import config                                   # noqa: E402
+from irat import tracking as tk                            # noqa: E402
+
+# ---------------- settings ----------------
+DET_DIR = config.PROCESSED / "roadsens4m_check" / "06e" / "phase2_06e"
+FRAME_TIMES_06D = [config.PROCESSED / "roadsens4m_check" / "06d" / d / "frame_times.csv"
+                   for d in ("phase2_06d", "phase2_06d_v2")]
+LABELS = config.REFERENCE / "tracking_labels.csv"
+CLIPS_CSV = config.REFERENCE / "tracking_clips.csv"
+OUT = config.RESULTS / "phase2_06"
+
+HIGH = config.YOLO_CONF                     # a track starts at 0.30
+LOW_GRID = [0.10, 0.15, 0.20, 0.25, 0.30]   # tried on T1 + T2 only; 0.10 = the [Assumed] start value
+MAX_LOST = 30                               # frames (about 1 s at 30 fps), ByteTrack default [Assumed]
+TOL_S = 0.25                                # label span widened by one sheet tile [Assumed]
+TIME_TOL_JOIN = 0.002                       # s, 06e vs 06d frame time
+EXPECT_SURE_TEST, EXPECT_UNSURE_TEST = 68, 71   # currenttask.md, hand labels X1-X6
+problems = []
+
+
+def check(ok, text):
+    print(("OK       " if ok else "PROBLEM  ") + text)
+    if not ok:
+        problems.append(text)
+    return ok
+
+
+def load_06e_module():
+    spec = importlib.util.spec_from_file_location("s06e", ROOT / "scripts" / "kaggle" / "06e_tracking_detect.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def read_csv(path):
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def write_csv(path, rows, fields):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        wr = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
+        wr.writeheader()
+        wr.writerows(rows)
+
+
+# ---------------- joins and label checks (tested in tests/test_tracking.py) ----------------
+def check_labels(labels, clips):
+    """List of problems with the hand labels (empty = fine). clips: {clip: (session, use, start, end)}."""
+    bad, seen = [], set()
+    for r in labels:
+        c = r["clip"]
+        if c not in clips:
+            bad.append(f"{r['pothole_id']}: unknown clip {c}")
+            continue
+        s, use, a, b = clips[c]
+        if int(r["session"]) != s:
+            bad.append(f"{r['pothole_id']}: session {r['session']} but clip {c} is session {s}")
+        if not r["pothole_id"].startswith(c + "-"):
+            bad.append(f"{r['pothole_id']}: id does not start with {c}-")
+        if r["pothole_id"] in seen:
+            bad.append(f"{r['pothole_id']}: repeated")
+        seen.add(r["pothole_id"])
+        f, l = float(r["first_s"]), float(r["last_s"])
+        if not a - 1e-6 <= f <= l <= b + 1e-6:
+            bad.append(f"{r['pothole_id']}: {f}-{l} s outside clip {a}-{b} s or ends before it starts")
+        if r["place"] not in tk.PLACES:
+            bad.append(f"{r['pothole_id']}: place {r['place']!r}")
+        if r["sure"] not in ("yes", "no"):
+            bad.append(f"{r['pothole_id']}: sure {r['sure']!r}")
+        if use == "test_good_road":
+            bad.append(f"{r['pothole_id']}: a pothole on the good-road clip")
+    return bad
+
+
+def join_frames(frames_06e, times_06d, tol=TIME_TOL_JOIN):
+    """Compare 06e frames with 06d frame times on (clip, frame). Returns (only_06e, only_06d, time_off)."""
+    a = {(r["clip"], int(r["frame"])): float(r["t"]) for r in frames_06e}
+    b = {(r["clip"], int(r["frame"])): float(r["t"]) for r in times_06d}
+    only_a = sorted(set(a) - set(b))
+    only_b = sorted(set(b) - set(a))
+    off = sorted(k for k in set(a) & set(b) if abs(a[k] - b[k]) > tol)
+    return only_a, only_b, off
+
+
+def clip_frames(frames_06e, dets, clip):
+    """[(frame, t, [(box, conf), ...]), ...] in frame order for one clip, frames with no box included.
+    Raises if a box is on a frame that is not in the frame list."""
+    fr = sorted((int(r["frame"]), float(r["t"])) for r in frames_06e if r["clip"] == clip and r["ok"] == "1")
+    boxes = {}
+    for d in dets:
+        if d["clip"] == clip:
+            boxes.setdefault(int(d["frame"]), []).append(
+                ((float(d["x1"]), float(d["y1"]), float(d["x2"]), float(d["y2"])), float(d["conf"])))
+    known = {f for f, _ in fr}
+    stray = sorted(set(boxes) - known)
+    if stray:
+        raise ValueError(f"{clip}: boxes on frames not in the frame list: {stray[:5]}")
+    return [(f, t, boxes.get(f, [])) for f, t in fr]
+
+
+def run_clip(frames, potholes, width, low, use_place=True):
+    tracks = tk.bytetrack(frames, high=HIGH, low=low, max_lost=MAX_LOST)
+    for tr in tracks:
+        tr["place"] = tk.track_place(tr["boxes"], width)
+    assigned = tk.assign(tracks, potholes, tol=TOL_S, use_place=use_place)
+    return tracks, assigned, tk.score_clip(tracks, potholes, assigned)
+
+
+def num(x):
+    return "-" if x is None else f"{x:.2f}"
+
+
+def pct(x):
+    return "-" if x is None else f"{100 * x:.0f}%"
+
+
+def main():
+    t_start = time.time()
+    m06e = load_06e_module()
+
+    # ---- clip list
+    clip_rows = read_csv(CLIPS_CSV)
+    clips = {r["clip"]: (int(r["session"]), r["use"], float(r["start_s"]), float(r["end_s"])) for r in clip_rows}
+    check([(c, *v) for c, v in clips.items()] == [tuple(c) for c in m06e.CLIPS],
+          f"clip list: tracking_clips.csv = 06e CLIPS ({len(clips)} clips)")
+    uses = {c: v[1] for c, v in clips.items()}
+    tuning = [c for c in clips if uses[c] == "tuning"]
+    tests = [c for c in clips if uses[c] == "test"]
+    good = [c for c in clips if uses[c] == "test_good_road"]
+    check(tuning == ["T1", "T2"] and len(tests) == 6 and good == ["G1"], f"tuning {tuning}, test {tests}, good road {good}")
+    check(not {clips[c][0] for c in tuning} & {clips[c][0] for c in tests + good},
+          "tuning session is not a test session")
+
+    # ---- labels
+    labels = read_csv(LABELS)
+    bad = check_labels(labels, clips)
+    check(not bad, f"hand labels: {len(labels)} rows" + ("" if not bad else " - " + "; ".join(bad[:5])))
+    pot = {c: [dict(pothole_id=r["pothole_id"], first_s=float(r["first_s"]), last_s=float(r["last_s"]),
+                    place=r["place"], sure=r["sure"] == "yes") for r in labels if r["clip"] == c] for c in clips}
+    n_sure = sum(p["sure"] for c in tests for p in pot[c])
+    n_unsure = sum(not p["sure"] for c in tests for p in pot[c])
+    check((n_sure, n_unsure) == (EXPECT_SURE_TEST, EXPECT_UNSURE_TEST),
+          f"X1-X6: {n_sure} sure, {n_unsure} unsure (expected {EXPECT_SURE_TEST}, {EXPECT_UNSURE_TEST})")
+
+    # ---- boxes from Kaggle, joined to 06d frame times
+    for p in [DET_DIR / "frames_06e.csv", DET_DIR / "detections_06e.csv", *FRAME_TIMES_06D]:
+        if not p.exists():
+            sys.exit(f"Missing {p}. Run 06e on Kaggle and unzip its Output to {DET_DIR.parent}.")
+    frames = read_csv(DET_DIR / "frames_06e.csv")
+    dets = read_csv(DET_DIR / "detections_06e.csv")
+    times = [r for p in FRAME_TIMES_06D for r in read_csv(p)]
+    times = [r for r in times if r["clip"] in clips]
+    # 06d v1 also holds clips that were redrawn later (X2, X5 of sessions 90 and 97 failed there; no rows)
+    only_e, only_d, off = join_frames(frames, times)
+    check(not only_e and not only_d and not off,
+          f"06e frames vs 06d frame_times: {len(frames)} vs {len(times)} rows, {len(only_e)} only in 06e, "
+          f"{len(only_d)} only in 06d, {len(off)} times differ by over {TIME_TOL_JOIN * 1000:.0f} ms")
+    check(all(r["ok"] == "1" for r in frames), f"{sum(r['ok'] != '1' for r in frames)} frames that did not decode")
+    widths = {int(r["band_w"]) for r in frames if r["ok"] == "1"}
+    check(widths == {2160}, f"band width {sorted(widths)} px (2160 expected)")
+    width = 2160
+    sha = json.loads((DET_DIR / "summary_06e.json").read_text()).get("best_pt_sha256", "") \
+        if (DET_DIR / "summary_06e.json").exists() else ""
+    check(sha.startswith("1a7dff2e2b086ad0"), f"boxes from best.pt {sha[:16] or '(no summary_06e.json)'}")
+    floor = min((float(d["conf"]) for d in dets), default=1.0)
+    check(floor >= min(LOW_GRID) - 1e-9, f"lowest saved conf {floor:.3f} (grid starts at {min(LOW_GRID)})")
+    per_clip = {c: clip_frames(frames, dets, c) for c in clips}
+
+    # ---- tune LOW on T1 + T2 only
+    results = {}
+    tune_rows = []
+    for low in LOW_GRID:
+        results[low] = {}
+        for c in tuning:
+            _, _, s = run_clip(per_clip[c], pot[c], width, low)
+            results[low][c] = s
+        tot = tk.add_up(list(results[low].values()))
+        tune_rows.append(dict(low=low, **{k: tot[k] for k in ("sure", "caught_sure", "missed_sure", "false_tracks",
+                                                               "duplicate_tracks", "tracks", "tracks_on_unsure")},
+                              cost=tk.tuning_cost(tot)))
+    low, cost = tk.choose_low(results, uses)
+    try:                                     # the guard itself: a test clip must be refused
+        tk.choose_low({0.1: {"X1": results[LOW_GRID[0]]["T1"]}}, uses)
+        check(False, "choose_low accepted a test clip")
+    except ValueError:
+        check(True, "choose_low refuses test clips")
+
+    # ---- all clips at the chosen LOW
+    track_rows, pothole_rows, rows = [], [], []
+    scores, scores_time_only = {}, {}
+    for c in clips:
+        tracks, assigned, s = run_clip(per_clip[c], pot[c], width, low)
+        _, _, s2 = run_clip(per_clip[c], pot[c], width, low, use_place=False)
+        scores[c], scores_time_only[c] = s, s2
+        sure_ids = {p["pothole_id"] for p in pot[c] if p["sure"]}
+        for tr in tracks:
+            pid = assigned[tr["id"]]
+            kind = "false" if pid is None else ("sure" if pid in sure_ids else "unsure")
+            track_rows.append(dict(clip=c, track=tr["id"], t0=round(tr["t0"], 3), t1=round(tr["t1"], 3),
+                                   frames=tr["frames"], max_conf=round(tr["max_score"], 4), place=tr["place"],
+                                   pothole_id=pid or "", kind=kind))
+        for p in pot[c]:
+            n = sum(1 for v in assigned.values() if v == p["pothole_id"])
+            pothole_rows.append(dict(clip=c, pothole_id=p["pothole_id"], sure="yes" if p["sure"] else "no",
+                                     first_s=p["first_s"], last_s=p["last_s"], place=p["place"], tracks=n,
+                                     caught="yes" if n else "no"))
+        base = tk.baseline_count([[s_ for _, s_ in d] for _, _, d in per_clip[c]], HIGH)
+        rows.append(dict(clip=c, use=uses[c], low=low, **s, baseline_count=base,
+                         baseline_error=base - s["sure"], baseline_error_rel=tk.ratio(base - s["sure"], s["sure"])))
+        check(len({tr["id"] for tr in tracks}) == len(tracks), f"{c}: track ids unique")
+    check(all(r["kind"] == "false" for r in track_rows if r["clip"] in good),
+          f"G1: all {sum(r['clip'] in good for r in track_rows)} tracks counted as false")
+    for c in clips:
+        s = scores[c]
+        check(s["caught_sure"] + s["missed_sure"] == s["sure"]
+              and s["false_tracks"] + s["tracks_on_sure"] + s["tracks_on_unsure"] == s["tracks"],
+              f"{c}: counts add up")
+
+    tot_x = tk.add_up([scores[c] for c in tests])
+    tot_x2 = tk.add_up([scores_time_only[c] for c in tests])
+    base_x = sum(r["baseline_count"] for r in rows if r["clip"] in tests)
+    check(tot_x["sure"] == EXPECT_SURE_TEST, f"X1-X6 sure in the score = {tot_x['sure']}")
+
+    # ---- outputs
+    write_csv(OUT / "tuning_06.csv", tune_rows, list(tune_rows[0]))
+    clip_fields = ["clip", "use", "low", "sure", "unsure", "tracks", "caught_sure", "missed_sure", "recall",
+                   "false_tracks", "tracks_on_sure", "tracks_on_unsure", "duplicate_tracks", "duplicates_per_caught",
+                   "count_error", "count_error_rel", "outside_range", "baseline_count", "baseline_error",
+                   "baseline_error_rel"]
+    write_csv(OUT / "clips_06.csv", rows, clip_fields)
+    write_csv(OUT / "tracks_06.csv", track_rows, list(track_rows[0]) if track_rows else ["clip"])
+    write_csv(OUT / "potholes_06.csv", pothole_rows, list(pothole_rows[0]))
+    summary = dict(script="06", high=HIGH, low_grid=LOW_GRID, low_chosen=low, tuning_cost=cost, max_lost=MAX_LOST,
+                   tol_s=TOL_S, best_pt_sha256=sha, clips=rows, test_total=tot_x, test_total_time_only=tot_x2,
+                   test_baseline_count=base_x, problems=problems,
+                   labels=("counts Measured against hand labels (one labeller); LOW tuned on T1+T2; "
+                           "MAX_LOST, TOL_S, place rule and tuning cost Assumed"))
+    (OUT / "summary_06.json").write_text(json.dumps(summary, indent=2, default=str))
+
+    # ---- print
+    print("\n\nSUMMARY (06)  [Measured on RoadSens-4M clips vs hand labels; settings marked Assumed]")
+    print(f"tracker: start {HIGH}, continue down to LOW, {MAX_LOST} frames lost max, label tolerance {TOL_S} s")
+    print("tuning (T1+T2 only):")
+    print(f"{'low':>5} {'sure':>4} {'caught':>6} {'missed':>6} {'false':>5} {'dup':>4} {'tracks':>6} {'on unsure':>9} {'cost':>5}")
+    for r in tune_rows:
+        print(f"{r['low']:>5.2f} {r['sure']:>4} {r['caught_sure']:>6} {r['missed_sure']:>6} {r['false_tracks']:>5} "
+              f"{r['duplicate_tracks']:>4} {r['tracks']:>6} {r['tracks_on_unsure']:>9} {r['cost']:>5}")
+    print(f"chosen LOW = {low:.2f}  (not yet in irat/config.py: discuss first)")
+    print(f"\n{'clip':<4} {'sure':>4} {'uns':>4} {'caught':>6} {'recall':>6} {'false':>5} {'dup':>4} {'dup/caught':>10} "
+          f"{'tracks':>6} {'cnt err':>7} {'outside':>7} {'baseline':>8}")
+    for r in rows:
+        print(f"{r['clip']:<4} {r['sure']:>4} {r['unsure']:>4} {r['caught_sure']:>6} {pct(r['recall']):>6} "
+              f"{r['false_tracks']:>5} {r['duplicate_tracks']:>4} "
+              f"{num(r['duplicates_per_caught']):>10} "
+              f"{r['tracks']:>6} {r['count_error']:>+7} {r['outside_range']:>7} {r['baseline_count']:>8}")
+    t = tot_x
+    print(f"\nX1-X6 together: sure caught {t['caught_sure']} of {t['sure']} ({pct(t['recall'])}), missed {t['missed_sure']}, "
+          f"false tracks {t['false_tracks']}, duplicate tracks {t['duplicate_tracks']} "
+          f"({num(t['duplicates_per_caught'])} per caught pothole), "
+          f"tracks on unsure {t['tracks_on_unsure']}")
+    print(f"  count: {t['tracks']} tracks vs {t['sure']} sure (range {t['sure']}-{t['sure'] + t['unsure']}), "
+          f"error {t['count_error']:+d} ({pct(t['count_error_rel'])}); baseline (boxes added up) {base_x}, "
+          f"error {base_x - t['sure']:+d} ({pct(tk.ratio(base_x - t['sure'], t['sure']))})")
+    t2 = tot_x2
+    print(f"  time only (place ignored): caught {t2['caught_sure']} of {t2['sure']}, false {t2['false_tracks']}, "
+          f"duplicates {t2['duplicate_tracks']}")
+    g = scores["G1"]
+    print(f"G1 (good road, 60 s): {g['tracks']} tracks, all false")
+    print(f"{time.time() - t_start:.1f} s")
+    print("PROBLEMS: " + ("none" if not problems else "; ".join(problems)))
+    print(f"Files saved in {OUT}")
+    print("ALL CHECKS PASSED" if not problems else "RESULT: look at the PROBLEM lines")
+
+
+if __name__ == "__main__":
+    main()

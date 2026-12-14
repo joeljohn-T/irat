@@ -1,0 +1,6 @@
+low,sure,caught_sure,missed_sure,false_tracks,duplicate_tracks,tracks,tracks_on_unsure,cost
+0.1,30,22,8,19,20,76,15,47
+0.15,30,23,7,19,18,74,14,44
+0.2,30,22,8,19,19,75,15,46
+0.25,30,22,8,19,19,75,15,46
+0.3,30,23,7,19,18,75,15,44
