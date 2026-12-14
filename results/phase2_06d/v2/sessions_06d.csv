@@ -1,0 +1,6 @@
+session,source,mb,fps_header,frames_header,video_s_header,sensor_s,frames_read,last_t,backwards,bad_frames,decoded_w,decoded_h,turn,width,height,read_s
+89,Google Drive (gdown),1717,30.007,7315,243.78,244.0,5237,174.526,0,0,3840,2160,cw,2160,3840,75.0
+91,Google Drive (gdown),1365,30.007,5975,199.12,199.4,5972,199.02,0,0,3840,2160,cw,2160,3840,80.3
+95,Google Drive (gdown),1684,30.007,7793,259.71,259.9,2716,90.512,0,0,3840,2160,cw,2160,3840,42.8
+100,Google Drive (gdown),1135,30.007,5622,187.36,187.6,2896,96.511,0,0,3840,2160,cw,2160,3840,38.0
+102,Google Drive (gdown),1431,30.007,7144,238.08,238.4,5522,184.024,0,0,2160,3840,none,2160,3840,77.0
