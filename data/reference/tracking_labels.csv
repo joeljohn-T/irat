@@ -46,3 +46,65 @@ T2,101,T2-19,271.50,272.50,centre,yes,yes,water-filled hole beside the rubble ar
 T2,101,T2-20,276.50,277.00,centre,no,yes,small hole in own lane with a clear edge
 T2,101,T2-21,279.50,280.00,centre,no,yes,small hole with loose brick pieces in it; edge clear; sure (checked by Joel)
 T2,101,T2-22,284.03,285.53,centre,no,no,"packed brick-and-soil patch, no open broken edge; road irregularity, kept unsure so a detection here is neither a hit nor a false alarm"
+X1,89,X1-01,121.27,122.27,left,yes,yes,water-filled break at the left carriageway edge with broken asphalt rim
+X1,89,X1-02,122.50,124.27,left,yes,yes,broken area with two water pools (left and right) joined by broken surface; counted as one
+X1,89,X1-03,134.27,135.77,right,yes,yes,water-filled hole in own lane with clear broken edge
+X1,89,X1-04,137.00,138.27,centre,no,no,cluster of shallow ravelled patches where the top layer is worn off; edge weak
+X1,89,X1-05,140.00,142.00,centre,yes,no,dark hole in own lane with clear broken edge; water shows when near; unsure (checked by Joel)
+X1,89,X1-06,140.50,141.27,left,no,yes,shallow ravelled hole left of X1-05; sure (checked by Joel)
+X1,89,X1-07,142.27,143.03,centre,no,no,small dark hole just beyond the previous one; small
+X1,89,X1-08,148.26,149.03,right,no,no,small dark ravelled patch at the right carriageway edge; edge weak
+X2,91,X2-01,139.00,139.27,centre,yes,no,dark wet patch under mud; broken edge not clear
+X2,91,X2-02,140.50,141.27,right,no,no,broken break at the right carriageway edge; may be edge erosion
+X2,91,X2-03,142.03,142.53,right,no,yes,hole right of centre with clear broken edge (nearer of a pair)
+X2,91,X2-04,142.03,142.53,right,no,yes,second hole just beyond and right of the first; unbroken asphalt between
+X2,91,X2-05,143.53,144.27,centre,no,yes,small ravelled hole in own lane with visible broken edge
+X2,91,X2-06,146.03,146.53,centre,no,no,small dark holes far ahead behind the tractor; small and partly hidden
+X2,91,X2-07,146.53,146.77,left,yes,no,water-filled break at the left edge of the lane; edge unclear
+X2,91,X2-08,147.53,148.53,left,no,yes,round hole with clear broken edge (left of the pair)
+X2,91,X2-09,147.77,148.53,right,no,yes,hole with clear broken edge near the right carriageway edge (right of the pair)
+X2,91,X2-10,149.03,149.53,right,no,yes,ravelled hole near the right edge with broken rim
+X2,91,X2-11,151.03,153.26,left,yes,yes,long transverse hole across the lane with broken edge; water in the near part
+X2,91,X2-12,153.03,153.26,centre,no,yes,smaller hole right of the long one; unbroken asphalt between
+X2,91,X2-13,153.53,153.76,centre,no,no,small hole near the bonnet; seen late
+X2,91,X2-14,155.76,157.00,right,no,yes,long hole along the right carriageway edge with broken rim
+X2,91,X2-15,160.03,160.53,right,no,no,broken patch near the right edge; may be debris
+X2,91,X2-16,160.03,160.76,centre,no,no,small ravelled holes in own lane; small but edges visible near the car
+X2,91,X2-17,162.03,163.53,right,yes,no,long wet worn strip along the right carriageway edge; broken edge not clear
+X2,91,X2-18,163.03,163.53,left,yes,no,water-filled break at the left carriageway edge; may be shoulder
+X2,91,X2-19,164.53,164.76,left,no,no,broken edge strip at the left; shoulder dirt over it
+X2,91,X2-20,166.03,166.76,left,no,yes,large ravelled broken area in own lane with clear broken edge
+X2,91,X2-21,167.03,167.53,centre,no,no,small dark holes in own lane; small
+X2,91,X2-22,168.03,168.76,centre,no,no,shallow dark ravelled patch in own lane; edge weak
+X2,91,X2-23,170.53,171.53,centre,no,no,dark ravelled patches in own lane; shallow; edge weak
+X2,91,X2-24,173.53,173.76,centre,no,no,small ravelled hole ahead behind a motorbike; small
+X2,91,X2-25,175.76,176.26,left,no,no,dark break near the left edge in front of a motorbike; partly hidden
+X2,91,X2-26,176.53,177.52,left,no,yes,large hole with clear broken edge and pale floor; car drives over it
+X2,91,X2-27,177.02,177.52,right,no,yes,second hole to the right with clear broken rim; unbroken asphalt between
+X2,91,X2-28,181.02,182.26,right,no,yes,small hole in own lane with clear broken edge; seen from far and close
+X2,91,X2-29,182.52,182.76,centre,no,no,shallow ravelled patch in own lane; edge weak
+X2,91,X2-30,184.02,184.76,centre,no,no,shallow ravelled patch in own lane; edge weak
+X2,91,X2-31,185.52,186.26,centre,no,yes,ravelled hole in own lane with broken edge; clear near the car
+X2,91,X2-32,186.52,187.26,centre,no,no,small dark hole on the bend; small
+X2,91,X2-33,187.52,188.26,centre,no,no,pale patch in own lane; looks like a repair and not open
+X2,91,X2-34,188.52,189.02,left,no,no,broken edge at the left carriageway edge on the bend; may be edge erosion
+X2,91,X2-35,193.52,196.02,centre,no,yes,round hole in own lane with clear broken edge; seen from far until under the car
+X2,91,X2-36,197.02,197.25,centre,no,no,shallow ravelled patch in own lane; edge weak
+X3,95,X3-01,30.53,31.76,right,yes,yes,broken area on the right with several water pools joined by broken surface; counted as one
+X3,95,X3-02,30.53,32.26,left,yes,yes,water-filled hole with broken edge beside the brick-filled patch (brick patch not counted)
+X3,95,X3-03,31.03,31.76,centre,yes,no,small water pool in own lane; edge unclear
+X3,95,X3-04,35.52,36.26,right,no,yes,dark hole with broken edge on the right of own lane; seen over several tiles
+X3,95,X3-05,39.52,41.76,left,no,no,pale flat patch in own lane; looks like a filled repair and not an open hole
+X3,95,X3-06,46.02,46.76,left,yes,yes,water-filled hole near the left edge of the lane with broken rim
+X3,95,X3-07,47.02,47.52,left,no,no,shallow ravelled patches at the left of the lane; edge weak
+X3,95,X3-08,47.52,48.26,centre,no,no,dark hole far ahead in own lane; small and far
+X3,95,X3-09,48.52,49.02,centre,no,yes,hole in own lane with clear broken edge; passes under the car
+X3,95,X3-10,49.52,50.75,left,yes,yes,water-filled hole at the left of own lane with brick-red broken rim
+X3,95,X3-11,49.52,51.75,right,yes,yes,broken hole on the right with red soil and water; clear broken edge near the car
+X3,95,X3-12,51.02,51.75,left,yes,yes,worn broken strip at the left near the bridge; sure (checked by Joel)
+X3,95,X3-13,62.02,63.25,right,no,no,dark ravelled patches on the right of own lane; shallow; edge weak
+X3,95,X3-14,63.52,64.25,right,no,yes,hole with clear broken edge on the right of own lane (pale debris in it)
+X3,95,X3-15,64.52,64.75,right,yes,no,small water-filled hole near the right edge; seen late
+X3,95,X3-16,68.75,69.25,right,no,no,small dark hole ahead on the right; small and far
+X3,95,X3-17,69.52,70.28,right,yes,yes,hole with clear broken edge on the right of own lane; water in it near the car
+X3,95,X3-18,78.51,79.51,centre,no,no,shallow dark patch in own lane; edge weak
