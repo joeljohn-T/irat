@@ -5,7 +5,7 @@
 #   Runs the detector once on every frame of the 9 tracking clips and saves every pothole box,
 #   so the tracker (scripts/06_tracking.py, laptop) can be run and tuned again and again with no
 #   GPU and no video.
-#   1. Detector: YOLO11s, imgsz 640, weights from notebook irat-04-train-yolo11s (SHA-256 checked
+#   1. Detector: YOLO11s, imgsz 640 (or the size in IRAT_IMGSZ, see IMAGE SIZE CHECK below), weights from notebook irat-04-train-yolo11s (SHA-256 checked
 #      against its summary json). Boxes are kept down to conf 0.10 (DETECT_FLOOR), the lowest value
 #      the tracker may use to continue a track; the tracker itself starts tracks at 0.30.
 #   2. Each session video is downloaded by Google Drive id (gdown), as in 06d, read IN ORDER with its
@@ -18,6 +18,12 @@
 #      detections_06e.csv (every pothole box, band pixels), sessions_06e.csv, summary_06e.json.
 #   No hand labels are read here; the tracker and the scoring are on the laptop.
 #   RoadSens-4M was never used in training. Video frames are not saved (no stated licence).
+#
+# IMAGE SIZE CHECK (14 Dec 2026)
+#   The same model and weights, run at imgsz 960 instead of 640 (no retraining). The notebook
+#   06e_960.ipynb sets IRAT_IMGSZ=960 in its first line; nothing else changes. Output goes to
+#   /kaggle/working/phase2_06e_960/. Expected time about 5 min longer than the 640 run (28.9 vs
+#   13.5 ms per frame on a T4, script 06c).
 #
 # HOW TO RUN (Kaggle)
 #   New notebook, accelerator "GPU T4 x2" (only GPU 0 is used), Internet on.
@@ -53,11 +59,20 @@ INPUT = Path(os.environ.get("IRAT_INPUT", "/kaggle/input"))
 WORK = Path(os.environ.get("IRAT_WORK", "/kaggle/working"))
 TMP = Path(os.environ.get("IRAT_TMP", "/tmp/irat"))         # videos go here, not into the saved output
 VIDEO_DIR = os.environ.get("IRAT_VIDEO_DIR")                # testing: <session>.mp4 files here
-OUT = WORK / "phase2_06e"
+
+
+def out_name(imgsz):
+    """Output folder for one image size: 640 keeps the name of the first run, others get their size."""
+    if imgsz <= 0 or imgsz % 32:
+        raise ValueError(f"image size {imgsz} must be a positive multiple of 32")
+    return "phase2_06e" if imgsz == 640 else f"phase2_06e_{imgsz}"
+
+
 
 ULTRALYTICS = "8.4.26"                      # same version as training
 NAMES = ["linear_crack", "alligator_crack", "pothole"]
-DETECT_IMGSZ = 640                          # = training image size
+DETECT_IMGSZ = int(os.environ.get("IRAT_IMGSZ", "640"))   # 640 = training size; 960 for the size check
+OUT = WORK / out_name(DETECT_IMGSZ)
 DETECT_FLOOR = 0.10                         # boxes saved down to this conf; tracks START at 0.30 (YOLO_CONF)
 WEIGHTS_TAIL = "phase2_full/yolo11s/weights/best.pt"
 SUMMARY_JSON = "summary_full_yolo11s.json"

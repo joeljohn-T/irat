@@ -1,0 +1,135 @@
+clip,track,t0,t1,frames,max_conf,place,places,pothole_id,kind
+T1,6,142.666,143.866,33,0.7507,centre,centre,T1-01,sure
+T1,15,144.333,144.699,6,0.677,centre,centre,T1-01,sure
+T1,17,144.799,144.833,2,0.3293,left,left,T1-02,sure
+T1,18,145.032,145.466,11,0.5605,left,left centre,T1-02,sure
+T1,20,145.132,145.466,10,0.6434,left,left,T1-02,sure
+T1,30,150.698,151.531,24,0.637,centre,centre,T1-03,unsure
+T1,33,154.53,155.23,18,0.6075,centre,centre,,false
+T1,34,155.263,155.43,3,0.4647,right,right,T1-06,sure
+T1,36,155.63,157.496,41,0.8458,right,centre right,T1-06,sure
+T1,41,159.529,159.596,3,0.4853,right,right,,false
+T1,43,160.496,160.529,2,0.4981,right,right,,false
+T1,44,162.162,162.528,11,0.5239,right,right,T1-10,sure
+T1,47,162.728,162.762,2,0.405,right,right,T1-10,sure
+T1,49,164.028,164.161,5,0.47,right,right,T1-11,sure
+T1,51,164.528,164.628,3,0.4038,centre,centre,,false
+T1,54,165.061,165.928,26,0.6994,right,right,T1-12,unsure
+T1,55,165.994,166.128,5,0.6742,right,right,T1-12,unsure
+T1,56,166.094,166.561,15,0.6165,centre,centre,,false
+T1,57,166.094,168.06,33,0.6274,right,centre right,T1-13,sure
+T1,62,167.427,168.06,16,0.6804,right,right,T1-14,sure
+T1,66,169.66,171.393,44,0.6389,centre,left centre,T1-15,sure
+T1,69,170.16,170.427,9,0.5826,centre,centre right,,false
+T1,71,170.427,171.426,18,0.6515,left,left,T1-15,sure
+T1,78,173.059,173.892,21,0.6205,left,left centre,,false
+T1,82,175.026,178.491,60,0.6438,centre,centre,T1-19,unsure
+T1,86,176.192,176.359,6,0.5384,left,left,T1-17,sure
+T1,87,176.259,176.325,3,0.4416,left,left,T1-17,sure
+T1,95,177.658,177.825,6,0.4744,centre,centre,T1-19,unsure
+T1,100,185.89,187.056,27,0.6808,centre,centre,T1-20,sure
+T1,104,187.489,188.589,29,0.5935,centre,left centre,T1-21,sure
+T1,109,188.122,190.622,70,0.7543,centre,centre,T1-23,unsure
+T1,112,188.322,189.022,4,0.6114,centre,centre,T1-23,unsure
+T1,116,191.722,192.521,25,0.6878,left,left,T1-24,sure
+T1,118,191.988,192.988,7,0.4371,centre,centre,,false
+T1,119,192.788,193.988,9,0.5061,centre,centre,,false
+T1,121,193.288,193.355,3,0.5782,left,left,T1-24,sure
+T1,123,194.288,194.321,2,0.3682,right,right,,false
+T1,124,195.521,195.821,9,0.5435,left,left,T1-24,sure
+T1,129,198.453,199.386,4,0.4126,centre,centre,,false
+T2,3,233.812,234.045,8,0.7248,right,right,T2-01,sure
+T2,6,234.678,234.712,2,0.3513,centre,centre,T2-02,sure
+T2,7,235.078,235.778,22,0.8153,right,right,T2-03,sure
+T2,17,244.143,244.309,6,0.5933,centre,centre,,false
+T2,19,245.009,245.076,3,0.432,centre,centre,T2-08,unsure
+T2,23,245.976,246.309,8,0.6073,centre,centre,T2-09,sure
+T2,24,246.176,246.709,17,0.7734,centre,centre right,T2-10,sure
+T2,30,248.008,248.408,13,0.7477,centre,centre,T2-11,sure
+T2,31,249.275,249.775,11,0.7017,centre,centre,,false
+T2,33,249.941,250.574,18,0.7957,centre,centre,,false
+T2,34,250.674,250.908,6,0.4128,centre,centre,,false
+T2,36,251.808,252.541,20,0.5786,right,centre right,T2-13,sure
+T2,39,252.774,254.174,41,0.8074,centre,centre,T2-15,sure
+T2,42,254.307,254.674,3,0.4845,centre,centre,T2-15,sure
+T2,47,255.073,255.107,2,0.3471,centre,centre,T2-16,sure
+T2,48,255.407,255.473,3,0.5001,centre,centre,T2-16,sure
+T2,50,255.64,256.04,7,0.651,centre,centre,T2-16,sure
+T2,51,259.006,260.772,39,0.6695,centre,centre,T2-17,sure
+T2,52,260.772,261.172,13,0.5531,centre,centre,T2-17,sure
+T2,60,265.371,265.404,2,0.3871,centre,centre,,false
+T2,61,271.036,272.069,27,0.6444,centre,centre,T2-19,sure
+T2,63,271.936,272.203,6,0.7021,centre,centre,T2-19,sure
+T2,65,275.135,276.368,26,0.5979,centre,left centre,T2-20,sure
+T2,69,276.102,276.868,23,0.643,centre,centre,T2-20,sure
+T2,71,276.902,277.102,4,0.4799,centre,centre,T2-20,sure
+T2,73,277.735,280.034,65,0.8254,centre,centre,T2-21,sure
+T2,76,278.035,278.701,16,0.5383,centre,centre,,false
+T2,78,278.101,278.301,5,0.7168,centre,centre,,false
+T2,80,279.301,279.368,3,0.398,centre,centre,T2-21,sure
+T2,81,279.401,279.634,4,0.553,right,right,,false
+T2,86,283.633,283.667,2,0.3613,right,right,,false
+T2,87,283.7,284.1,8,0.5042,centre,centre,T2-22,unsure
+T2,88,283.767,283.8,2,0.5466,right,right,,false
+X1,1,134.901,135.801,19,0.5679,right,right,X1-03,sure
+X1,5,141.7,141.9,3,0.3822,centre,centre right,X1-05,unsure
+X1,8,142.733,142.8,3,0.3876,centre,centre,X1-07,unsure
+X2,6,141.9,142.4,15,0.6986,centre,centre right,X2-03,sure
+X2,27,143.7,143.8,4,0.4496,centre,centre,X2-05,sure
+X2,31,147.665,148.565,24,0.6941,centre,centre right,X2-09,sure
+X2,39,152.031,153.164,24,0.4924,centre,left centre,X2-11,sure
+X2,41,152.964,152.997,2,0.5516,centre,centre,X2-12,sure
+X2,50,159.996,160.062,3,0.5391,centre,centre,X2-16,unsure
+X2,53,160.762,160.862,4,0.4349,centre,centre,X2-16,unsure
+X2,54,160.895,160.929,2,0.398,centre,centre,X2-16,unsure
+X2,55,163.795,163.828,2,0.3965,centre,centre,,false
+X2,60,165.661,165.794,5,0.5639,right,right,,false
+X2,75,166.727,167.327,12,0.7433,centre,centre right,X2-21,unsure
+X2,77,167.027,167.161,5,0.7428,centre,centre,X2-21,unsure
+X2,79,167.461,167.627,4,0.5801,centre,centre,X2-21,unsure
+X2,80,169.194,169.26,3,0.4705,centre,centre,,false
+X2,87,173.759,173.826,3,0.4073,centre,centre,X2-24,unsure
+X2,88,174.092,174.359,3,0.4556,centre,centre,,false
+X2,91,176.592,176.725,5,0.5251,centre,centre,,false
+X2,97,176.958,176.992,2,0.3609,right,right,X2-27,sure
+X2,100,177.392,177.625,8,0.6578,left,left,X2-26,sure
+X2,103,181.457,182.291,25,0.7139,right,right,X2-28,sure
+X2,111,185.156,185.756,17,0.6083,centre,centre,X2-31,sure
+X2,114,186.756,186.789,2,0.4047,centre,centre,X2-32,unsure
+X2,117,187.056,187.123,3,0.4857,centre,centre,X2-32,unsure
+X2,118,187.156,188.056,28,0.8238,centre,centre,X2-33,unsure
+X2,122,195.321,196.054,23,0.7887,centre,centre,X2-35,sure
+X3,4,33.092,33.159,3,0.3878,centre,centre,,false
+X3,8,35.525,35.924,4,0.4761,right,right,X3-04,sure
+X3,9,41.523,41.723,6,0.5804,centre,centre,,false
+X3,14,50.955,51.421,8,0.5277,centre,centre,,false
+X3,17,62.719,62.752,2,0.3841,centre,centre,,false
+X3,18,64.617,64.651,2,0.649,right,right,X3-15,unsure
+X3,19,70.183,70.316,4,0.463,right,right,X3-17,sure
+X3,22,71.08,71.113,2,0.4499,centre,centre,,false
+X3,23,73.183,73.216,2,0.5204,centre,centre,,false
+X3,26,73.916,74.116,7,0.572,centre,centre right,,false
+X3,34,79.048,79.082,2,0.4604,centre,centre,X3-18,unsure
+X4,2,2.997,4.399,34,0.6757,centre,centre right,X4-03,sure
+X4,15,15.26,19.326,101,0.6981,right,centre right,X4-13,sure
+X4,22,18.859,18.892,2,0.3529,centre,centre,X4-13,sure
+X4,27,26.193,27.561,19,0.4497,centre,centre right,X4-20,sure
+X4,32,35.559,35.957,6,0.4783,centre,centre,X4-22,sure
+X4,33,36.556,38.559,16,0.5491,left,left centre,X4-24,sure
+X4,40,37.425,38.226,8,0.5309,centre,centre,,false
+X4,49,42.492,43.225,10,0.5211,centre,centre,,false
+X4,51,45.624,46.091,12,0.6456,right,right,X4-31,sure
+X4,53,46.89,46.99,3,0.5715,centre,centre,,false
+X4,54,47.49,47.524,2,0.3581,centre,centre,,false
+X5,12,166.46,166.493,2,0.5069,right,right,X5-14,unsure
+X5,21,177.559,177.625,3,0.5113,centre,centre,X5-19,unsure
+X6,3,78.315,78.548,6,0.657,centre,centre,,false
+X6,5,78.915,78.981,3,0.3983,centre,centre,,false
+X6,6,79.081,79.115,2,0.5859,centre,centre,,false
+X6,13,95.71,95.81,3,0.5135,centre,centre,,false
+X6,15,103.475,103.641,5,0.4807,centre,centre,,false
+X6,21,111.907,112.074,4,0.4697,right,right,X6-10,sure
+X6,24,112.707,113.073,9,0.4508,centre,centre,X6-12,sure
+X6,27,113.973,114.006,2,0.3897,right,right,,false
+X6,30,114.239,115.039,8,0.3906,right,right,,false
+X6,37,115.173,115.239,3,0.3963,centre,centre,X6-13,sure

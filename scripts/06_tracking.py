@@ -1,5 +1,5 @@
 # ---------------------------------------------------------------------------
-# IRAT major project | Phase 2 (tracking) | Tier 1 | script 06 (laptop), version 2
+# IRAT major project | Phase 2 (tracking) | Tier 1 | script 06 (laptop), version 3
 #
 # WHAT IT DOES
 #   Turns per-frame pothole boxes into pothole tracks and scores them against the hand labels.
@@ -31,15 +31,30 @@
 #   [Assumed], not tuned). Also tried: place rule "any", confirmation within 5 frames. The X clips
 #   are seen for the second time in this run; report both runs.
 #
+# VERSION 3 (14 Dec 2026)
+#   Look at run 2's 35 missed potholes: some had strong boxes that were never confirmed, because a
+#   pothole close to the car jumps too far between two frames. Added six easier ways to confirm a
+#   new track (looser overlap, grown boxes, up to 3 frames apart), chosen on T1+T2 only as before.
+#   None beat run 2's setting there (cost 39-46 against 38), so the tracker is unchanged and the
+#   X1-X6 numbers repeat run 2. They are for diagnosis only, not a new test result.
+#
+# IMAGE SIZE CHECK (14 Dec 2026)
+#   --imgsz 960 reads the boxes of the 960 Kaggle pass (06e\phase2_06e_960\) and writes to
+#   results\phase2_06_imgsz960\. Rule fixed BEFORE the run: 960 is kept only if its best T1+T2
+#   cost is below 38 (the 640 cost) AND G1 stays at 0 tracks. X1-X6 are printed for diagnosis
+#   only, never used to decide.
+#
 # HOW TO RUN (laptop, from D:\irat-major)
 #   06e Output must be unzipped to data\processed\roadsens4m_check\06e\ (CSVs in ...\phase2_06e\).
 #   .venv\Scripts\python scripts\06_tracking.py
+#   Image size check: .venv\Scripts\python scripts\06_tracking.py --imgsz 960
 #   Tests: .venv\Scripts\python -m pytest -q tests\test_tracking.py
 #
 # EXPECTED
-#   Join checks OK, settings table for T1+T2 with "inside filter + any third" chosen (cost 38),
-#   per-clip table, X1-X6 totals (sure caught out of 68), G1 false tracks, then ALL CHECKS PASSED.
-#   Output: results\phase2_06_run2\ (run 1 in results\phase2_06\ is left as it is). Under a minute.
+#   Join checks OK, settings table for T1+T2 with 11 rows and "inside filter + any third" chosen
+#   (cost 38), per-clip table, X1-X6 totals (33 of 68 sure caught, as run 2), G1 0 tracks, then
+#   ALL CHECKS PASSED.
+#   Output: results\phase2_06_run3\ (runs 1 and 2 are left as they are). Under a minute.
 #
 # PASTE BACK
 #   Everything from "SUMMARY" to the end, or the first error with the 20 lines above it.
@@ -57,22 +72,34 @@ from irat import config                                   # noqa: E402
 from irat import tracking as tk                            # noqa: E402
 
 # ---------------- settings ----------------
-DET_DIR = config.PROCESSED / "roadsens4m_check" / "06e" / "phase2_06e"
+IMGSZ = 640                                 # detector image size of the boxes; --imgsz 960 for the size check
+if "--imgsz" in sys.argv:
+    IMGSZ = int(sys.argv[sys.argv.index("--imgsz") + 1])
+DET_DIR = config.PROCESSED / "roadsens4m_check" / "06e" / ("phase2_06e" if IMGSZ == 640 else f"phase2_06e_{IMGSZ}")
 FRAME_TIMES_06D = [config.PROCESSED / "roadsens4m_check" / "06d" / d / "frame_times.csv"
                    for d in ("phase2_06d", "phase2_06d_v2")]
 LABELS = config.REFERENCE / "tracking_labels.csv"
 CLIPS_CSV = config.REFERENCE / "tracking_clips.csv"
-OUT = config.RESULTS / "phase2_06_run2"
+OUT = config.RESULTS / ("phase2_06_run3" if IMGSZ == 640 else f"phase2_06_imgsz{IMGSZ}")
+COST_640 = 38                               # best T1+T2 cost at imgsz 640 (runs 2 and 3)
 
 HIGH = config.YOLO_CONF                     # tracks start AND continue at 0.30 (no weak-box step)
 LOW = HIGH
 INSIDE_FRAC = 0.7                           # drop a box more than 70% inside a stronger box [Assumed]
-# Tried on T1 + T2 only, simplest first: (name, drop boxes inside others, place rule, confirm within frames)
-SETTINGS = [("run 1 rules", False, "majority", 1),
-            ("any third", False, "any", 1),
-            ("confirm within 5", False, "majority", 5),
-            ("inside filter", True, "majority", 1),
-            ("inside filter + any third", True, "any", 1)]
+# Tried on T1 + T2 only, simplest first: (name, drop boxes inside others, place rule, confirm within
+# frames, largest 1 - IoU for a new track's second box, how much boxes are grown for that match)
+SETTINGS = [("run 1 rules", False, "majority", 1, 0.7, 0.0),
+            ("any third", False, "any", 1, 0.7, 0.0),
+            ("confirm within 5", False, "majority", 5, 0.7, 0.0),
+            ("inside filter", True, "majority", 1, 0.7, 0.0),
+            ("inside filter + any third", True, "any", 1, 0.7, 0.0),     # chosen in run 2
+            # run 3: the above "inside + any" with an easier way to confirm a new track
+            ("new overlap 0.2", True, "any", 1, 0.8, 0.0),
+            ("new overlap 0.1", True, "any", 1, 0.9, 0.0),
+            ("new confirm within 3", True, "any", 3, 0.7, 0.0),
+            ("grown boxes 0.25", True, "any", 1, 0.7, 0.25),
+            ("grown boxes 0.5", True, "any", 1, 0.7, 0.5),
+            ("new overlap 0.1 + within 3", True, "any", 3, 0.9, 0.0)]
 MAX_LOST = 30                               # frames (about 1 s at 30 fps), ByteTrack default [Assumed]
 TOL_S = 0.25                                # label span widened by one sheet tile [Assumed]
 TIME_TOL_JOIN = 0.002                       # s, 06e vs 06d frame time
@@ -163,10 +190,11 @@ def clip_frames(frames_06e, dets, clip):
 
 
 def run_clip(frames, potholes, width, low=LOW, use_place=True, inside=False, place_rule="majority",
-             confirm_within=1):
+             confirm_within=1, match_new=0.7, new_buffer=0.0):
     if inside:
         frames = [(f, t, tk.drop_inside(d, INSIDE_FRAC)) for f, t, d in frames]
-    tracks = tk.bytetrack(frames, high=HIGH, low=low, max_lost=MAX_LOST, confirm_within=confirm_within)
+    tracks = tk.bytetrack(frames, high=HIGH, low=low, max_lost=MAX_LOST, confirm_within=confirm_within,
+                          match_new=match_new, new_buffer=new_buffer)
     for tr in tracks:
         tr["place"] = tk.track_place(tr["boxes"], width)
         tr["places"] = tk.track_places(tr["boxes"], width)
@@ -230,22 +258,26 @@ def main():
     sha = json.loads((DET_DIR / "summary_06e.json").read_text()).get("best_pt_sha256", "") \
         if (DET_DIR / "summary_06e.json").exists() else ""
     check(sha.startswith("1a7dff2e2b086ad0"), f"boxes from best.pt {sha[:16] or '(no summary_06e.json)'}")
+    size = json.loads((DET_DIR / "summary_06e.json").read_text()).get("imgsz") \
+        if (DET_DIR / "summary_06e.json").exists() else None
+    check(size == IMGSZ, f"boxes made at imgsz {size} (this run expects {IMGSZ})")
     floor = min((float(d["conf"]) for d in dets), default=1.0)
     check(floor <= LOW + 1e-9, f"lowest saved conf {floor:.3f} (tracker uses boxes from {LOW})")
     per_clip = {c: clip_frames(frames, dets, c) for c in clips}
 
     # ---- choose the setting on T1 + T2 only
     results, tune_rows = {}, []
-    for name, inside, rule, cw in SETTINGS:
+    for name, inside, rule, cw, mn, buf in SETTINGS:
         results[name] = {c: run_clip(per_clip[c], pot[c], width, inside=inside, place_rule=rule,
-                                     confirm_within=cw)[2] for c in tuning}
+                                     confirm_within=cw, match_new=mn, new_buffer=buf)[2] for c in tuning}
         tot = tk.add_up(list(results[name].values()))
         tune_rows.append(dict(setting=name, inside_filter=inside, place_rule=rule, confirm_within=cw,
+                              match_new=mn, new_buffer=buf,
                               **{k: tot[k] for k in ("sure", "caught_sure", "missed_sure", "false_tracks",
                                                      "duplicate_tracks", "tracks", "tracks_on_unsure")},
                               cost=tk.tuning_cost(tot)))
     chosen, cost = tk.choose_setting(results, uses)
-    _, inside, rule, cw = next(x for x in SETTINGS if x[0] == chosen)
+    _, inside, rule, cw, mn, buf = next(x for x in SETTINGS if x[0] == chosen)
     try:                                     # the guard itself: a test clip must be refused
         tk.choose_setting({"x": {"X1": results[SETTINGS[0][0]]["T1"]}}, uses)
         check(False, "choose_setting accepted a test clip")
@@ -299,24 +331,24 @@ def main():
     write_csv(OUT / "clips_06.csv", rows, clip_fields)
     write_csv(OUT / "tracks_06.csv", track_rows, list(track_rows[0]) if track_rows else ["clip"])
     write_csv(OUT / "potholes_06.csv", pothole_rows, list(pothole_rows[0]))
-    summary = dict(script="06", version=2, high=HIGH, low=LOW, inside_frac=INSIDE_FRAC, settings=SETTINGS,
+    summary = dict(script="06", version=3, high=HIGH, low=LOW, inside_frac=INSIDE_FRAC, settings=SETTINGS,
                    setting_chosen=chosen, tuning_cost=cost, max_lost=MAX_LOST,
                    tol_s=TOL_S, best_pt_sha256=sha, clips=rows, test_total=tot_x, test_total_time_only=tot_x2,
                    test_baseline_count=base_x, problems=problems,
                    labels=("counts Measured against hand labels (one labeller); setting chosen on T1+T2; "
-                           "X1-X6 seen for the second time (run 1: results/phase2_06); "
+                           "X1-X6 are for diagnosis only, not a new test (runs 1 and 2: results/phase2_06, phase2_06_run2); "
                            "MAX_LOST, TOL_S, INSIDE_FRAC and tuning cost Assumed"))
     (OUT / "summary_06.json").write_text(json.dumps(summary, indent=2, default=str))
 
     # ---- print
-    print("\n\nSUMMARY (06, version 2)  [Measured on RoadSens-4M clips vs hand labels; settings marked Assumed]")
+    print("\n\nSUMMARY (06, version 3)  [Measured on RoadSens-4M clips vs hand labels; settings marked Assumed]")
     print(f"tracker: boxes from {HIGH}, {MAX_LOST} frames lost max, label tolerance {TOL_S} s, inside filter {INSIDE_FRAC}")
     print("settings tried (T1+T2 only):")
     print(f"{'setting':<26} {'caught':>6} {'missed':>6} {'false':>5} {'dup':>4} {'tracks':>6} {'on unsure':>9} {'cost':>5}")
     for r in tune_rows:
         print(f"{r['setting']:<26} {r['caught_sure']:>6} {r['missed_sure']:>6} {r['false_tracks']:>5} "
               f"{r['duplicate_tracks']:>4} {r['tracks']:>6} {r['tracks_on_unsure']:>9} {r['cost']:>5}")
-    print(f"chosen: {chosen}  (X1-X6 seen for the second time; run 1 in results/phase2_06)")
+    print(f"chosen: {chosen}  (X1-X6 below are for diagnosis only, not a new test)")
     print(f"\n{'clip':<4} {'sure':>4} {'uns':>4} {'caught':>6} {'recall':>6} {'false':>5} {'dup':>4} {'dup/caught':>10} "
           f"{'tracks':>6} {'cnt err':>7} {'outside':>7} {'baseline':>8}")
     for r in rows:
@@ -337,6 +369,10 @@ def main():
           f"duplicates {t2['duplicate_tracks']}")
     g = scores["G1"]
     print(f"G1 (good road, 60 s): {g['tracks']} tracks, all false")
+    if IMGSZ != 640:
+        keep = cost[chosen] < COST_640 and g["tracks"] == 0
+        print(f"IMAGE SIZE {IMGSZ}: best T1+T2 cost {cost[chosen]} vs {COST_640} at 640, G1 {g['tracks']} tracks "
+              f"-> {'KEEP ' + str(IMGSZ) if keep else 'STAY AT 640'}")
     print(f"{time.time() - t_start:.1f} s")
     print("PROBLEMS: " + ("none" if not problems else "; ".join(problems)))
     print(f"Files saved in {OUT}")

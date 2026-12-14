@@ -33,6 +33,19 @@ def iou_matrix(a, b):
     return out
 
 
+def buffered(boxes, frac):
+    """Each box grown by frac of its width on the left and right and frac of its height above and below.
+    Used to match a new track: a pothole close to the car jumps so far between frames that the boxes
+    themselves overlap too little."""
+    if frac < 0:
+        raise ValueError("frac must not be negative")
+    out = []
+    for x1, y1, x2, y2 in boxes:
+        dx, dy = frac * (x2 - x1), frac * (y2 - y1)
+        out.append((x1 - dx, y1 - dy, x2 + dx, y2 + dy))
+    return out
+
+
 def drop_inside(dets, frac=0.7):
     """Drop a box when more than `frac` of its area lies inside a box with a higher score (the detector's
     IoU filter keeps a small box inside a big one, which then becomes a second track on one pothole).
@@ -152,7 +165,7 @@ class Track:
 
 
 def bytetrack(frames, high=0.30, low=0.10, max_lost=30, match_high=0.8, match_low=0.5, match_new=0.7,
-              confirm_within=1):
+              confirm_within=1, new_buffer=0.0):
     """Run the tracker over one clip.
 
     frames: list of (frame_no, t, [(box, score), ...]) for EVERY frame of the clip in order (frames with
@@ -161,7 +174,8 @@ def bytetrack(frames, high=0.30, low=0.10, max_lost=30, match_high=0.8, match_lo
     max_lost: frames a track may go unmatched before it ends. match_*: largest 1 - IoU accepted in the
     first association, the second one, and for unconfirmed tracks. A track is kept only once it is
     matched again within confirm_within frames of its last box (confirmed); confirm_within=1 means the
-    very next frame (ByteTrack default). Returns the confirmed tracks as dicts.
+    very next frame (ByteTrack default). new_buffer: how much both boxes are grown before the overlap of an
+    unconfirmed track is measured (0 = plain IoU). Returns the confirmed tracks as dicts.
     """
     if not 0 <= low <= high <= 1:
         raise ValueError("need 0 <= low <= high <= 1")
@@ -201,7 +215,8 @@ def bytetrack(frames, high=0.30, low=0.10, max_lost=30, match_high=0.8, match_lo
             rest[i].lost_since = rest[i].last_frame
         # 3) unconfirmed tracks against the strong boxes left over
         hi_left = [hi[j] for j in free_h]
-        cost = 1 - iou_matrix([x.box() for x in unconfirmed], [b for b, _ in hi_left])
+        cost = 1 - iou_matrix(buffered([x.box() for x in unconfirmed], new_buffer),
+                              buffered([b for b, _ in hi_left], new_buffer))
         pairs3, _, free_h2 = match(cost, match_new)
         for i, j in pairs3:
             unconfirmed[i].add(hi_left[j][0], hi_left[j][1], fno, t)

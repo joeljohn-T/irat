@@ -1,0 +1,12 @@
+setting,inside_filter,place_rule,confirm_within,match_new,new_buffer,sure,caught_sure,missed_sure,false_tracks,duplicate_tracks,tracks,tracks_on_unsure,cost
+run 1 rules,False,majority,1,0.7,0.0,30,23,7,19,18,75,15,44
+any third,False,any,1,0.7,0.0,30,25,5,16,23,75,11,44
+confirm within 5,False,majority,5,0.7,0.0,30,23,7,21,22,82,16,50
+inside filter,True,majority,1,0.7,0.0,30,22,8,18,15,69,14,41
+inside filter + any third,True,any,1,0.7,0.0,30,25,5,16,17,69,11,38
+new overlap 0.2,True,any,1,0.8,0.0,30,25,5,16,18,71,12,39
+new overlap 0.1,True,any,1,0.9,0.0,30,25,5,16,18,71,12,39
+new confirm within 3,True,any,3,0.7,0.0,30,25,5,16,18,72,13,39
+grown boxes 0.25,True,any,1,0.7,0.25,30,25,5,16,18,71,12,39
+grown boxes 0.5,True,any,1,0.7,0.5,30,25,5,16,18,71,12,39
+new overlap 0.1 + within 3,True,any,3,0.9,0.0,30,25,5,20,21,80,14,46

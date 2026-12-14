@@ -137,6 +137,29 @@ def test_confirm_within_lets_a_flickering_box_count():
         tk.bytetrack(fr, confirm_within=0)
 
 
+def near_car(n=6):
+    """A small box that jumps 45 px down and 15 px right per frame, as a pothole close to the car does:
+    the plain overlap between two frames is about 0.2."""
+    return [(0, 0.0, [])] + [(i, i / 30, [((900 + 15 * i, 900 + 45 * i, 1070 + 15 * i, 972 + 45 * i), 0.7)])
+                             for i in range(1, n + 1)]
+
+
+def test_buffered():
+    assert tk.buffered([(10, 20, 110, 70)], 0) == [(10, 20, 110, 70)]
+    assert tk.buffered([(10, 20, 110, 70)], 0.5) == [(-40, -5, 160, 95)]
+    assert tk.buffered([], 0.5) == []
+    with pytest.raises(ValueError):
+        tk.buffered([(0, 0, 1, 1)], -0.1)
+
+
+def test_fast_box_is_confirmed_only_with_an_easier_new_track_match():
+    a, b = near_car()[1][2][0][0], near_car()[2][2][0][0]
+    assert 0.15 < tk.iou_matrix([a], [b])[0, 0] < 0.30                       # below what a new track needs
+    assert tk.bytetrack(near_car()) == []                                    # plain rule: never confirmed
+    assert len(tk.bytetrack(near_car(), match_new=0.9)) == 1
+    assert len(tk.bytetrack(near_car(), new_buffer=0.5)) == 1
+
+
 def test_drop_inside():
     big, small, apart = (0, 0, 100, 100), (10, 10, 40, 40), (500, 0, 600, 100)
     assert tk.drop_inside([(big, 0.5), (small, 0.4), (apart, 0.3)]) == [(big, 0.5), (apart, 0.3)]
@@ -256,8 +279,10 @@ def test_choose_setting_only_on_tuning_clips_and_tie_goes_first():
 
 
 def test_settings_list_starts_with_run_1_rules():
-    assert s06.SETTINGS[0] == ("run 1 rules", False, "majority", 1)
+    assert s06.SETTINGS[0] == ("run 1 rules", False, "majority", 1, 0.7, 0.0)
+    assert s06.SETTINGS[4] == ("inside filter + any third", True, "any", 1, 0.7, 0.0)   # run 2's choice
     assert len({x[0] for x in s06.SETTINGS}) == len(s06.SETTINGS)
+    assert len({x[1:] for x in s06.SETTINGS}) == len(s06.SETTINGS)          # no setting listed twice
 
 
 # ---------------------------------------------------------------- end to end on one fake clip
@@ -317,6 +342,19 @@ def test_06e_clip_list_matches_reference_csv():
     rows = list(csv.DictReader(open(CLIPS_CSV, encoding="utf-8")))
     for r in rows:
         assert s06e.DRIVE_ID[int(r["session"])] == r["drive_id"]
+
+
+def test_06e_output_folder_per_image_size():
+    assert s06e.out_name(640) == "phase2_06e"                     # first run keeps its folder
+    assert s06e.out_name(960) == "phase2_06e_960"
+    assert s06e.DETECT_IMGSZ == 640                               # default unchanged
+    for bad in (0, -32, 1000):
+        with pytest.raises(ValueError):
+            s06e.out_name(bad)
+
+
+def test_06_reads_640_boxes_by_default():
+    assert s06.IMGSZ == 640 and s06.DET_DIR.name == "phase2_06e" and s06.OUT.name == "phase2_06_run3"
 
 
 def test_06e_clips_at_same_rule_as_06d():

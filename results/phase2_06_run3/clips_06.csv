@@ -1,0 +1,10 @@
+clip,use,setting,sure,unsure,tracks,caught_sure,missed_sure,recall,false_tracks,tracks_on_sure,tracks_on_unsure,duplicate_tracks,duplicates_per_caught,count_error,count_error_rel,outside_range,baseline_count,baseline_error,baseline_error_rel
+T1,tuning,inside filter + any third,15,10,42,11,4,0.7333333333333333,7,26,9,15,1.3636363636363635,27,1.8,17,728,713,47.53333333333333
+T2,tuning,inside filter + any third,15,7,27,14,1,0.9333333333333333,9,16,2,2,0.14285714285714285,12,0.8,5,515,500,33.333333333333336
+X1,test,inside filter + any third,4,4,4,1,3,0.25,0,1,3,0,0.0,0,0.0,0,61,57,14.25
+X2,test,inside filter + any third,15,21,39,12,3,0.8,11,14,14,2,0.16666666666666666,24,1.6,3,491,476,31.733333333333334
+X3,test,inside filter + any third,10,8,14,5,5,0.5,7,5,2,0,0.0,4,0.4,0,143,133,13.3
+X4,test,inside filter + any third,28,7,25,12,16,0.42857142857142855,8,16,1,4,0.3333333333333333,-3,-0.10714285714285714,3,368,340,12.142857142857142
+X5,test,inside filter + any third,3,19,10,0,3,0.0,6,0,4,0,,7,2.3333333333333335,0,77,74,24.666666666666668
+X6,test,inside filter + any third,8,12,12,3,5,0.375,8,4,0,1,0.3333333333333333,4,0.5,0,90,82,10.25
+G1,test_good_road,inside filter + any third,0,0,0,0,0,,0,0,0,0,,0,,0,1,1,
