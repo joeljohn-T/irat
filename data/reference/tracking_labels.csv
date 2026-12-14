@@ -1,0 +1,48 @@
+clip,session,pothole_id,first_s,last_s,place,water,sure,note
+T1,101,T1-01,142.53,144.53,centre,yes,yes,water-filled hole behind the bus then under the car
+T1,101,T1-02,145.03,147.03,left,yes,yes,small water-filled hole in the oncoming lane
+T1,101,T1-03,151.03,151.76,centre,no,no,small shallow ravelled hole; edge weak
+T1,101,T1-04,153.53,156.26,left,yes,yes,hole in the oncoming lane; water shows near the end
+T1,101,T1-05,154.03,155.53,right,no,no,shallow ravelled depression ahead of T1-06
+T1,101,T1-06,154.53,157.53,right,yes,yes,water-filled hole in own lane
+T1,101,T1-07,157.03,157.76,left,yes,no,long water-filled rut at the left carriageway edge; edge unclear
+T1,101,T1-08,158.53,159.76,left,yes,no,water-filled break at the left carriageway edge; may be shoulder
+T1,101,T1-09,161.53,162.53,right,no,no,dark hole right of T1-10 near the lane edge; far and small
+T1,101,T1-10,161.53,163.03,right,yes,yes,water-filled hole in own lane
+T1,101,T1-11,163.03,164.53,right,no,yes,small hole near the right lane edge; clear by 164.26
+T1,101,T1-12,166.03,166.26,right,no,no,shallow dark ravelled patch in own lane; edge weak
+T1,101,T1-13,166.76,167.76,right,yes,yes,large water-filled hole in own lane right of the lane line
+T1,101,T1-14,167.53,168.26,right,yes,yes,smaller water-filled hole just beyond the large one
+T1,101,T1-15,168.03,171.53,left,yes,yes,large broken area with several water pools joined by broken surface; counted as one; one ID (checked by Joel)
+T1,101,T1-16,175.03,175.76,centre,no,no,small dark hole in own lane; small
+T1,101,T1-17,175.53,178.52,left,yes,yes,large water-filled pothole behind the bus; small pool beside it in the same broken area
+T1,101,T1-18,176.26,177.03,left,yes,yes,water-filled hole nearer the car on the left of own lane
+T1,101,T1-19,176.76,177.76,centre,no,no,small dark hole between the two water holes; small
+T1,101,T1-20,184.26,187.26,centre,yes,yes,water-filled hole in own lane; car slow
+T1,101,T1-21,186.76,188.76,left,yes,yes,water-filled hole in own lane after the first
+T1,101,T1-22,188.02,191.26,left,yes,yes,water-filled hole; passed slowly behind a cart
+T1,101,T1-23,188.52,188.76,centre,no,no,small hole just nearer than the previous one; may be part of it
+T1,101,T1-24,191.52,195.52,left,yes,yes,large broken area with two water pools joined by broken surface; counted as one
+T1,101,T1-25,197.02,197.75,left,no,no,small hole in the oncoming lane; small
+T2,101,T2-01,233.01,234.01,right,no,yes,small hole in own lane near the right edge
+T2,101,T2-02,233.78,234.78,centre,no,yes,hole on the lane line
+T2,101,T2-03,234.28,235.78,right,no,yes,hole in own lane; clear broken edge
+T2,101,T2-04,236.01,236.51,right,no,no,shallow dark ravelled patch; edge weak
+T2,101,T2-05,241.28,241.78,right,no,no,small hole in own lane; small
+T2,101,T2-06,242.78,243.01,centre,no,no,small hole in own lane; small
+T2,101,T2-07,243.78,244.51,right,no,yes,ravelled hole with clear broken edge
+T2,101,T2-08,245.01,245.28,centre,no,no,small hole with loose debris; small
+T2,101,T2-09,245.28,246.28,centre,yes,yes,hole in own lane; water shows when near
+T2,101,T2-10,245.51,246.78,right,no,yes,second hole just beyond the previous one
+T2,101,T2-11,246.78,248.51,centre,yes,yes,water-filled hole in own lane
+T2,101,T2-12,247.01,247.28,right,no,no,small hole right of the lane centre; small
+T2,101,T2-13,251.51,252.77,right,no,yes,hole in own lane near the right edge; pale floor
+T2,101,T2-14,252.01,252.51,centre,no,no,dark ravelled patch left of the previous hole; edge weak
+T2,101,T2-15,252.77,254.51,centre,yes,yes,water-filled hole with loose brick pieces lying in it; not a filled patch; sure (checked by Joel)
+T2,101,T2-16,254.51,256.27,centre,no,yes,hole in own lane
+T2,101,T2-17,260.77,261.27,centre,no,yes,dark hole just beyond the brick-filled patch (the brick patch itself not counted)
+T2,101,T2-18,270.50,272.27,left,no,yes,broken area holding loose concrete rubble; edge clear; sure (checked by Joel)
+T2,101,T2-19,271.50,272.50,centre,yes,yes,water-filled hole beside the rubble area; second pool just nearer in the same hole
+T2,101,T2-20,276.50,277.00,centre,no,yes,small hole in own lane with a clear edge
+T2,101,T2-21,279.50,280.00,centre,no,yes,small hole with loose brick pieces in it; edge clear; sure (checked by Joel)
+T2,101,T2-22,284.03,285.53,centre,no,no,"packed brick-and-soil patch, no open broken edge; road irregularity, kept unsure so a detection here is neither a hit nor a false alarm"
