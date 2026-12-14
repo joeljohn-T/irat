@@ -108,3 +108,80 @@ X3,95,X3-15,64.52,64.75,right,yes,no,small water-filled hole near the right edge
 X3,95,X3-16,68.75,69.25,right,no,no,small dark hole ahead on the right; small and far
 X3,95,X3-17,69.52,70.28,right,yes,yes,hole with clear broken edge on the right of own lane; water in it near the car
 X3,95,X3-18,78.51,79.51,centre,no,no,shallow dark patch in own lane; edge weak
+X4,96,X4-01,1.00,1.76,centre,yes,yes,brick rubble and water in a hole with a broken edge
+X4,96,X4-02,2.53,3.53,centre,no,yes,hole in broken stretch; passes just left of centre
+X4,96,X4-03,3.03,4.27,centre,yes,yes,water-filled hole in broken stretch
+X4,96,X4-04,3.03,4.27,centre,no,yes,dry hole beside the water-filled one
+X4,96,X4-05,4.03,4.77,centre,yes,yes,hole with water and broken edge; rubble on its left
+X4,96,X4-06,4.27,4.53,right,yes,no,small water hole right of centre
+X4,96,X4-07,7.27,7.77,left,no,yes,dry hole just ahead of the water-filled one
+X4,96,X4-08,7.27,8.03,left,yes,yes,hole left of centre; water shows near the car
+X4,96,X4-09,7.53,9.27,right,no,no,broken patch at the right edge; edge weak at distance
+X4,96,X4-10,15.03,15.26,right,yes,no,water at the right edge; far
+X4,96,X4-11,15.03,15.76,centre,yes,yes,water-filled hole right of the large one
+X4,96,X4-12,15.03,16.03,centre,yes,yes,large water-filled hole in broken stretch
+X4,96,X4-13,16.03,19.03,centre,yes,yes,pair of joined water holes; car nearly stops
+X4,96,X4-14,16.03,19.03,right,yes,yes,water-filled hole right of centre; car nearly stops
+X4,96,X4-15,16.26,17.26,centre,yes,yes,water-filled hole; car slows here
+X4,96,X4-16,18.26,18.53,right,yes,no,small water hole at the right edge
+X4,96,X4-17,23.52,25.02,right,yes,yes,brick rubble and water in a hole with a broken edge
+X4,96,X4-18,24.02,24.52,centre,yes,no,small water spot in centre; edge weak
+X4,96,X4-19,24.02,25.52,left,yes,yes,water-filled holes joined by broken asphalt on the left
+X4,96,X4-20,27.03,27.76,right,yes,yes,hole with water right of centre
+X4,96,X4-21,31.03,32.02,left,yes,yes,water-filled holes on the left; one broken area
+X4,96,X4-22,36.02,36.26,centre,yes,yes,small water hole in centre
+X4,96,X4-23,36.52,37.26,right,yes,yes,water-filled hole on the right
+X4,96,X4-24,36.52,37.76,left,yes,yes,water-filled hole on the left
+X4,96,X4-25,37.02,38.53,right,yes,yes,water-filled hole right of centre
+X4,96,X4-26,37.53,38.03,right,yes,yes,water-filled hole at the right edge
+X4,96,X4-27,37.53,38.26,left,yes,yes,large water-filled hole on the left
+X4,96,X4-28,37.53,39.03,left,yes,yes,water-filled hole left of centre
+X4,96,X4-29,42.03,42.76,right,no,yes,dark hole with broken edge on the right
+X4,96,X4-30,45.02,46.02,centre,no,no,small dark hole in centre
+X4,96,X4-31,45.26,46.26,right,yes,yes,water-filled hole right of centre
+X4,96,X4-32,49.52,49.76,left,no,yes,shallow hole with visible broken edge on the left
+X4,96,X4-33,51.52,52.02,right,yes,yes,hole on the right; small water near the car
+X4,96,X4-34,52.52,53.26,left,no,no,reddish rubble in a shallow dip; edge weak
+X4,96,X4-35,55.02,55.76,centre,no,yes,hole with clear broken edge in centre
+X6,103,X6-01,84.01,84.78,centre,no,no,dark broken band across the road; edge weak
+X6,103,X6-02,93.28,95.78,left,yes,yes,water-filled hole with broken asphalt edge left of centre
+X6,103,X6-03,97.51,98.28,centre,yes,no,water in a dip far ahead; edge not clear
+X6,103,X6-04,99.01,99.51,centre,no,no,dark broken patches just ahead of the car; shallow
+X6,103,X6-05,102.01,103.28,left,yes,no,water at the left edge of the asphalt; edge weak
+X6,103,X6-06,106.51,107.77,right,yes,no,water-filled broken patch where asphalt meets dirt on the right
+X6,103,X6-07,109.51,110.77,left,yes,yes,water-filled hole at the left edge of the asphalt
+X6,103,X6-08,109.77,110.51,right,yes,no,broken patch with water on the right; far
+X6,103,X6-09,110.27,112.27,centre,no,yes,dark holes with broken edges under and around the oncoming rickshaw
+X6,103,X6-10,111.01,111.77,right,yes,yes,water-filled hole with broken edge right of centre
+X6,103,X6-11,111.27,111.77,left,yes,yes,water-filled hole near the car on the left
+X6,103,X6-12,112.51,113.77,centre,no,yes,dark holes with broken edges across the lane
+X6,103,X6-13,114.27,115.27,centre,yes,yes,broken area with water in the holes ahead of the car
+X6,103,X6-14,115.51,116.77,left,yes,no,water along the broken left edge by the building
+X6,103,X6-15,117.01,118.27,centre,yes,no,water in a dip left of centre; edge weak
+X6,103,X6-16,120.00,121.27,left,yes,no,water on the left road edge far ahead
+X6,103,X6-17,121.50,126.77,left,yes,yes,large water-filled broken area on the left; car passes beside it
+X6,103,X6-18,122.03,124.27,right,yes,no,water beside the gravel heap on the right; edge unclear
+X6,103,X6-19,127.50,128.77,left,yes,no,broken strip with water at the left edge of the asphalt
+X6,103,X6-20,129.00,131.77,right,yes,no,water at the right edge; edge unclear
+X5,102,X5-01,124.00,124.77,left,yes,no,water in a depression on muddy broken surface; edge weak
+X5,102,X5-02,127.00,128.27,centre,yes,no,water hole the truck splashes through; far
+X5,102,X5-03,136.03,137.27,right,yes,yes,hole with clear broken asphalt edge and water on the right
+X5,102,X5-04,139.03,141.77,centre,yes,yes,water-filled broken area with asphalt edges ahead of the car
+X5,102,X5-05,140.03,141.53,right,yes,no,puddle on the right; edge not clear
+X5,102,X5-06,142.03,143.03,right,yes,yes,hole with broken asphalt edge and water on the right
+X5,102,X5-07,148.03,150.26,left,yes,no,water-filled hole with clear broken asphalt edge on the left; dirt road (rule 3)
+X5,102,X5-08,154.03,154.53,left,yes,no,water at the left edge; edge weak
+X5,102,X5-09,155.53,156.53,left,yes,no,shallow water patch on the left
+X5,102,X5-10,155.53,156.76,right,yes,no,puddle with a weak edge right of centre
+X5,102,X5-11,163.03,164.26,centre,no,no,dark broken patches far ahead
+X5,102,X5-12,164.53,166.03,left,no,no,dug-out patches with mud left of centre
+X5,102,X5-13,166.03,167.26,centre,yes,no,cluster of water-filled holes with clear edges ahead; dirt road (rule 3)
+X5,102,X5-14,166.03,167.26,right,yes,no,water patch on the right; edge weak
+X5,102,X5-15,167.53,169.03,centre,yes,no,large water-filled holes ahead; dirt road (rule 3)
+X5,102,X5-16,169.03,172.76,right,yes,no,very large water-filled hole right of centre; car passes beside it; dirt road (rule 3)
+X5,102,X5-17,173.53,175.76,right,yes,no,water at the right edge
+X5,102,X5-18,173.53,176.26,centre,yes,no,water-filled hole in centre with clear edge; dirt road (rule 3)
+X5,102,X5-19,176.53,178.26,centre,yes,no,water-filled hole with broken edge near the car; dirt road (rule 3)
+X5,102,X5-20,177.03,177.76,centre,yes,no,small water hole ahead; far
+X5,102,X5-21,179.52,183.76,centre,yes,no,far large water-filled hole across the road; dirt road (rule 3)
+X5,102,X5-22,181.02,182.76,centre,yes,no,near large water-filled hole in front of the car; dirt road (rule 3)
