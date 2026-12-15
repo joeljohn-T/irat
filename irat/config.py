@@ -39,6 +39,20 @@ AHP_RANDOM_INDEX = {3: 0.58}
 SEVERITY_SCORE = {"Low": 0.33, "Medium": 0.67, "High": 1.00, "Unknown": 0.33}
 PRIORITY_HIGH, PRIORITY_MEDIUM = 0.70, 0.40
 
+# ---------------- pothole severity grades (Phase 3, script 09) ----------------
+# Depth grade: FHWA Distress Identification Manual (Miller & Bellinger 2014):
+#   Low <= 25 mm, Medium > 25 to 50 mm, High > 50 mm. IRC:82-2015 Sec. 7.5.3.4 and
+#   the ASTM D6433 depth rows use the same breaks.
+SEVERITY_DEPTH_MM = (25, 50)
+SEVERITY_DEPTH_MM_ARXIV = (20, 50)      # arXiv 2611.16061 Table XIV, comparison only
+# ASTM D6433 pothole matrix (depth x average diameter). Below the smallest depth or
+#   diameter a hole gets no ASTM grade; above the largest diameter the grade comes
+#   from depth alone (<= 25 mm Medium, otherwise High).
+ASTM_MIN_DEPTH_MM = 13
+SEVERITY_SIZE_MM = (200, 450)           # ASTM diameter bands; width stands in for diameter
+ASTM_MIN_WIDTH_MM = 100
+ASTM_MAX_WIDTH_MM = 750
+
 # ---------------- Bengaluru complaint rules (Tier 5) ----------------
 UTM_BENGALURU = 32643                   # metres, for areas and distances
 COMPLAINT_YEARS = (2020, 2024)          # years that use the 198-ward names

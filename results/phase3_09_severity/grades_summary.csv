@@ -1,0 +1,9 @@
+dataset,scheme,Low,Medium,High,not_graded,n
+CARD,grade_depth_fhwa,133,52,7,0,192
+CARD,grade_depth_arxiv,115,70,7,0,192
+CARD,grade_size_astm,2,65,124,1,192
+CARD,grade_astm_matrix,25,49,41,77,192
+PothRGBD,grade_depth_fhwa,262,469,296,0,1027
+PothRGBD,grade_depth_arxiv,183,548,296,0,1027
+PothRGBD,grade_size_astm,67,210,604,146,1027
+PothRGBD,grade_astm_matrix,126,146,549,206,1027

@@ -1,0 +1,137 @@
+{
+  "labels": {
+    "depth": "Measured",
+    "card_width": "Measured",
+    "pothrgbd_width": "Measured (focal length 462 px Assumed)",
+    "width_as_diameter": "Assumed"
+  },
+  "cutoffs": {
+    "depth_fhwa_mm": [
+      25,
+      50
+    ],
+    "depth_arxiv_mm": [
+      20,
+      50
+    ],
+    "size_astm_mm": [
+      200,
+      450
+    ],
+    "astm_min_depth_mm": 13
+  },
+  "card_spots_removed_by_kerb_review": 10,
+  "card_spots_below_astm_min_depth": 77,
+  "pothrgbd_below_astm_min_depth": 67,
+  "grades": [
+    {
+      "dataset": "CARD",
+      "scheme": "grade_depth_fhwa",
+      "Low": 133,
+      "Medium": 52,
+      "High": 7,
+      "not_graded": 0,
+      "n": 192
+    },
+    {
+      "dataset": "CARD",
+      "scheme": "grade_depth_arxiv",
+      "Low": 115,
+      "Medium": 70,
+      "High": 7,
+      "not_graded": 0,
+      "n": 192
+    },
+    {
+      "dataset": "CARD",
+      "scheme": "grade_size_astm",
+      "Low": 2,
+      "Medium": 65,
+      "High": 124,
+      "not_graded": 1,
+      "n": 192
+    },
+    {
+      "dataset": "CARD",
+      "scheme": "grade_astm_matrix",
+      "Low": 25,
+      "Medium": 49,
+      "High": 41,
+      "not_graded": 77,
+      "n": 192
+    },
+    {
+      "dataset": "PothRGBD",
+      "scheme": "grade_depth_fhwa",
+      "Low": 262,
+      "Medium": 469,
+      "High": 296,
+      "not_graded": 0,
+      "n": 1027
+    },
+    {
+      "dataset": "PothRGBD",
+      "scheme": "grade_depth_arxiv",
+      "Low": 183,
+      "Medium": 548,
+      "High": 296,
+      "not_graded": 0,
+      "n": 1027
+    },
+    {
+      "dataset": "PothRGBD",
+      "scheme": "grade_size_astm",
+      "Low": 67,
+      "Medium": 210,
+      "High": 604,
+      "not_graded": 146,
+      "n": 1027
+    },
+    {
+      "dataset": "PothRGBD",
+      "scheme": "grade_astm_matrix",
+      "Low": 126,
+      "Medium": 146,
+      "High": 549,
+      "not_graded": 206,
+      "n": 1027
+    }
+  ],
+  "agreement": [
+    {
+      "dataset": "CARD",
+      "n_compared": 191,
+      "n_no_width": 1,
+      "kappa_linear": 0.008,
+      "kappa_ci95": [
+        -0.011,
+        0.028
+      ],
+      "spearman_rho": -0.085,
+      "rho_ci95": [
+        -0.22,
+        0.053
+      ],
+      "exact_agreement": 0.12,
+      "median_width_mm": 569.0
+    },
+    {
+      "dataset": "PothRGBD",
+      "n_compared": 881,
+      "n_no_width": 146,
+      "kappa_linear": 0.313,
+      "kappa_ci95": [
+        0.275,
+        0.347
+      ],
+      "spearman_rho": 0.722,
+      "rho_ci95": [
+        0.685,
+        0.756
+      ],
+      "exact_agreement": 0.464,
+      "median_width_mm": 587.0
+    }
+  ],
+  "problems": []
+}
