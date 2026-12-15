@@ -53,6 +53,14 @@ SEVERITY_SIZE_MM = (200, 450)           # ASTM diameter bands; width stands in f
 ASTM_MIN_WIDTH_MM = 100
 ASTM_MAX_WIDTH_MM = 750
 
+# ---------------- camera + IMU fusion (Phase 3, scripts 10 onward) ----------------
+# Design agreed 15 Dec 2026 (docs: currenttask section 2a). RoadSens-4M only.
+FUSION_WINDOW_S = 2.0                   # scored unit: non-overlapping windows, length fixed, not tuned
+FUSION_SESSIONS = (88, 89, 91, 92, 93, 94, 95, 96, 98, 99, 100, 101, 102, 103)   # have video (90, 97 deleted)
+ROUTE_NEAR_M = 25.0                     # [Assumed] a GPS point is "on" another drive's path within this
+ROUTE_SHARE_MIN = 0.30                  # [Assumed] two sessions share a route if this share of the
+                                        # shorter one's 1 s points lie on the other's path
+
 # ---------------- Bengaluru complaint rules (Tier 5) ----------------
 UTM_BENGALURU = 32643                   # metres, for areas and distances
 COMPLAINT_YEARS = (2020, 2024)          # years that use the 198-ward names
