@@ -1,0 +1,22 @@
+{
+  "script": "12",
+  "setting": "inside filter + any third",
+  "high": 0.3,
+  "low": 0.3,
+  "inside_frac": 0.7,
+  "max_lost": 30,
+  "sessions": 13,
+  "frames": 74492,
+  "boxes_030": 7743,
+  "tracks": 577,
+  "match_06e": {
+    "matched": 2474,
+    "total": 2474,
+    "share": 1.0,
+    "px": 2.0,
+    "conf": 0.02,
+    "min_share": 0.95
+  },
+  "problems": [],
+  "labels": "boxes, frame times and tracks Measured; tracker settings from script 06 (tuned on session 101 clips T1, T2); match tolerances Assumed"
+}

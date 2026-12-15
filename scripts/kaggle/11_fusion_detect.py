@@ -25,7 +25,9 @@
 #   New notebook, accelerator "GPU T4 x2" (only GPU 0 is used), Internet on.
 #   Input: Add Input > Notebook Output Files > irat-04-train-yolo11s.
 #   If Google Drive refuses a video: upload it as a private dataset with the file named
-#   <session>.mp4 (e.g. 88.mp4) and add it as an input.
+#   <session>.mp4 (e.g. 88.mp4) and add it as an input. Sessions that failed are re-run alone with
+#   11_fusion_detect_99.ipynb (same script, IRAT_SESSIONS = 99, output phase3_11_99/); script 12
+#   reads every phase3_11* folder.
 #   Save Version > Save & Run All. Estimate 1.5 to 2.5 hours [Assumed; 06e took 18.7 min for 8
 #   downloads and 16,200 detected frames; this run detects about 87,500 frames and downloads 14
 #   videos]. Uses GPU hours (30 free per week): stop the session when it finishes.
@@ -60,7 +62,7 @@ VIDEO_DIR = os.environ.get("IRAT_VIDEO_DIR")                # testing: <session>
 ULTRALYTICS = "8.4.26"                      # same version as training and 06e
 NAMES = ["linear_crack", "alligator_crack", "pothole"]
 DETECT_IMGSZ = 640
-OUT = WORK / "phase3_11"
+OUT = WORK / os.environ.get("IRAT_OUT_NAME", "phase3_11")   # another name only for a re-run of failed sessions
 DETECT_FLOOR = 0.10                         # boxes saved down to this conf; tracks START at 0.30 (YOLO_CONF)
 WEIGHTS_TAIL = "phase2_full/yolo11s/weights/best.pt"
 SUMMARY_JSON = "summary_full_yolo11s.json"
@@ -75,6 +77,12 @@ PROGRESS_EVERY = 3000
 SESSION_LENGTH = {88: 148.50, 89: 243.91, 91: 199.27, 92: 111.40, 93: 164.77, 94: 84.65, 95: 259.84,
                   96: 100.69, 98: 298.34, 99: 434.24, 100: 187.51, 101: 315.23, 102: 238.26, 103: 132.20}
 SESSIONS = tuple(sorted(SESSION_LENGTH))
+# A re-run of sessions whose download failed: set IRAT_SESSIONS (e.g. "99") and IRAT_OUT_NAME (e.g. "phase3_11_99")
+# before the script starts (the notebook 11_fusion_detect_99.ipynb does this). Default: all 14 sessions.
+_only = os.environ.get("IRAT_SESSIONS", "").strip()
+RUN_SESSIONS = tuple(sorted(int(x) for x in _only.split(","))) if _only else SESSIONS
+if not set(RUN_SESSIONS) <= set(SESSIONS):
+    raise ValueError(f"IRAT_SESSIONS {RUN_SESSIONS} has a session that is not in {SESSIONS}")
 DRIVE_ID = {88: "1QjGxlgIVwW3tevJUZj-larH7OjwmFliq", 89: "1Lkj66X1OJafV7RLXc5sJuh8IhhKOV5r8",
             91: "1I24cFOnSFLy80GKoC_fwPkzm8EU3rQA3", 92: "1YjjHosPv9Z3VLCx7OA8xt651cFWMEUq3",
             93: "1iwRboI6NxJWXyct0fdFcUcojouddp7Jj", 94: "1faZaNXWBV1WxROA5fD4Q_9t_XQTlycTD",
@@ -362,7 +370,7 @@ def main():
 
     all_frames, all_dets, session_rows = [], [], []
     t_all = time.time()
-    for session in SESSIONS:
+    for session in RUN_SESSIONS:
         print(f"\nsession {session}")
         video, source = get_video(session)
         if video is None:
@@ -407,7 +415,7 @@ def main():
         write_csv(OUT / "sessions_11.csv", session_rows, list(session_rows[0]))
 
     done = {r["session"] for r in session_rows}
-    check(done == set(SESSIONS), f"{len(done)} of {len(SESSIONS)} sessions finished")
+    check(done == set(RUN_SESSIONS), f"{len(done)} of {len(RUN_SESSIONS)} sessions finished")
     summary = dict(script="11", best_pt_sha256=sha, conf_floor=DETECT_FLOOR, imgsz=DETECT_IMGSZ,
                    road_band=[ROAD_TOP, ROAD_BOTTOM], gpu=gpu_name, opencv=cv2.__version__,
                    ultralytics=ultralytics.__version__, sessions=session_rows,

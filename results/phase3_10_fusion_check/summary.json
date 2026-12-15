@@ -1,0 +1,54 @@
+{
+  "sessions": 14,
+  "total_s": 2918.8,
+  "windows": 1453,
+  "pothole_windows": 250,
+  "pothole_window_share": 0.1721,
+  "pothole_events": 53,
+  "bump_events": 71,
+  "sessions_with_potholes": [
+    89,
+    91,
+    94,
+    95,
+    96,
+    98,
+    99,
+    101,
+    102,
+    103
+  ],
+  "route_groups": 14,
+  "route_groups_with_potholes": 10,
+  "top_overlap": [
+    {
+      "session_a": 99,
+      "session_b": 100,
+      "share_of_shorter": 0.016
+    },
+    {
+      "session_a": 88,
+      "session_b": 91,
+      "share_of_shorter": 0.0
+    },
+    {
+      "session_a": 88,
+      "session_b": 89,
+      "share_of_shorter": 0.0
+    },
+    {
+      "session_a": 88,
+      "session_b": 93,
+      "share_of_shorter": 0.0
+    },
+    {
+      "session_a": 88,
+      "session_b": 94,
+      "share_of_shorter": 0.0
+    }
+  ],
+  "window_s": 2.0,
+  "route_near_m": 25.0,
+  "route_share_min": 0.3,
+  "largest_session_share_of_pothole_windows": 0.224
+}

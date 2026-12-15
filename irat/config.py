@@ -61,6 +61,12 @@ ROUTE_NEAR_M = 25.0                     # [Assumed] a GPS point is "on" another 
 ROUTE_SHARE_MIN = 0.30                  # [Assumed] two sessions share a route if this share of the
                                         # shorter one's 1 s points lie on the other's path
 
+FUSION_NO_VIDEO = (99,)                 # in FUSION_SESSIONS but its video was removed from Google Drive
+                                        # ("file does not exist", checked 15 Dec 2026): scripts 12 and 13 leave it out
+FUSION_DETREND_S = 1.0                  # IMU: vertical acceleration minus its 1 s rolling mean (centred)
+FUSION_LAG_GRID_S = (-1.0, 2.0, 0.25)   # camera event = track's last frame + lag; lag searched on tuning sessions
+                                        # only (start, stop inclusive, step), same lag for every camera arm
+
 # ---------------- Bengaluru complaint rules (Tier 5) ----------------
 UTM_BENGALURU = 32643                   # metres, for areas and distances
 COMPLAINT_YEARS = (2020, 2024)          # years that use the 198-ward names

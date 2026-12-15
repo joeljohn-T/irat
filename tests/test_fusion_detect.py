@@ -174,3 +174,38 @@ def test_detect_session_sideways_video_is_turned_upright(tmp_path):
     fr, de, info = d.detect_session(_Model(), "cpu", 2, 8, v)
     assert info["turn"] == "cw" and info["shape"] == [64, 128]
     assert d.sky_above_road(info["top_means"], info["bottom_means"])
+
+
+def load_with_env(monkeypatch, **env):
+    for k, v in env.items():
+        monkeypatch.setenv(k, v)
+    sp = importlib.util.spec_from_file_location("fd11b", ROOT / "scripts" / "kaggle" / "11_fusion_detect.py")
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
+def test_run_sessions_default_is_all_fourteen(monkeypatch):
+    monkeypatch.delenv("IRAT_SESSIONS", raising=False)
+    monkeypatch.delenv("IRAT_OUT_NAME", raising=False)
+    m = load_with_env(monkeypatch)
+    assert m.RUN_SESSIONS == m.SESSIONS and len(m.RUN_SESSIONS) == 14 and m.OUT.name == "phase3_11"
+
+
+def test_rerun_of_one_session_uses_its_own_output_folder(monkeypatch):
+    m = load_with_env(monkeypatch, IRAT_SESSIONS="99", IRAT_OUT_NAME="phase3_11_99")
+    assert m.RUN_SESSIONS == (99,) and m.OUT.name == "phase3_11_99" and len(m.SESSIONS) == 14
+
+
+def test_rerun_rejects_a_session_without_video(monkeypatch):
+    with pytest.raises(ValueError):
+        load_with_env(monkeypatch, IRAT_SESSIONS="90")
+
+
+def test_99_notebook_is_the_same_script_with_the_two_settings():
+    import json
+    full = json.loads((ROOT / "scripts" / "kaggle" / "11_fusion_detect.ipynb").read_text())["cells"][0]["source"]
+    one = json.loads((ROOT / "scripts" / "kaggle" / "11_fusion_detect_99.ipynb").read_text())["cells"][0]["source"]
+    text = "".join(full)
+    assert text == (ROOT / "scripts" / "kaggle" / "11_fusion_detect.py").read_text()
+    assert "".join(one) == 'import os\nos.environ["IRAT_SESSIONS"] = "99"\nos.environ["IRAT_OUT_NAME"] = "phase3_11_99"\n' + text
