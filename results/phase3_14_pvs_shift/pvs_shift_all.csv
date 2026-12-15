@@ -1,0 +1,10 @@
+drive,listed_start_minus_first_row_s,axis,parts,clear,shift_s,spread_s,median_peak_ratio,edge_hit,status,first_row_to_video_s,clock_tiles
+1,77.44,gyro_z_dashboard,33,29,-0.15,0.694,1.017,False,NOT FIXED shift changes during the drive,77.29,40
+2,26.94,gyro_z_dashboard,30,28,-0.265,0.223,1.02,False,NOT FIXED shift changes during the drive,26.675,40
+3,64.82,gyro_z_dashboard,24,22,0.44,0.316,1.02,False,NOT FIXED shift changes during the drive,65.26,40
+4,-114.93,gyro_z_dashboard,35,27,0.05,0.74,1.023,True,NOT FIXED shift changes during the drive,-114.88,40
+5,19.86,gyro_z_dashboard,32,30,-0.07,0.64,1.036,False,NOT FIXED shift changes during the drive,19.79,40
+6,10.14,gyro_z_dashboard,23,22,-0.335,1.324,1.02,False,NOT FIXED shift changes during the drive,9.805,40
+7,19.58,gyro_z_dashboard,31,28,0.65,0.375,1.023,False,NOT FIXED shift changes during the drive,20.23,40
+8,6.27,gyro_z_dashboard,30,26,0.81,0.202,1.062,False,NOT FIXED shift changes during the drive,7.08,40
+9,6.6,gyro_z_dashboard,22,18,1.05,0.406,1.018,False,NOT FIXED shift changes during the drive,7.65,40

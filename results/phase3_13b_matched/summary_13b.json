@@ -1,0 +1,112 @@
+{
+  "script": "13b",
+  "post_hoc": true,
+  "stretches": 151,
+  "sessions": 56,
+  "groups": [
+    {
+      "group": "all stretches, all sessions",
+      "stretches": 151,
+      "with_controls": 20,
+      "sessions": 56,
+      "auroc": 0.7225,
+      "ci_low": 0.46061309523809546,
+      "ci_high": 0.8975624999999996
+    },
+    {
+      "group": "script 13 sessions",
+      "stretches": 51,
+      "with_controls": 14,
+      "sessions": 9,
+      "auroc": 0.8428571428571427,
+      "ci_low": 0.5666666666666667,
+      "ci_high": 0.9769230769230769
+    },
+    {
+      "group": "short (<= 6 s), all sessions",
+      "stretches": 100,
+      "with_controls": 19,
+      "sessions": 43,
+      "auroc": 0.7605263157894737,
+      "ci_low": 0.5333333333333333,
+      "ci_high": 0.9249999999999999
+    },
+    {
+      "group": "short (<= 6 s), script 13 sessions",
+      "stretches": 34,
+      "with_controls": 13,
+      "sessions": 7,
+      "auroc": 0.9076923076923076,
+      "ci_low": 0.8200000000000001,
+      "ci_high": 1.0
+    },
+    {
+      "group": "longer (> 6 s), all sessions",
+      "stretches": 51,
+      "with_controls": 1,
+      "sessions": 33,
+      "auroc": 0.0,
+      "ci_low": NaN,
+      "ci_high": NaN
+    }
+  ],
+  "groups_sensitivity": [
+    {
+      "group": "all stretches, all sessions",
+      "stretches": 151,
+      "with_controls": 44,
+      "sessions": 56,
+      "auroc": 0.7621771116740157,
+      "ci_low": 0.6136385199240988,
+      "ci_high": 0.857013855444712
+    },
+    {
+      "group": "script 13 sessions",
+      "stretches": 51,
+      "with_controls": 31,
+      "sessions": 9,
+      "auroc": 0.8398642875373127,
+      "ci_low": 0.7342162698412699,
+      "ci_high": 0.9256497544571367
+    },
+    {
+      "group": "short (<= 6 s), all sessions",
+      "stretches": 100,
+      "with_controls": 39,
+      "sessions": 43,
+      "auroc": 0.7573280234270947,
+      "ci_low": 0.6016491008577158,
+      "ci_high": 0.8669399560993988
+    },
+    {
+      "group": "short (<= 6 s), script 13 sessions",
+      "stretches": 34,
+      "with_controls": 27,
+      "sessions": 7,
+      "auroc": 0.8531775153206183,
+      "ci_low": 0.7944232277849095,
+      "ci_high": 0.9348452012383902
+    },
+    {
+      "group": "longer (> 6 s), all sessions",
+      "stretches": 51,
+      "with_controls": 5,
+      "sessions": 33,
+      "auroc": 0.8,
+      "ci_low": 0.4,
+      "ci_high": 1.0
+    }
+  ],
+  "per_session": {
+    "n": 7,
+    "above_half": 4,
+    "min": 0.0,
+    "median": 0.7,
+    "max": 1.0
+  },
+  "reading": "NOT CLEARLY DIFFERENT FROM 0.5: the IMU does not separate these stretches even at matched speed",
+  "problems": [
+    "stretches with at least one matched control: 13% at a 10 s gap, 29% at a 5 s gap (need 50% in one of them)"
+  ],
+  "labels": "Measured on hand-marked stretches; post-hoc diagnostic designed after scripts 13 and 15b; speed tolerance, control count, 10 s gap, 6 s split: Assumed"
+}
