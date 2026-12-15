@@ -10,6 +10,14 @@
   "frames_failed": 0,
   "negative_boxes_measured": 1053,
   "usable_boxes": 860,
+  "spots_a_step_limit_would_keep_record_only": {
+    "10": 75,
+    "15": 116,
+    "20": 150,
+    "30": 173
+  },
+  "spots_for_kerb_review": 87,
+  "review_depth_mm": 20.0,
   "share_of_boxes_with_30_points": 0.934,
   "spots_all": 233,
   "usable_spots": 202,
@@ -17,7 +25,5 @@
   "median_road_noise_mm": 6.5,
   "spots_deeper_than_2x_noise": 132,
   "pass_rule_usable_spots": 100,
-  "result": "PASS",
-  "run": "Kaggle CPU, 15 Dec 2026; values copied from the SUMMARY block of the run log",
-  "data": "CARD Germany batches 1 to 3, huggingface.co/CARD-Data, CC BY 4.0; overlay.jpg shows their left-camera frames with boxes and LiDAR points drawn on them"
+  "result": "PASS"
 }

@@ -10,7 +10,10 @@
 #      from the LiDAR heights of a few boxes of each class.
 #   3. For negative boxes (frames at least 0.5 s apart) downloads that frame's
 #      aggregated LiDAR depth, fits a road plane to the points around each box
-#      and measures the depth below it.
+#      and measures the depth below it. It also records step_mm: how far the
+#      cell heights around the box disagree (4 x 4 grid, the rim next to the box
+#      left out). This is recorded only, not used to reject boxes: as a filter it
+#      rejected most deep holes (runs of 15 Dec).
 #   4. Merges boxes within 1 m of each other on the ground into one spot and
 #      counts the spots with usable depth.
 #   The class also holds depressions, so a "spot" is a pothole or depression.
@@ -18,14 +21,19 @@
 # Pass rule (fixed before the run): at least MIN_USABLE_SPOTS usable spots.
 # A box is usable if it is within 20 m, has 30 or more LiDAR points, has 100 or
 #   more points around it, and the road around it is flat to 15 mm.
+# Kerb check by eye: every spot deeper than REVIEW_DEPTH_MM gets a crop in the
+#   review sheets, and review.csv lists them with an empty verdict column.
 #
 # How to run: Kaggle notebook, CPU, Internet on, no inputs. First accept the
 #   terms of CARD-Germany-Batch1, 2 and 3 on huggingface.co/CARD-Data, make a
 #   read token and add it as the Kaggle secret HF_TOKEN.
 #
 # Expected output in /kaggle/working/card_check: boxes.csv, summary.json,
-#   overlay.jpg (boxes and depth on a few frames, to check they line up).
-# Paste back: the block from SUMMARY to the end.
+#   overlay.jpg (boxes and depth on a few frames, to check they line up),
+#   review_01.jpg, review_02.jpg, ... (12 crops each: box red, ring yellow) and
+#   review.csv. Should match the first run of 15 Dec: 202 usable spots, median
+#   depth 16.3 mm, 132 deeper than 2x noise, 87 spots for review.
+# Paste back: the block from SUMMARY to the end and the review sheets.
 # Licence: CARD Germany is CC BY 4.0.
 # ---------------------------------------------------------------------------
 import json
@@ -48,6 +56,13 @@ MAX_RANGE_M = 20.0         # box must be this close to the camera
 MIN_BOX_PTS = 30           # LiDAR points inside the box
 MIN_RING_PTS = 100         # LiDAR points around the box, for the road plane
 MAX_ROAD_NOISE_MM = 15.0   # robust spread of the points around the plane
+STEP_FLAG_MM = 15.0        # step shown in red on the review crops (not a filter)
+STEP_GRID = 4              # cells per side over the box and its ring
+MIN_CELL_PTS = 10          # a cell with fewer points is not judged
+STEP_MARGIN = 0.25         # ring points this close to the box (share of its size) are not judged
+STEP_CHECKS_MM = (10, 15, 20, 30)  # spots that a step limit would keep, for the record only
+REVIEW_DEPTH_MM = 20.0     # spots deeper than this are checked for kerbs by eye
+REVIEW_PER_SHEET = 12      # crops per review sheet (3 across, 4 down)
 RING_FRAC = 1.0            # ring = box grown by this share of its size on each side
 DEPTH_PCTL = 95            # box depth = this percentile of depth below the plane
 SAME_SPOT_M = 1.0          # boxes closer than this on the ground are one spot
@@ -132,14 +147,37 @@ def depth_below(points, normal, d):
     return -(np.asarray(points, float) @ normal + d)
 
 
-def measure_box(pts, u, v, box, other_boxes=()):
-    """One box. Ring points that fall in any other box are left out of the plane."""
+def surface_step(u, v, below, box):
+    """Metres between the highest and lowest part of the surroundings, measured
+    from the fitted plane. The box and its ring are split into a STEP_GRID x
+    STEP_GRID grid and each cell's median height is taken (u, v, below: ring
+    points only). One flat surface gives nearly the same median everywhere; a
+    kerb or a second surface does not, even when the plane tilts to fit both.
+    nan if fewer than 2 cells have MIN_CELL_PTS points."""
+    x1, y1, x2, y2 = grow(box, RING_FRAC)
+    col = np.clip((u - x1) / max(x2 - x1, 1e-9) * STEP_GRID, 0, STEP_GRID - 1).astype(int)
+    row = np.clip((v - y1) / max(y2 - y1, 1e-9) * STEP_GRID, 0, STEP_GRID - 1).astype(int)
+    heights = [float(np.median(below[cell]))
+               for c in range(STEP_GRID) for r in range(STEP_GRID)
+               for cell in [(col == c) & (row == r)] if cell.sum() >= MIN_CELL_PTS]
+    return max(heights) - min(heights) if len(heights) > 1 else np.nan
+
+
+def box_masks(u, v, box, other_boxes=()):
+    """(points inside the box, points around it that are in no other box)."""
     in_box = inside(u, v, box)
     ring = inside(u, v, grow(box, RING_FRAC)) & ~in_box
     for other in other_boxes:
         ring &= ~inside(u, v, other)
+    return in_box, ring
+
+
+def measure_box(pts, u, v, box, other_boxes=()):
+    """One box. Ring points that fall in any other box are left out of the plane."""
+    in_box, ring = box_masks(u, v, box, other_boxes)
     row = {"box_pts": int(in_box.sum()), "ring_pts": int(ring.sum()), "range_m": np.nan,
-           "noise_mm": np.nan, "depth_mm": np.nan, "median_below_mm": np.nan, "usable": False}
+           "noise_mm": np.nan, "depth_mm": np.nan, "median_below_mm": np.nan,
+           "step_mm": np.nan, "usable": False}
     if row["box_pts"] == 0:
         return row
     row["range_m"] = float(np.median(pts[in_box, 2]))
@@ -150,6 +188,9 @@ def measure_box(pts, u, v, box, other_boxes=()):
     row["noise_mm"] = noise * 1000
     row["depth_mm"] = float(np.percentile(below, DEPTH_PCTL)) * 1000
     row["median_below_mm"] = float(np.median(below)) * 1000
+    ring_u, ring_v, around = u[ring], v[ring], depth_below(pts[ring], normal, d)
+    clear = ~inside(ring_u, ring_v, grow(box, STEP_MARGIN))
+    row["step_mm"] = surface_step(ring_u[clear], ring_v[clear], around[clear], box) * 1000
     row["usable"] = bool(row["range_m"] <= MAX_RANGE_M and row["box_pts"] >= MIN_BOX_PTS
                          and row["ring_pts"] >= MIN_RING_PTS and row["noise_mm"] <= MAX_ROAD_NOISE_MM)
     return row
@@ -207,6 +248,39 @@ def assign_spots(xy, radius):
             centres.append(p)
             ids.append(len(centres) - 1)
     return ids
+
+
+def spot_table(table, mask):
+    """One row per spot: median depth and road noise of its boxes picked by mask."""
+    picked = table[mask & (table.spot >= 0)]
+    return picked.groupby("spot").agg(depth_mm=("depth_mm", "median"), noise_mm=("noise_mm", "median"))
+
+
+def review_rows(table):
+    """One usable box per spot deeper than REVIEW_DEPTH_MM (the box whose depth is
+    nearest the spot's median), deepest spot first."""
+    picked = table[table.usable & (table.spot >= 0)].copy()
+    picked["spot_depth_mm"] = picked.groupby("spot").depth_mm.transform("median")
+    picked = picked[picked.spot_depth_mm > REVIEW_DEPTH_MM]
+    picked["off"] = (picked.depth_mm - picked.spot_depth_mm).abs()
+    picked = picked.sort_values(["spot", "off", "timestamp_us"]).drop_duplicates("spot")
+    return picked.sort_values(["spot_depth_mm", "spot"], ascending=[False, True]).drop(columns="off")
+
+
+def crop_window(box, width, height):
+    """3:2 window of whole pixels around the box and its ring, inside the image."""
+    x1, y1, x2, y2 = box
+    w = max((1 + 2 * RING_FRAC) * (x2 - x1), 1.5 * (1 + 2 * RING_FRAC) * (y2 - y1), 240.0)
+    w = min(w, width, 1.5 * height)
+    h = w / 1.5
+    left = min(max((x1 + x2) / 2 - w / 2, 0.0), width - w)
+    top = min(max((y1 + y2) / 2 - h / 2, 0.0), height - h)
+    return int(left), int(top), int(left + w), int(top + h)
+
+
+def probe_heights(rows, cls):
+    """Median heights of the usable boxes of one class, used to tell the classes apart."""
+    return [r["median_below_mm"] for r in rows if r["cls"] == cls and r["usable"]]
 
 
 # --- Hugging Face --------------------------------------------------------------
@@ -350,6 +424,50 @@ def draw_overlay(samples, token):
                     np.vstack([np.hstack(tiles[i:i + 2]) for i in range(0, len(tiles), 2)]))
 
 
+def draw_review(table, where, token):
+    """Crops of every spot deeper than REVIEW_DEPTH_MM, for a kerb check by eye.
+    Writes review_NN.jpg and review.csv. where: (sequence, timestamp) -> (repo, folder)."""
+    import cv2
+    picked = review_rows(table)
+    tiles, listed = [], []
+    for n, row in enumerate(picked.itertuples()):
+        repo, seq = where[(row.sequence, row.timestamp_us)]
+        sheet, place = n // REVIEW_PER_SHEET + 1, n % REVIEW_PER_SHEET + 1
+        listed.append({"sheet": sheet, "place": place, "spot": int(row.spot),
+                       "spot_depth_mm": round(float(row.spot_depth_mm), 1),
+                       "box_depth_mm": round(float(row.depth_mm), 1), "step_mm": round(float(row.step_mm), 1),
+                       "sequence": row.sequence, "timestamp_us": int(row.timestamp_us), "verdict": ""})
+        tile = np.zeros((400, 600, 3), np.uint8)
+        try:
+            path = fetch(repo, f"{seq}/img/cam_1/cam_1_{row.timestamp_us}.jpg", token)
+            img = cv2.imread(path)
+            os.remove(path)
+            box = (row.x1, row.y1, row.x2, row.y2)
+            gx1, gy1, gx2, gy2 = (int(c) for c in grow(box, RING_FRAC))
+            cv2.rectangle(img, (gx1, gy1), (gx2, gy2), (0, 255, 255), 2)
+            cv2.rectangle(img, (int(row.x1), int(row.y1)), (int(row.x2), int(row.y2)), (0, 0, 255), 2)
+            left, top, right, bottom = crop_window(box, img.shape[1], img.shape[0])
+            tile = cv2.resize(img[top:bottom, left:right], (600, 400))
+        except Exception as err:
+            print(f"FAILED review image {seq} {row.timestamp_us}: {type(err).__name__}")
+            listed[-1]["verdict"] = "no image"
+        flag = (0, 0, 255) if row.step_mm > STEP_FLAG_MM else (255, 255, 255)
+        cv2.rectangle(tile, (0, 0), (600, 32), (0, 0, 0), -1)
+        cv2.putText(tile, f"{place}  spot {row.spot}  {row.spot_depth_mm:.0f} mm", (8, 23),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2)
+        cv2.putText(tile, f"step {row.step_mm:.0f}", (470, 23), cv2.FONT_HERSHEY_SIMPLEX, 0.7, flag, 2)
+        tiles.append(tile)
+    for sheet in range(0, len(tiles), REVIEW_PER_SHEET):
+        part = tiles[sheet:sheet + REVIEW_PER_SHEET]
+        part += [np.zeros((400, 600, 3), np.uint8)] * (REVIEW_PER_SHEET - len(part))
+        cv2.imwrite(f"{OUT}/review_{sheet // REVIEW_PER_SHEET + 1:02d}.jpg",
+                    np.vstack([np.hstack(part[i:i + 3]) for i in range(0, REVIEW_PER_SHEET, 3)]))
+    import pandas as pd
+    pd.DataFrame(listed, columns=["sheet", "place", "spot", "spot_depth_mm", "box_depth_mm", "step_mm",
+                                  "sequence", "timestamp_us", "verdict"]).to_csv(f"{OUT}/review.csv", index=False)
+    return len(listed)
+
+
 def main():
     import pandas as pd
     os.makedirs(OUT, exist_ok=True)
@@ -383,7 +501,7 @@ def main():
             except Exception as err:
                 print(f"FAILED probe {key[1]} {key[2]}: {type(err).__name__}")
                 continue
-            values += [r["median_below_mm"] for r in rows if r["cls"] == c and r["usable"]]
+            values += probe_heights(rows, c)
         assert values, f"no usable probe box for class {c}"
         medians[c] = float(np.median(values))
     negative = max(medians, key=medians.get)
@@ -432,9 +550,10 @@ def main():
     table.loc[has_pos, "spot"] = assign_spots(table.loc[has_pos, ["world_x", "world_y"]].values, SAME_SPOT_M)
     table.to_csv(f"{OUT}/boxes.csv", index=False)
     draw_overlay(samples, token)
+    n_review = draw_review(table, {(seq.split("/")[-1], ts): (repo, seq) for repo, seq, ts in chosen}, token)
 
-    usable = table[table.usable & (table.spot >= 0)]
-    spots = usable.groupby("spot").agg(depth_mm=("depth_mm", "median"), noise_mm=("noise_mm", "median"))
+    spots = spot_table(table, table.usable)
+    by_limit = {mm: int(len(spot_table(table, table.usable & (table.step_mm <= mm)))) for mm in STEP_CHECKS_MM}
     n_spots_all = int(table.loc[has_pos, "spot"].nunique())
     summary = {
         "label": "Measured",
@@ -445,6 +564,9 @@ def main():
         "frames_failed": failed,
         "negative_boxes_measured": int(len(table)),
         "usable_boxes": int(table.usable.sum()),
+        "spots_a_step_limit_would_keep_record_only": by_limit,
+        "spots_for_kerb_review": n_review,
+        "review_depth_mm": REVIEW_DEPTH_MM,
         "share_of_boxes_with_30_points": round(float((table.box_pts >= MIN_BOX_PTS).mean()), 3),
         "spots_all": n_spots_all,
         "usable_spots": int(len(spots)),
@@ -460,6 +582,7 @@ def main():
     for key, value in summary.items():
         print(f"  {key}: {value}")
     print("Now open overlay.jpg: the red boxes must sit on holes and the points must follow the road.")
+    print("Then send the review sheets: each crop is checked for a kerb or second surface beside the box.")
 
 
 if __name__ == "__main__":
