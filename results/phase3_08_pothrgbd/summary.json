@@ -1,0 +1,49 @@
+{
+  "label": "Measured (camera focal length Assumed)",
+  "method": "ring plane of script 07, p95 over the box",
+  "fx_px": 462.0,
+  "pictures_used": 977,
+  "left_out": {
+    "other_size": 15,
+    "no_polygon": 4,
+    "duplicate_timestamp": 4
+  },
+  "polygons": 1077,
+  "usable_polygons": 1027,
+  "pothrgbd_method": {
+    "spots": 1027,
+    "median_depth_mm": 37.2,
+    "median_noise_mm": 4.6,
+    "over_2x_noise": 1007,
+    "over_20_mm": 844,
+    "over_40_mm": 453,
+    "p10_mm": 15.2,
+    "p90_mm": 69.3
+  },
+  "pothrgbd_p90_polygon_for_paper_comparison": {
+    "spots": 1027,
+    "median_depth_mm": 36.2,
+    "median_noise_mm": 4.6,
+    "over_2x_noise": 1003,
+    "over_20_mm": 836,
+    "over_40_mm": 436,
+    "p10_mm": 14.6,
+    "p90_mm": 66.3
+  },
+  "median_p90_box_mm": 34.6,
+  "paper_median_mm": 23.7,
+  "paper_polygons": 910,
+  "ratio_method_to_paper": 1.57,
+  "ratio_p90_polygon_to_paper": 1.53,
+  "card_final": {
+    "spots": 192,
+    "median_depth_mm": 15.4,
+    "median_noise_mm": 6.3,
+    "over_2x_noise": 123,
+    "over_20_mm": 77,
+    "over_40_mm": 18,
+    "p10_mm": 3.8,
+    "p90_mm": 39.1
+  },
+  "problems": []
+}
