@@ -24,7 +24,7 @@ JITTER_K = 16               # GPS error samples per road piece
 
 def day_types(start_date, days):
     """0 = weekday, 1 = Saturday, 2 = Sunday for every simulated day."""
-    dow = pd.date_range(start_date, periods=days, freq="D").dayofweek.to_numpy()
+    dow = pd.date_range(start_date, periods=days, freq="D").day_of_week.to_numpy()
     return np.where(dow < 5, 0, np.where(dow == 5, 1, 2))
 
 

@@ -1,9 +1,13 @@
 {
   "script": "21",
   "seeds": [
-    1
+    1,
+    2,
+    3,
+    4,
+    5
   ],
-  "quick": true,
+  "quick": false,
   "settings": {
     "res": 9,
     "mode": "P2",
@@ -20,15 +24,15 @@
     "repeat_p": 0.3,
     "map_d": null
   },
-  "target_fa_cell_days": 13299.0,
+  "target_fa_cell_days": 13009.6,
   "chosen": {
     "map": "0.5",
     "B1": null,
     "B2": null
   },
   "lowest_fa_baselines": {
-    "B1": 134013.0,
-    "B2": 99335.0
+    "B1": 113583.2,
+    "B2": 87413.8
   },
   "problems": [],
   "labels": "provisional r; development numbers on tuning seeds only; simulated, not measured"

@@ -132,6 +132,6 @@ def run_many(seeds, cfg, grid, workers=2, hdbscan=None):
         inp = Inputs()
         rows = [r for j in jobs for r in run_seed(j[0], cfg, inp, grid, hdbscan)]
     else:
-        with mp.get_context("fork").Pool(workers, initializer=_init, initargs=(None,)) as pool:
+        with mp.get_context("spawn").Pool(workers, initializer=_init, initargs=(None,)) as pool:
             rows = [r for part in pool.map(_job, jobs, chunksize=1) for r in part]
     return pd.DataFrame(rows)

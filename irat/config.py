@@ -131,3 +131,10 @@ B2_THRESHOLD_GRID = (1.0, 2.0, 4.0, 8.0)        # same for B2
 B2_CLEAR_GRID = (2, 5, 10, 20)          # B2 clears a cell after this many passes without a detection (tuned on tuning seeds)
 BASELINE_ZONES = "euclidean on UTM metres"   # [Assumed equivalent] the minor project used haversine; about 5x faster, 97.6 to 99.5% same labels
 MATCH_FA_THRESHOLD = 0.5                # the false alarm cell-days of the map at this posterior threshold are the target all methods are tuned to
+
+# ---------------- Phase 4: test seeds, sweeps and break-even (script 22) ----------------
+SIM_FA_MEASURED_LOW = 0.35              # [Measured] 2 of the 3 good-road tracks on 5.738 km (track 88-5 is unsure)
+SIM_FA_BREAKEVEN_GRID = (0.052, SIM_FA_MEASURED_LOW, 0.52, 1.0, 2.0, 4.0, 8.0, 14.3)   # true false alarms per km tried for the break-even
+SIM_REPEAT_SENS_SHARE = 0.02            # [Assumed] share of route cells with a fixed look-alike in the sensitivity run
+EVAL_CONF = 0.95                        # confidence level of the intervals over the test seeds
+EVAL_METRICS = ("fa_cell_days", "detect_route_never", "repair_never")    # route cells, lower is better; these decide the exit rule
