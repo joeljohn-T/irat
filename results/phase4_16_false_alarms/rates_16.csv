@@ -1,0 +1,5 @@
+case,false_tracks,km,r_per_km,upper95_per_km,q_res8,q_upper_res8,q_res9,q_upper_res9,q_res10,q_upper_res10
+session 100 only (0 tracks),0,2.722,0.0,1.1005,0.0,0.585,0.0,0.2828,0.0,0.1181
+"good road, false = low",2,5.738,0.3486,1.0972,0.2431,0.5839,0.0999,0.2821,0.039,0.1177
+"good road, false = high",3,5.738,0.5228,1.3513,0.3415,0.6603,0.1461,0.3351,0.0579,0.143
+X1-X6 pessimistic,40,2.788,14.3451,18.6736,1.0,1.0,0.9869,0.9964,0.8055,0.8814

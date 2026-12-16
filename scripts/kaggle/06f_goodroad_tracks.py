@@ -6,7 +6,8 @@
 #   good-road candidate sessions (88: tracks 5 and 7; 92: track 11; 100 has none).
 #   They decide the false alarm rate per km used by the Phase 4 map (script 16).
 #   1. Each video is downloaded by Google Drive id (gdown), read IN ORDER with its
-#      stored frame times (never seek), turned upright as in 06d/11, and deleted.
+#      stored frame times (never seek) and turned upright as in 06d/11. Only a
+#      downloaded copy is deleted afterwards (/kaggle/input is read-only).
 #   2. For each track: tiles every 0.25 s from 1.5 s before the track to 1.0 s
 #      after it (context), plus EVERY frame of the track with its YOLO11s box
 #      drawn (boxes copied from detections_11.csv, conf >= 0.30). Road band 38% to
@@ -179,6 +180,12 @@ def get_video(session):
     return path, "Google Drive (gdown)"
 
 
+def delete_if_downloaded(video, source):
+    """Delete only a copy this script downloaded; attached datasets are read-only."""
+    if source == "Google Drive (gdown)":
+        video.unlink(missing_ok=True)
+
+
 def make_tile(band, label, box=None, colour=(0, 0, 255)):
     import cv2
     h, w = band.shape[:2]
@@ -275,8 +282,7 @@ def main():
             check(False, f"session {session}: video {source}")
             continue
         tiles, info = read_session(session, video, mine)
-        if not TESTING:
-            video.unlink(missing_ok=True)
+        delete_if_downloaded(video, source)
         shape = tuple(info.get("shape", (0, 0)))
         print(f"session {session}: {source}, turned {info.get('turn', '-')}, used {shape[0]} x {shape[1]}, "
               f"{info['read']} frames read")

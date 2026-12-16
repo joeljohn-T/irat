@@ -1,0 +1,72 @@
+{
+  "verdicts": {
+    "88-5": "unsure",
+    "88-7": "false",
+    "92-11": "false"
+  },
+  "km_good": 5.738,
+  "km_test_clips": 2.788,
+  "rates": [
+    {
+      "case": "session 100 only (0 tracks)",
+      "false_tracks": 0,
+      "km": 2.722,
+      "r_per_km": 0.0,
+      "upper95_per_km": 1.1005,
+      "q_res8": 0.0,
+      "q_upper_res8": 0.585,
+      "q_res9": 0.0,
+      "q_upper_res9": 0.2828,
+      "q_res10": 0.0,
+      "q_upper_res10": 0.1181
+    },
+    {
+      "case": "good road, false = low",
+      "false_tracks": 2,
+      "km": 5.738,
+      "r_per_km": 0.3486,
+      "upper95_per_km": 1.0972,
+      "q_res8": 0.2431,
+      "q_upper_res8": 0.5839,
+      "q_res9": 0.0999,
+      "q_upper_res9": 0.2821,
+      "q_res10": 0.039,
+      "q_upper_res10": 0.1177
+    },
+    {
+      "case": "good road, false = high",
+      "false_tracks": 3,
+      "km": 5.738,
+      "r_per_km": 0.5228,
+      "upper95_per_km": 1.3513,
+      "q_res8": 0.3415,
+      "q_upper_res8": 0.6603,
+      "q_res9": 0.1461,
+      "q_upper_res9": 0.3351,
+      "q_res10": 0.0579,
+      "q_upper_res10": 0.143
+    },
+    {
+      "case": "X1-X6 pessimistic",
+      "false_tracks": 40,
+      "km": 2.788,
+      "r_per_km": 14.3451,
+      "upper95_per_km": 18.6736,
+      "q_res8": 1.0,
+      "q_upper_res8": 1.0,
+      "q_res9": 0.9869,
+      "q_upper_res9": 0.9964,
+      "q_res10": 0.8055,
+      "q_upper_res10": 0.8814
+    }
+  ],
+  "max_kmh": 120.0,
+  "conf": 0.95,
+  "hex_width_km": {
+    "8": 0.7991,
+    "9": 0.302,
+    "10": 0.1142
+  },
+  "problems": [],
+  "labels": "distances and track counts Measured; verdicts by eye; MAX_KMH and straight-crossing L Assumed"
+}

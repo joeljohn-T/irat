@@ -67,3 +67,13 @@ def test_scale_box_and_band():
     assert f.road_rows(3840) == (1459, 3187)                     # 1728 rows, as in frames_11.csv
     assert f.turn_for(2160, 3840, 1, 2) == "none"
     assert f.turn_for(3840, 2160, 200, 50) == "cw"
+
+
+def test_only_downloaded_video_is_deleted(tmp_path):
+    v = tmp_path / "88.mp4"
+    v.write_bytes(b"x")
+    f.delete_if_downloaded(v, "Kaggle input")
+    f.delete_if_downloaded(v, "testing")
+    assert v.exists()
+    f.delete_if_downloaded(v, "Google Drive (gdown)")
+    assert not v.exists()
