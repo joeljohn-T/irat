@@ -1,0 +1,215 @@
+{
+  "labels": "Simulated; detection rate and false alarm rate Measured on small samples; other settings Assumed",
+  "problems": [],
+  "script": "22",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "settings": {
+    "B1": [
+      8.0,
+      false
+    ],
+    "B2": [
+      [
+        8.0,
+        2
+      ],
+      false
+    ],
+    "map": [
+      0.5,
+      true
+    ]
+  },
+  "share_of_flags_right": {
+    "B1": 0.8743879115595283,
+    "B2": 0.8825824942910856,
+    "flag_all": 0.8367311372559336,
+    "map": 0.980956043542751
+  },
+  "trial": false,
+  "variants": [
+    "central",
+    "res8",
+    "res10",
+    "share1",
+    "share10",
+    "prior0.05",
+    "prior0.5",
+    "fa0.052",
+    "fa0.052_map_believes0.52",
+    "fa0.35",
+    "fa0.35_map_believes0.52",
+    "fa1",
+    "fa1_map_believes0.52",
+    "fa2",
+    "fa2_map_believes0.52",
+    "fa4",
+    "fa4_map_believes0.52",
+    "fa8",
+    "fa8_map_believes0.52",
+    "fa14.3",
+    "fa14.3_map_believes0.52",
+    "d_upper",
+    "gps0",
+    "gps15",
+    "repair7",
+    "repair90",
+    "arrival0.5",
+    "arrival2",
+    "monsoon1",
+    "monsoon15",
+    "repeat_lookalikes",
+    "P1"
+  ],
+  "verdicts": {
+    "P1": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "arrival0.5": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "arrival2": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "central": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "d_upper": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "fa0.052": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "fa0.052_map_believes0.52": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "fa0.35": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "fa0.35_map_believes0.52": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "fa1": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "fa14.3": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "fa14.3_map_believes0.52": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "fa1_map_believes0.52": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "fa2": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "fa2_map_believes0.52": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "fa4": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "fa4_map_believes0.52": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "fa8": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "fa8_map_believes0.52": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "gps0": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "gps15": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "monsoon1": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "monsoon15": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "prior0.05": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "prior0.5": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "repair7": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "repair90": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "repeat_lookalikes": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "res10": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "res8": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "share1": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "share10": {
+      "B1": "WIN",
+      "B2": "WIN"
+    }
+  }
+}

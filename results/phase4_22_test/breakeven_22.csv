@@ -1,0 +1,13 @@
+map_belief,baseline,metric,kind,rate_per_km
+true rate,B1,fa_cell_days,still_better,14.3
+true rate,B1,detect_route_never,at,1.0277201239897462
+true rate,B1,repair_never,still_better,14.3
+true rate,B2,fa_cell_days,still_better,14.3
+true rate,B2,detect_route_never,at,1.0782869038094218
+true rate,B2,repair_never,still_better,14.3
+0.52,B1,fa_cell_days,at,1.5535704858120947
+0.52,B1,detect_route_never,still_better,14.3
+0.52,B1,repair_never,at,2.287743778670833
+0.52,B2,fa_cell_days,at,1.3221413313844725
+0.52,B2,detect_route_never,still_better,14.3
+0.52,B2,repair_never,at,2.1539402236943554
