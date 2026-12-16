@@ -1,0 +1,35 @@
+{
+  "script": "21",
+  "seeds": [
+    1
+  ],
+  "quick": true,
+  "settings": {
+    "res": 9,
+    "mode": "P2",
+    "share": 0.05,
+    "d": 0.4852941176470588,
+    "fa": 0.52,
+    "map_fa": null,
+    "prior": 0.2,
+    "gps_sd": 5.0,
+    "repair_median": 45,
+    "arrival_scale": 1.0,
+    "monsoon_mult": 3.0,
+    "repeat_share": 0.0,
+    "repeat_p": 0.3,
+    "map_d": null
+  },
+  "target_fa_cell_days": 13299.0,
+  "chosen": {
+    "map": "0.5",
+    "B1": null,
+    "B2": null
+  },
+  "lowest_fa_baselines": {
+    "B1": 134013.0,
+    "B2": 99335.0
+  },
+  "problems": [],
+  "labels": "provisional r; development numbers on tuning seeds only; simulated, not measured"
+}

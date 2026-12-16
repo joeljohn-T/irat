@@ -1,0 +1,40 @@
+{
+  "script": "20",
+  "route_points": 12376144,
+  "route_km": 135179.0,
+  "shape_points_near_osm": 0.995,
+  "road_km_on_route": 3246.8,
+  "road_km_on_route_share": 0.247,
+  "share_on_route_by_class": {
+    "arterial": 0.992,
+    "other": 0.085,
+    "sub_arterial": 0.749
+  },
+  "buffer_m": 15.0,
+  "gps_sd_m": 5.0,
+  "f_clipped": {
+    "8": 0.0946,
+    "9": 0.2209,
+    "10": 0.3262
+  },
+  "test_run": {
+    "P1": {
+      "on_route_share": 0.2579,
+      "det_rate": 0.4853,
+      "fa_per_km": 0.4734,
+      "seconds": 0.7206,
+      "spilled": 581021.0,
+      "detections": 23069258.0
+    },
+    "P2": {
+      "on_route_share": 0.2485,
+      "det_rate": 0.4854,
+      "fa_per_km": 0.4739,
+      "seconds": 0.7166,
+      "spilled": 483952.0,
+      "detections": 21984435.0
+    }
+  },
+  "problems": [],
+  "labels": "routes = timetable, not real runs; d Measured; share, buffer, GPS sd, repeat look-alikes Assumed; false alarm rate PROVISIONAL"
+}

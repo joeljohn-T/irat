@@ -78,3 +78,56 @@ CITIZEN_CHANNELS = {
     "BBMP Website", "Email", "CC EMail", "e-Janaspandhana", "Smart City Portal",
     "Smart City Mobile App", "Chatbot", "Swachhata-MoUD",
 }
+
+# ---------------- Phase 4: simulator and map (design approved 16 Dec 2026, currenttask 2a) ----------------
+# BMTC GTFS (github.com/Vonter/bmtc-gtfs, ODbL 1.0). The saved zip is checked against this SHA256, so a feed
+# that was updated later fails loudly instead of changing results. feed_version 20261204, fetched 16 Dec 2026.
+BMTC_GTFS_URL = "https://raw.githubusercontent.com/Vonter/bmtc-gtfs/main/gtfs/bmtc.zip"
+BMTC_GTFS_SHA256 = "8f4c4db3a7927b46fef7e4ccb670142dd8cc12a3502537e1cf3f2cdd9526741b"
+BMTC_GTFS_ZIP = RAW / "bmtc_gtfs.zip"
+SIM_RESOLUTIONS = (8, 9, 10)            # H3 sweep (architecture.md, Tier 2)
+SIM_STEP_M = 25.0                       # [Assumed] roads and bus shapes are cut into pieces this long; each piece
+                                        # counts at its midpoint (cells at res 10 are about 114 m wide)
+
+# ---------------- Phase 4: simulated potholes (script 19) ----------------
+SIM_START_DATE = "2027-04-01"           # [Assumed, new] day 0 of every run: before the monsoon, like the FMS 2022 window
+SIM_DAYS = 365                          # one simulated year, daily steps
+SIM_SEEDS_TUNE = tuple(range(1, 6))     # 5 seeds: thresholds and N are chosen here
+SIM_SEEDS_TEST = tuple(range(101, 121)) # 20 seeds: scored once; never overlap the tuning seeds
+SIM_REPAIR_MEDIAN_DAYS = 45             # [Assumed] median days from appearance to repair; sweep below
+SIM_REPAIR_MEDIAN_SWEEP = (7, 45, 90)   # FMS 2022 survival estimate: 45% done by 39 days; official claims 2 to 7 days
+SIM_ARRIVAL_SCALE = 1.0                 # [Assumed] x standing potholes of FMS 2022 (8,523); sweep below
+SIM_ARRIVAL_SWEEP = (0.5, 1.0, 2.0)
+SIM_MONSOON_MULT = 3.0                  # [Assumed] arrivals per day in the monsoon months; sweep below
+SIM_MONSOON_SWEEP = (1.0, 3.0, 15.0)
+SIM_MONSOON_MONTHS = (6, 7, 8, 9, 10, 11)   # [Assumed] June to November
+
+# ---------------- Phase 4: virtual bus passes (script 20) ----------------
+SIM_DETECT_PER_PASS = 33 / 68           # [Measured] per-pass detection of a sure pothole (script 12 tracking); upper value below
+SIM_DETECT_UPPER = 39 / 68              # [Measured] upper end of the same count
+SIM_EQUIPPED_SHARE = 0.05               # [Assumed] share of bus trips with a camera; sweep below
+SIM_EQUIPPED_SWEEP = (0.01, 0.05, 0.10)
+SIM_ROUTE_BUFFER_M = 15.0               # [Assumed] a bus sees a pothole that lies within this distance of its route shape
+SIM_GPS_SD_M = 5.0                      # [Assumed] sd of GPS error per axis; GPS.gov: phones typically within 4.9 m radius under open
+                                        # sky, worse near buildings; sweep below (0 = no error)
+SIM_GPS_SWEEP = (0.0, 5.0, 15.0)
+SIM_FA_PER_KM = 0.52                    # PROVISIONAL false alarms per km of bus route until the eye check (06f) is read; 0.52 = the 3
+                                        # unchecked good-road tracks on 5.738 km, if all are false [Measured upper end]
+SIM_FA_SWEEP = (0.052, 0.52, 14.3)      # 1/10 of the above; the above; X1-X6 rate (40 false tracks on 2.788 km) [Measured]
+SIM_REPEAT_FA_SHARE = 0.0               # [Assumed] share of route cells with a fixed look-alike that fools the detector again and again
+SIM_REPEAT_FA_P = 0.3                   # [Assumed] chance that such a look-alike is detected on a pass; sensitivity run: share 0.02
+
+# ---------------- Phase 4: the map and the baselines (script 21) ----------------
+MAP_PRIOR = 0.2                         # [Assumed] starting chance that a route cell has a pothole; sweep below
+MAP_PRIOR_SWEEP = (0.05, 0.2, 0.5)
+MAP_Q_FLOOR = 0.001                     # [Assumed] the map never believes a false alarm chance below this
+MAP_ODDS_CLIP = 100.0                   # [Assumed] odds are kept between 1/100 and 100 so a cell can always recover
+MAP_THRESHOLD_GRID = (0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98)   # flag a cell when its posterior is at least this
+BASELINE_DECAY_PER_DAY = 0.1            # [Measured: minor project notebook cell 20] weight exp(-0.1 x days)
+BASELINE_HDBSCAN = (3, 3)               # [Measured: minor project notebook] min_cluster_size, min_samples (haversine, eom)
+B1_THRESHOLD_GRID = (0.5, 1.0, 2.0, 4.0, 8.0)   # B1 flags a cell when its decayed detection count S is at least this (tuned on tuning
+                                        # seeds). Up to 1 this is the minor project's confidence min(S, 1); above 1 it is the same method tuned harder
+B2_THRESHOLD_GRID = (1.0, 2.0, 4.0, 8.0)        # same for B2
+B2_CLEAR_GRID = (2, 5, 10, 20)          # B2 clears a cell after this many passes without a detection (tuned on tuning seeds)
+BASELINE_ZONES = "euclidean on UTM metres"   # [Assumed equivalent] the minor project used haversine; about 5x faster, 97.6 to 99.5% same labels
+MATCH_FA_THRESHOLD = 0.5                # the false alarm cell-days of the map at this posterior threshold are the target all methods are tuned to

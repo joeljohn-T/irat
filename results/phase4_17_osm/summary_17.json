@@ -1,0 +1,26 @@
+{
+  "script": "17",
+  "download_date": "2026-12-16",
+  "osmnx": "2.2.0",
+  "roads": 213124,
+  "road_km_query_box": 13628.2,
+  "road_km_in_wards": 13125.9,
+  "margin_share": 0.0369,
+  "pieces": 631658,
+  "step_m": 25.0,
+  "km_by_class": {
+    "arterial": 863.1,
+    "other": 10225.7,
+    "sub_arterial": 2037.1
+  },
+  "ward_km_min": 10.57,
+  "ward_km_median": 42.14,
+  "ward_km_max": 430.76,
+  "cells": {
+    "8": 1009,
+    "9": 6229,
+    "10": 35462
+  },
+  "problems": [],
+  "labels": "OSM geometry Measured (OpenStreetMap, ODbL); road classes mapped from OSM highway [Assumed]; piece step [Assumed]"
+}

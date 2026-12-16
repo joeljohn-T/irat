@@ -1,0 +1,24 @@
+{
+  "script": "18",
+  "feed_version": "20261204",
+  "sha256": "8f4c4db3a7927b46fef7e4ccb670142dd8cc12a3502537e1cf3f2cdd9526741b",
+  "shapes": 8657,
+  "shapes_in_city": 8165,
+  "trips": 67343,
+  "trips_weekday": 62817.6,
+  "trips_sat": 61702,
+  "trips_sun": 60894,
+  "route_km_total": 205102.1,
+  "route_km_in_city": 135178.9,
+  "bus_km_per_weekday_in_city": 1028026.0,
+  "pieces": 5522060,
+  "step_m": 25.0,
+  "unmatched_ward_share": 0.0,
+  "cells": {
+    "8": 927,
+    "9": 4166,
+    "10": 14630
+  },
+  "problems": [],
+  "labels": "timetable trips and route geometry Measured (BMTC feed); step length Assumed; not real bus runs"
+}

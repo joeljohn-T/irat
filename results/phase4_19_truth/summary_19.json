@@ -1,0 +1,27 @@
+{
+  "script": "19",
+  "fms_potholes": 8523,
+  "fms_wards_with_zero": 10,
+  "road_km": 13125.9,
+  "standing_per_km": 0.649,
+  "top10_ward_share_p1": 0.255,
+  "top10_ward_share_p2": 0.213,
+  "repair_median_days": 45,
+  "repair_mean_days": 64.9,
+  "repair_done_model": {
+    "14": 0.194,
+    "30": 0.37,
+    "39": 0.452
+  },
+  "repair_done_fms": {
+    "14": 0.143,
+    "30": 0.191,
+    "39": 0.451
+  },
+  "arrivals_per_day_base": 131.3,
+  "stock_mean_before_monsoon": 8536.0,
+  "potholes_in_year_central_mean": 104331.0,
+  "monsoon_ratio": 3.014,
+  "problems": [],
+  "labels": "FMS counts and repair estimate Measured (survival estimate, last status date = repair date); placement, arrivals, delay, monsoon, start date Assumed"
+}

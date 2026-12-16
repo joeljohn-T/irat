@@ -14,3 +14,6 @@ data/processed/
 docs/
 # RoadSens-4M downloads and videos (large; video frames not cleared for print)
 data/raw/roadsens4m/
+# Phase 4 downloads (re-fetched by scripts 17 and 18; the zip is checked against a SHA256 in config.py)
+data/raw/bmtc_gtfs.zip
+data/raw/osm_cache/
