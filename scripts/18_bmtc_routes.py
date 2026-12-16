@@ -130,8 +130,8 @@ def main():
     check(sha == C.BMTC_GTFS_SHA256,
           f"GTFS zip ({how}, {zpath.stat().st_size / 1e6:.0f} MB) SHA256 {'matches' if sha == C.BMTC_GTFS_SHA256 else sha}")
     if sha != C.BMTC_GTFS_SHA256:
-        print("The feed is not the one this study was designed on. Do not go on: check the feed, "
-              "who decides whether to re-pin it.")
+        print("The feed is not the one this study was designed on. Do not go on: check the feed "
+              "first, then decide whether to re-pin it.")
         return
     with zipfile.ZipFile(zpath) as z:
         feed = pd.read_csv(z.open("feed_info.txt"), dtype=str).iloc[0]
