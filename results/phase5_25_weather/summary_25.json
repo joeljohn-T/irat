@@ -1,0 +1,64 @@
+{
+  "script": "25",
+  "heavy_rain_mm": 25.0,
+  "chicago": {
+    "first_month": "2011-01",
+    "last_month": "2026-11",
+    "days": 5813,
+    "months": 191,
+    "requested_point": [
+      41.88,
+      -87.63
+    ],
+    "returned_point": [
+      42.0,
+      -87.75
+    ],
+    "download_dates": [
+      "2026-12-17"
+    ],
+    "model": "era5",
+    "timezone": "America/Chicago",
+    "yearly_precip_mean_mm": 973.3,
+    "heavy_rain_days": 89,
+    "freeze_thaw_days": 970,
+    "freeze_thaw_mean_by_month": {
+      "1": 11.56,
+      "2": 11.94,
+      "3": 13.75,
+      "4": 3.75,
+      "5": 0.12,
+      "6": 0.0,
+      "7": 0.0,
+      "8": 0.0,
+      "9": 0.0,
+      "10": 0.56,
+      "11": 7.69,
+      "12": 12.0
+    },
+    "share_months_with_heavy_rain": 0.372
+  },
+  "bengaluru": {
+    "years": [
+      2019,
+      2024
+    ],
+    "wards": 198,
+    "ward_months": 14256,
+    "days": 2192,
+    "imd_squares": 6,
+    "squares_per_ward_mean": 1.15,
+    "ward_mean_rain_by_year_mm": {
+      "2019": 987.6,
+      "2020": 1151.5,
+      "2021": 1383.2,
+      "2022": 1890.6,
+      "2023": 852.4,
+      "2024": 868.2
+    },
+    "heavy_ward_days": 16176,
+    "heavy_days_any_ward": 135
+  },
+  "problems": [],
+  "labels": "weather Measured/reanalysis (Open-Meteo ERA5 for Chicago, IMD gridded rainfall for Bengaluru); IMD grid value taken as the centre of a 0.25 degree square [Assumed]; Chicago one grid point [Assumed]; heavy-rain threshold and all check limits [Assumed]"
+}

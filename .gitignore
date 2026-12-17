@@ -22,3 +22,6 @@ data/raw/chicago/
 data/raw/chicago_trial/
 # Phase 5 OSM Chicago download cache (script 24; the saved roads are in data/processed, already ignored)
 data/raw/osm_cache_chicago/
+# Phase 5 weather downloads (re-fetched by script 25)
+data/raw/weather/
+data/raw/imd/

@@ -12,3 +12,5 @@ pyproj>=3.6
 scikit-learn>=1.3
 # Phase 5 (Chicago download)
 requests>=2.31
+# Phase 5 (weather, script 25)
+imdlib>=0.4

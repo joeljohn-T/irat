@@ -160,3 +160,20 @@ CHICAGO_PANEL_FIRST_MONTH = "2011-01"   # [Measured, script 23, 17 Dec 2026] the
 CHICAGO_GAP_MONTHS = ("2018-12", "2019-01")   # [Measured, script 23] the old file ends 2018-12-18 and the new one is thin until February 2019:
                                         # 12 reports per day after the 18th against 65 before it, and 611 in January 2019 against 3,280 to 5,463 in
                                         # the other Januaries 2016 to 2021. Never a target month; empty (not zero) in history features
+
+# ---------------- Phase 5: split, metrics and weather (constants approved by Joel 17 Dec 2026; script 25 onward) ----------------
+TRAIN_END = "2020-12"                   # last training month; training rows need a target month up to here (2012 to 2020, design section 5)
+VAL_YEAR = 2021                         # settings and thresholds are chosen on this year
+TEST_YEARS = (2022, 2024)               # scored ONCE (first and last year)
+TRANSFER_H3_RES = 7                     # about 5.2 sq km; Chicago cells at this size are compared with Bengaluru wards
+TOP_K = 0.10                            # top-10% hit rate: share of next month's reports in the 10% of cells ranked highest
+HEAVY_RAIN_MM = 25.0                    # [Assumed] a heavy-rain day has at least this much rain (rain_sum in Chicago, ward-mean in Bengaluru)
+BOOTSTRAP_N = 1000                      # block bootstrap resamples over test months
+
+WEATHER_RAW = RAW / "weather"           # saved weather downloads, not in Git, re-fetched by script 25
+OPEN_METEO_URL = "https://archive-api.open-meteo.com/v1/archive"   # Open-Meteo historical archive, CC BY 4.0, non-commercial use
+OPEN_METEO_MODEL = "era5"               # pinned, so a rerun gives the same values (reanalysis, 0.25 degree)
+CHICAGO_WEATHER_POINT = (41.88, -87.63)     # [Assumed] one point near the Loop; the city is about 0.3 degrees across, one ERA5 square
+CHICAGO_WEATHER_TZ = "America/Chicago"      # daily values by local day
+IMD_DIR = RAW / "imd"                   # IMD 0.25 degree daily rainfall, one file per year (imdlib), not in Git
+IMD_YEARS = (COMPLAINT_YEARS[0] - 1, COMPLAINT_YEARS[1])    # 2019 to 2024: one earlier year for last-month and last-year rain features
