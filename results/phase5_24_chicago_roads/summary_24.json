@@ -1,0 +1,52 @@
+{
+  "script": "24",
+  "boundary": {
+    "download_date": "2026-12-17",
+    "osmnx": "2.2.0",
+    "place": "Chicago, Illinois, United States",
+    "osm_type": "relation",
+    "osm_id": 122604,
+    "display_name": "Chicago, South Chicago Township, Cook County, Illinois, United States",
+    "note": "OpenStreetMap contributors, ODbL 1.0"
+  },
+  "roads_download": "2026-12-17",
+  "osmnx": "2.2.0",
+  "area_km2": 606.8,
+  "roads": 53439,
+  "road_km_city": 7024.9,
+  "outside_share": 0.0637,
+  "km_by_feature_class": {
+    "motorway_trunk": 509.1,
+    "primary": 189.9,
+    "secondary": 1030.0,
+    "tertiary": 751.0,
+    "residential": 4414.1,
+    "alley": 0.0,
+    "other": 130.9
+  },
+  "km_by_road_class": {
+    "arterial": 699.0,
+    "other": 4545.0,
+    "sub_arterial": 1780.9
+  },
+  "h3_resolution": 9,
+  "road_cells": 5329,
+  "links": 13212,
+  "mean_links": 4.959,
+  "groups": 11,
+  "largest_group": 5179,
+  "isolated": 1,
+  "skipped_steps": 0,
+  "steps": 26113,
+  "graph_step_m": 10.0,
+  "piece_step_m": 25.0,
+  "report_cells_ever": 5349,
+  "universe_cells": 5226,
+  "universe_reports": 405950,
+  "universe_cells_with_road": 5122,
+  "universe_cells_without_road": 104,
+  "universe_reports_without_road": 409,
+  "road_cells_without_report": 207,
+  "problems": [],
+  "labels": "OSM geometry and 311 counts Measured (OpenStreetMap ODbL; Chicago Data Portal); feature classes mapped from OSM highway [Assumed]; piece and graph steps and all check limits [Assumed]"
+}
