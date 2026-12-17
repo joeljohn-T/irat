@@ -1,0 +1,9 @@
+step,rows
+rows in file,16545
+Type_of_Wo = Pothole,8526
+not Rejected or Transferred,8523
+not an exact duplicate row,8516
+cost and area above zero,8516
+coordinates present,8516
+"repair class is 40, 75, 100 or 150 mm",8516
+inside the 198 wards,8508

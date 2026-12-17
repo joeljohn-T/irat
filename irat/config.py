@@ -177,3 +177,17 @@ CHICAGO_WEATHER_POINT = (41.88, -87.63)     # [Assumed] one point near the Loop;
 CHICAGO_WEATHER_TZ = "America/Chicago"      # daily values by local day
 IMD_DIR = RAW / "imd"                   # IMD 0.25 degree daily rainfall, one file per year (imdlib), not in Git
 IMD_YEARS = (COMPLAINT_YEARS[0] - 1, COMPLAINT_YEARS[1])    # 2019 to 2024: one earlier year for last-month and last-year rain features
+
+# ---------------- Phase 6: Decide, inputs (script 31; design decided 17 Dec 2026, docs/phase6-design.md) ----------------
+# Constants for the later Phase 6 scripts (fuzzy spread, budgets, crews, exit thresholds) are added with those scripts.
+TIER4_SEVERITY_VALUE = {40: 0.25, 75: 0.50, 100: 0.75, 150: 1.00}   # [Assumed] severity S from the Fix My Street repair class (depth in mm
+                                        # the repair is made for: 40, 75, 100, 150); equal steps, highest class = 1
+TIER4_ROAD_VALUE = {"arterial": 1.00, "sub_arterial": 0.67, "other": 0.33}   # [Assumed] traffic stand-in T from the road class
+FMS_ROAD_CLASS = {"Arterial Road": "arterial", "Sub-Arterial Road": "sub_arterial", "Others": "other"}   # BBMP's own road type
+                                        # written in each Fix My Street record [Measured labels]; same three classes as geo.highway_class
+TIER4_SNAP_MAX_M = 30.0                 # [Assumed] a pothole farther than this from the nearest OSM road piece midpoint is flagged (check only)
+TIER4_COST_PCTL = 99                    # [Assumed] repair costs above this percentile are flagged as outliers (the central run leaves them out)
+CONF_SEEDS = tuple(range(1, 21))        # 20 draws of the detection confidence C; every method uses the same draw in a run
+TIER4_TRACKS = RESULTS / "phase2_06_run2" / "tracks_06.csv"      # script 06 run 2 tracks: C is drawn from the best box confidence of
+                                        # tracks tha    t matched a sure labelled pothole
+TIER4_DIR = PROCESSED / "decide"        # Phase 6 inputs and outputs, not in Git

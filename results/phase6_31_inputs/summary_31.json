@@ -1,0 +1,52 @@
+{
+  "script": "31",
+  "rows_in_file": 16545,
+  "steps": {
+    "rows in file": 16545,
+    "Type_of_Wo = Pothole": 8526,
+    "not Rejected or Transferred": 8523,
+    "not an exact duplicate row": 8516,
+    "cost and area above zero": 8516,
+    "coordinates present": 8516,
+    "repair class is 40, 75, 100 or 150 mm": 8516,
+    "inside the 198 wards": 8508
+  },
+  "potholes_kept": 8508,
+  "wards_with_potholes": 190,
+  "potholes_per_ward_median": 28.0,
+  "potholes_per_ward_max": 527,
+  "repair_mm_counts": {
+    "40": 4386,
+    "75": 2476,
+    "100": 797,
+    "150": 849
+  },
+  "road_class_counts": {
+    "other": 5113,
+    "sub_arterial": 2642,
+    "arterial": 753
+  },
+  "road_class_from_osm_fallback": 8,
+  "bbmp_vs_osm_road_class_agree": 0.5961,
+  "bbmp_vs_osm_compared": 8500,
+  "ward_label_agree": 0.975,
+  "snap_far_share": 0.004,
+  "snap_dist_median_m": 6.7,
+  "cost_median_rs": 1411.9,
+  "cost_cut_rs": 20159.1,
+  "cost_outliers": 86,
+  "cost_total_rs": 26004488.0,
+  "cost_total_without_outliers_rs": 22806018.0,
+  "conf_pool_sure": 82,
+  "conf_pool_all": 173,
+  "conf_pool_sure_mean": 0.5933,
+  "conf_pool_all_mean": 0.5529,
+  "conf_s_corr_max": 0.0276,
+  "sha256": {
+    "fms": "625546c3080e6fe6d123f37585894386ba7b313d012c133996c2299ad3d8e0f3",
+    "pieces": "0714022192b7be89cc8787bca25e39a8e8152bd9c4b56cf8919b15a8d6f0eab5",
+    "tracks": "34be0fbc60eb8cd335f99ec46ec3423f3dc7524b146d0b8a2984e716a235bcc7"
+  },
+  "problems": [],
+  "labels": "FMS counts, classes, costs, road labels Measured (BBMP staff records); S and T values Assumed; C Simulated (drawn from real track scores)"
+}
