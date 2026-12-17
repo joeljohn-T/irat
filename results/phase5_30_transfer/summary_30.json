@@ -1,0 +1,264 @@
+{
+  "script": "30",
+  "rehearsal": false,
+  "months": [
+    "2023-01",
+    "2024-12"
+  ],
+  "rows": 4752,
+  "complaints": 7849,
+  "base_rate": 0.5147306397306397,
+  "chicago_at_home": {
+    "ap": 0.9972072645030774,
+    "base_rate": 0.8433544303797469,
+    "spearman": 0.8510121810121264
+  },
+  "chicago_train_rows": 16748,
+  "verdict": "the Chicago model transfers",
+  "rounds": {
+    "Chicago": {
+      "binary": 170,
+      "poisson": 587
+    },
+    "Bengaluru": {
+      "binary": 16,
+      "poisson": 76
+    }
+  },
+  "metrics": [
+    {
+      "model": "B0",
+      "spearman": 0.49391528802399126,
+      "spearman_low": 0.46589254074156156,
+      "spearman_high": 0.5233775424608682,
+      "top_share": 0.3571599487042829,
+      "top_share_low": 0.3331535113889401,
+      "top_share_high": 0.3806158736429948,
+      "ap": 0.7222971358240483,
+      "ap_low": 0.6887387305783204,
+      "ap_high": 0.7561447088863417
+    },
+    {
+      "model": "B1_same_month",
+      "spearman": 0.4179169631469164,
+      "spearman_low": 0.3933412123943644,
+      "spearman_high": 0.44238100399927666,
+      "top_share": 0.31534444330059413,
+      "top_share_low": 0.2926393020110549,
+      "top_share_high": 0.3377434328635626,
+      "ap": 0.6676805757511165,
+      "ap_low": 0.6363095578391293,
+      "ap_high": 0.7018687333644353
+    },
+    {
+      "model": "B1_mean12",
+      "spearman": 0.5859080220223446,
+      "spearman_low": 0.561844603290505,
+      "spearman_high": 0.6099000313520246,
+      "top_share": 0.4024625708513317,
+      "top_share_low": 0.38283355058271845,
+      "top_share_high": 0.42265095471023423,
+      "ap": 0.7651365516547529,
+      "ap_low": 0.7172858026927769,
+      "ap_high": 0.8107131130690693
+    },
+    {
+      "model": "Chicago",
+      "spearman": 0.5827727524164674,
+      "spearman_low": 0.5566953811246771,
+      "spearman_high": 0.6093437350757792,
+      "top_share": 0.40191790732179095,
+      "top_share_low": 0.38350846121371485,
+      "top_share_high": 0.4188725846670191,
+      "ap": 0.7330410340526468,
+      "ap_low": 0.6953587654615367,
+      "ap_high": 0.7760139991626108
+    },
+    {
+      "model": "Bengaluru",
+      "spearman": 0.5970247567929547,
+      "spearman_low": 0.5727160114844974,
+      "spearman_high": 0.6214168461979073,
+      "top_share": 0.40649494534901137,
+      "top_share_low": 0.3878753292861332,
+      "top_share_high": 0.42418707335790906,
+      "ap": 0.7989831115945171,
+      "ap_low": 0.7657796239694327,
+      "ap_high": 0.831599510312923
+    }
+  ],
+  "differences": [
+    {
+      "model": "Chicago",
+      "versus": "B0",
+      "metric": "spearman",
+      "difference": 0.08885746439247616,
+      "low": 0.068541029884021,
+      "high": 0.10988028672136742
+    },
+    {
+      "model": "Chicago",
+      "versus": "B0",
+      "metric": "top_share",
+      "difference": 0.04475795861750803,
+      "low": 0.021755866709724535,
+      "high": 0.07057953945469615
+    },
+    {
+      "model": "Chicago",
+      "versus": "B0",
+      "metric": "ap",
+      "difference": 0.010743898228598447,
+      "low": -0.010871594095245869,
+      "high": 0.033244619014922566
+    },
+    {
+      "model": "Chicago",
+      "versus": "B1_same_month",
+      "metric": "spearman",
+      "difference": 0.16485578926955102,
+      "low": 0.14384261643954854,
+      "high": 0.1859577953715949
+    },
+    {
+      "model": "Chicago",
+      "versus": "B1_same_month",
+      "metric": "top_share",
+      "difference": 0.08657346402119681,
+      "low": 0.06401029666981951,
+      "high": 0.10812497514404919
+    },
+    {
+      "model": "Chicago",
+      "versus": "B1_same_month",
+      "metric": "ap",
+      "difference": 0.06536045830153026,
+      "low": 0.038293862138350204,
+      "high": 0.09040548112577436
+    },
+    {
+      "model": "Chicago",
+      "versus": "B1_mean12",
+      "metric": "spearman",
+      "difference": -0.003135269605877178,
+      "low": -0.013120845564145094,
+      "high": 0.007490401103242787
+    },
+    {
+      "model": "Chicago",
+      "versus": "B1_mean12",
+      "metric": "top_share",
+      "difference": -0.0005446635295407454,
+      "low": -0.013293056964854975,
+      "high": 0.011345528623188814
+    },
+    {
+      "model": "Chicago",
+      "versus": "B1_mean12",
+      "metric": "ap",
+      "difference": -0.03209551760210616,
+      "low": -0.05826321775023243,
+      "high": -0.0030938191600583622
+    },
+    {
+      "model": "Chicago",
+      "versus": "Bengaluru",
+      "metric": "spearman",
+      "difference": -0.014252004376487326,
+      "low": -0.023637692862145027,
+      "high": -0.004260394916845678
+    },
+    {
+      "model": "Chicago",
+      "versus": "Bengaluru",
+      "metric": "top_share",
+      "difference": -0.004577038027220426,
+      "low": -0.017083997576348306,
+      "high": 0.00759872531962873
+    },
+    {
+      "model": "Chicago",
+      "versus": "Bengaluru",
+      "metric": "ap",
+      "difference": -0.06594207754187031,
+      "low": -0.08450516135473159,
+      "high": -0.04728547318355156
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B0",
+      "metric": "spearman",
+      "difference": 0.10310946876896349,
+      "low": 0.08442609103991083,
+      "high": 0.1215138130521966
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B0",
+      "metric": "top_share",
+      "difference": 0.04933499664472846,
+      "low": 0.027592298891541186,
+      "high": 0.0732064539995647
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B0",
+      "metric": "ap",
+      "difference": 0.07668597577046876,
+      "low": 0.06324808605939337,
+      "high": 0.09122882453466453
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B1_same_month",
+      "metric": "spearman",
+      "difference": 0.17910779364603835,
+      "low": 0.15826895125223994,
+      "high": 0.19873633553730538
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B1_same_month",
+      "metric": "top_share",
+      "difference": 0.09115050204841724,
+      "low": 0.06757677312949861,
+      "high": 0.11878136549646325
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B1_same_month",
+      "metric": "ap",
+      "difference": 0.13130253584340057,
+      "low": 0.11194606740075412,
+      "high": 0.14695347454467325
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B1_mean12",
+      "metric": "spearman",
+      "difference": 0.011116734770610148,
+      "low": 0.007085685148942466,
+      "high": 0.01485815090010675
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B1_mean12",
+      "metric": "top_share",
+      "difference": 0.0040323744976796805,
+      "low": -0.00376380640633209,
+      "high": 0.011678289295836922
+    },
+    {
+      "model": "Bengaluru",
+      "versus": "B1_mean12",
+      "metric": "ap",
+      "difference": 0.033846559939764154,
+      "low": 0.014440194366433387,
+      "high": 0.05317098855288025
+    }
+  ],
+  "top_wards": 20,
+  "bootstrap": 1000,
+  "problems": [],
+  "labels": "scores Measured (Chicago 311, Bengaluru complaints); neighbour distance and tree grid [Assumed]"
+}

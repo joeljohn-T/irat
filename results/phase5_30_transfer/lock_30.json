@@ -1,0 +1,14 @@
+{
+  "rule": "Chicago model beats B0 on Spearman and top-20 share",
+  "inputs": {
+    "citizen-grievances.csv.gz": "cd7c20690a52e7a64243c61dbe8125cbb384aa886be59ebe2d7c9c21a148c37d",
+    "bbmp_wards_198.geojson": "d09f7a8b492224f3990d844497bf48561bebe55907f76e7eda388bd4b257c53c",
+    "ward_name_map.csv": "e096af5a373011432c957b758a415c7fe347acad399ace836e4a5456746a1de2",
+    "road_pieces.csv.gz": "0714022192b7be89cc8787bca25e39a8e8152bd9c4b56cf8919b15a8d6f0eab5",
+    "osm_roads.gpkg": "7e7ff9bd127ffd663e53db24ab645a2b6520bdb24fb1998a6d0979dbf9795ac1",
+    "bengaluru_ward_rain_monthly.csv.gz": "20586c46bd5314ff333f5ae6c03df1732336a1ff7f8f9e28eeb8c3d17be0c4e7",
+    "road_pieces_chicago.csv.gz": "95258fea44bd4926f63fcc8ac098afca21b64736e87f35e1185db539821f54a1",
+    "chicago_weather_monthly.csv": "5ade8d27f0b36e1533b71dd629971618996326be81ded94f5cee88f64981c82f",
+    "manifest_23.csv": "f8ab3d1051b9c7b2f93b269024a192279e95d57ea6d181872b5864e094cd692a"
+  }
+}
