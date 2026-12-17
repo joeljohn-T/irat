@@ -1,0 +1,9 @@
+dataset,status,rows
+311_old,Completed,392091
+311_old,Completed - Dup,161039
+311_old,Open,3699
+311_old,Open - Dup,3649
+311_new,Completed,428352
+311_new,Open,3194
+311_new,Canceled,695
+patched,patched,246248

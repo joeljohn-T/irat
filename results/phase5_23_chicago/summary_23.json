@@ -1,0 +1,249 @@
+{
+  "datasets": {
+    "311_old": {
+      "rows": 560478,
+      "date_min": "2009-01-12",
+      "date_max": "2018-12-18",
+      "missing_coords": 882,
+      "missing_coords_share": 0.0015736567715414344,
+      "outside_box": 0,
+      "outside_box_share": 0.0,
+      "exact_duplicate_rows": 736,
+      "duplicate_ids": 1387,
+      "rows_before_first_month": 0,
+      "rows_after_last_month": 0,
+      "status": {
+        "Completed": 392091,
+        "Completed - Dup": 161039,
+        "Open": 3699,
+        "Open - Dup": 3649
+      },
+      "duplicates_flagged": 164688,
+      "canceled": 0
+    },
+    "311_new": {
+      "rows": 432241,
+      "date_min": "2018-07-01",
+      "date_max": "2026-11-30",
+      "missing_coords": 1897,
+      "missing_coords_share": 0.004388755347132733,
+      "outside_box": 0,
+      "outside_box_share": 0.0,
+      "exact_duplicate_rows": 0,
+      "duplicate_ids": 0,
+      "rows_before_first_month": 0,
+      "rows_after_last_month": 1031,
+      "status": {
+        "Completed": 428352,
+        "Open": 3194,
+        "Canceled": 695
+      },
+      "duplicates_flagged": 136079,
+      "canceled": 695,
+      "legacy_records": 841,
+      "legacy_by_month": {
+        "2018-07": 100,
+        "2018-08": 113,
+        "2018-09": 154,
+        "2018-10": 147,
+        "2018-11": 145,
+        "2018-12": 182
+      },
+      "lag_days": {
+        "n": 432241,
+        "no_end": 3194,
+        "negative": 0,
+        "median": 10.93,
+        "p90": 102.29
+      }
+    },
+    "patched": {
+      "rows": 246248,
+      "date_min": "2018-03-11",
+      "date_max": "2026-11-30",
+      "missing_coords": 611,
+      "missing_coords_share": 0.0024812384263019397,
+      "outside_box": 1,
+      "outside_box_share": 4.071047928447261e-06,
+      "exact_duplicate_rows": 8,
+      "duplicate_ids": null,
+      "rows_before_first_month": 0,
+      "rows_after_last_month": 191,
+      "status": {
+        "patched": 246248
+      },
+      "duplicates_flagged": 0,
+      "canceled": 0,
+      "lag_days": {
+        "n": 246248,
+        "no_end": 0,
+        "negative": 0,
+        "median": 5.1,
+        "p90": 73.07
+      }
+    }
+  },
+  "switch_day": "2018-12-18",
+  "low_months": [
+    "2014-11",
+    "2019-01"
+  ],
+  "overlap": {
+    "days": 159,
+    "old": 12013,
+    "new": 849,
+    "ratio": 0.07067343710979772
+  },
+  "yearly": {
+    "2009": {
+      "old_nondup": 3,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 0,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2010": {
+      "old_nondup": 551,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 0,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2011": {
+      "old_nondup": 62742,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 62742,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2012": {
+      "old_nondup": 38685,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 38685,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2013": {
+      "old_nondup": 52653,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 52653,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2014": {
+      "old_nondup": 70405,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 70405,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2015": {
+      "old_nondup": 47849,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 47849,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2016": {
+      "old_nondup": 37990,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 37990,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2017": {
+      "old_nondup": 42040,
+      "new_nondup_not_canceled": 0,
+      "stitched_311": 42040,
+      "patched_rows": 0,
+      "patched_potholes_filled": 0
+    },
+    "2018": {
+      "old_nondup": 42872,
+      "new_nondup_not_canceled": 1009,
+      "stitched_311": 43032,
+      "patched_rows": 671,
+      "patched_potholes_filled": 8291
+    },
+    "2019": {
+      "old_nondup": 0,
+      "new_nondup_not_canceled": 43772,
+      "stitched_311": 43772,
+      "patched_rows": 34140,
+      "patched_potholes_filled": 470059
+    },
+    "2020": {
+      "old_nondup": 0,
+      "new_nondup_not_canceled": 32912,
+      "stitched_311": 32912,
+      "patched_rows": 27726,
+      "patched_potholes_filled": 330119
+    },
+    "2021": {
+      "old_nondup": 0,
+      "new_nondup_not_canceled": 31558,
+      "stitched_311": 31558,
+      "patched_rows": 26919,
+      "patched_potholes_filled": 290994
+    },
+    "2022": {
+      "old_nondup": 0,
+      "new_nondup_not_canceled": 45100,
+      "stitched_311": 45100,
+      "patched_rows": 37807,
+      "patched_potholes_filled": 475475
+    },
+    "2023": {
+      "old_nondup": 0,
+      "new_nondup_not_canceled": 40236,
+      "stitched_311": 40236,
+      "patched_rows": 34995,
+      "patched_potholes_filled": 366546
+    },
+    "2024": {
+      "old_nondup": 0,
+      "new_nondup_not_canceled": 36711,
+      "stitched_311": 36711,
+      "patched_rows": 32108,
+      "patched_potholes_filled": 333453
+    },
+    "2025": {
+      "old_nondup": 0,
+      "new_nondup_not_canceled": 28303,
+      "stitched_311": 28303,
+      "patched_rows": 23733,
+      "patched_potholes_filled": 234131
+    },
+    "2026": {
+      "old_nondup": 0,
+      "new_nondup_not_canceled": 36217,
+      "stitched_311": 36217,
+      "patched_rows": 28149,
+      "patched_potholes_filled": 304779
+    }
+  },
+  "gap_months": {
+    "2018-12": 1333,
+    "2019-01": 611
+  },
+  "cells": {
+    "resolution": 9,
+    "reports_used": 688331,
+    "cells_ever": 5349,
+    "universe_cells": 5226,
+    "universe_years": [
+      2012,
+      2020
+    ],
+    "months_left_out": [
+      "2018-12",
+      "2019-01"
+    ]
+  },
+  "labels": "all counts Measured (Chicago Data Portal, downloaded by script 23); thresholds in the checks [Assumed]; cell base rates depend on 311 reporting behaviour",
+  "problems": [],
+  "script": "23",
+  "download_dates": [
+    "2026-12-17"
+  ]
+}

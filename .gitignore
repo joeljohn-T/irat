@@ -17,3 +17,8 @@ data/raw/roadsens4m/
 # Phase 4 downloads (re-fetched by scripts 17 and 18; the zip is checked against a SHA256 in config.py)
 data/raw/bmtc_gtfs.zip
 data/raw/osm_cache/
+# Phase 5 downloads (re-fetched by script 23, checked against the API's own row counts)
+data/raw/chicago/
+data/raw/chicago_trial/
+# Phase 5 OSM Chicago download cache (script 24; the saved roads are in data/processed, already ignored)
+data/raw/osm_cache_chicago/

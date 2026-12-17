@@ -138,3 +138,25 @@ SIM_FA_BREAKEVEN_GRID = (0.052, SIM_FA_MEASURED_LOW, 0.52, 1.0, 2.0, 4.0, 8.0, 1
 SIM_REPEAT_SENS_SHARE = 0.02            # [Assumed] share of route cells with a fixed look-alike in the sensitivity run
 EVAL_CONF = 0.95                        # confidence level of the intervals over the test seeds
 EVAL_METRICS = ("fa_cell_days", "detect_route_never", "repair_never")    # route cells, lower is better; these decide the exit rule
+
+# ---------------- Phase 5: prediction, Chicago data (script 23; design written 17 Dec 2026) ----------------
+CHICAGO_RAW = RAW / "chicago"           # one file per dataset and month; not in Git, re-fetched by script 23
+CHICAGO_API = "https://data.cityofchicago.org/resource/"      # Socrata SODA 2, no key needed (optional app token in the
+                                                              # environment variable CHICAGO_APP_TOKEN for a higher rate limit)
+CHICAGO_IDS = {"patched": "wqdh-9gek", "311_old": "7as2-ds3y", "311_new": "v6vf-nfxy"}
+CHICAGO_311_NEW_CODE = "PHF"            # 311 type "Pothole in Street Complaint" in the dataset after 2018
+# First and last month downloaded for each dataset. First months [Measured from API aggregates, 17 Dec 2026]: earliest rows
+# 311_old 2009-01-12, patched 2018-03-11, 311_new 2018-07 (a few legacy rows before the new system). 311_old ends 2018-12-18.
+# The last month is fixed (the data keeps growing), so a rerun gives the same table.
+CHICAGO_MONTHS = {"311_old": ("2009-01", "2018-12"), "311_new": ("2018-07", "2026-11"), "patched": ("2018-03", "2026-11")}
+CHICAGO_PAGE_ROWS = 5000                # rows per request (the server times out on big requests)
+CHICAGO_TIMEOUT_S = 90
+CHICAGO_BOX = (41.60, 42.10, -87.95, -87.50)    # [Assumed] lat min, lat max, lon min, lon max around the city of Chicago
+CHICAGO_LOW_MONTH_RATIO = 0.25          # [Assumed] a month is flagged as under-covered when its report count is below this share of the
+                                        # median of the previous 12 unflagged months
+CHICAGO_UNIVERSE_YEARS = (2012, 2020)   # years whose reported cells form the panel (the training years of the design)
+CHICAGO_PANEL_FIRST_MONTH = "2011-01"   # [Measured, script 23, 17 Dec 2026] the old 311 file holds 3 rows in 2009 and 551 in 2010 (first real month
+                                        # 2010-12, 390 rows; 2011-01 has 5,942): the panel and the empty-month check start here
+CHICAGO_GAP_MONTHS = ("2018-12", "2019-01")   # [Measured, script 23] the old file ends 2018-12-18 and the new one is thin until February 2019:
+                                        # 12 reports per day after the 18th against 65 before it, and 611 in January 2019 against 3,280 to 5,463 in
+                                        # the other Januaries 2016 to 2021. Never a target month; empty (not zero) in history features
