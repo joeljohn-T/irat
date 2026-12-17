@@ -1,0 +1,93 @@
+{
+  "chosen_on": "validation 2021",
+  "prediction": "mean over seeds [1, 2, 3, 4, 5]",
+  "settings": {
+    "G": {
+      "binary": {
+        "layers": 1,
+        "hidden": 32,
+        "best_epochs": [
+          98,
+          50,
+          90,
+          82,
+          53
+        ]
+      },
+      "poisson": {
+        "layers": 1,
+        "hidden": 32,
+        "best_epochs": [
+          42,
+          40,
+          55,
+          75,
+          35
+        ]
+      }
+    },
+    "MLP": {
+      "binary": {
+        "layers": 1,
+        "hidden": 64,
+        "best_epochs": [
+          91,
+          50,
+          77,
+          69,
+          28
+        ]
+      },
+      "poisson": {
+        "layers": 1,
+        "hidden": 64,
+        "best_epochs": [
+          42,
+          40,
+          25,
+          38,
+          23
+        ]
+      }
+    }
+  },
+  "f1_thresholds": {
+    "MLP": 0.31171672940254214,
+    "G": 0.32293847799301145
+  },
+  "features": [
+    "n_t",
+    "n_t1",
+    "n_t2",
+    "mean3",
+    "mean12",
+    "same_month_ly",
+    "months_since",
+    "nb_n_t",
+    "nb_n_t1",
+    "nb_n_t2",
+    "nb_mean3",
+    "nb_mean12",
+    "nb_same_month_ly",
+    "nb_months_since",
+    "rain_mm",
+    "heavy_rain_days",
+    "freeze_thaw_days",
+    "km_motorway_trunk",
+    "km_primary",
+    "km_secondary",
+    "km_tertiary",
+    "km_residential",
+    "km_other",
+    "month_of_year"
+  ],
+  "learning_rate": 0.01,
+  "weight_decay": 0.0001,
+  "months_per_step": 4,
+  "patience": 30,
+  "inputs_sha256": {
+    "panel_res9_monthly.csv": "8b5855f0deee8b0d0ffde7c702d31ccdfd13228acd8be860d21e6e29bf1f0e0e",
+    "cell_graph_res9.csv": "01efe63c5cda9591c1a94aa7bd2c41373bd602ec9b47dd906bf20f5a96781a3f",
+    "val_predictions_27.csv": "c38f1d5cb218761dbf6c579bba279f00fd26ae6f6d850709b5973cca4f5b6f78"
+  }
+}
