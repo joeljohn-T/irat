@@ -1,0 +1,10 @@
+{
+  "best_model": "G",
+  "rule": "best model beats B0, B1_same_month, B1_mean12; G beats B3; AP and top share",
+  "inputs": {
+    "panel_res9_monthly.csv.gz": "43c0aae5eb3f24425b14f1eaf431558870fb8d79a5a1e743fb95ef5952f5a2a9",
+    "chosen_27.json": "ded5573d8fe50c277f63f027b3dffe9e4be2d4709daeeb5ade1804310adfe5a5",
+    "chosen_28.json": "70b80b85f3d27d5e0b795a00b1c5fa00893ccb81b3a5473bffb36850a78ad4ec",
+    "test_predictions_28.csv.gz": "e60447318c70f532e891d060ed2b215f9cc76f9eafff2a4ea6d0bc1c9be87348"
+  }
+}
