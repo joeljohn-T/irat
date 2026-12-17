@@ -1,0 +1,60 @@
+{
+  "chosen_on": "validation 2021",
+  "best_model": "B3",
+  "to_beat_on_test": [
+    "B0",
+    "B1_same_month",
+    "B1_mean12"
+  ],
+  "settings": {
+    "B2": {
+      "logistic_C": 10.0,
+      "poisson_alpha": 0.0001
+    },
+    "B3": {
+      "binary": {
+        "num_leaves": 63,
+        "min_data_in_leaf": 100,
+        "learning_rate": 0.05,
+        "rounds": 128
+      },
+      "poisson": {
+        "num_leaves": 15,
+        "min_data_in_leaf": 100,
+        "learning_rate": 0.05,
+        "rounds": 2043
+      }
+    }
+  },
+  "f1_thresholds": {
+    "B2": 0.30418934790547797,
+    "B3": 0.2861730810737961
+  },
+  "features": [
+    "n_t",
+    "n_t1",
+    "n_t2",
+    "mean3",
+    "mean12",
+    "same_month_ly",
+    "months_since",
+    "nb_n_t",
+    "nb_n_t1",
+    "nb_n_t2",
+    "nb_mean3",
+    "nb_mean12",
+    "nb_same_month_ly",
+    "nb_months_since",
+    "rain_mm",
+    "heavy_rain_days",
+    "freeze_thaw_days",
+    "km_motorway_trunk",
+    "km_primary",
+    "km_secondary",
+    "km_tertiary",
+    "km_residential",
+    "km_other",
+    "month_of_year"
+  ],
+  "seed": 1
+}

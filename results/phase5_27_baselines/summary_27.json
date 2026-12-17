@@ -1,0 +1,164 @@
+{
+  "script": "27",
+  "train_rows": 564874,
+  "val_rows": 63948,
+  "base_rate": 0.2872333771189091,
+  "base_rate_report_cells": 0.2986300924118183,
+  "best_model": "B3",
+  "metrics": [
+    {
+      "model": "mean",
+      "ap": 0.2872333771,
+      "ap_gain_over_base": 0.0,
+      "ap_report_cells": 0.2986300924,
+      "roc_auc": 0.5,
+      "top_share": 0.1000187652,
+      "poisson_deviance": 1.4854639258,
+      "mae": 0.7947208306,
+      "f1_threshold": null,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "model": "B0",
+      "ap": 0.3683601679,
+      "ap_gain_over_base": 0.0811267908,
+      "ap_report_cells": 0.3748924259,
+      "roc_auc": 0.603985117,
+      "top_share": 0.192972667,
+      "poisson_deviance": null,
+      "mae": 0.6749077375,
+      "f1_threshold": null,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "model": "B1_same_month",
+      "ap": 0.3532588307,
+      "ap_gain_over_base": 0.0660254536,
+      "ap_report_cells": 0.3598760125,
+      "roc_auc": 0.5917075985,
+      "top_share": 0.1596663628,
+      "poisson_deviance": null,
+      "mae": 0.6806780509,
+      "f1_threshold": null,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "model": "B1_mean12",
+      "ap": 0.4357495074,
+      "ap_gain_over_base": 0.1485161303,
+      "ap_report_cells": 0.4361023717,
+      "roc_auc": 0.6889217163,
+      "top_share": 0.2260794726,
+      "poisson_deviance": null,
+      "mae": 0.620678786,
+      "f1_threshold": null,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "model": "B2",
+      "ap": 0.5178134832,
+      "ap_gain_over_base": 0.2305801061,
+      "ap_report_cells": 0.5179813649,
+      "roc_auc": 0.736029,
+      "top_share": 0.229893417,
+      "poisson_deviance": 1.122073409,
+      "mae": 0.6259370644,
+      "f1_threshold": 0.3041893479,
+      "precision": 0.4283454102,
+      "recall": 0.7369882404,
+      "f1": 0.5417942407
+    },
+    {
+      "model": "B3",
+      "ap": 0.5271119849,
+      "ap_gain_over_base": 0.2398786078,
+      "ap_report_cells": 0.5272785033,
+      "roc_auc": 0.7394823177,
+      "top_share": 0.233545399,
+      "poisson_deviance": 1.0842633376,
+      "mae": 0.5972610202,
+      "f1_threshold": 0.2861730811,
+      "precision": 0.4139105339,
+      "recall": 0.7808144599,
+      "f1": 0.5410238032
+    }
+  ],
+  "differences": [
+    {
+      "model": "B3",
+      "versus": "B0",
+      "metric": "ap",
+      "difference": 0.15875181698649682,
+      "low": 0.11468033538501525,
+      "high": 0.19122101732308208
+    },
+    {
+      "model": "B3",
+      "versus": "B0",
+      "metric": "top_share",
+      "difference": 0.040572731977478876,
+      "low": 0.032054738537761605,
+      "high": 0.04916858259707092
+    },
+    {
+      "model": "B3",
+      "versus": "B1_same_month",
+      "metric": "ap",
+      "difference": 0.17385315422092934,
+      "low": 0.1407928492709136,
+      "high": 0.19556869938346433
+    },
+    {
+      "model": "B3",
+      "versus": "B1_same_month",
+      "metric": "top_share",
+      "difference": 0.07387903621608294,
+      "low": 0.06449125803406881,
+      "high": 0.08284478872408431
+    },
+    {
+      "model": "B3",
+      "versus": "B1_mean12",
+      "metric": "ap",
+      "difference": 0.0913624774968621,
+      "low": 0.044770398426189496,
+      "high": 0.12375106520452926
+    },
+    {
+      "model": "B3",
+      "versus": "B1_mean12",
+      "metric": "top_share",
+      "difference": 0.0074659264132514724,
+      "low": 0.0013919018756763137,
+      "high": 0.013310819707186363
+    },
+    {
+      "model": "B3",
+      "versus": "B2",
+      "metric": "ap",
+      "difference": 0.009298501721523023,
+      "low": 0.0025590067899063265,
+      "high": 0.014117490682114237
+    },
+    {
+      "model": "B3",
+      "versus": "B2",
+      "metric": "top_share",
+      "difference": 0.003651982057432085,
+      "low": 0.00011910505476784374,
+      "high": 0.0072006465560487684
+    }
+  ],
+  "bootstrap": 1000,
+  "top_k": 0.1,
+  "problems": [],
+  "labels": "all scores Measured (Chicago 311, validation year only); model settings tried [Assumed]"
+}
