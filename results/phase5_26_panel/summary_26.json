@@ -1,0 +1,107 @@
+{
+  "script": "26",
+  "cells": 5329,
+  "report_cells": 5122,
+  "report_cells_after_extra_rules": 5122,
+  "first_month": "2011-01",
+  "last_month": "2026-11",
+  "rows": 943233,
+  "features": [
+    "n_t",
+    "n_t1",
+    "n_t2",
+    "mean3",
+    "mean12",
+    "same_month_ly",
+    "months_since",
+    "nb_n_t",
+    "nb_n_t1",
+    "nb_n_t2",
+    "nb_mean3",
+    "nb_mean12",
+    "nb_same_month_ly",
+    "nb_months_since",
+    "rain_mm",
+    "heavy_rain_days",
+    "freeze_thaw_days",
+    "km_motorway_trunk",
+    "km_primary",
+    "km_secondary",
+    "km_tertiary",
+    "km_residential",
+    "km_other",
+    "month_of_year"
+  ],
+  "id_columns": [
+    "cell",
+    "month",
+    "target_month",
+    "split",
+    "in_report_universe"
+  ],
+  "targets": [
+    "y_count",
+    "y_any"
+  ],
+  "splits": [
+    {
+      "split": "train",
+      "target_months": 106,
+      "rows": 564874,
+      "reports": 404803,
+      "positive_all": 0.3714509784482911,
+      "positive_report_cells": 0.3864627614507894,
+      "mean_count_all": 0.7166253005094941
+    },
+    {
+      "split": "val",
+      "target_months": 12,
+      "rows": 63948,
+      "reports": 31320,
+      "positive_all": 0.2872333771189091,
+      "positive_report_cells": 0.2986300924118183,
+      "mean_count_all": 0.48977294051416775
+    },
+    {
+      "split": "test",
+      "target_months": 36,
+      "rows": 191844,
+      "reports": 121475,
+      "positive_all": 0.33154542232230355,
+      "positive_report_cells": 0.3444509523189726,
+      "mean_count_all": 0.6331967640374471
+    },
+    {
+      "split": "held_back",
+      "target_months": 23,
+      "rows": 122567,
+      "reports": 64086,
+      "positive_all": 0.3045925901751695,
+      "positive_report_cells": 0.31607897730166545,
+      "mean_count_all": 0.5228650452405623
+    }
+  ],
+  "reports": {
+    "rows_old": 560478,
+    "rows_new": 432241,
+    "status_dup": 164688,
+    "exact_duplicate": 727,
+    "repeated_id": 17,
+    "new_duplicate": 136079,
+    "new_canceled": 344,
+    "new_before_switch": 849,
+    "no_coordinates": 2424,
+    "outside_months": 552,
+    "gap_months": 1907,
+    "no_road": 849,
+    "counted": 684283
+  },
+  "no_road_reports_train_years": 409,
+  "leak_cuts": [
+    "2018-11",
+    "2020-12",
+    "2021-12"
+  ],
+  "problems": [],
+  "labels": "report counts, weather and road km Measured (Chicago Data Portal; Open-Meteo ERA5; OpenStreetMap ODbL); road classes mapped from OSM highway and the heavy-rain threshold [Assumed]"
+}
