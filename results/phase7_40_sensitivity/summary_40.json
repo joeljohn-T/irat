@@ -1,0 +1,191 @@
+{
+  "script": "40",
+  "trial": false,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "central": {
+    "P2": {
+      "T1": "INCONCLUSIVE",
+      "T2": "UNRELATED",
+      "F1": "HARMS",
+      "F2": "HARMS",
+      "F3": "HELPS",
+      "F4": "HARMS"
+    },
+    "P1": {
+      "T1": "FIXES",
+      "T2": "DIFFERENT BLIND SPOTS",
+      "F1": "HARMS",
+      "F2": "HARMS",
+      "F3": "HELPS",
+      "F4": "HARMS"
+    }
+  },
+  "overall_central": {
+    "T1": "PLACEMENT-DEPENDENT",
+    "T2": "PLACEMENT-DEPENDENT",
+    "F1": "FIRM HARMS",
+    "F2": "FIRM HARMS",
+    "F3": "FIRM HELPS",
+    "F4": "FIRM HARMS"
+  },
+  "overall": {
+    "central": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "equipped_1pct": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "equipped_10pct": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "false_alarm_0p35": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "false_alarm_1p0": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "van_10": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "van_40": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "odds_ratio_5": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "odds_ratio_100": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "complaints_2022": {
+      "T1": "FIRM FIXES",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "duplicates_50": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "prediction_mean12": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "detection_upper": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F1": "FIRM HARMS",
+      "F2": "FIRM HARMS",
+      "F3": "FIRM HELPS",
+      "F4": "FIRM HARMS"
+    },
+    "partial_density": {
+      "T1": "FIRM FIXES",
+      "T2": "PLACEMENT-DEPENDENT"
+    },
+    "weighted_population": {
+      "T1": "FIRM INCONCLUSIVE",
+      "T2": "PLACEMENT-DEPENDENT"
+    }
+  },
+  "changes": [
+    {
+      "variant": "complaints_2022",
+      "placement": "P2",
+      "test": "T1",
+      "central": "INCONCLUSIVE",
+      "now": "FIXES"
+    },
+    {
+      "variant": "partial_density",
+      "placement": "P2",
+      "test": "T1",
+      "central": "INCONCLUSIVE",
+      "now": "FIXES"
+    },
+    {
+      "variant": "weighted_population",
+      "placement": "P1",
+      "test": "T1",
+      "central": "FIXES",
+      "now": "INCONCLUSIVE"
+    }
+  ],
+  "problems": [],
+  "labels": "Simulated sensitivity runs on the test seeds of script 39; each row changes one thing; none replaces the central result"
+}

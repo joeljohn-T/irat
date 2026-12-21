@@ -1,0 +1,246 @@
+{
+  "script": "40",
+  "trial": false,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "placements": [
+    "P2",
+    "P1"
+  ],
+  "map_threshold": 0.5,
+  "bottom_fifth_wards": [
+    13,
+    18,
+    19,
+    22,
+    26,
+    30,
+    31,
+    33,
+    44,
+    47,
+    48,
+    49,
+    53,
+    61,
+    62,
+    68,
+    69,
+    70,
+    71,
+    92,
+    102,
+    103,
+    109,
+    113,
+    116,
+    122,
+    123,
+    124,
+    127,
+    134,
+    135,
+    141,
+    144,
+    161,
+    171,
+    182,
+    183,
+    185,
+    186,
+    195
+  ],
+  "variants": [
+    {
+      "id": "equipped_1pct",
+      "label": "equipped share 1%",
+      "const": {
+        "SIM_EQUIPPED_SHARE": 0.01
+      },
+      "k": null,
+      "lr": null,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "equipped_10pct",
+      "label": "equipped share 10%",
+      "const": {
+        "SIM_EQUIPPED_SHARE": 0.1
+      },
+      "k": null,
+      "lr": null,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "false_alarm_0p35",
+      "label": "false alarms 0.35 per km",
+      "const": {
+        "SIM_FA_PER_KM": 0.35
+      },
+      "k": null,
+      "lr": null,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "false_alarm_1p0",
+      "label": "false alarms 1 per km",
+      "const": {
+        "SIM_FA_PER_KM": 1.0
+      },
+      "k": null,
+      "lr": null,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "van_10",
+      "label": "van 10 cells a day",
+      "const": {},
+      "k": 10,
+      "lr": null,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "van_40",
+      "label": "van 40 cells a day",
+      "const": {},
+      "k": 40,
+      "lr": null,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "odds_ratio_5",
+      "label": "complaint odds ratio 5",
+      "const": {},
+      "k": null,
+      "lr": 5.0,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "odds_ratio_100",
+      "label": "complaint odds ratio 100",
+      "const": {},
+      "k": null,
+      "lr": 100.0,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "complaints_2022",
+      "label": "complaint targets from 2022 only",
+      "const": {},
+      "k": null,
+      "lr": null,
+      "hazard": "years",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "duplicates_50",
+      "label": "each complaint = 0.5 distinct potholes",
+      "const": {},
+      "k": null,
+      "lr": null,
+      "hazard": "dup",
+      "pred": "pred_chicago_count"
+    },
+    {
+      "id": "prediction_mean12",
+      "label": "prediction = ward 12-month complaint mean",
+      "const": {},
+      "k": null,
+      "lr": null,
+      "hazard": "central",
+      "pred": "pred_mean12_count"
+    },
+    {
+      "id": "detection_upper",
+      "label": "detection per pass 39/68",
+      "const": {
+        "SIM_DETECT_PER_PASS": 0.5735294117647058
+      },
+      "k": null,
+      "lr": null,
+      "hazard": "central",
+      "pred": "pred_chicago_count"
+    }
+  ],
+  "alt_kinds": [
+    "partial_density",
+    "weighted_population"
+  ],
+  "central": {
+    "equipped_share": 0.05,
+    "fa_per_km": 0.52,
+    "van_cells_per_day": 20,
+    "complaint_lr": 20.0,
+    "pred_column": "pred_chicago_count",
+    "detect": 0.4852941176470588,
+    "dup_share": 1.0,
+    "complaint_years": [
+      2020,
+      2021,
+      2022,
+      2023,
+      2024
+    ]
+  },
+  "config": {
+    "bootstrap_n": 1000,
+    "confidence": 0.95,
+    "boot_seed": 36,
+    "fix_known_guard": 0.01,
+    "fix_fa_guard": 0.1,
+    "sens_complaint_years": [
+      2022
+    ],
+    "calibration_seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "rules": {
+    "sensitivity": "every row changes one thing and leaves the rest at the central setting of script 39; the central setting, the map threshold and the guards are not changed",
+    "seeds": "the same test seeds as script 39, both placements, all six modes in every run; the map uses the same detection rate and false alarm rate as the passes",
+    "analysis": "the same statistics, bootstrap seed, locked bottom fifth and verdict rules as script 39",
+    "alt": "partial Spearman (density) and population-weighted Spearman are computed from the central runs of script 39, no new simulation",
+    "complaints_2022": "complaint hazards recalibrated on the tuning seeds exactly as script 37, to the 2022 citizen complaints only",
+    "reading": "a verdict that changes is reported as changed; no row is a new central result"
+  },
+  "sha256": {
+    "wards_35": "3f729564ce994ae77da678986d21bb93d304e1598959f67172290103815a191c",
+    "hazard_37": "ebeff9e1b1901c53632c102adf93f54e8d95f029549601409515e4614d71a1be",
+    "summary_21": "fd220fbb3744b5171d44b48d02effcd460fead8977a721b4782dd66353a41185",
+    "lock_39": "4dfd5a00d31acbf021245f9fe0a79f5746a1cbaccd5b237f7c957613bfc198b2",
+    "summary_39": "1f880aed42a89b69f018fb5ebf3c824f347d538eb4eae9eedfce322c2cb80731",
+    "central_seed_files": "1933fd1868f23310cc5ecf16541ba3bb2dc5614c060a9e8e89ebcf8280487172"
+  }
+}
