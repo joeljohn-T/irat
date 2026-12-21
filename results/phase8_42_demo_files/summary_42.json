@@ -1,0 +1,105 @@
+{
+  "script": "42",
+  "drives": {
+    "3": {
+      "sensor_rows": 105816,
+      "length_s": 1058.15,
+      "first_row_unix": 1577223369.18,
+      "gps_fixes": 1025,
+      "track_km": 10.737,
+      "largest_fix_gap_s": 5.0,
+      "fix_gaps_over_limit": 4,
+      "largest_fix_arrival_lag_s": 0.18,
+      "speed_ratio": 1.001,
+      "shift_s": 65.26,
+      "surface_seconds": {
+        "asphalt": 510.1,
+        "cobblestone": 261.4,
+        "dirt": 286.6
+      },
+      "speed_bump_rows": {
+        "asphalt": 299,
+        "cobblestone": 310
+      },
+      "bad_road_seconds": 82.5,
+      "label_rows_bump_and_none": 0
+    },
+    "6": {
+      "sensor_rows": 96279,
+      "length_s": 962.78,
+      "first_row_unix": 1577310250.86,
+      "gps_fixes": 915,
+      "track_km": 10.745,
+      "largest_fix_gap_s": 5.0,
+      "fix_gaps_over_limit": 2,
+      "largest_fix_arrival_lag_s": 1.86,
+      "speed_ratio": 1.001,
+      "shift_s": 9.81,
+      "surface_seconds": {
+        "asphalt": 407.5,
+        "cobblestone": 316.4,
+        "dirt": 238.9
+      },
+      "speed_bump_rows": {
+        "asphalt": 281,
+        "cobblestone": 325
+      },
+      "bad_road_seconds": 47.8,
+      "label_rows_bump_and_none": 0,
+      "share_within_route_m": 1.0,
+      "median_distance_to_drive3_m": 2.39
+    },
+    "9": {
+      "sensor_rows": 91555,
+      "length_s": 915.54,
+      "first_row_unix": 1577399005.4,
+      "gps_fixes": 873,
+      "track_km": 10.755,
+      "largest_fix_gap_s": 6.0,
+      "fix_gaps_over_limit": 2,
+      "largest_fix_arrival_lag_s": 0.4,
+      "speed_ratio": 1.002,
+      "shift_s": 7.65,
+      "surface_seconds": {
+        "asphalt": 432.2,
+        "cobblestone": 251.8,
+        "dirt": 231.5
+      },
+      "speed_bump_rows": {
+        "asphalt": 308,
+        "cobblestone": 335
+      },
+      "bad_road_seconds": 100.8,
+      "label_rows_bump_and_none": 2,
+      "share_within_route_m": 1.0,
+      "median_distance_to_drive3_m": 1.79
+    }
+  },
+  "video": {
+    "frames": 98301,
+    "header_frames": 98301,
+    "header_fps": 100.0,
+    "width": 1600,
+    "height": 900,
+    "mean_fps": 100.0,
+    "largest_gap_s": 0.01,
+    "last_frame_s": 983.0,
+    "ffprobe_max_dev_s": 0.0,
+    "frames_gps_not_ok": 1201,
+    "frames_without_position": 545,
+    "seconds_without_position": 5.45,
+    "path_km_over_frames": 10.734,
+    "surface_frames": {
+      "asphalt": 43499,
+      "cobblestone": 26143,
+      "dirt": 28659
+    },
+    "quality_frames": {
+      "good": 43408,
+      "regular": 46638,
+      "bad": 8255
+    }
+  },
+  "problems": [],
+  "labels": "GPS, labels, frame times Measured; position of a frame is a linear interpolation between 1 Hz fixes; shifts Measured in script 14 (drive 9 not accepted: 0.56 s against a 0.5 s rule)"
+}
