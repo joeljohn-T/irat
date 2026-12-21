@@ -1,0 +1,22 @@
+variant,scheduler,total_score,repaired,spent,deep_repaired,wards_with_repair,budget,within_limits
+central,ranked list,1142.664,1536,5702367,1405,118,5702368,True
+central,greedy per rupee,980.452,2000,614010,410,157,5702368,True
+central,OR-Tools CP-SAT,1408.84,2000,5702244,1559,133,5702368,True
+severity by depth ratio,ranked list,1110.046,1521,5702368,1243,122,5702368,True
+severity by depth ratio,greedy per rupee,974.274,2000,606924,390,156,5702368,True
+severity by depth ratio,OR-Tools CP-SAT,1377.628,2000,5702255,1403,138,5702368,True
+severity three steps,ranked list,1240.692,1542,5702368,1428,120,5702368,True
+severity three steps,greedy per rupee,1113.784,2000,614786,408,157,5702368,True
+severity three steps,OR-Tools CP-SAT,1556.384,2000,5702308,1582,132,5702368,True
+road values 1 / 0.5 / 0.25,ranked list,1102.326,1536,5702367,1405,118,5702368,True
+road values 1 / 0.5 / 0.25,greedy per rupee,925.007,2000,620808,423,157,5702368,True
+road values 1 / 0.5 / 0.25,OR-Tools CP-SAT,1352.55,2000,5702295,1563,138,5702368,True
+C fixed at median,ranked list,1076.583,1440,5702365,1308,109,5702368,True
+C fixed at median,greedy per rupee,968.336,2000,608271,403,155,5702368,True
+C fixed at median,OR-Tools CP-SAT,1400.552,2000,5701468,1567,131,5702368,True
+drop C,ranked list,1118.323,1440,5702365,1308,109,5702368,True
+drop C,greedy per rupee,974.277,2000,645512,460,156,5702368,True
+drop C,OR-Tools CP-SAT,1442.817,2000,5702273,1567,131,5702368,True
+cost outliers kept,ranked list,1160.838,1563,6501992,1408,120,6501992,True
+cost outliers kept,greedy per rupee,980.452,2000,614010,410,157,6501992,True
+cost outliers kept,OR-Tools CP-SAT,1415.02,2000,6501967,1604,132,6501992,True

@@ -1,0 +1,13 @@
+variant,crisp_overlap_with_central,crisp_tau_with_central,harm_overlap_with_central_harm
+central,1.0,1.0,1.0
+severity by depth ratio,0.9616,0.9785,0.917
+severity three steps,0.582,0.9536,0.9667
+road values 1 / 0.5 / 0.25,0.9675,0.9824,0.913
+fuzzy spread 0.5,1.0,1.0,1.0
+fuzzy spread 2,1.0,1.0,1.0
+C fixed at median,0.9128,0.9024,1.0
+drop C,0.9128,0.9024,1.0
+harm without R (S x T),1.0,1.0,0.5789
+harm without T (S x R),1.0,1.0,0.577
+harm with R from deaths,1.0,1.0,0.6013
+cost outliers kept,,,
