@@ -93,6 +93,12 @@ def test_van_visits_zero_cells_fewer_road_cells_than_k_and_detection_needs_a_pot
     assert (allfa[1][allfa[0] == 1] == 1).all()
 
 
+def test_van_visits_break_ties_by_cell_order():
+    n_pass = np.zeros((3, 6), int)
+    vp, vs, vis = RC.van_visits(1, n_pass, np.zeros((3, 6), int), np.ones(6), np.zeros(6), np.zeros(6), 0.5, 2)
+    assert vis.tolist() == [[0, 1], [2, 3], [4, 5]]
+
+
 def test_van_visits_repeatable_and_a_bus_pass_resets_the_clock():
     n_pass = np.zeros((10, 4), int)
     n_pass[0:9, 0] = 1

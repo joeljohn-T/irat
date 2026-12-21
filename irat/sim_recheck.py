@@ -82,8 +82,7 @@ def van_visits(seed, n_pass, count, road_km, tiebreak, q, d, k):
     for t in range(days):
         if kk > 0:
             key = np.where(eligible, last - tiebreak, np.inf)
-            idx = np.argpartition(key, kk - 1)[:kk]
-            idx = idx[np.argsort(key[idx], kind="stable")]
+            idx = np.argsort(key, kind="stable")[:kk]
             det = rng.binomial(count[t, idx], d)
             fa = rng.random(kk) < q[idx]
             v_pass[t, idx] = 1

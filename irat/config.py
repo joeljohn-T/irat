@@ -254,3 +254,8 @@ FAIR_PRIOR_MIN = 0.02
 FAIR_PRIOR_MAX = 0.45
 FAIR_PRED_COLUMN = "pred_chicago_count"
 FAIR_VAN_FA_RULE = "bus_like"
+
+FAIR_KNOWN_RULE = "before_repair"
+FAIR_COVERAGE_MEASURE = "bus_covered_share"
+FAIR_FIX_KNOWN_GUARD = 0.01
+FAIR_FIX_FA_GUARD = 0.10

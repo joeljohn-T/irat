@@ -27,8 +27,8 @@
     },
     "P1_F1": {
       "known_share": 0.7354,
-      "fa_cell_days": 40309.6,
-      "flagged_cell_days": 760999.0,
+      "fa_cell_days": 40288.8,
+      "flagged_cell_days": 760978.2,
       "visits": 7300.0
     },
     "P1_F2": {
@@ -63,8 +63,8 @@
     },
     "P2_F1": {
       "known_share": 0.6789,
-      "fa_cell_days": 35521.4,
-      "flagged_cell_days": 897624.8,
+      "fa_cell_days": 35514.0,
+      "flagged_cell_days": 897606.8,
       "visits": 7300.0
     },
     "P2_F2": {
