@@ -206,3 +206,14 @@ FUZZY_SPREAD = 1.0
 SAME_LIST_OVERLAP = 0.80
 TIER4_BOOT_SEED = 32
 FMS_DONE_STATUS = ("Work Done", "Work Done with Addendum", "Resolved", "Resolved with Addendum", "Resolved with modified Addendum", "Closed")
+
+# ---------------- Phase 6: Decide, scheduling (script 33) ----------------
+BUDGET_SHARES = (0.10, 0.25, 0.50)
+BUDGET_CENTRAL = 0.25
+CREW_CAPACITY = (1000, 2000, 4000)
+CREW_CENTRAL = 2000
+OR_MIN_GAIN = 0.05
+OR_GREEDY_GAIN = 0.01
+CPSAT_TIME_S = 120
+SCORE_SCALE = 1000
+DEEP_REPAIR_MM = (100, 150)

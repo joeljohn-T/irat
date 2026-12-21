@@ -1,0 +1,25 @@
+scheduler,zone,share_repaired
+ranked list,Bommanahalli,0.0187
+ranked list,Dasarahalli,0.1109
+ranked list,East,0.1384
+ranked list,Mahadevapura,0.4426
+ranked list,RR Nagara,0.044
+ranked list,South,0.1458
+ranked list,West,0.2325
+ranked list,Yelahanka,0.3341
+greedy per rupee,Bommanahalli,0.1328
+greedy per rupee,Dasarahalli,0.243
+greedy per rupee,East,0.3
+greedy per rupee,Mahadevapura,0.1685
+greedy per rupee,RR Nagara,0.1915
+greedy per rupee,South,0.2873
+greedy per rupee,West,0.3143
+greedy per rupee,Yelahanka,0.1717
+OR-Tools CP-SAT,Bommanahalli,0.0519
+OR-Tools CP-SAT,Dasarahalli,0.287
+OR-Tools CP-SAT,East,0.1912
+OR-Tools CP-SAT,Mahadevapura,0.4927
+OR-Tools CP-SAT,RR Nagara,0.0773
+OR-Tools CP-SAT,South,0.1979
+OR-Tools CP-SAT,West,0.2646
+OR-Tools CP-SAT,Yelahanka,0.3917

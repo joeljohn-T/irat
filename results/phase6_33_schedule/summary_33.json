@@ -1,0 +1,58 @@
+{
+  "script": "33",
+  "potholes": 8422,
+  "total_cost_rs": 22809474,
+  "budget_central_rs": 5702368,
+  "crew_central": 2000,
+  "central": {
+    "ranked list": {
+      "budget_share": 0.25,
+      "crew": 2000,
+      "central": true,
+      "repaired": 1536,
+      "total_score": 1142.664,
+      "spent": 5702367,
+      "deep_repaired": 1405,
+      "mean_severity": 0.8660481770833334,
+      "wards_with_repair": 118,
+      "binding": "budget"
+    },
+    "greedy per rupee": {
+      "budget_share": 0.25,
+      "crew": 2000,
+      "central": true,
+      "repaired": 2000,
+      "total_score": 980.452,
+      "spent": 614010,
+      "deep_repaired": 410,
+      "mean_severity": 0.438875,
+      "wards_with_repair": 157,
+      "binding": "crew"
+    },
+    "OR-Tools CP-SAT": {
+      "budget_share": 0.25,
+      "crew": 2000,
+      "central": true,
+      "repaired": 2000,
+      "total_score": 1408.84,
+      "spent": 5702244,
+      "deep_repaired": 1559,
+      "mean_severity": 0.8,
+      "wards_with_repair": 133,
+      "binding": "crew"
+    }
+  },
+  "gain_cpsat_vs_ranked": 0.23294336742909547,
+  "gain_cpsat_vs_greedy": 0.4369290898483556,
+  "verdict": "OR-TOOLS WORTH IT",
+  "solver_note": "solver adds more than 1% over greedy",
+  "verdicts_over_20_draws": {
+    "OR-TOOLS WORTH IT": 20
+  },
+  "gain_range_over_draws": [
+    0.22450203149600825,
+    0.2509858194685363
+  ],
+  "problems": [],
+  "labels": "Schedules Simulated (real potholes, classes and costs; assumed budgets, crews and values; drawn confidence)"
+}

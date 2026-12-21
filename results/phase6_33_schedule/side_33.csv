@@ -1,0 +1,6 @@
+objective,eligible,status,gap,own_total,crisp_total,repaired,spent,deep_repaired,mean_severity,wards_with_repair,share_of_crisp_choice_also_chosen
+crisp,8422,OPTIMAL,0.0,1408.84,1408.84,2000,5702362,1559,0.8,133,1.0
+chang,8422,OPTIMAL,0.0,1448.614,1405.797,2000,5700945,1575,0.8024,131,0.9385
+buckley,8422,OPTIMAL,0.0,1400.485,1408.602,2000,5702358,1544,0.7951,137,0.9835
+topsis,8422,OPTIMAL,0.0,1246.734,1405.589,2000,5702363,1601,0.8051,131,0.9425
+harm,7702,OPTIMAL,0.0,372.751,1208.207,2000,5701886,829,0.5729,122,0.522
