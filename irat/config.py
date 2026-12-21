@@ -217,3 +217,21 @@ OR_GREEDY_GAIN = 0.01
 CPSAT_TIME_S = 120
 SCORE_SCALE = 1000
 DEEP_REPAIR_MM = (100, 150)
+
+# ---------------- Phase 7: Fairness, ward table (script 35) ----------------
+FAIR_DIR = PROCESSED / "fairness"
+FAIR_PRED_FIRST_MONTH = "2023-01"
+FAIR_NEIGHBOUR_GAP_M = 2.0
+FAIR_SCHEDULERS = ("ranked_list", "greedy_per_rupee", "OR_Tools_CP_SAT")
+FAIR_BUS_DAY_COLUMN = "T_wd"
+
+# ---------------- Phase 7: Fairness, measured gaps (script 36) ----------------
+FAIR_PRIMARY_TRAIT = "sc_st_share"
+FAIR_TRAITS = ("sc_st_share", "literate_share", "density_per_km2", "population")
+FAIR_DISADVANTAGED_HIGH = {"sc_st_share": True, "literate_share": False, "density_per_km2": None, "population": None}
+FAIR_MEASURES_MAIN = ("complaints_per_road_km", "underreport_ratio", "road_spend_per_road_km_rs", "bus_covered_share")
+FAIR_MEASURES_SECOND = ("complaints_per_1000", "road_spend_per_person_rs", "fms_per_road_km", "bus_trips_mean")
+FAIR_MEASURES_DESCRIPTIVE = ("repaired_share_ranked_list", "repaired_share_greedy_per_rupee", "repaired_share_OR_Tools_CP_SAT")
+FAIR_QUANTILES = 5
+FAIR_BOOT_SEED = 36
+MORAN_PERM = 999
