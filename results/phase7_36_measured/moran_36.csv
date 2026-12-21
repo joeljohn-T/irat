@@ -1,0 +1,16 @@
+variable,kind,n,dropped,I,p
+sc_st_share,trait,198,0,0.35436729905369824,0.001
+literate_share,trait,198,0,0.3234144726076002,0.001
+density_per_km2,trait,198,0,0.5260561890305555,0.001
+population,trait,198,0,0.5266535654036146,0.001
+complaints_per_road_km,main,198,0,0.2886371443378908,0.001
+underreport_ratio,main,188,0,0.22383576678286737,0.001
+road_spend_per_road_km_rs,main,198,0,0.21842037942597273,0.001
+bus_covered_share,main,198,0,0.19934182154240684,0.001
+complaints_per_1000,second,198,0,0.3563304253703064,0.001
+road_spend_per_person_rs,second,198,0,0.2814567147524041,0.001
+fms_per_road_km,second,198,0,0.2131745085676235,0.001
+bus_trips_mean,second,198,0,0.19871265801029991,0.001
+repaired_share_ranked_list,descriptive,190,0,0.18513685342515443,0.001
+repaired_share_greedy_per_rupee,descriptive,190,0,0.22967111598616727,0.001
+repaired_share_OR_Tools_CP_SAT,descriptive,190,0,0.19227175317060863,0.001

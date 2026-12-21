@@ -1,0 +1,88 @@
+{
+  "script": "36",
+  "rows": 44,
+  "main_rows": 4,
+  "verdict_counts": {
+    "density_per_km2": {
+      "GAP": 0,
+      "NEGATIVE": 6,
+      "NO GAP FOUND": 0,
+      "NO LINK": 4,
+      "POSITIVE": 1,
+      "REVERSE": 0
+    },
+    "literate_share": {
+      "GAP": 2,
+      "NEGATIVE": 0,
+      "NO GAP FOUND": 7,
+      "NO LINK": 0,
+      "POSITIVE": 0,
+      "REVERSE": 2
+    },
+    "population": {
+      "GAP": 0,
+      "NEGATIVE": 2,
+      "NO GAP FOUND": 0,
+      "NO LINK": 6,
+      "POSITIVE": 3,
+      "REVERSE": 0
+    },
+    "sc_st_share": {
+      "GAP": 2,
+      "NEGATIVE": 0,
+      "NO GAP FOUND": 3,
+      "NO LINK": 0,
+      "POSITIVE": 0,
+      "REVERSE": 6
+    }
+  },
+  "main": {
+    "complaints_per_road_km": {
+      "rho": -0.1716,
+      "lo": -0.3095,
+      "hi": -0.0277,
+      "verdict": "GAP",
+      "holm_p": 0.0599
+    },
+    "underreport_ratio": {
+      "rho": -0.3157,
+      "lo": -0.4344,
+      "hi": -0.1765,
+      "verdict": "GAP",
+      "holm_p": 0.008
+    },
+    "road_spend_per_road_km_rs": {
+      "rho": 0.0984,
+      "lo": -0.0571,
+      "hi": 0.2372,
+      "verdict": "NO GAP FOUND",
+      "holm_p": 0.2138
+    },
+    "bus_covered_share": {
+      "rho": 0.1659,
+      "lo": 0.021,
+      "hi": 0.3095,
+      "verdict": "REVERSE",
+      "holm_p": 0.0599
+    }
+  },
+  "moran_p_below_005": [
+    "sc_st_share",
+    "literate_share",
+    "density_per_km2",
+    "population",
+    "complaints_per_road_km",
+    "underreport_ratio",
+    "road_spend_per_road_km_rs",
+    "bus_covered_share",
+    "complaints_per_1000",
+    "road_spend_per_person_rs",
+    "fms_per_road_km",
+    "bus_trips_mean",
+    "repaired_share_ranked_list",
+    "repaired_share_greedy_per_rupee",
+    "repaired_share_OR_Tools_CP_SAT"
+  ],
+  "problems": [],
+  "labels": "complaints, spending, road km, census traits Measured; bus coverage Measured geometry of a timetable; repaired shares Simulated and descriptive only"
+}

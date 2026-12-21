@@ -1,0 +1,43 @@
+{
+  "script": "36",
+  "bootstrap_n": 1000,
+  "confidence": 0.95,
+  "boot_seed": 36,
+  "moran_permutations": 999,
+  "quantiles": 5,
+  "primary_trait": "sc_st_share",
+  "traits": [
+    "sc_st_share",
+    "literate_share",
+    "density_per_km2",
+    "population"
+  ],
+  "disadvantaged_high": {
+    "sc_st_share": true,
+    "literate_share": false,
+    "density_per_km2": null,
+    "population": null
+  },
+  "measures_main": [
+    "complaints_per_road_km",
+    "underreport_ratio",
+    "road_spend_per_road_km_rs",
+    "bus_covered_share"
+  ],
+  "measures_second": [
+    "complaints_per_1000",
+    "road_spend_per_person_rs",
+    "fms_per_road_km",
+    "bus_trips_mean"
+  ],
+  "measures_descriptive": [
+    "repaired_share_ranked_list",
+    "repaired_share_greedy_per_rupee",
+    "repaired_share_OR_Tools_CP_SAT"
+  ],
+  "rule": "per measure and trait: GAP if the upper end of the 95% ward-bootstrap interval of the oriented Spearman rho is below 0, REVERSE if the lower end is above 0, NO GAP FOUND otherwise; traits without a disadvantaged direction: NEGATIVE, POSITIVE, NO LINK",
+  "sha256": {
+    "wards_35": "3f729564ce994ae77da678986d21bb93d304e1598959f67172290103815a191c",
+    "neighbours_35": "ecb70aee2f3932703013cc480f85480d5ea95f68756c0118aeb06e8d6905144e"
+  }
+}
