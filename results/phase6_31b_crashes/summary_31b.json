@@ -1,0 +1,40 @@
+{
+  "script": "31b",
+  "crash_years": [
+    2018,
+    2021
+  ],
+  "stations": 44,
+  "crashes_total": 15742,
+  "killed_total": 2752,
+  "stations_eligible": 38,
+  "stations_not_eligible": [
+    "Chikkajala Traffic PS",
+    "Devanahalli Traffic PS",
+    "Electronic City Traffic PS",
+    "H.S.R.Layout Traffic PS",
+    "Jalahalli Traffic PS",
+    "Whitefield Traffic PS"
+  ],
+  "potholes": 8508,
+  "potholes_with_R": 7773,
+  "potholes_without_station": 57,
+  "road_km_outside_stations_share": 0.0321,
+  "station_map_basis": {
+    "name": 38,
+    "judgement": 5,
+    "elimination": 1
+  },
+  "sha256": {
+    "crash_files": [
+      "5e4b1990f0ad4ac18a7cb78862fbcfb9ba1a4e01d5d88ee340d795e373fd82be",
+      "59219956f61709b8fcee4dbaec5dcbcf7d07f6dbf09614237a284f83e7e698ab"
+    ],
+    "kml": "bb024b010fb446d43396a04c9cbf490bcf170428151828bc82d4de9f9eebb688",
+    "station_map": "52807d9057934d731c09e13da4930b98bc9509987e0b661fa5a7b2a15315f46f",
+    "potholes_31": "520e78e75d71a7486c480887b19f5f43a820a9d56bfd5079b2914632019c7e4a",
+    "pieces": "0714022192b7be89cc8787bca25e39a8e8152bd9c4b56cf8919b15a8d6f0eab5"
+  },
+  "problems": [],
+  "labels": "Crashes Measured (Bengaluru Traffic Police records, not caused by potholes); station match, 80% rule and rank form Assumed"
+}

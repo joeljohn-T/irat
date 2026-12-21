@@ -191,3 +191,18 @@ CONF_SEEDS = tuple(range(1, 21))        # 20 draws of the detection confidence C
 TIER4_TRACKS = RESULTS / "phase2_06_run2" / "tracks_06.csv"      # script 06 run 2 tracks: C is drawn from the best box confidence of
                                         # tracks tha    t matched a sure labelled pothole
 TIER4_DIR = PROCESSED / "decide"        # Phase 6 inputs and outputs, not in Git
+
+# ---------------- Phase 6: Decide, crash data and harm input (script 31b) ----------------
+BTP_DIR = RAW / "btp"
+BTP_CRASH_FILES = ("banglore traffic road crashes data 2018-2020.csv", "banglore traffic road crashes data 2020-2022.csv")
+BTP_KML = "Bengaluru - Traffic Police Jurisdictions. pre 2022.kml"
+BTP_STATION_MAP = REFERENCE / "btp_station_map.csv"
+CRASH_YEARS = (2018, 2021)
+CRASH_MATCH_MIN = 0.95
+STATION_INSIDE_MIN = 0.80
+
+# ---------------- Phase 6: Decide, rankings (script 32) ----------------
+FUZZY_SPREAD = 1.0
+SAME_LIST_OVERLAP = 0.80
+TIER4_BOOT_SEED = 32
+FMS_DONE_STATUS = ("Work Done", "Work Done with Addendum", "Resolved", "Resolved with Addendum", "Resolved with modified Addendum", "Closed")

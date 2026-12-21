@@ -1,0 +1,45 @@
+traffic_ps,crashes,killed,crash_station,basis,inside_share,area_km2,road_km,crashes_per_km,killed_per_km,eligible,R,R_killed
+Upparpet Traffic PS,131,22,Upparpet,name,1.0,1.075,19.9955,6.5515,1.1002,True,1.0,1.0
+Cubbon Park Traffic PS,169,13,Cubbon Park,name,1.0,3.4104,31.6339,5.3424,0.411,True,0.9737,0.9211
+Halasurgate Traffic PS,158,14,U.Gate,judgement,1.0,1.6198,35.8729,4.4044,0.3903,True,0.9474,0.8421
+Wilsongarden Traffic PS,221,29,W.Garden,name,1.0,2.5568,62.4207,3.5405,0.4646,True,0.9211,0.9737
+Devanahalli Traffic PS,602,133,Devanahalli,name,0.1498,97.2231,177.6544,3.3886,0.7486,False,,
+Chikkajala Traffic PS,718,154,Chikjala,name,0.1028,157.9111,263.1005,2.729,0.5853,False,,
+Yeshwanthapura Traffic PS,467,73,Y.Pura,name,1.0,8.6593,180.898,2.5816,0.4035,True,0.8947,0.8684
+High Grounds Traffic PS,196,15,H.Grounds,name,1.0,4.3319,75.9363,2.5811,0.1975,True,0.8684,0.5263
+Sadashivanagar Traffic PS,267,26,S.S.Nagar,name,1.0,8.6543,106.132,2.5157,0.245,True,0.8421,0.5789
+City Market Traffic PS,56,10,City Market,name,1.0,0.5809,23.9058,2.3425,0.4183,True,0.8158,0.9474
+Chikkapete Traffic ps,190,34,Chickpet,name,1.0,2.7064,84.2477,2.2553,0.4036,True,0.7895,0.8947
+Electronic City Traffic PS,614,123,Electronic City,name,0.4025,44.2844,305.3406,2.0109,0.4028,False,,
+V.V. Puram Traffic PS,140,23,Chamarajapet,elimination,1.0,2.9529,75.3442,1.8581,0.3053,True,0.7632,0.7632
+Shivajinagar Traffic PS,85,13,Shivajinagar,name,1.0,2.2168,46.9735,1.8095,0.2768,True,0.7368,0.7105
+Jalahalli Traffic PS,443,86,Jalahalli,name,0.2565,84.0428,259.3922,1.7078,0.3315,False,,
+Byatarayanapura Traffic PS,470,77,B.Pura,name,1.0,9.9485,277.4691,1.6939,0.2775,True,0.7105,0.7368
+Malleshwarm Traffic PS,272,26,Malleswaram,name,1.0,6.3107,171.117,1.5896,0.1519,True,0.6842,0.3421
+Vijayanagar Traffic PS,439,32,Vijayanagar,name,1.0,8.5875,291.7996,1.5045,0.1097,True,0.6579,0.0789
+Halasur Traffic PS,281,60,Ulsoor,judgement,1.0,10.6004,187.3819,1.4996,0.3202,True,0.6316,0.8158
+Madiwala Traffic PS,265,55,Madivala,name,1.0,7.8728,177.4851,1.4931,0.3099,True,0.6053,0.7895
+Ashokanagara Traffic PS,201,22,Ashokanagar,name,1.0,13.3161,156.9751,1.2805,0.1401,True,0.5789,0.2368
+Basavanagudi Traffic PS,230,20,Basavanagudi,name,1.0,6.007,181.2165,1.2692,0.1104,True,0.5526,0.1053
+Hulimavu Traffic PS,413,70,HuliMavu,name,0.8566,23.0581,340.2557,1.2138,0.2057,True,0.5263,0.5526
+H.S.R.Layout Traffic PS,337,73,HSR Layout,name,0.7756,29.4096,281.5055,1.1971,0.2593,False,,
+Whitefield Traffic PS,570,118,White Field,name,0.6845,86.4722,498.2146,1.1441,0.2368,False,,
+H.A.L Airport Traffic PS,400,96,Airport,judgement,1.0,32.2548,350.1464,1.1424,0.2742,True,0.5,0.6842
+Hebbal Traffic PS,503,112,Hebbala,name,1.0,22.2951,442.8735,1.1358,0.2529,True,0.4737,0.6053
+Yelahanka Traffic PS,848,189,Yelahanka,name,0.8615,61.2132,746.8709,1.1354,0.2531,True,0.4474,0.6316
+R.T. Nagar Traffic PS,292,40,RT Nagar,name,1.0,11.7376,263.9387,1.1063,0.1516,True,0.4211,0.3158
+Jeevan Bheemanagar Traffic PS,263,39,Indiranagar,judgement,1.0,16.937,241.2412,1.0902,0.1617,True,0.3947,0.4211
+Adugodi Traffic PS,160,19,Adugodi,name,1.0,7.6194,148.3841,1.0783,0.128,True,0.3684,0.1579
+Kamakshipalya Traffic PS,744,109,Kamakshipalya,name,0.9598,30.395,692.8179,1.0739,0.1573,True,0.3421,0.3684
+Mico layout Traffic PS,279,37,Mico layout,name,1.0,9.562,263.9615,1.057,0.1402,True,0.3158,0.2632
+Peenya Traffic PS,694,95,Peenya,name,0.9979,28.6,678.5735,1.0227,0.14,True,0.2895,0.2105
+Kengeri Traffic PS,525,100,Kengeri,name,0.9282,32.7761,538.3929,0.9751,0.1857,True,0.2632,0.4737
+Banashankari Traffic PS,340,40,Banashankari,name,1.0,11.1952,350.0626,0.9713,0.1143,True,0.2368,0.1316
+Banaswadi Traffic PS,448,77,Banasawadi,name,1.0,20.6696,480.3663,0.9326,0.1603,True,0.2105,0.3947
+K.R. Puram Traffic PS,800,161,K.R.Pura,name,0.9535,45.4793,861.0657,0.9291,0.187,True,0.1842,0.5
+Rajaji Nagar Traffic PS,240,50,Rajajinagar,name,1.0,8.8393,290.9907,0.8248,0.1718,True,0.1579,0.4474
+Pulakeshinagar Traffic PS,89,33,F.Town,judgement,1.0,5.8963,125.4594,0.7094,0.263,True,0.1316,0.6579
+Jayanagar Traffic PS,272,50,Jayanagar,name,1.0,18.1771,387.8015,0.7014,0.1289,True,0.1053,0.1842
+Magadi Road Traffic PS,135,15,Magadi Road,name,1.0,6.3541,193.9642,0.696,0.0773,True,0.0789,0.0526
+Kumaraswamy Layout Traffic PS,681,150,K.Swamy Lyt.,name,0.8904,56.1329,1058.0155,0.6437,0.1418,True,0.0526,0.2895
+Kadugondana Halli Traffic PS (K.G Halli),94,19,K G Halli,name,1.0,9.3787,277.633,0.3386,0.0684,True,0.0263,0.0263
