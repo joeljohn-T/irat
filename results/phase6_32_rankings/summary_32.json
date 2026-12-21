@@ -1,0 +1,106 @@
+{
+  "script": "32",
+  "potholes": 8422,
+  "cost_outliers_left_out": 86,
+  "potholes_with_R": 7702,
+  "weights": {
+    "Crisp AHP": [
+      0.571,
+      0.286,
+      0.143
+    ],
+    "Chang fuzzy AHP": [
+      0.678,
+      0.322,
+      0.0
+    ],
+    "Buckley fuzzy AHP": [
+      0.552,
+      0.299,
+      0.15
+    ]
+  },
+  "comparison": [
+    {
+      "method": "Chang fuzzy AHP",
+      "overlap_top10": 0.9128,
+      "overlap_low": 0.7794,
+      "overlap_high": 0.9695,
+      "tau_b": 0.9024,
+      "tau_low": 0.8788,
+      "tau_high": 0.9156,
+      "verdict": "UNCLEAR",
+      "compared_on": 8422
+    },
+    {
+      "method": "Buckley fuzzy AHP",
+      "overlap_top10": 0.9666,
+      "overlap_low": 0.9508,
+      "overlap_high": 1.0,
+      "tau_b": 0.9887,
+      "tau_low": 0.9855,
+      "tau_high": 0.9916,
+      "verdict": "SAME LIST",
+      "compared_on": 8422
+    },
+    {
+      "method": "TOPSIS",
+      "overlap_top10": 0.9437,
+      "overlap_low": 0.919,
+      "overlap_high": 1.0,
+      "tau_b": 0.966,
+      "tau_low": 0.9522,
+      "tau_high": 0.9756,
+      "verdict": "SAME LIST",
+      "compared_on": 8422
+    },
+    {
+      "method": "Harm score S x T x R",
+      "overlap_top10": 0.329,
+      "overlap_low": 0.2369,
+      "overlap_high": 0.528,
+      "tau_b": 0.4643,
+      "tau_low": 0.3967,
+      "tau_high": 0.5193,
+      "verdict": "DIFFERENT LIST",
+      "compared_on": 7702
+    }
+  ],
+  "c_effect": {
+    "pairs": 190,
+    "overlap_mean": 0.888078420065856,
+    "overlap_min": 0.8756400105568751,
+    "tau_mean": 0.8149536937765373,
+    "tau_min": 0.8112037357656446
+  },
+  "bands": [
+    {
+      "method": "Crisp AHP",
+      "high": 1053,
+      "medium": 4639,
+      "low": 2730
+    },
+    {
+      "method": "Chang fuzzy AHP",
+      "high": 1170,
+      "medium": 3321,
+      "low": 3931
+    },
+    {
+      "method": "Buckley fuzzy AHP",
+      "high": 1037,
+      "medium": 4730,
+      "low": 2655
+    }
+  ],
+  "distinct_scores": {
+    "crisp": 886,
+    "chang": 12,
+    "buckley": 886,
+    "topsis": 886
+  },
+  "done_share_all": 0.2862740441700309,
+  "problems": [],
+  "input_sha256": "ed87ee8376e8199d6ec62ba275af0bf37230b79de032fb7e76007d29d1bfbed5",
+  "labels": "Rankings Simulated (real potholes, classes and costs; assumed values; drawn confidence)"
+}

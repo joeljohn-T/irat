@@ -1,0 +1,77 @@
+{
+  "severity": {
+    "40": 0.25,
+    "75": 0.5,
+    "100": 0.75,
+    "150": 1.0
+  },
+  "road": {
+    "arterial": 1.0,
+    "sub_arterial": 0.67,
+    "other": 0.33
+  },
+  "ahp_pairwise": [
+    [
+      1,
+      2,
+      4
+    ],
+    [
+      0.5,
+      1,
+      2
+    ],
+    [
+      0.25,
+      0.5,
+      1
+    ]
+  ],
+  "ahp_weights": [
+    0.571,
+    0.286,
+    0.143
+  ],
+  "fuzzy_spread": 1.0,
+  "top_k": 0.1,
+  "same_list_overlap": 0.8,
+  "bootstrap_n": 1000,
+  "boot_seed": 32,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "done_status": [
+    "Work Done",
+    "Work Done with Addendum",
+    "Resolved",
+    "Resolved with Addendum",
+    "Resolved with modified Addendum",
+    "Closed"
+  ],
+  "crash_years": [
+    2018,
+    2021
+  ],
+  "station_inside_min": 0.8,
+  "potholes_31b_sha256": "ed87ee8376e8199d6ec62ba275af0bf37230b79de032fb7e76007d29d1bfbed5",
+  "n_potholes_kept": 8422
+}

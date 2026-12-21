@@ -1,0 +1,7 @@
+method,potholes,share_with_work_done_status
+all potholes,8422.0,0.2863
+Crisp AHP,842.0,0.4278
+Chang fuzzy AHP,842.0,0.4394
+Buckley fuzzy AHP,842.0,0.4158
+TOPSIS,842.0,0.4384
+Harm score S x T x R,770.0,0.2153
