@@ -1,0 +1,56 @@
+{
+  "script": "43",
+  "label": "Measured",
+  "weights_sha256": "1a7dff2e2b086ad024eb278d82b9940af669da2a710f025a20d092819dd8a76d",
+  "device": "cpu",
+  "device_name": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "torch": "2.16.0+cpu",
+  "ultralytics": "8.4.26",
+  "opencv": "5.1.0",
+  "cores": 16,
+  "start_frame": 30000,
+  "warmup": 20,
+  "frames": 500,
+  "stride": 3,
+  "imgsz": 640,
+  "conf": 0.3,
+  "crop": [
+    0.14,
+    0.7
+  ],
+  "detect": {
+    "median": 61.02485000155866,
+    "p95": 72.19955000618938,
+    "mean": 61.190717400982976,
+    "max": 91.4587999577634
+  },
+  "parts_median_ms": {
+    "preprocess": 1.8507499771658331,
+    "inference": 57.93135002022609,
+    "postprocess": 0.39499998092651367
+  },
+  "grab_ms_per_frame": 0.1266166897645841,
+  "read_crop_median_ms": 4.105350002646446,
+  "boxes_mean": 0.0,
+  "strides": {
+    "3": {
+      "median": 65.62330000451766,
+      "p95": 77.22529505845158,
+      "mean": 65.84135040035471,
+      "max": 96.53699997579679,
+      "budget_ms": 30.0,
+      "over_budget_share": 1.0,
+      "verdict": "REPLAY ONLY"
+    },
+    "4": {
+      "median": 65.74991669428225,
+      "p95": 77.35191174821617,
+      "mean": 65.96796709011929,
+      "max": 96.66361666556138,
+      "budget_ms": 40.0,
+      "over_budget_share": 1.0,
+      "verdict": "REPLAY ONLY"
+    }
+  },
+  "problems": []
+}
