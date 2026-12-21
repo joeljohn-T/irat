@@ -1,0 +1,8 @@
+cell,tracks,potholes,surface,road_class,road_matched,severity_grade,S,T,C,score,band
+89a8248ce0fffff,5,3,cobblestone,sub_arterial,True,Medium,0.67,0.67,0.97274661293246,0.7132927656493417,High
+89a8248c327ffff,3,1,asphalt,sub_arterial,True,Medium,0.67,0.67,0.5817019953577447,0.6573733853361574,Medium
+89a8248ce1bffff,14,7,dirt,other,True,Medium,0.67,0.33,0.8384862095614161,0.5968535279672825,Medium
+89a8248ce03ffff,21,10,dirt,other,True,Medium,0.67,0.33,0.8204888432533101,0.5942799045852233,Medium
+89a8248ceabffff,1,1,cobblestone,other,True,Medium,0.67,0.33,0.7601439004797815,0.5856505777686087,Medium
+89a8248ce53ffff,22,11,dirt,other,True,Medium,0.67,0.33,0.7418723097958914,0.5830377403008125,Medium
+89a8248cecfffff,7,5,dirt,other,True,Medium,0.67,0.33,0.6266660500295068,0.5665632451542194,Medium

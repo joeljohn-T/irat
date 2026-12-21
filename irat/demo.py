@@ -261,3 +261,199 @@ def sha256_file(path):
 def write_json(path, obj):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(json.dumps(obj, indent=2))
+
+
+def pothole_frames(frames, boxes, conf):
+    p = boxes[(boxes["cls"] == "pothole") & (boxes["conf"] >= conf)]
+    by = {}
+    for f, x1, y1, x2, y2, c in zip(p["frame"], p["x1"], p["y1"], p["x2"], p["y2"], p["conf"]):
+        by.setdefault(int(f), []).append(((float(x1), float(y1), float(x2), float(y2)), float(c)))
+    return [(int(f), float(t), by.get(int(f), [])) for f, t in zip(frames["frame"], frames["t"])]
+
+
+def run_tracker(frames, conf, max_lost, inside_frac):
+    from irat import tracking as tk
+    kept = [(f, t, tk.drop_inside(d, inside_frac)) for f, t, d in frames]
+    return tk.bytetrack(kept, high=conf, low=conf, max_lost=max_lost)
+
+
+def track_table(tracks, frame_no, frame_s, drive):
+    frame_no = np.asarray(frame_no, dtype=int)
+    frame_s = np.asarray(frame_s, dtype=float)
+    cols = ["drive", "track", "frame0", "frame1", "t0", "t1", "hits", "max_conf", "x1", "y1", "x2", "y2"]
+    rows = []
+    for tr in tracks:
+        ends = []
+        for t in (tr["t0"], tr["t1"]):
+            i = int(np.searchsorted(frame_s, t))
+            if i >= len(frame_s) or frame_s[i] != t:
+                raise ValueError(f"track {tr['id']} has a time that is not a frame time: {t}")
+            ends.append(i)
+        x1, y1, x2, y2 = tr["boxes"][-1]
+        rows.append([drive, int(tr["id"]), int(frame_no[ends[0]]), int(frame_no[ends[1]]), float(tr["t0"]), float(tr["t1"]),
+                     int(tr["frames"]), float(tr["max_score"]), x1, y1, x2, y2])
+    return pd.DataFrame(rows, columns=cols)
+
+
+def place_tracks(table, fixes, shift_s, max_gap_s):
+    out = table.copy()
+    sensor = out["t1"].to_numpy(dtype=float) + shift_s
+    lat, lon, inside, gap, ok = interpolate_track(fixes["fix_s"], fixes["lat"], fixes["lon"], sensor, max_gap_s)
+    out["sensor_s"] = sensor
+    out["lat"], out["lon"] = lat, lon
+    out["in_span"], out["gps_gap_s"], out["gps_ok"] = inside, gap, ok
+    out["surface"] = fixes["surface"].to_numpy(dtype=object)[nearest_index(fixes["fix_s"], sensor)] if len(out) else pd.Series(dtype=object)
+    return out
+
+
+def nearest_index(sorted_x, x):
+    sorted_x = np.asarray(sorted_x, dtype=float)
+    x = np.asarray(x, dtype=float)
+    if len(sorted_x) == 0:
+        raise ValueError("need at least one value to be nearest to")
+    if len(sorted_x) == 1:
+        return np.zeros(len(x), dtype=int)
+    hi = np.clip(np.searchsorted(sorted_x, x), 1, len(sorted_x) - 1)
+    return np.where(np.abs(sorted_x[hi] - x) < np.abs(sorted_x[hi - 1] - x), hi, hi - 1)
+
+
+def rate_by_part(frame_s, parts):
+    t = np.asarray(frame_s, dtype=float)
+    if parts < 1 or len(t) < 2 or t[-1] <= t[0]:
+        raise ValueError("need at least two increasing frame times and one part")
+    edges = np.linspace(t[0], t[-1], parts + 1)
+    return np.histogram(t, bins=edges)[0] / np.diff(edges)
+
+
+def drive_polyline(fixes, first_s, last_s):
+    fs = fixes["fix_s"].to_numpy(dtype=float)
+    if not (fs[0] <= first_s <= last_s <= fs[-1]):
+        raise ValueError("the drive window must lie inside the GPS span")
+    ts = np.r_[first_s, fs[(fs > first_s) & (fs < last_s)], last_s]
+    return np.interp(ts, fs, fixes["lat"].to_numpy(dtype=float)), np.interp(ts, fs, fixes["lon"].to_numpy(dtype=float))
+
+
+def cut_pieces(lat, lon, step_m):
+    from irat import geo
+    lat, lon = np.asarray(lat, dtype=float), np.asarray(lon, dtype=float)
+    empty = (np.zeros(0), np.zeros(0), np.zeros(0))
+    if len(lat) < 2:
+        return empty
+    seg = haversine_m(lat[:-1], lon[:-1], lat[1:], lon[1:])
+    n = geo.n_pieces(seg, step_m)
+    la, lo, ln = [], [], []
+    for i in range(len(seg)):
+        if n[i] == 0:
+            continue
+        f = (np.arange(n[i]) + 0.5) / n[i]
+        la.append(lat[i] + (lat[i + 1] - lat[i]) * f)
+        lo.append(lon[i] + (lon[i + 1] - lon[i]) * f)
+        ln.append(np.full(n[i], seg[i] / n[i]))
+    if not la:
+        return empty
+    return np.concatenate(la), np.concatenate(lo), np.concatenate(ln)
+
+
+def cell_km(lat, lon, length_m, res):
+    from irat import geo
+    cells = geo.hex_cells(lat, lon, res)
+    return pd.Series(np.asarray(length_m, dtype=float) / 1000.0).groupby(np.asarray(cells, dtype=object)).sum().astype(float)
+
+
+def false_alarm_q(km, fa_per_km, q_floor):
+    km = np.asarray(km, dtype=float)
+    return np.clip(1.0 - np.exp(-fa_per_km * np.clip(km, 0.0, None)), q_floor, 1.0 - 1e-6)
+
+
+def pass_update(logit, km, seen, d, fa_per_km, q_floor, odds_clip):
+    if not 0 < d < 1:
+        raise ValueError("d must be between 0 and 1")
+    logit = np.asarray(logit, dtype=float)
+    km = np.asarray(km, dtype=float)
+    seen = np.asarray(seen, dtype=bool)
+    driven = km > 0
+    q = false_alarm_q(km, fa_per_km, q_floor)
+    step = np.where(seen, np.log(d / q), np.log((1.0 - d) / (1.0 - q)))
+    lim = np.log(odds_clip)
+    return np.where(driven, np.clip(logit + step, -lim, lim), logit)
+
+
+def posterior_of(logit):
+    return 1.0 / (1.0 + np.exp(-np.asarray(logit, dtype=float)))
+
+
+def run_map(cells, passes, d, fa_per_km, prior, q_floor, odds_clip):
+    if not 0 < prior < 1:
+        raise ValueError("prior must be between 0 and 1")
+    cells = np.asarray(list(cells), dtype=object)
+    logit = np.full(len(cells), np.log(prior / (1.0 - prior)))
+    post, n_pass = {}, np.zeros(len(cells), dtype=int)
+    for name, km, seen in passes:
+        k = km.reindex(cells).fillna(0.0).to_numpy(dtype=float)
+        s = np.isin(cells, list(seen)) & (k > 0)
+        logit = pass_update(logit, k, s, d, fa_per_km, q_floor, odds_clip)
+        n_pass += (k > 0).astype(int)
+        post[name] = posterior_of(logit)
+    return pd.DataFrame(post, index=cells), n_pass
+
+
+def main_road_class(road_lat, road_lon, road_len, road_class, drive_lat, drive_lon, road_cells, max_dist_m, order):
+    from scipy.spatial import cKDTree
+    if len(road_lat) == 0 or len(drive_lat) == 0:
+        return pd.Series(dtype=object)
+    lat0, lon0 = float(np.mean(drive_lat)), float(np.mean(drive_lon))
+    drive_xy = local_xy_m(drive_lat, drive_lon, lat0, lon0)
+    dist, _ = cKDTree(drive_xy).query(local_xy_m(road_lat, road_lon, lat0, lon0))
+    keep = dist <= max_dist_m
+    frame = pd.DataFrame({"cell": np.asarray(road_cells, dtype=object)[keep], "cls": np.asarray(road_class, dtype=object)[keep],
+                          "len": np.asarray(road_len, dtype=float)[keep]})
+    if frame.empty:
+        return pd.Series(dtype=object)
+    tot = frame.groupby(["cell", "cls"])["len"].sum().reset_index()
+    tot["rank"] = tot["cls"].map({c: i for i, c in enumerate(order)})
+    tot = tot.sort_values(["cell", "len", "rank"], ascending=[True, False, True])
+    return tot.drop_duplicates("cell").set_index("cell")["cls"]
+
+
+def priority_table(cells, post, tracks, road_class, s_grade, threshold):
+    from irat import ahp
+    from irat import config as C
+    cols = ["cell", "tracks", "potholes", "surface", "road_class", "road_matched", "severity_grade", "S", "T", "C", "score", "band"]
+    flagged = [c for c in cells if post[c] >= threshold]
+    if not flagged:
+        return pd.DataFrame(columns=cols)
+    per = tracks.dropna(subset=["cell"]).groupby("cell")
+    n_tr = per.size()
+    n_pot = tracks.dropna(subset=["cell"]).groupby(["cell", "drive"]).size().groupby("cell").max()
+    surf = per["surface"].agg(lambda s: s.value_counts().sort_index().idxmax())
+    matched = [c in road_class.index for c in flagged]
+    cls = [road_class[c] if m else "other" for c, m in zip(flagged, matched)]
+    zones = pd.DataFrame({"avg_severity": [s_grade] * len(flagged), "traffic_density": [C.TIER4_ROAD_VALUE[k] for k in cls],
+                          "zone_confidence": [float(post[c]) for c in flagged]})
+    x = ahp.criteria(zones)
+    score = x @ np.asarray(C.AHP_WEIGHTS, dtype=float)
+    out = pd.DataFrame({"cell": flagged, "tracks": [int(n_tr.get(c, 0)) for c in flagged],
+                        "potholes": [int(n_pot.get(c, 0)) for c in flagged], "surface": [surf.get(c, "") for c in flagged],
+                        "road_class": cls, "road_matched": matched, "severity_grade": s_grade, "S": x[:, 0], "T": x[:, 1], "C": x[:, 2],
+                        "score": score, "band": [ahp.label(v) for v in score]})
+    return out.sort_values(["score", "cell"], ascending=[False, True]).reset_index(drop=True)
+
+
+def repair_list(priority, share, cost_rs, cap, time_s):
+    from irat import schedule as S
+    n = len(priority)
+    if n == 0:
+        return priority.assign(cost_rs=[], selected=[]), dict(budget=0, total_cost=0, spent=0, status="EMPTY", objective=0, ranked_objective=0, greedy_objective=0)
+    cost = S.to_int_costs(priority["potholes"].to_numpy(dtype=float) * cost_rs)
+    score = S.to_int_scores(priority["score"].to_numpy(dtype=float))
+    ids = priority["cell"].to_numpy(dtype=object)
+    total = int(cost.sum())
+    budget = S.budget_from_share(total, share)
+    sel, info = S.cpsat_solve(score, cost, budget, cap, time_s=time_s)
+    ranked = S.ranked_list(score, cost, ids, budget, cap)
+    greedy = S.greedy_ratio(score, cost, ids, budget, cap)
+    out = priority.assign(cost_rs=cost, selected=sel)
+    info = dict(info, budget=int(budget), total_cost=total, spent=int(cost[sel].sum()),
+                ranked_objective=int(score[ranked].sum()), greedy_objective=int(score[greedy].sum()),
+                ranked_spent=int(cost[ranked].sum()), greedy_spent=int(cost[greedy].sum()))
+    return out, info

@@ -1,0 +1,111 @@
+{
+  "script": "45",
+  "labels": {
+    "video_time": "Measured",
+    "boxes": "Measured",
+    "tracks": "Measured",
+    "position": "Measured",
+    "position_rule": "Assumed",
+    "shift_drives_3_6": "Measured",
+    "shift_drive_9": "Assumed",
+    "km_per_cell": "Measured",
+    "posterior": "Simulated",
+    "flagged": "Simulated",
+    "road_class": "Assumed",
+    "S": "Assumed",
+    "T": "Assumed",
+    "potholes_per_cell": "Assumed",
+    "priority_score": "Demo",
+    "band": "Demo",
+    "cost_rs": "Demo",
+    "repair_list": "Demo"
+  },
+  "drives": {
+    "3": {
+      "frames": 24220,
+      "pothole_boxes": 419,
+      "tracks": 43,
+      "tracks_placed": 43,
+      "cells": 27,
+      "km": 10.734368905321137,
+      "shift_s": 65.26,
+      "fps_by_third": [
+        24.307714539546595,
+        24.39930351671143,
+        25.235816174816897
+      ],
+      "frames_outside_gps": 139,
+      "frames_in_long_gap": 144
+    },
+    "6": {
+      "frames": 23154,
+      "pothole_boxes": 217,
+      "tracks": 14,
+      "tracks_placed": 14,
+      "cells": 27,
+      "km": 10.741672745201006,
+      "shift_s": 9.81,
+      "fps_by_third": [
+        25.38464002391655,
+        24.378863750413736,
+        24.40128551447271
+      ],
+      "frames_outside_gps": 101,
+      "frames_in_long_gap": 225
+    },
+    "9": {
+      "frames": 16467,
+      "pothole_boxes": 634,
+      "tracks": 31,
+      "tracks_placed": 31,
+      "cells": 27,
+      "km": 10.754847276213189,
+      "shift_s": 7.65,
+      "fps_by_third": [
+        24.235410627750547,
+        19.718811374397035,
+        11.016095739886614
+      ],
+      "frames_outside_gps": 28,
+      "frames_in_long_gap": 150
+    }
+  },
+  "settings": {
+    "conf": 0.3,
+    "max_lost": 30,
+    "inside": 0.7,
+    "pos_rule": "last_frame",
+    "d": 0.4852941176470588,
+    "fa_per_km": 0.52,
+    "prior": 0.2,
+    "flag": 0.5,
+    "s_grade": "Medium",
+    "cost_rs": 1412,
+    "budget_share": 0.25,
+    "crew": 2000,
+    "snap_m": 30.0,
+    "h3": 9
+  },
+  "route_cells": 27,
+  "flagged_after": {
+    "3": 3,
+    "6": 5,
+    "9": 7
+  },
+  "priority_rows": 7,
+  "repair": {
+    "status": "OPTIMAL",
+    "objective": 1956,
+    "bound": 1956.0,
+    "gap": 0.0,
+    "seconds": 0.0834357,
+    "budget": 13414,
+    "total_cost": 53656,
+    "spent": 7060,
+    "ranked_objective": 1956,
+    "greedy_objective": 1956,
+    "ranked_spent": 7060,
+    "greedy_spent": 7060
+  },
+  "problems": []
+}
