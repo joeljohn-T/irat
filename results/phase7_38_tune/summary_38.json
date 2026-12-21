@@ -1,0 +1,90 @@
+{
+  "script": "38",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "placements": [
+    "P2",
+    "P1"
+  ],
+  "problems": [],
+  "city": {
+    "P1_C0": {
+      "known_share": 0.0483,
+      "fa_cell_days": 0.0,
+      "flagged_cell_days": 0.0,
+      "visits": 0.0
+    },
+    "P1_F0": {
+      "known_share": 0.5877,
+      "fa_cell_days": 14165.0,
+      "flagged_cell_days": 575071.6,
+      "visits": 0.0
+    },
+    "P1_F1": {
+      "known_share": 0.7354,
+      "fa_cell_days": 40309.6,
+      "flagged_cell_days": 760999.0,
+      "visits": 7300.0
+    },
+    "P1_F2": {
+      "known_share": 0.7124,
+      "fa_cell_days": 56361.8,
+      "flagged_cell_days": 778029.4,
+      "visits": 7300.0
+    },
+    "P1_F3": {
+      "known_share": 0.6765,
+      "fa_cell_days": 14254.6,
+      "flagged_cell_days": 661250.2,
+      "visits": 0.0
+    },
+    "P1_F4": {
+      "known_share": 0.7548,
+      "fa_cell_days": 56365.0,
+      "flagged_cell_days": 829260.0,
+      "visits": 7300.0
+    },
+    "P2_C0": {
+      "known_share": 0.0504,
+      "fa_cell_days": 0.0,
+      "flagged_cell_days": 0.0,
+      "visits": 0.0
+    },
+    "P2_F0": {
+      "known_share": 0.5307,
+      "fa_cell_days": 13009.6,
+      "flagged_cell_days": 661620.4,
+      "visits": 0.0
+    },
+    "P2_F1": {
+      "known_share": 0.6789,
+      "fa_cell_days": 35521.4,
+      "flagged_cell_days": 897624.8,
+      "visits": 7300.0
+    },
+    "P2_F2": {
+      "known_share": 0.6704,
+      "fa_cell_days": 48986.8,
+      "flagged_cell_days": 922449.0,
+      "visits": 7300.0
+    },
+    "P2_F3": {
+      "known_share": 0.6268,
+      "fa_cell_days": 13312.0,
+      "flagged_cell_days": 753092.6,
+      "visits": 0.0
+    },
+    "P2_F4": {
+      "known_share": 0.714,
+      "fa_cell_days": 48986.8,
+      "flagged_cell_days": 968856.6,
+      "visits": 7300.0
+    }
+  },
+  "labels": "Simulated on tuning seeds only; van, complaint odds ratio and prior bounds Assumed; no trait or gap is read here"
+}

@@ -245,3 +245,12 @@ COMPLAINT_CALIB_SHARE = 0.95
 COMPLAINT_CALIB_SPEARMAN = 0.95
 COMPLAINT_DUP_SWEEP = (0.5,)
 COMPLAINT_NOISE_Z = 3.0
+
+# ---------------- Phase 7: Fairness, sensing modes and fixes (script 38) ----------------
+FAIR_MODES = ("C0", "F0", "F1", "F2", "F3", "F4")
+RECHECK_CELLS_PER_DAY = 20
+COMPLAINT_LR = 20.0
+FAIR_PRIOR_MIN = 0.02
+FAIR_PRIOR_MAX = 0.45
+FAIR_PRED_COLUMN = "pred_chicago_count"
+FAIR_VAN_FA_RULE = "bus_like"

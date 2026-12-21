@@ -1,0 +1,71 @@
+{
+  "script": "38",
+  "tuning_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_seeds_not_used": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "placements": [
+    "P2",
+    "P1"
+  ],
+  "modes": [
+    "C0",
+    "F0",
+    "F1",
+    "F2",
+    "F3",
+    "F4"
+  ],
+  "map_threshold": 0.5,
+  "map_settings": {
+    "res": 9,
+    "mode": "P2",
+    "share": 0.05,
+    "d": 0.4852941176470588,
+    "fa": 0.52,
+    "map_fa": null,
+    "prior": 0.2,
+    "gps_sd": 5.0,
+    "repair_median": 45,
+    "arrival_scale": 1.0,
+    "monsoon_mult": 3.0,
+    "repeat_share": 0.0,
+    "repeat_p": 0.3,
+    "map_d": null
+  },
+  "van_cells_per_day": 20,
+  "complaint_lr": 20.0,
+  "prior_min": 0.02,
+  "prior_max": 0.45,
+  "pred_column": "pred_chicago_count",
+  "van_fa_rule": "bus_like",
+  "sha256": {
+    "wards_35": "3f729564ce994ae77da678986d21bb93d304e1598959f67172290103815a191c",
+    "hazard_37": "ebeff9e1b1901c53632c102adf93f54e8d95f029549601409515e4614d71a1be"
+  }
+}
