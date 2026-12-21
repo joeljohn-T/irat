@@ -1,0 +1,76 @@
+{
+  "script": "39",
+  "trial": false,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "placements": [
+    "P2",
+    "P1"
+  ],
+  "verdicts": {
+    "T1 demographic": {
+      "P2": "INCONCLUSIVE",
+      "P1": "FIXES"
+    },
+    "T2 blind spots": {
+      "P2": "UNRELATED",
+      "P1": "DIFFERENT BLIND SPOTS"
+    },
+    "F1 against F0": {
+      "P2": "HARMS",
+      "P1": "HARMS"
+    },
+    "F2 against F0": {
+      "P2": "HARMS",
+      "P1": "HARMS"
+    },
+    "F3 against F0": {
+      "P2": "HELPS",
+      "P1": "HELPS"
+    },
+    "F4 against F0": {
+      "P2": "HARMS",
+      "P1": "HARMS"
+    }
+  },
+  "overall": {
+    "T1 demographic": "PLACEMENT-DEPENDENT",
+    "T2 blind spots": "PLACEMENT-DEPENDENT",
+    "F1 against F0": "FIRM HARMS",
+    "F2 against F0": "FIRM HARMS",
+    "F3 against F0": "FIRM HELPS",
+    "F4 against F0": "FIRM HARMS"
+  },
+  "ward_counts": {
+    "P2": {
+      "no_potholes": 0,
+      "at_hazard_one": 0
+    },
+    "P1": {
+      "no_potholes": 10,
+      "at_hazard_one": 11
+    }
+  },
+  "problems": [],
+  "labels": "Simulated; van size, complaint odds ratio, prior bounds, one complaint = one pothole, complaint at the pothole's cell Assumed; population 2011; no true pothole count per ward (P2 and P1 stand in)"
+}
