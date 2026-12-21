@@ -235,3 +235,13 @@ FAIR_MEASURES_DESCRIPTIVE = ("repaired_share_ranked_list", "repaired_share_greed
 FAIR_QUANTILES = 5
 FAIR_BOOT_SEED = 36
 MORAN_PERM = 999
+
+# ---------------- Phase 7: Fairness, simulated complaint channel (script 37) ----------------
+FAIR_PLACEMENTS = ("P2", "P1")
+FAIR_COMPLAINT_YEARS = (2020, 2021, 2022, 2023, 2024)
+COMPLAINT_DUP_SHARE = 1.0
+COMPLAINT_CALIB_TOL = 0.10
+COMPLAINT_CALIB_SHARE = 0.95
+COMPLAINT_CALIB_SPEARMAN = 0.95
+COMPLAINT_DUP_SWEEP = (0.5,)
+COMPLAINT_NOISE_Z = 3.0

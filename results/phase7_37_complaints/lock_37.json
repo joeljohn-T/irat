@@ -1,0 +1,59 @@
+{
+  "script": "37",
+  "tuning_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_seeds_not_used": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120
+  ],
+  "placements": [
+    "P2",
+    "P1"
+  ],
+  "complaint_years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "dup_share": 1.0,
+  "dup_sweep": [
+    0.5
+  ],
+  "calib_tol": 0.1,
+  "calib_share": 0.95,
+  "calib_spearman": 0.95,
+  "noise_z": 3.0,
+  "sim_days": 365,
+  "repair_median": 45,
+  "arrival_scale": 1.0,
+  "monsoon_mult": 3.0,
+  "equipped_share_not_used": 0.05,
+  "sha256": {
+    "wards_35": "3f729564ce994ae77da678986d21bb93d304e1598959f67172290103815a191c"
+  }
+}

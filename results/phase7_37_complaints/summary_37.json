@@ -1,0 +1,61 @@
+{
+  "script": "37",
+  "placements": {
+    "P2": {
+      "potholes": 104403.0,
+      "wards_with_potholes": 198,
+      "reach": 198,
+      "unreachable": [],
+      "target_total": 5240.799999999999,
+      "expected_total": 5240.799999999999,
+      "sim_total": 5258.200000000001,
+      "share_match": 1.0,
+      "share_inside": 0.9949494949494949,
+      "spearman": 0.9904649994204963,
+      "h_median": 0.0007431902405499076,
+      "h_p10": 0.00034851366682793564,
+      "h_p90": 0.0015653928710074316,
+      "h_max": 0.004955708103531768,
+      "known_city": 0.050364453128741514,
+      "known_ward_min": 0.002176278563656148,
+      "known_ward_median": 0.04191887032279629,
+      "known_ward_max": 0.24574468085106382,
+      "dup_total": 2620.3999999999996
+    },
+    "P1": {
+      "potholes": 104403.0,
+      "wards_with_potholes": 188,
+      "reach": 188,
+      "unreachable": [
+        40,
+        69,
+        92,
+        94,
+        104,
+        118,
+        145,
+        148,
+        167,
+        189,
+        190
+      ],
+      "target_total": 5240.799999999999,
+      "expected_total": 5022.6,
+      "sim_total": 5045.4,
+      "share_match": 0.9946808510638298,
+      "share_inside": 1.0,
+      "spearman": 0.9917017600776227,
+      "h_median": 0.0008035948571609316,
+      "h_p10": 0.00022587879139625609,
+      "h_p90": 0.004657866376974657,
+      "h_max": 1.0,
+      "known_city": 0.04832619752305968,
+      "known_ward_min": 0.0023148148148148147,
+      "known_ward_median": 0.045976475532701296,
+      "known_ward_max": 1.0,
+      "dup_total": 2516.8999999999996
+    }
+  },
+  "problems": [],
+  "labels": "complaint targets Measured (Sahaaya citizen channels 2020 to 2024 mean); hazards and everything simulated are Simulated, cell location and no duplicates Assumed"
+}
