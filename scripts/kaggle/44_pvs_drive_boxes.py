@@ -20,21 +20,20 @@ OUT = WORK / "phase8_44"
 ULTRALYTICS = "8.4.26"
 NAMES = ["linear_crack", "alligator_crack", "pothole"]
 POTHOLE = "pothole"
-STRIDE = 3
+STRIDE = 1
 CROP = (0.14, 0.70)
 IMGSZ = 640
 FLOOR = 0.10
 TRACK_START_CONF = 0.30
 DRIVES = (3, 6, 9)
-VIDEO_NAME = "video_dataset_left.mp4"
+VIDEO_NAME = "video_environment.mp4"
 WEIGHTS_TAIL = "phase2_full/yolo11s/weights/best.pt"
 SUMMARY_JSON = "summary_full_yolo11s.json"
 SHA_PREFIX = "1a7dff2e2b086ad0"
-DRIVE3_FRAMES = 98301
-DRIVE3_END_S = 983.0
+DRIVE3_FRAMES = 24220
+DRIVE3_END_S = 982.651
 END_TOL_S = 0.05
-FPS_RANGE = (99.9, 100.1)
-MAX_GAP_S = 0.011
+PLOT_WHITE_SHARE = 0.5
 EDGE_PX = 1.0
 QUEUE_SIZE = 32
 PROGRESS_EVERY = 2000
@@ -78,6 +77,20 @@ def time_stats(times):
     span = float(t[-1] - t[0])
     return dict(frames=int(t.size), backwards=int((d <= 0).sum()), largest_gap_s=float(d.max()) if d.size else 0.0,
                 mean_fps=float((t.size - 1) / span) if span > 0 else float("nan"), first_s=float(t[0]), last_s=float(t[-1]))
+
+
+def white_share(img, level=240):
+    a = np.asarray(img)
+    if a.ndim == 2:
+        return float((a >= level).mean())
+    return float((a >= level).all(axis=2).mean())
+
+
+def every_label(stride):
+    if stride == 1:
+        return "every frame"
+    suffix = {2: "nd", 3: "rd"}.get(stride, "th")
+    return f"every {stride}{suffix} frame"
 
 
 def result_rows(n, t, xyxy, confs, cls, names):
@@ -151,7 +164,7 @@ def write_csv(path, rows, fields):
 
 def iter_frames(cap, stride, crop, stats):
     import cv2
-    stats.update(times=[], bad_frames=0, shape=None)
+    stats.update(times=[], bad_frames=0, shape=None, first_white=None)
     n = 0
     while cap.grab():
         t = cap.get(cv2.CAP_PROP_POS_MSEC) / 1000.0
@@ -165,6 +178,8 @@ def iter_frames(cap, stride, crop, stats):
                 if stats["shape"] is None:
                     stats["shape"] = [int(frame.shape[1]), int(frame.shape[0])]
                 lo, hi = band_rows(frame.shape[0], crop)
+                if stats["first_white"] is None:
+                    stats["first_white"] = white_share(frame)
                 yield n, t, frame[lo:hi].copy()
         n += 1
     stats["frames"] = n
@@ -224,19 +239,21 @@ def drive_checks(drive, frame_rows, box_rows, stats):
     check(ts["backwards"] == 0, f"drive {drive}: {ts['backwards']} frame times not going forwards")
     check(stats.get("bad_frames", 1) == 0, f"drive {drive}: {stats.get('bad_frames')} frames that could not be decoded")
     check(ts["frames"] == stats.get("header_frames"), f"drive {drive}: {ts['frames']:,} frames read, video header says {stats.get('header_frames')}")
-    check(FPS_RANGE[0] <= ts["mean_fps"] <= FPS_RANGE[1], f"drive {drive}: {ts['mean_fps']:.2f} frames per second on average (range {FPS_RANGE})")
-    check(ts["largest_gap_s"] <= MAX_GAP_S, f"drive {drive}: largest gap between frames {ts['largest_gap_s']:.3f} s (limit {MAX_GAP_S} s)")
-    check(len(frame_rows) == detected_count(ts["frames"], STRIDE), f"drive {drive}: {len(frame_rows):,} frames detected = every {STRIDE}rd of {ts['frames']:,}")
+    print(f"  drive {drive}: {ts['mean_fps']:.2f} frames per second on average, largest gap between frames {ts['largest_gap_s']:.3f} s, last frame {ts['last_s']:.3f} s")
+    check(len(frame_rows) == detected_count(ts["frames"], STRIDE), f"drive {drive}: {len(frame_rows):,} frames detected = {every_label(STRIDE)} of {ts['frames']:,}")
     idx = [r["frame"] for r in frame_rows]
     check(bool(idx) and idx[0] == 0 and all(b - a == STRIDE for a, b in zip(idx, idx[1:])), f"drive {drive}: detected frames are 0, {STRIDE}, {2 * STRIDE}, ... in order")
+    check(len(box_rows) > 0, f"drive {drive}: {len(box_rows):,} boxes of any class at conf >= {FLOOR} (zero means the wrong video or a broken detector)")
+    fw = stats.get("first_white")
+    check(fw is not None and fw <= PLOT_WHITE_SHARE, f"drive {drive}: first picture is not a sensor plot (white share {fw if fw is None else round(fw, 2)}; plot limit {PLOT_WHITE_SHARE})")
     if box_rows:
         w, h = frame_rows[0]["band_w"], frame_rows[0]["band_h"]
         inside = all(-EDGE_PX <= b["x1"] < b["x2"] <= w + EDGE_PX and -EDGE_PX <= b["y1"] < b["y2"] <= h + EDGE_PX for b in box_rows)
         check(inside, f"drive {drive}: every box lies inside the {w} x {h} road band")
         check(min(b["conf"] for b in box_rows) >= FLOOR - 1e-4 and max(b["conf"] for b in box_rows) <= 1.0, f"drive {drive}: every confidence between {FLOOR} and 1")
     if drive == DRIVES[0] and not TESTING:
-        check(ts["frames"] == DRIVE3_FRAMES, f"drive {drive}: {ts['frames']:,} frames (expected {DRIVE3_FRAMES:,})")
-        check(abs(ts["last_s"] - DRIVE3_END_S) <= END_TOL_S, f"drive {drive}: last frame at {ts['last_s']:.2f} s (expected {DRIVE3_END_S} s)")
+        check(ts["frames"] == DRIVE3_FRAMES, f"drive {drive}: {ts['frames']:,} frames (expected {DRIVE3_FRAMES:,}, measured by script 42)")
+        check(abs(ts["last_s"] - DRIVE3_END_S) <= END_TOL_S, f"drive {drive}: last frame at {ts['last_s']:.3f} s (expected {DRIVE3_END_S} s)")
     return ts
 
 
@@ -296,11 +313,11 @@ def main():
         write_csv(OUT / "drives_44.csv", rows_out, list(rows_out[0]))
     summary = dict(script="44", best_pt_sha256=sha, stride=STRIDE, crop=list(CROP), imgsz=IMGSZ, conf_floor=FLOOR, gpu=gpu_name,
                    opencv=cv2.__version__, ultralytics=ultralytics.__version__, drives=rows_out, wall_min=round((time.time() - t_all) / 60, 1),
-                   problems=problems, labels="boxes and frame times Measured; conf floor, stride and crop Assumed (design D5, D13)")
+                   problems=problems, labels="boxes and frame times Measured; conf floor, stride and crop Assumed (design D5, D13)", video=VIDEO_NAME)
     (OUT / "summary_44.json").write_text(json.dumps(summary, indent=2, default=str))
 
     print("\n\nSUMMARY (44)  PVS drive boxes for the demo replay  [Measured]")
-    print(f"YOLO11s {sha[:16]}  imgsz {IMGSZ}  every {STRIDE}rd frame  road band {CROP[0]} to {CROP[1]}  boxes from conf {FLOOR}  {gpu_name}  {(time.time() - t_all) / 60:.1f} min")
+    print(f"YOLO11s {sha[:16]}  imgsz {IMGSZ}  {every_label(STRIDE)}  road band {CROP[0]} to {CROP[1]}  boxes from conf {FLOOR}  {gpu_name}  {(time.time() - t_all) / 60:.1f} min")
     print(f"{'drive':>5} {'frames':>7} {'last s':>8} {'fps':>7} {'gap s':>6} {'detected':>8} {'boxes':>7} {'pothole>=.30':>12} {'frames w/ pothole':>17} {'wall s':>6}")
     for r in rows_out:
         print(f"{r['drive']:>5} {r['frames']:>7} {r['last_s']:>8.2f} {r['mean_fps']:>7.2f} {r['largest_gap_s']:>6.3f} {r['detected_frames']:>8} {r['boxes_floor']:>7} "

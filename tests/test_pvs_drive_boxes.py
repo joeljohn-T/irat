@@ -85,11 +85,11 @@ class FakeCap:
         return True, np.zeros((self.height, self.width, 3), dtype=np.uint8)
 
 
-def write_video(path, frames=300, fps=100, size=(64, 48)):
+def write_video(path, frames=300, fps=100, size=(64, 48), value=None):
     cv2 = pytest.importorskip("cv2")
     w = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, size)
     for i in range(frames):
-        w.write(np.full((size[1], size[0], 3), i % 255, np.uint8))
+        w.write(np.full((size[1], size[0], 3), i % 200 if value is None else value, np.uint8))
     w.release()
     return path
 
@@ -99,11 +99,8 @@ def test_constants_match_config():
     assert s.CROP == C.DEMO_CROP
     assert s.IMGSZ == C.DEMO_IMGSZ
     assert s.DRIVES == (C.DEMO_DRIVE,) + C.DEMO_EXTRA_DRIVES
-    assert s.DRIVE3_FRAMES == C.DEMO_FRAMES
-    assert s.DRIVE3_END_S == C.DEMO_VIDEO_END_S
-    assert s.END_TOL_S == C.DEMO_VIDEO_END_TOL_S
-    assert s.FPS_RANGE == C.DEMO_FPS_RANGE
-    assert s.MAX_GAP_S == C.DEMO_MAX_FRAME_GAP_S
+    assert s.DRIVE3_FRAMES == 24220 and s.DRIVE3_END_S == 982.651
+    assert s.VIDEO_NAME == "video_environment.mp4"
     assert s.SHA_PREFIX == C.YOLO11S_SHA_PREFIX
     assert s.TRACK_START_CONF == C.YOLO_CONF
     assert s.FLOOR <= C.YOLO_CONF
@@ -143,12 +140,26 @@ def test_detected_count_formula():
         s.detected_count(5, 0)
 
 
+def test_white_share_and_every_label():
+    plot = np.full((10, 10, 3), 255, dtype=np.uint8)
+    plot[:2] = 0
+    assert s.white_share(plot) == pytest.approx(0.8)
+    assert s.white_share(np.full((4, 4), 90, dtype=np.uint8)) == 0.0
+    assert [s.every_label(n) for n in (1, 2, 3, 4)] == ["every frame", "every 2nd frame", "every 3rd frame", "every 4th frame"]
+
+
 def test_time_stats_steady_100_fps():
     out = s.time_stats(np.arange(1001) * 0.01)
     assert out["frames"] == 1001 and out["backwards"] == 0
     assert out["mean_fps"] == pytest.approx(100.0)
     assert out["largest_gap_s"] == pytest.approx(0.01)
     assert out["last_s"] == pytest.approx(10.0)
+
+
+def test_time_stats_variable_frame_rate():
+    t = np.concatenate([np.arange(10) * 0.033, 0.297 + 0.475 + np.arange(1, 11) * 0.033])
+    out = s.time_stats(t)
+    assert out["backwards"] == 0 and out["largest_gap_s"] == pytest.approx(0.508) and 5 < out["mean_fps"] < 30
 
 
 def test_time_stats_counts_backwards_and_repeated_times():
@@ -234,13 +245,15 @@ def test_detect_drive_rows_and_settings(tmp_path):
     video = write_video(tmp_path / "v.mp4", frames=30)
     model = FakeModel()
     frame_rows, box_rows, stats = s.detect_drive(model, "cpu", video, [FakeModel.names[i] for i in range(3)], progress=0)
-    assert len(frame_rows) == 10 and len(model.calls) == 10
+    assert len(frame_rows) == 30 and len(model.calls) == 30
     assert model.calls[0] == ((27, 64, 3), 640, 0.10, "cpu", False)
     assert frame_rows[0] == dict(frame=0, t=frame_rows[0]["t"], ok=1, band_w=64, band_h=27, boxes=2, potholes=1)
-    assert len(box_rows) == 20
+    assert len(box_rows) == 60
     assert {b["cls"] for b in box_rows} == {"pothole", "linear_crack"}
-    assert [r["frame"] for r in frame_rows] == list(range(0, 30, 3))
-    assert stats["opened"] and stats["header_frames"] == 30 and "error" not in stats
+    assert [r["frame"] for r in frame_rows] == list(range(30))
+    assert stats["opened"] and stats["header_frames"] == 30 and "error" not in stats and stats["first_white"] == 0.0
+    sub, _, _ = s.detect_drive(FakeModel(), "cpu", video, [FakeModel.names[i] for i in range(3)], stride=3, progress=0)
+    assert [r["frame"] for r in sub] == list(range(0, 30, 3))
 
 
 def test_detect_drive_reports_an_unreadable_video(tmp_path):
@@ -251,25 +264,52 @@ def test_detect_drive_reports_an_unreadable_video(tmp_path):
     assert stats["opened"] is False
 
 
-def test_drive_checks_pass_on_a_clean_drive_and_fail_on_a_gap(tmp_path, monkeypatch):
+def clean_inputs(n=31):
+    frame_rows = [dict(frame=i, band_w=64, band_h=26) for i in range(n)]
+    boxes = [dict(x1=1.0, y1=1.0, x2=9.0, y2=9.0, conf=0.5)]
+    stats = dict(times=list(np.arange(n) * 0.033), opened=True, bad_frames=0, header_frames=n, first_white=0.1)
+    return frame_rows, boxes, stats
+
+
+def test_drive_checks_pass_on_a_clean_drive_and_allow_a_variable_frame_rate(monkeypatch):
     monkeypatch.setattr(s, "problems", [])
     monkeypatch.setattr(s, "TESTING", True)
-    times = np.arange(31) * 0.01
-    frame_rows = [dict(frame=n, band_w=64, band_h=26) for n in range(0, 31, 3)]
-    boxes = [dict(x1=1.0, y1=1.0, x2=9.0, y2=9.0, conf=0.5)]
-    stats = dict(times=list(times), opened=True, bad_frames=0, header_frames=31)
+    frame_rows, boxes, stats = clean_inputs()
     s.drive_checks(3, frame_rows, boxes, stats)
     assert s.problems == []
-    stats["times"] = list(times[:10]) + list(times[10:] + 0.5)
+    stats["times"] = list(np.arange(10) * 0.033) + list(np.arange(21) * 0.033 + 0.9)
     s.drive_checks(3, frame_rows, boxes, stats)
-    assert any("largest gap" in p for p in s.problems)
+    assert s.problems == []
+    stats["times"][5] = stats["times"][4]
+    s.drive_checks(3, frame_rows, boxes, stats)
+    assert any("not going forwards" in p for p in s.problems)
+
+
+def test_drive_checks_fail_when_no_box_of_any_class_is_found(monkeypatch):
+    monkeypatch.setattr(s, "problems", [])
+    monkeypatch.setattr(s, "TESTING", True)
+    frame_rows, _, stats = clean_inputs()
+    s.drive_checks(6, frame_rows, [], stats)
+    assert any("boxes of any class" in p for p in s.problems)
+
+
+def test_drive_checks_fail_when_the_first_picture_is_a_plot(monkeypatch):
+    monkeypatch.setattr(s, "problems", [])
+    monkeypatch.setattr(s, "TESTING", True)
+    frame_rows, boxes, stats = clean_inputs()
+    stats["first_white"] = 0.8
+    s.drive_checks(3, frame_rows, boxes, stats)
+    assert any("not a sensor plot" in p for p in s.problems)
+    monkeypatch.setattr(s, "problems", [])
+    stats.pop("first_white")
+    s.drive_checks(3, frame_rows, boxes, stats)
+    assert any("not a sensor plot" in p for p in s.problems)
 
 
 def test_drive_checks_catch_a_box_outside_the_band_and_a_low_confidence(monkeypatch):
     monkeypatch.setattr(s, "problems", [])
     monkeypatch.setattr(s, "TESTING", True)
-    frame_rows = [dict(frame=n, band_w=64, band_h=26) for n in range(0, 31, 3)]
-    stats = dict(times=list(np.arange(31) * 0.01), opened=True, bad_frames=0, header_frames=31)
+    frame_rows, _, stats = clean_inputs()
     s.drive_checks(3, frame_rows, [dict(x1=1.0, y1=1.0, x2=90.0, y2=9.0, conf=0.5)], stats)
     assert any("inside the" in p for p in s.problems)
     monkeypatch.setattr(s, "problems", [])
@@ -280,11 +320,11 @@ def test_drive_checks_catch_a_box_outside_the_band_and_a_low_confidence(monkeypa
 def test_drive_checks_wrong_detect_frames_and_drive_3_totals(monkeypatch):
     monkeypatch.setattr(s, "problems", [])
     monkeypatch.setattr(s, "TESTING", False)
-    frame_rows = [dict(frame=n, band_w=64, band_h=26) for n in (0, 3, 7)]
-    stats = dict(times=list(np.arange(10) * 0.01), opened=True, bad_frames=0, header_frames=10)
+    frame_rows = [dict(frame=n, band_w=64, band_h=26) for n in (0, 1, 3)]
+    stats = dict(times=list(np.arange(10) * 0.04), opened=True, bad_frames=0, header_frames=10, first_white=0.1)
     s.drive_checks(3, frame_rows, [], stats)
     text = " | ".join(s.problems)
-    assert "in order" in text and "expected 98,301" in text and "expected 983.0" in text
+    assert "in order" in text and "expected 24,220" in text and "expected 982.651" in text
 
 
 def test_main_runs_end_to_end_with_stubs(tmp_path, monkeypatch, capsys):
@@ -308,14 +348,39 @@ def test_main_runs_end_to_end_with_stubs(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(s, "get_weights", lambda: (Path("w.pt"), "1a7dff2e2b086ad0" + "0" * 48))
     s.main()
     out = capsys.readouterr().out
-    assert "ALL CHECKS PASSED" in out and "SUMMARY (44)" in out
+    assert "ALL CHECKS PASSED" in out and "SUMMARY (44)" in out and "every frame" in out
     for d in s.DRIVES:
         assert (tmp_path / "out" / f"frames_44_drive{d}.csv").exists()
         assert (tmp_path / "out" / f"boxes_44_drive{d}.csv").exists()
     summary = json.loads((tmp_path / "out" / "summary_44.json").read_text())
     assert [r["drive"] for r in summary["drives"]] == [3, 6, 9]
-    assert all(r["detected_frames"] == 20 for r in summary["drives"])
+    assert all(r["detected_frames"] == 60 for r in summary["drives"])
     assert (tmp_path / "out" / "drives_44.csv").exists()
+
+
+def test_main_fails_a_drive_with_no_boxes_and_a_white_plot_video(tmp_path, monkeypatch, capsys):
+    pytest.importorskip("cv2")
+    for d in s.DRIVES:
+        folder = tmp_path / "in" / f"PVS {d}"
+        folder.mkdir(parents=True)
+        write_video(folder / s.VIDEO_NAME, frames=30, value=255 if d == 6 else None)
+    torch = types.ModuleType("torch")
+    torch.cuda = types.SimpleNamespace(device_count=lambda: 0, get_device_name=lambda i: "none")
+    ul = types.ModuleType("ultralytics")
+    ul.__version__ = s.ULTRALYTICS
+    ul.settings = types.SimpleNamespace(update=lambda d: None)
+    ul.YOLO = lambda path: FakeModel(per_frame=lambda i, band: ([], [], []))
+    monkeypatch.setitem(sys.modules, "torch", torch)
+    monkeypatch.setitem(sys.modules, "ultralytics", ul)
+    monkeypatch.setattr(s, "TESTING", True)
+    monkeypatch.setattr(s, "problems", [])
+    monkeypatch.setattr(s, "OUT", tmp_path / "out")
+    monkeypatch.setattr(s, "VIDEO_ROOT", tmp_path / "in")
+    monkeypatch.setattr(s, "get_weights", lambda: (Path("w.pt"), "x"))
+    s.main()
+    out = capsys.readouterr().out
+    assert "RESULT: look at the PROBLEM lines" in out
+    assert out.count("boxes of any class") >= 3 and "not a sensor plot (white share 1.0" in out
 
 
 def test_main_reports_a_missing_video(tmp_path, monkeypatch, capsys):

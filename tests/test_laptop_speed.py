@@ -97,16 +97,33 @@ def test_crop_rows_reject_a_picture_too_small_for_the_crop():
         s.crop_rows(1, 0.14, 0.70)
 
 
-def test_budget_is_ten_ms_per_frame_of_stride():
-    assert s.budget_ms(3) == pytest.approx(30.0)
-    assert s.budget_ms(4) == pytest.approx(40.0)
-    assert s.budget_ms(1) == pytest.approx(10.0)
-    assert C.DEMO_LIVE_MS == pytest.approx(s.budget_ms(C.DEMO_FRAME_STRIDE))
+def test_mean_step_is_last_minus_first_over_gaps():
+    assert s.mean_step_ms([0.0, 0.03, 0.10]) == pytest.approx(50.0)
+    assert s.mean_step_ms(np.arange(25) / 24.0) == pytest.approx(1000.0 / 24.0)
 
 
-def test_budget_rejects_stride_zero():
+@pytest.mark.parametrize("values", [[], [1.0], [1.0, 1.0], [2.0, 1.0]])
+def test_mean_step_rejects_too_few_or_non_increasing_times(values):
     with pytest.raises(ValueError):
-        s.budget_ms(0)
+        s.mean_step_ms(values)
+
+
+def test_budget_is_the_mean_frame_step_times_the_stride():
+    assert s.budget_ms(1, 40.57) == pytest.approx(40.57)
+    assert s.budget_ms(2, 40.57) == pytest.approx(81.14)
+    assert s.budget_ms(3, 33.0) == pytest.approx(99.0)
+
+
+def test_budget_rejects_stride_zero_and_a_bad_step():
+    with pytest.raises(ValueError):
+        s.budget_ms(0, 40.0)
+    with pytest.raises(ValueError):
+        s.budget_ms(1, 0.0)
+
+
+def test_every_label_words():
+    assert s.every_label(1) == "every frame"
+    assert [s.every_label(n) for n in (2, 3, 4, 5)] == ["every 2nd frame", "every 3rd frame", "every 4th frame", "every 5th frame"]
 
 
 def test_frames_needed_counts_every_frame_read():
@@ -137,17 +154,16 @@ def test_step_at_stride_adds_one_read_per_extra_frame():
 
 
 def test_verdict_at_the_budget_edge():
-    assert s.verdict(30.0, 3) == "LIVE POSSIBLE"
-    assert s.verdict(30.0001, 3) == "REPLAY ONLY"
-    assert s.verdict(40.0, 4) == "LIVE POSSIBLE"
-    assert s.verdict(35.0, 4) == "LIVE POSSIBLE"
-    assert s.verdict(35.0, 3) == "REPLAY ONLY"
+    assert s.verdict(40.0, 1, 40.0) == "LIVE POSSIBLE"
+    assert s.verdict(40.0001, 1, 40.0) == "REPLAY ONLY"
+    assert s.verdict(66.0, 2, 40.6) == "LIVE POSSIBLE"
+    assert s.verdict(66.0, 1, 40.6) == "REPLAY ONLY"
 
 
 def test_slowdown_never_below_one():
-    assert s.slowdown(45.0, 3) == pytest.approx(1.5)
-    assert s.slowdown(20.0, 3) == 1.0
-    assert s.slowdown(30.0, 3) == 1.0
+    assert s.slowdown(60.0, 1, 40.0) == pytest.approx(1.5)
+    assert s.slowdown(20.0, 1, 40.0) == 1.0
+    assert s.slowdown(40.0, 1, 40.0) == 1.0
 
 
 def test_weights_status_missing(tmp_path):
@@ -166,7 +182,8 @@ def test_weights_status_recognises_the_two_models_and_others(tmp_path):
 def test_config_prefixes_match_the_recorded_models():
     assert C.YOLO11S_SHA_PREFIX == "1a7dff2e2b086ad0"
     assert C.YOLOV8S_SHA_PREFIX == "8031a5df"
-    assert C.DEMO_FRAME_STRIDE in C.DEMO_SPEED_STRIDES
+    assert C.DEMO_FRAME_STRIDE == 1 and C.DEMO_FRAME_STRIDE in C.DEMO_SPEED_STRIDES
+    assert C.DEMO_SPEED_START_FRAME + (C.DEMO_SPEED_WARMUP + C.DEMO_SPEED_FRAMES) * C.DEMO_FRAME_STRIDE < 24220
 
 
 def test_time_stream_reads_in_order_and_never_seeks():
@@ -255,6 +272,7 @@ def test_script_stops_when_the_video_is_missing(tmp_path, monkeypatch):
     sha = hashlib.sha256(b"yolo11s stand-in").hexdigest()
     monkeypatch.setattr(C, "YOLO11S_SHA_PREFIX", sha[:16])
     monkeypatch.setattr(s, "VIDEO", tmp_path / "no_video.mp4")
+    monkeypatch.setattr(s, "FRAMES", tmp_path / "no_frames.csv.gz")
     monkeypatch.setattr(sys, "argv", ["43", "--weights", str(p)])
     with pytest.raises(SystemExit) as e:
         s.main()

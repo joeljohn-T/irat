@@ -141,6 +141,40 @@ def read_frame_times(cap, pos_msec_prop, limit=None):
     return np.asarray(times, dtype=float)
 
 
+def only_member(zip_path, suffix):
+    with zipfile.ZipFile(zip_path) as z:
+        names = [n for n in z.namelist() if n.lower().endswith(suffix.lower()) and not n.endswith("/")]
+    if len(names) != 1:
+        raise ValueError(f"expected one {suffix} file in {Path(zip_path).name}, found {len(names)}")
+    return names[0]
+
+
+def read_times_and_frames(cap, pos_msec_prop, wanted):
+    wanted = {int(i) for i in wanted}
+    times, frames = [], {}
+    while cap.grab():
+        times.append(cap.get(pos_msec_prop) / 1000.0)
+        i = len(times) - 1
+        if i in wanted:
+            ok, img = cap.retrieve()
+            if ok:
+                frames[i] = img
+    return np.asarray(times, dtype=float), frames
+
+
+def sample_indices(n_frames, fractions):
+    if n_frames < 1:
+        return []
+    return sorted({min(int(n_frames * f), n_frames - 1) for f in fractions})
+
+
+def white_share(img, level=240):
+    a = np.asarray(img)
+    if a.ndim == 2:
+        return float((a >= level).mean())
+    return float((a >= level).all(axis=2).mean())
+
+
 def pyav_frame_times(video_path):
     try:
         import av

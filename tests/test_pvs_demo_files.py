@@ -225,12 +225,6 @@ def test_packet_times_fall_back_to_pyav_without_ffprobe(tmp_path, monkeypatch):
     assert np.allclose(np.diff(t), 0.01, atol=1e-6)
 
 
-def test_config_video_values_describe_a_constant_100_fps_file():
-    assert C.DEMO_FPS_RANGE[0] < 100.0 < C.DEMO_FPS_RANGE[1]
-    assert abs(C.DEMO_VIDEO_END_S - (C.DEMO_FRAMES - 1) * C.PVS_SENSOR_STEP_S) < 1e-6
-    assert C.DEMO_MAX_FRAME_GAP_S > C.PVS_SENSOR_STEP_S
-
-
 def test_span_edges_counts_frames_without_a_position_at_each_end_and_inside():
     assert D.span_edges([False, False, True, True, False]) == (2, 1, 0)
     assert D.span_edges([True, False, True]) == (0, 0, 1)
@@ -240,7 +234,7 @@ def test_span_edges_counts_frames_without_a_position_at_each_end_and_inside():
 
 def test_config_holds_the_settled_pvs_values():
     assert C.PVS_SHIFT_S == {3: 65.26, 6: 9.81, 9: 7.65}
-    assert C.DEMO_FRAMES == 98301 and C.DEMO_VIDEO_END_S == 983.0 and C.DEMO_DRIVE == 3 and C.DEMO_EXTRA_DRIVES == (6, 9)
+    assert C.DEMO_DRIVE == 3 and C.DEMO_EXTRA_DRIVES == (6, 9)
     assert C.PVS_SENSOR_STEP_S == 0.01
     assert C.DEMO_OUTSIDE_GPS_MAX_S == 10.0
 
@@ -308,6 +302,117 @@ def test_script_stops_with_a_clear_message_when_a_file_is_missing(tmp_path, monk
     with pytest.raises(SystemExit) as e:
         s.main()
     assert "Missing files for drive 9" in str(e.value)
+
+
+class FakeCapFrames(FakeCap):
+    def retrieve(self):
+        return True, np.full((2, 2, 3), self.i, dtype=np.uint8)
+
+
+def test_times_and_the_wanted_frames_are_read_in_one_pass_in_order():
+    cap = FakeCapFrames([0, 40, 80, 120, 160])
+    t, frames = D.read_times_and_frames(cap, 0, [1, 3, 99])
+    assert t.tolist() == [0.0, 0.04, 0.08, 0.12, 0.16]
+    assert sorted(frames) == [1, 3] and frames[3][0, 0, 0] == 3
+
+
+def test_sample_indices_are_spread_inside_the_video_and_never_repeat():
+    assert D.sample_indices(1000, (0.1, 0.5, 0.9)) == [100, 500, 900]
+    assert D.sample_indices(3, (0.0, 0.5, 0.99, 1.0)) == [0, 1, 2]
+    assert D.sample_indices(0, (0.5,)) == []
+
+
+def test_white_share_separates_a_plot_page_from_a_road_picture():
+    plot = np.full((10, 10, 3), 255, dtype=np.uint8)
+    plot[:2] = 0
+    road = np.full((10, 10, 3), 90, dtype=np.uint8)
+    road[:3] = 250
+    assert D.white_share(plot) == pytest.approx(0.8)
+    assert D.white_share(road) == pytest.approx(0.3)
+    assert D.white_share(np.full((4, 4), 255, dtype=np.uint8)) == 1.0
+
+
+def test_only_member_wants_exactly_one_matching_file(tmp_path):
+    z = tmp_path / "a.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("video_environment.mp4", "x")
+        f.writestr("readme.txt", "y")
+    assert D.only_member(z, ".mp4") == "video_environment.mp4"
+    with pytest.raises(ValueError):
+        D.only_member(z, ".avi")
+    z2 = tmp_path / "b.zip"
+    with zipfile.ZipFile(z2, "w") as f:
+        f.writestr("a.mp4", "x")
+        f.writestr("b.mp4", "y")
+    with pytest.raises(ValueError):
+        D.only_member(z2, ".mp4")
+
+
+def write_video(path, frames, fps=25, size=(160, 90)):
+    cv2 = pytest.importorskip("cv2")
+    w = cv2.VideoWriter(str(path), cv2.VideoWriter_fourcc(*"mp4v"), fps, size)
+    for f in frames:
+        w.write(f)
+    w.release()
+
+
+def road_frames(n, size=(160, 90)):
+    rng = np.random.default_rng(1)
+    return [rng.integers(30, 150, (size[1], size[0], 3), dtype=np.uint8) for _ in range(n)]
+
+
+def plot_frames(n, size=(160, 90)):
+    out = []
+    for i in range(n):
+        f = np.full((size[1], size[0], 3), 255, dtype=np.uint8)
+        f[10:12, : 20 + i] = 0
+        out.append(f)
+    return out
+
+
+def run_video_script(tmp_path, monkeypatch, capsys, frames):
+    raw = tmp_path / "pvs"
+    for d in (3, 6, 9):
+        synthetic_drive(raw, d)
+    mp4 = tmp_path / "video_environment.mp4"
+    write_video(mp4, frames)
+    with zipfile.ZipFile(raw / "drive 3" / "video_environment.mp4.zip", "w") as z:
+        z.write(mp4, "video_environment.mp4")
+    monkeypatch.setattr(C, "PVS_RAW", raw)
+    monkeypatch.setattr(C, "PVS_DRIVE_LENGTH_S", {3: 19.99, 6: 19.99, 9: 19.99})
+    monkeypatch.setattr(C, "PVS_SHIFT_S", {3: 2.0, 6: 2.0, 9: 2.0})
+    monkeypatch.setattr(s, "OUT", tmp_path / "demo")
+    monkeypatch.setattr(s, "RES", tmp_path / "res")
+    monkeypatch.setattr(s, "problems", [])
+    monkeypatch.setattr(sys, "argv", ["42"])
+    s.main()
+    return capsys.readouterr().out
+
+
+def test_script_measures_the_environment_video_and_saves_sample_frames(tmp_path, monkeypatch, capsys):
+    pytest.importorskip("cv2")
+    text = run_video_script(tmp_path, monkeypatch, capsys, road_frames(250))
+    assert "ALL CHECKS PASSED" in text and "PROBLEMS: none" in text
+    assert "250 frames read, the video header says 250" in text
+    ft = pd.read_csv(tmp_path / "demo" / "pvs3_frames.csv.gz")
+    assert len(ft) == 250 and ft["in_span"].all() and ft["lat"].notna().all()
+    assert ft["sensor_s"].iloc[0] == pytest.approx(2.0, abs=0.01) and ft["video_s"].iloc[-1] == pytest.approx(9.96, abs=0.05)
+    look = sorted((tmp_path / "demo" / "look_42").glob("frame_*.jpg"))
+    assert len(look) == 5
+    summ = pd.read_json(tmp_path / "res" / "summary_42.json", typ="series")
+    assert summ["video"]["frames"] == 250 and summ["video"]["file"] == "video_environment.mp4" and summ["video"]["width"] == 160
+
+
+def test_script_flags_a_video_that_is_a_plot_not_a_road_picture(tmp_path, monkeypatch, capsys):
+    pytest.importorskip("cv2")
+    text = run_video_script(tmp_path, monkeypatch, capsys, plot_frames(250))
+    assert "RESULT: look at the PROBLEM lines" in text and "PROBLEM  no sample frame looks like a plot" in text
+
+
+def test_script_flags_a_video_longer_than_the_sensor_file(tmp_path, monkeypatch, capsys):
+    pytest.importorskip("cv2")
+    text = run_video_script(tmp_path, monkeypatch, capsys, road_frames(500))
+    assert "PROBLEM  the video" in text and "ends inside the sensor file" in text
 
 
 def test_new_files_have_no_comments_or_docstrings():

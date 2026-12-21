@@ -76,28 +76,39 @@
     }
   },
   "video": {
-    "frames": 98301,
-    "header_frames": 98301,
-    "header_fps": 100.0,
-    "width": 1600,
-    "height": 900,
-    "mean_fps": 100.0,
-    "largest_gap_s": 0.01,
-    "last_frame_s": 983.0,
+    "frames": 24220,
+    "header_frames": 24220,
+    "header_fps": 24.647,
+    "width": 1280,
+    "height": 720,
+    "mean_fps": 24.647,
+    "largest_gap_s": 0.475,
+    "median_step_s": 0.033,
+    "gaps_over_100ms": 20,
+    "first_frame_s": 0.0,
+    "last_frame_s": 982.651,
+    "file": "video_environment.mp4",
+    "sample_white_share": {
+      "2422": 0.009,
+      "7266": 0.002,
+      "12110": 0.02,
+      "16954": 0.019,
+      "21798": 0.028
+    },
     "ffprobe_max_dev_s": 0.0,
-    "frames_gps_not_ok": 1201,
-    "frames_without_position": 545,
-    "seconds_without_position": 5.45,
+    "frames_gps_not_ok": 283,
+    "frames_without_position": 139,
+    "seconds_without_position": 4.588,
     "path_km_over_frames": 10.734,
     "surface_frames": {
-      "asphalt": 43499,
-      "cobblestone": 26143,
-      "dirt": 28659
+      "asphalt": 10811,
+      "cobblestone": 6373,
+      "dirt": 7036
     },
     "quality_frames": {
-      "good": 43408,
-      "regular": 46638,
-      "bad": 8255
+      "good": 10785,
+      "regular": 11439,
+      "bad": 1996
     }
   },
   "problems": [],

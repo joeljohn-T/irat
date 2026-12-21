@@ -15,7 +15,9 @@ OUT = C.DEMO_DIR
 RES = C.DEMO_RESULTS
 GPS_ZIP, GPS_CSV = "dataset_gps_mpu_left.csv.zip", "dataset_gps_mpu_left.csv"
 LABEL_ZIP, LABEL_CSV = "dataset_labels.csv.zip", "dataset_labels.csv"
-VIDEO_ZIP, VIDEO_MP4 = "video_dataset_left.mp4.zip", "video_dataset_left.mp4"
+VIDEO_ZIP = "video_environment.mp4.zip"
+SAMPLE_FRACTIONS = (0.1, 0.3, 0.5, 0.7, 0.9)
+PLOT_WHITE_SHARE = 0.5
 problems = []
 
 
@@ -139,25 +141,25 @@ def main():
         if zv is None:
             sys.exit(f"Missing {VIDEO_ZIP} in {D.drive_dir(C.PVS_RAW, C.DEMO_DRIVE)}")
         files.append(dict(drive=C.DEMO_DRIVE, file=zv.name, bytes=zv.stat().st_size, sha256=D.sha256_file(zv)))
-        mp4, new = D.extract_member(zv, VIDEO_MP4, OUT / "pvs" / f"drive_{C.DEMO_DRIVE}" / VIDEO_MP4)
+        member = D.only_member(zv, ".mp4")
+        mp4, new = D.extract_member(zv, member, OUT / "pvs" / f"drive_{C.DEMO_DRIVE}" / Path(member).name)
         print(f"video file {short(mp4)} ({mp4.stat().st_size / 1e6:,.0f} MB){' (unpacked now)' if new else ' (already unpacked)'}")
         cap = cv2.VideoCapture(str(mp4))
         check(cap.isOpened(), "video opens")
         header_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         header_fps = float(cap.get(cv2.CAP_PROP_FPS))
         w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+        wanted = D.sample_indices(header_frames, SAMPLE_FRACTIONS)
         t1 = time.time()
-        times = D.read_frame_times(cap, cv2.CAP_PROP_POS_MSEC)
+        times, samples = D.read_times_and_frames(cap, cv2.CAP_PROP_POS_MSEC, wanted)
         cap.release()
         print(f"read {len(times):,} frame times in order in {time.time() - t1:.0f} s; picture {w} x {h}; header {header_frames:,} frames at {header_fps:.2f} fps")
         gaps = np.diff(times)
         mean_fps = (len(times) - 1) / (times[-1] - times[0])
-        check(len(times) == C.DEMO_FRAMES, f"{len(times):,} frames (expected {C.DEMO_FRAMES:,})")
-        check(len(times) == header_frames, f"frame count equals the video header ({header_frames:,})")
+        check(len(times) == header_frames, f"{len(times):,} frames read, the video header says {header_frames:,}")
         check(bool((gaps > 0).all()), f"frame times only go forwards (smallest step {gaps.min() * 1000:.1f} ms)")
-        check(abs(times[-1] - C.DEMO_VIDEO_END_S) <= C.DEMO_VIDEO_END_TOL_S, f"last frame at {times[-1]:.2f} s (expected {C.DEMO_VIDEO_END_S} s)")
-        check(C.DEMO_FPS_RANGE[0] <= mean_fps <= C.DEMO_FPS_RANGE[1], f"average {mean_fps:.2f} frames per second (range {C.DEMO_FPS_RANGE})")
-        check(float(gaps.max()) <= C.DEMO_MAX_FRAME_GAP_S, f"largest gap between frames {gaps.max():.3f} s (limit {C.DEMO_MAX_FRAME_GAP_S} s)")
+        print(f"frame times: first {times[0]:.3f} s, last {times[-1]:.3f} s, average {mean_fps:.2f} frames per second, median step {np.median(gaps) * 1000:.1f} ms, "
+              f"largest gap {gaps.max():.3f} s, {int((gaps > 0.1).sum()):,} gaps over 0.1 s")
         probe = D.ffprobe_frame_times(mp4)
         cmp = D.compare_frame_times(times, probe, C.DEMO_FFPROBE_TOL_S)
         if probe is None:
@@ -169,9 +171,21 @@ def main():
         else:
             probe_dev = cmp[0]
             check(cmp[0] <= C.DEMO_FFPROBE_TOL_S, f"OpenCV frame times equal the file's packet times within {cmp[0] * 1000:.3f} ms after a constant offset of {cmp[1] * 1000:.1f} ms (limit {C.DEMO_FFPROBE_TOL_S * 1000:.0f} ms)")
+        look = OUT / "look_42"
+        look.mkdir(parents=True, exist_ok=True)
+        for old in look.glob("frame_*.jpg"):
+            old.unlink()
+        shares = {}
+        for i, img in sorted(samples.items()):
+            shares[i] = D.white_share(img)
+            cv2.imwrite(str(look / f"frame_{i:06d}_{times[i]:.2f}s.jpg"), img, [cv2.IMWRITE_JPEG_QUALITY, 90])
+        check(len(samples) == len(wanted) and len(wanted) > 0, f"{len(samples)} of {len(wanted)} sample frames decoded and saved in {short(look)}")
+        plot_like = [i for i, v in shares.items() if v > PLOT_WHITE_SHARE]
+        check(not plot_like, "no sample frame looks like a plot (white share " + ", ".join(f"{v:.2f}" for v in shares.values()) + f"; plot limit {PLOT_WHITE_SHARE})")
         gps, fixes, t0, decoded = tracks[C.DEMO_DRIVE]
         shift = C.PVS_SHIFT_S[C.DEMO_DRIVE]
         row_s = gps["timestamp"].to_numpy() - t0
+        check(times[-1] + shift <= row_s[-1], f"the video (sensor time {times[0] + shift:.2f} to {times[-1] + shift:.2f} s) ends inside the sensor file ({row_s[-1]:.2f} s)")
         ft = D.frame_table(times, shift, row_s, gps["speed"].to_numpy(), fixes, decoded, C.DEMO_GPS_MAX_GAP_S)
         before, after, middle = D.span_edges(ft["in_span"])
         step = float(np.median(gaps))
@@ -189,7 +203,8 @@ def main():
         print(f"drive 3 path over the positioned frames {km_video:.2f} km (whole GPS trace {km_fix:.2f} km)")
         ft.to_csv(OUT / f"pvs{C.DEMO_DRIVE}_frames.csv.gz", index=False)
         vid = dict(frames=len(times), header_frames=header_frames, header_fps=round(header_fps, 3), width=w, height=h, mean_fps=round(mean_fps, 3),
-                   largest_gap_s=round(float(gaps.max()), 3), last_frame_s=round(float(times[-1]), 3), ffprobe_max_dev_s=None if probe_dev is None else round(probe_dev, 6),
+                   largest_gap_s=round(float(gaps.max()), 3), median_step_s=round(float(np.median(gaps)), 4), gaps_over_100ms=int((gaps > 0.1).sum()),
+                   first_frame_s=round(float(times[0]), 3), last_frame_s=round(float(times[-1]), 3), file=Path(member).name, sample_white_share={str(i): round(v, 3) for i, v in shares.items()}, ffprobe_max_dev_s=None if probe_dev is None else round(probe_dev, 6),
                    frames_gps_not_ok=bad_gps, frames_without_position=before + after, seconds_without_position=round(outside_s, 3), path_km_over_frames=round(km_video, 3), surface_frames={s: int((ft["surface"] == s).sum()) for s in D.SURFACES},
                    quality_frames={q: int((ft["quality"] == q).sum()) for q in D.QUALITIES})
         print("frames by surface: " + ", ".join(f"{s} {vid['surface_frames'][s]:,}" for s in D.SURFACES) + "; by road quality (left side): " + ", ".join(f"{q} {vid['quality_frames'][q]:,}" for q in D.QUALITIES))
@@ -208,7 +223,7 @@ def main():
     for d, (share, med) in route.items():
         print(f"drive {d} against drive 3's trace: {share:.1%} of fixes within {C.DEMO_ROUTE_WITHIN_M:.0f} m, median distance {med:.1f} m")
     if vid:
-        print(f"video: {vid['frames']:,} frames, last at {vid['last_frame_s']} s, {vid['mean_fps']} fps average, largest gap {vid['largest_gap_s']} s, ffprobe deviation {vid['ffprobe_max_dev_s']}, {vid['frames_without_position']:,} frames ({vid['seconds_without_position']} s) without a GPS position")
+        print(f"video {vid['file']} {vid['width']} x {vid['height']}: {vid['frames']:,} frames, last at {vid['last_frame_s']} s, {vid['mean_fps']} fps average, median step {vid['median_step_s'] * 1000:.1f} ms, largest gap {vid['largest_gap_s']} s, ffprobe deviation {vid['ffprobe_max_dev_s']}, {vid['frames_without_position']:,} frames ({vid['seconds_without_position']} s) without a GPS position")
     print(f"saved to {short(OUT)} and {short(RES)}")
     print(f"\nminutes {(time.time() - t_all) / 60:.1f}")
     print("PROBLEMS: " + ("none" if not problems else "; ".join(problems)))
