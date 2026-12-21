@@ -19,3 +19,7 @@ lightgbm>=4.0
 ortools>=9.10
 # Phase 8 (laptop speed, script 43)
 ultralytics>=8.4
+# Phase 8 (dashboard, scripts 47 and 47a)
+streamlit>=1.52
+plotly>=6.1
+opencv-python>=4.8

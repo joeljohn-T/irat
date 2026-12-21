@@ -1,0 +1,451 @@
+import ast
+import io
+import sys
+import tokenize
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "app"))
+
+from irat import config as C
+from irat import dash as D
+from irat import dashfig as F
+from irat import visual as V
+
+VIEWS = ["overview", "demo", "city_map", "predict", "decide", "fairness", "evidence"]
+ALL_VIEWS = VIEWS[:2] + ["replay"] + VIEWS[2:]
+APP_FILES = [ROOT / "app" / "dashboard.py", ROOT / "app" / "common.py"] + [ROOT / "app" / "views" / f"{v}.py" for v in ALL_VIEWS]
+CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "scripts" / "47a_visual_check.py", Path(__file__)]
+HAVE_BUNDLE = not D.missing_files() and (Path(C.DASH_DIR) / "tables" / "phase7_tests_39.csv").exists()
+need_bundle = pytest.mark.skipif(not HAVE_BUNDLE, reason="the dashboard bundle is not built; run scripts/46_dashboard_bundle.py")
+
+
+def labels_frame():
+    return pd.DataFrame([
+        dict(file="a.csv", column="id", role="key", label="", note=""),
+        dict(file="a.csv", column="x", role="metric", label="Measured", note="n"),
+        dict(file="a.csv", column="y", role="metric", label="Assumed", note=""),
+        dict(file="b.csv", column="id", role="key", label="", note=""),
+        dict(file="b.csv", column="*", role="metric", label="Simulated", note=""),
+    ])
+
+
+def test_chip_for_every_label_and_refusal_of_others():
+    for k in D.LABELS:
+        h = D.chip_html(k)
+        assert f"chip-{k.lower()}" in h and k in h
+    with pytest.raises(ValueError):
+        D.chip_html("Guess")
+
+
+def test_stat_html_escapes_text_and_always_has_a_chip():
+    h = D.stat_html("a <b>", "1 < 2", "Demo", "n & m")
+    assert "<b>" not in h and "&lt;b&gt;" in h and "1 &lt; 2" in h and "n &amp; m" in h and "chip-demo" in h
+    assert D.stat_row_html([("a", "1", "Measured"), ("b", "2", "Assumed", "x")]).count('class="chip ') == 2
+    assert "chip-simulated" in D.verdict_html("v", "Simulated", "n")
+
+
+def test_every_label_has_a_meaning_and_legend_shows_all():
+    assert set(D.LABEL_MEANING) == set(D.LABELS) == set(D.LABEL_CLASS)
+    legend = D.legend_html()
+    assert all(k in legend for k in D.LABELS)
+
+
+def test_fmt_kinds_and_missing_values():
+    assert D.fmt(1234567.4, "int") == "1,234,567"
+    assert D.fmt(0.1234, "pct") == "12.3%"
+    assert D.fmt(1412, "rs") == "Rs 1,412"
+    assert D.fmt(-0.16258, "dec2") == "-0.16"
+    assert D.fmt(0.5, "signed2") == "+0.50"
+    assert D.fmt(np.nan) == "-" and D.fmt(None) == "-" and D.fmt(pd.NA) == "-"
+    assert D.fmt_interval(-0.1626, -0.2949, -0.0178) == "-0.16 (-0.29 to -0.02)"
+    with pytest.raises(ValueError):
+        D.fmt(1, "bogus")
+
+
+def test_book_lookup_and_weakest_label():
+    bk = D.Book(labels_frame())
+    assert bk.label("a.csv", "x") == "Measured" and bk.role("a.csv", "id") == "key" and bk.note("a.csv", "x") == "n"
+    assert bk.table_label("a.csv") == "Assumed"
+    assert bk.table_label("a.csv", ["x"]) == "Measured"
+    assert bk.table_label("a.csv", ["id"]) == ""
+    assert bk.whole_file_label("b.csv") == "Simulated" and bk.whole_file_label("a.csv") == ""
+    assert bk.has("a.csv") and not bk.has("z.csv")
+    with pytest.raises(KeyError):
+        bk.label("a.csv", "nope")
+    assert D.label_counts(bk) == dict(Measured=1, Simulated=1, Assumed=1, Demo=0)
+
+
+def test_weakest_order():
+    assert D.weakest(["Measured", "Simulated"]) == "Simulated"
+    assert D.weakest(["Measured", "Demo", "Simulated"]) == "Demo"
+    assert D.weakest(["Demo", "Assumed"]) == "Assumed"
+    assert D.weakest(["", ""]) == ""
+
+
+def test_labelled_frame_renames_only_metric_columns_and_missing_labels_are_found():
+    bk = D.Book(labels_frame())
+    df = pd.DataFrame(dict(id=[1], x=[2.0], y=[3.0], z=[4.0]))
+    assert D.missing_labels(df, bk, "a.csv") == ["z"]
+    out = D.labelled_frame(df[["id", "x", "y"]], bk, "a.csv")
+    assert list(out.columns) == ["id", "x [Measured]", "y [Assumed]"]
+
+
+def test_ramps():
+    assert D.ramp_is_monotone(D.SEQUENTIAL) and V.ramp_greyscale_ok()
+    assert not D.ramp_is_monotone(D.DIVERGING)
+    assert len(D.sequential_scale()) == len(D.SEQUENTIAL) and D.sequential_scale()[0][0] == 0 and D.sequential_scale()[-1][0] == 1
+    assert D.diverging_scale()[1][1] == "#F5F5F4"
+
+
+def test_map_view_centres_and_zooms_and_refuses_nothing():
+    v = D.map_view([77.4, 77.8], [12.8, 13.2])
+    assert v["lon"] == pytest.approx(77.6) and v["lat"] == pytest.approx(13.0) and 8 < v["zoom"] < 13
+    tight = D.map_view([77.6, 77.601], [13.0, 13.001])
+    assert tight["zoom"] > v["zoom"] and tight["zoom"] <= 18
+    single = D.map_view([77.6], [13.0])
+    assert np.isfinite(single["zoom"])
+    with pytest.raises(ValueError):
+        D.map_view([], [])
+
+
+def test_cell_day_state_and_counts():
+    post = np.array([[0.1, 0.6, 0.9, 0.2], [0.7, 0.6, 0.1, 0.2]])
+    count = np.array([[0, 0, 1, 1], [1, 0, 0, 0]])
+    s = D.cell_day_state(post, count, 0)
+    assert s["flagged"].tolist() == [False, True, True, False]
+    assert s["false_alarm"].tolist() == [False, True, False, False]
+    assert s["hit"].tolist() == [False, False, True, False]
+    assert s["missed"].tolist() == [False, False, False, True]
+    assert D.day_counts(s) == dict(flagged=2, false_alarm=1, hit=1, missed=1, with_pothole=2)
+    s1 = D.cell_day_state(post, count, 1, threshold=0.65)
+    assert s1["flagged"].tolist() == [True, False, False, False]
+
+
+def test_share_known_has_no_division_by_zero():
+    out = D.share_known([1, 2, 0], [2, 0, 0])
+    assert out[0] == 0.5 and np.isnan(out[1]) and np.isnan(out[2])
+
+
+def test_dates():
+    assert D.date_for_day(0) == C.SIM_START_DATE == "2027-04-01"
+    assert D.date_for_day(364) == "2028-03-30"
+
+
+def test_central_metric_and_scheduler_pick():
+    methods = pd.DataFrame(dict(method=["map", "map"], metric=["a", "a"], variant=["central", "res8"], mean=[1.0, 2.0]))
+    assert D.central_metric(methods, "map", "a")["mean"] == 1.0
+    with pytest.raises(KeyError):
+        D.central_metric(methods, "map", "b")
+    grid = pd.DataFrame(dict(budget_share=[0.1, 0.25], crew=[1000, 2000], scheduler=["x", "x"], repaired=[5, 6]))
+    assert D.pick_scheduler_row(grid, 0.25, 2000, "x")["repaired"] == 6
+    assert D.grid_options(grid) == ([0.1, 0.25], [1000, 2000])
+    with pytest.raises(KeyError):
+        D.pick_scheduler_row(grid, 0.5, 2000, "x")
+
+
+def test_ward_repair_counts():
+    sel = pd.DataFrame(dict(ward_no=[1, 1, 2], a=[1, 1, 0]))
+    assert D.ward_repair_counts(sel, "a").to_dict() == {1: 2, 2: 0}
+    with pytest.raises(KeyError):
+        D.ward_repair_counts(sel, "b")
+
+
+def test_sc_st_ward_table_merges_names_and_picks_the_mode():
+    w35 = pd.DataFrame(dict(ward_no=[1, 2], ward_name=["A", "B"]))
+    w39 = pd.DataFrame(dict(ward_no=[1, 2, 1], placement=["P2", "P2", "P1"], trait=[0.1, 0.2, 0.1], in_bottom_fifth=[False, True, False], potholes=[10.0, 20.0, 1.0],
+                            known_F0=[5.0, 6.0, 1.0], share_F0=[0.5, 0.3, 1.0]))
+    out = D.sc_st_ward_table(w35, w39, "P2", "F0")
+    assert out["ward_name"].tolist() == ["A", "B"] and out["known_share"].tolist() == [0.5, 0.3]
+
+
+def test_font_faces_cover_every_file_and_the_files_exist():
+    css = D.font_face_css()
+    for f in D.font_files():
+        assert f in css and (ROOT / "app" / "static" / f).exists()
+        assert (ROOT / "app" / "static" / f).stat().st_size > 5000
+    for name in ("space-grotesk", "ibm-plex-sans", "ibm-plex-mono"):
+        assert "SIL Open Font License" in (ROOT / "app" / "static" / f"OFL-{name}.txt").read_text()
+    assert {D.FONT_DISPLAY, D.FONT_BODY, D.FONT_MONO} == {"Space Grotesk", "IBM Plex Sans", "IBM Plex Mono"}
+
+
+def test_streamlit_config_is_offline_and_uses_the_palette():
+    text = (ROOT / ".streamlit" / "config.toml").read_text()
+    assert "enableStaticServing = true" in text and "gatherUsageStats = false" in text
+    assert D.ACCENT in text and D.BG in text and D.INK in text
+    css = (ROOT / "app" / "style.css").read_text()
+    assert "http" not in css and "@import" not in css
+    for colour in (D.BG, D.INK, D.GREY, D.ACCENT):
+        assert colour.lower() in css.lower()
+
+
+def test_palette_has_at_most_three_hues():
+    ok, hues = V.hue_check([V.parse_rgb(f"rgb({int(h[1:3], 16)}, {int(h[3:5], 16)}, {int(h[5:7], 16)})") for h in (D.ACCENT, D.AMBER, D.INK, D.GREY, D.BG, D.PANEL, D.LINE)])
+    assert ok and len(hues) == 2
+
+
+def test_visual_helpers():
+    assert V.parse_rgb("rgb(15, 118, 110)") == (15, 118, 110)
+    assert V.parse_rgb("rgba(0, 0, 0, 0)") is None
+    assert V.parse_rgb("rgba(1, 2, 3, 0.5)") == (1, 2, 3)
+    assert V.parse_rgb("not a colour") is None
+    assert V.is_default_colour((255, 75, 75)) == ["streamlit red"] and V.is_default_colour((13, 110, 253)) == ["bootstrap blue"]
+    assert V.is_default_colour((15, 118, 110)) == []
+    assert V.is_pure_black_on_white((0, 0, 0), (255, 255, 255)) and not V.is_pure_black_on_white((26, 26, 26), (255, 255, 255))
+    assert V.hue_of((26, 26, 26)) is None and V.hue_of((15, 118, 110)) == pytest.approx(175, abs=3)
+    many = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 255, 0)]
+    ok, found = V.hue_check(many)
+    assert not ok and len(found) == 4
+    wrap = V.hue_buckets([(255, 0, 10), (255, 10, 0)])
+    assert len(wrap) == 1
+    assert V.result_row("p", 1440, "c", None, "d")["result"] == "N/A" and V.result_row("p", 1440, "c", True, "d")["result"] == "PASS" and V.result_row("p", 1, "c", False, "d")["result"] == "FAIL"
+
+
+def toy_cells():
+    return pd.DataFrame(dict(cell=["a", "b", "c"], lon=[77.5, 77.6, 77.7], lat=[12.9, 13.0, 13.1]))
+
+
+def test_cell_map_has_one_trace_with_all_points_and_the_ramp_limits():
+    cells = toy_cells()
+    fig = F.cell_map(cells, [0.1, 0.5, 0.9], D.map_view(cells["lon"], cells["lat"]), "Posterior")
+    assert len(fig.data) == 1 and len(fig.data[0].lon) == 3
+    assert fig.data[0].marker.cmin == 0 and fig.data[0].marker.cmax == 1
+    assert fig.layout.map.style == "white-bg"
+
+
+def test_flag_map_splits_cells_into_four_groups_without_overlap():
+    cells = toy_cells()
+    state = dict(hit=np.array([True, False, False]), false_alarm=np.array([False, True, False]), missed=np.array([False, False, False]))
+    fig = F.flag_map(cells, state, D.map_view(cells["lon"], cells["lat"]))
+    assert [len(t.lon) for t in fig.data] == [1, 1, 1, 0]
+    names = [t.name for t in fig.data]
+    assert "False alarm" in names and len(set(names)) == 4
+
+
+def test_demo_map_adds_rings_and_tracks_only_when_present():
+    cells = toy_cells()
+    view = D.map_view(cells["lon"], cells["lat"])
+    none = F.demo_map(cells, [0.1, 0.2, 0.3], [False, False, False], pd.DataFrame(columns=["lon", "lat", "drive", "track", "surface"]), view)
+    assert len(none.data) == 1
+    tr = pd.DataFrame(dict(lon=[77.5], lat=[12.9], drive=[3], track=[1], surface=["dirt"]))
+    some = F.demo_map(cells, [0.9, 0.2, 0.3], [True, False, False], tr, view)
+    assert [t.name for t in some.data][1:] == ["Flagged (posterior at least 0.5)", "Pothole track"]
+
+
+def test_ward_map_uses_ward_numbers_as_ids_and_keeps_nan():
+    gj = dict(type="FeatureCollection", features=[dict(type="Feature", properties=dict(ward_no=1), geometry=dict(type="Polygon", coordinates=[[[0, 0], [1, 0], [1, 1], [0, 0]]]))])
+    wards = pd.DataFrame(dict(ward_no=[1, 2], v=[0.5, np.nan]))
+    fig = F.ward_map(gj, wards, "v", dict(lon=0.5, lat=0.5, zoom=5), "v", vmin=0, vmax=1)
+    assert fig.data[0].featureidkey == "properties.ward_no" and list(fig.data[0].locations) == [1, 2] and np.isnan(fig.data[0].z[1])
+
+
+def test_forest_draws_one_row_per_test_with_the_interval():
+    rows = pd.DataFrame(dict(t=["a", "b"], est=[-0.1, 0.2], lo=[-0.3, 0.0], hi=[0.1, 0.4]))
+    fig = F.forest(rows, "t", "est", "lo", "hi")
+    assert len(fig.data) == 2
+    assert fig.data[0].error_x.array[0] == pytest.approx(0.2) and fig.data[0].error_x.arrayminus[0] == pytest.approx(0.2)
+    assert fig.layout.yaxis.autorange == "reversed"
+
+
+def test_bars_with_intervals_and_grouped_stacked_lines():
+    fr = pd.DataFrame(dict(m=["a", "b"], v=[1.0, 2.0], lo=[0.5, 1.5], hi=[1.5, 2.5], w=[3.0, 4.0]))
+    b = F.bars(fr, "m", "v", error_lo="lo", error_hi="hi")
+    assert b.data[0].error_y.array.tolist() == [0.5, 0.5] and b.data[0].error_y.arrayminus.tolist() == [0.5, 0.5]
+    assert len(F.grouped_bars(fr, "m", ["v", "w"], ["v", "w"], ["#000000", "#111111"]).data) == 2
+    assert F.stacked_bars(fr, "m", ["v", "w"], ["v", "w"], ["#000000", "#111111"]).layout.barmode == "stack"
+    assert len(F.lines(fr, "m", ["v"], ["v"], ["#000000"]).data) == 1
+    for fig in (b,):
+        assert fig.layout.font.family == D.FONT_BODY
+
+
+def test_geojson_points():
+    fc = dict(features=[dict(geometry=dict(coordinates=[[[1, 2], [3, 4]], [[5, 6]]]))])
+    assert F.geojson_points(fc).tolist() == [[1, 2], [3, 4], [5, 6]]
+    assert len(F.geojson_layers(fc, fc)) == 2 and F.geojson_layers() == []
+
+
+@need_bundle
+def test_bundle_labels_cover_every_column_of_every_table_the_pages_show():
+    bk = D.Book.load()
+    for f in (Path(C.DASH_DIR) / "tables").glob("*.csv*"):
+        df = pd.read_csv(f, nrows=3)
+        assert D.missing_labels(df, bk, f.name) == [], f.name
+    for f in ("map_cells_101_P2.csv", "seed101_metrics.csv"):
+        assert D.missing_labels(pd.read_csv(Path(C.DASH_DIR) / "city" / f, nrows=3), bk, f) == []
+
+
+@need_bundle
+def test_demo_summary_labels_cover_what_the_demo_page_uses():
+    labels = D.read_json("tables/demo_summary_45.json")["labels"]
+    for k in ("tracks", "km_per_cell", "flagged", "repair_list", "posterior", "video_time"):
+        assert labels[k] in D.LABELS
+
+
+@need_bundle
+def test_daily_flags_from_saved_posterior_stay_close_to_the_exact_total():
+    p = D.read_table("city/posterior_101_P2.csv.gz")
+    post = p.iloc[:, 2:].to_numpy()
+    cells = D.read_table("city/map_cells_101_P2.csv")
+    assert list(p.columns[2:]) == cells["cell"].tolist()
+    assert abs(int((post >= 0.5).sum()) - int(cells["flagged_days"].sum())) <= 50
+    cnt = D.read_table("city/potholes_101_P2.csv.gz").iloc[:, 2:].to_numpy()
+    assert int(((post >= 0.5) & (cnt == 0)).sum()) == int(cells["false_alarm_days"].sum())
+
+
+@need_bundle
+def test_claims_written_on_the_pages_hold_in_the_data():
+    d30 = D.read_table("tables/phase5_differences_30.csv")
+    mean12 = d30[(d30["model"] == "Chicago") & (d30["versus"] == "B1_mean12")].set_index("metric")
+    assert mean12.loc["spearman", "low"] < 0 < mean12.loc["spearman", "high"]
+    assert mean12.loc["top_share", "low"] < 0 < mean12.loc["top_share", "high"]
+    assert mean12.loc["ap", "high"] < 0
+    last = d30[(d30["model"] == "Chicago") & (d30["versus"] == "B1_same_month")]
+    assert (last["low"] > 0).all()
+    fixes = D.read_table("tables/phase7_fixes_39.csv")
+    vans = fixes[fixes["mode"].isin(["F1", "F2", "F4"])]
+    assert (vans["fa_change"] > 1.0).all() and (vans["verdict"] == "HARMS").all()
+    f3 = fixes[fixes["mode"] == "F3"]
+    assert (f3["fa_change"].between(0.0, 0.1)).all() and (f3["verdict"] == "HELPS").all()
+    sens = D.read_table("tables/phase7_sensitivity_40.csv")
+    for col in ("F1_verdict", "F2_verdict", "F3_verdict", "F4_verdict"):
+        for pl, g in sens.groupby("placement"):
+            assert g[col].nunique() == 1
+        assert set(sens[sens[col].isna()]["variant"]) == {"partial_density", "weighted_population"}
+    assert D.read_json("tables/phase7_summary_39.json")["overall"]["F3 against F0"] == "FIRM HELPS"
+    cover = D.read_table("tables/phase7_coverage_41.csv")
+    assert set(cover.loc[cover["city"] == "Bengaluru", "variant"]) == {"script 20"}
+    assert set(cover.loc[cover["city"] == "Chennai", "variant"]) == {"central", "snap_100", "snap_500", "circuity_2", "circuity_5"}
+    bands = D.read_table("tables/phase6_bands_32.csv")
+    assert (bands[["high", "medium", "low"]].sum(axis=1) == 8422).all()
+    grid = D.read_table("tables/phase6_grid_33.csv")
+    assert D.grid_options(grid) == ([0.1, 0.25, 0.5], [1000, 2000, 4000]) and int(grid["central"].sum()) == 3
+
+
+@need_bundle
+@pytest.mark.parametrize("view", VIEWS)
+def test_every_page_runs_and_every_stat_has_a_chip(view):
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app" / "views" / f"{view}.py"), default_timeout=90).run()
+    assert not at.exception, [e.value for e in at.exception]
+    blocks = [m.value for m in at.markdown if 'class="stat"' in m.value]
+    for block in blocks:
+        parts = block.split('<div class="stat">')[1:]
+        assert parts and all('class="chip chip-' in part for part in parts)
+    assert "chip chip-" in " ".join(m.value for m in at.markdown)
+
+
+@need_bundle
+def test_controls_work_on_every_page_that_has_them():
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app" / "views" / "demo.py"), default_timeout=90).run()
+    for n in (1, 2, 3):
+        at.select_slider[0].set_value(n).run()
+        assert not at.exception
+    at = AppTest.from_file(str(ROOT / "app" / "views" / "city_map.py"), default_timeout=90).run()
+    for day in (0, 364):
+        at.slider[0].set_value(day).run()
+        assert not at.exception
+    at.radio[0].set_value("Flags against the truth").run()
+    assert not at.exception
+    at.checkbox[1].check().run()
+    assert not at.exception
+    at = AppTest.from_file(str(ROOT / "app" / "views" / "predict.py"), default_timeout=90).run()
+    for r in at.radio:
+        r.set_value(r.options[-1]).run()
+        assert not at.exception
+    at.selectbox[0].set_value("Bengaluru").run()
+    assert not at.exception
+    at = AppTest.from_file(str(ROOT / "app" / "views" / "decide.py"), default_timeout=90).run()
+    at.select_slider[0].set_value(0.1).run()
+    at.select_slider[1].set_value(4000).run()
+    assert not at.exception
+    for opt in at.radio[0].options:
+        at.radio[0].set_value(opt).run()
+        assert not at.exception
+    at = AppTest.from_file(str(ROOT / "app" / "views" / "fairness.py"), default_timeout=90).run()
+    for pl in ("P1", "P2"):
+        at.radio[0].set_value(pl).run()
+        assert not at.exception
+        for mode in at.selectbox[0].options:
+            at.selectbox[0].set_value(mode).run()
+            assert not at.exception
+    at.selectbox[1].set_value("circuity_5").run()
+    assert not at.exception
+    at = AppTest.from_file(str(ROOT / "app" / "views" / "evidence.py"), default_timeout=90).run()
+    for f in at.selectbox[0].options[:5]:
+        at.selectbox[0].set_value(f).run()
+        assert not at.exception
+
+
+def test_pages_show_tables_and_numbers_only_through_the_labelled_helpers():
+    banned = {"metric", "table", "write", "json", "data_editor", "dataframe", "caption", "plotly_chart", "pyplot", "line_chart", "bar_chart", "area_chart", "map", "scatter_chart"}
+    for v in ALL_VIEWS + ["dashboard"]:
+        path = ROOT / "app" / ("views" if v != "dashboard" else "") / f"{v}.py"
+        tree = ast.parse(path.read_text())
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "st" and n.attr in banned:
+                raise AssertionError(f"{path.name} calls st.{n.attr} directly")
+    common = ast.parse((ROOT / "app" / "common.py").read_text())
+    used = {n.attr for n in ast.walk(common) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "st"}
+    assert {"dataframe", "plotly_chart"} <= used
+
+
+def test_every_page_starts_with_a_header_and_the_style():
+    for v in ALL_VIEWS:
+        text = (ROOT / "app" / "views" / f"{v}.py").read_text()
+        assert "K.style()" in text and "K.header(" in text, v
+
+
+def test_navigation_lists_every_page_file():
+    text = (ROOT / "app" / "dashboard.py").read_text()
+    for v in ALL_VIEWS:
+        assert f"views/{v}.py" in text
+    assert not (ROOT / "app" / "pages").exists()
+
+
+def test_app_does_not_read_forbidden_files_or_raw_data():
+    for p in APP_FILES + [ROOT / "irat" / "dash.py"]:
+        text = p.read_text().lower()
+        for bad in (".kml", "grievance", "work_orders", "ward 24", "fix_my_street", "data/raw", "pvs_osm", "video_environment", "http://", "https://"):
+            assert bad not in text, (p.name, bad)
+
+
+def test_code_files_have_no_comments_or_docstrings():
+    for p in CODE_FILES:
+        text = p.read_text()
+        assert tokenize.COMMENT not in [t.type for t in tokenize.generate_tokens(io.StringIO(text).readline)], p.name
+        assert not [n for n in ast.walk(ast.parse(text)) if isinstance(n, (ast.Module, ast.FunctionDef, ast.ClassDef)) and ast.get_docstring(n)], p.name
+    assert "/*" not in (ROOT / "app" / "style.css").read_text()
+
+
+def test_new_files_do_not_name_the_assistant_or_its_maker():
+    words = ("cla" + "ude", "anthro" + "pic")
+    for p in CODE_FILES + [ROOT / "app" / "style.css", ROOT / ".streamlit" / "config.toml"]:
+        low = p.read_text().lower()
+        assert not [w for w in words if w in low], p.name
+
+
+def test_new_config_lines_have_no_comments():
+    lines = (ROOT / "irat" / "config.py").read_text().splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith("DASH_APP_PORT"))
+    assert len(lines[start:]) == 9 and all("#" not in l for l in lines[start:])
+    assert C.DASH_APP_PORT == 8599 and C.DASH_VISUAL_WIDTHS == (1440, 1920) and C.DASH_MAX_HUES == 3 and C.DASH_VISUAL_DIR.name == "phase8_47_visual"
+
+
+def test_requirements_name_the_dashboard_packages():
+    text = (ROOT / "requirements.txt").read_text()
+    assert "streamlit" in text and "plotly" in text
+
+
+def test_visual_check_script_loads_and_covers_every_page_and_width():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("check47a", ROOT / "scripts" / "47a_visual_check.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert callable(mod.main) and callable(mod.check_page) and "stDataFrame" in mod.JS
+    names = [f.stem for f in (ROOT / "app" / "views").glob("*.py")]
+    assert sorted(n.replace("_", "-") for n in names) == sorted(V.PAGES)

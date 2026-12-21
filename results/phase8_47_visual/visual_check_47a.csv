@@ -1,0 +1,127 @@
+page,width,check,result,detail
+overview,1440,no default Streamlit red or Bootstrap blue,PASS,none found
+overview,1440,no pure black on pure white,PASS,0 text elements
+overview,1440,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+overview,1440,every number has a label chip,PASS,"8/8 stats, 0/0 verdicts, 0 captions for 0 tables"
+overview,1440,no more than 3 hues outside the data ramps,PASS,hues at 
+overview,1440,map legend present on every map,PASS,0 legends for 0 maps
+overview,1440,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+overview,1440,page loads offline,PASS,all requests went to localhost
+overview,1440,no text over the video,N/A,no video on this page yet
+demo,1440,no default Streamlit red or Bootstrap blue,PASS,none found
+demo,1440,no pure black on pure white,PASS,0 text elements
+demo,1440,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+demo,1440,every number has a label chip,PASS,"4/4 stats, 0/0 verdicts, 4 captions for 4 tables"
+demo,1440,no more than 3 hues outside the data ramps,PASS,"hues at 26 deg, 175 deg"
+demo,1440,map legend present on every map,PASS,2 legends for 1 maps
+demo,1440,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+demo,1440,page loads offline,PASS,all requests went to localhost
+demo,1440,no text over the video,N/A,no video on this page yet
+city-map,1440,no default Streamlit red or Bootstrap blue,PASS,none found
+city-map,1440,no pure black on pure white,PASS,0 text elements
+city-map,1440,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+city-map,1440,every number has a label chip,PASS,"8/8 stats, 0/0 verdicts, 2 captions for 1 tables"
+city-map,1440,no more than 3 hues outside the data ramps,PASS,hues at 175 deg
+city-map,1440,map legend present on every map,PASS,1 legends for 1 maps
+city-map,1440,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+city-map,1440,page loads offline,PASS,all requests went to localhost
+city-map,1440,no text over the video,N/A,no video on this page yet
+predict,1440,no default Streamlit red or Bootstrap blue,PASS,none found
+predict,1440,no pure black on pure white,PASS,0 text elements
+predict,1440,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+predict,1440,every number has a label chip,PASS,"0/0 stats, 2/2 verdicts, 6 captions for 3 tables"
+predict,1440,no more than 3 hues outside the data ramps,PASS,hues at 175 deg
+predict,1440,map legend present on every map,PASS,1 legends for 1 maps
+predict,1440,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+predict,1440,page loads offline,PASS,all requests went to localhost
+predict,1440,no text over the video,N/A,no video on this page yet
+decide,1440,no default Streamlit red or Bootstrap blue,PASS,none found
+decide,1440,no pure black on pure white,PASS,0 text elements
+decide,1440,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+decide,1440,every number has a label chip,PASS,"3/3 stats, 1/1 verdicts, 8 captions for 4 tables"
+decide,1440,no more than 3 hues outside the data ramps,PASS,hues at 175 deg
+decide,1440,map legend present on every map,PASS,1 legends for 1 maps
+decide,1440,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+decide,1440,page loads offline,PASS,all requests went to localhost
+decide,1440,no text over the video,N/A,no video on this page yet
+fairness,1440,no default Streamlit red or Bootstrap blue,PASS,none found
+fairness,1440,no pure black on pure white,PASS,0 text elements
+fairness,1440,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+fairness,1440,every number has a label chip,PASS,"0/0 stats, 7/7 verdicts, 9 captions for 6 tables"
+fairness,1440,no more than 3 hues outside the data ramps,PASS,hues at 175 deg
+fairness,1440,map legend present on every map,PASS,2 legends for 2 maps
+fairness,1440,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+fairness,1440,page loads offline,PASS,all requests went to localhost
+fairness,1440,no text over the video,N/A,no video on this page yet
+evidence,1440,no default Streamlit red or Bootstrap blue,PASS,none found
+evidence,1440,no pure black on pure white,PASS,0 text elements
+evidence,1440,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+evidence,1440,every number has a label chip,PASS,"7/7 stats, 0/0 verdicts, 3 captions for 3 tables"
+evidence,1440,no more than 3 hues outside the data ramps,PASS,hues at 
+evidence,1440,map legend present on every map,PASS,0 legends for 0 maps
+evidence,1440,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+evidence,1440,page loads offline,PASS,all requests went to localhost
+evidence,1440,no text over the video,N/A,no video on this page yet
+overview,1920,no default Streamlit red or Bootstrap blue,PASS,none found
+overview,1920,no pure black on pure white,PASS,0 text elements
+overview,1920,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+overview,1920,every number has a label chip,PASS,"8/8 stats, 0/0 verdicts, 0 captions for 0 tables"
+overview,1920,no more than 3 hues outside the data ramps,PASS,hues at 
+overview,1920,map legend present on every map,PASS,0 legends for 0 maps
+overview,1920,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+overview,1920,page loads offline,PASS,all requests went to localhost
+overview,1920,no text over the video,N/A,no video on this page yet
+demo,1920,no default Streamlit red or Bootstrap blue,PASS,none found
+demo,1920,no pure black on pure white,PASS,0 text elements
+demo,1920,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+demo,1920,every number has a label chip,PASS,"4/4 stats, 0/0 verdicts, 4 captions for 4 tables"
+demo,1920,no more than 3 hues outside the data ramps,PASS,"hues at 26 deg, 175 deg"
+demo,1920,map legend present on every map,PASS,2 legends for 1 maps
+demo,1920,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+demo,1920,page loads offline,PASS,all requests went to localhost
+demo,1920,no text over the video,N/A,no video on this page yet
+city-map,1920,no default Streamlit red or Bootstrap blue,PASS,none found
+city-map,1920,no pure black on pure white,PASS,0 text elements
+city-map,1920,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+city-map,1920,every number has a label chip,PASS,"8/8 stats, 0/0 verdicts, 2 captions for 1 tables"
+city-map,1920,no more than 3 hues outside the data ramps,PASS,hues at 175 deg
+city-map,1920,map legend present on every map,PASS,1 legends for 1 maps
+city-map,1920,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+city-map,1920,page loads offline,PASS,all requests went to localhost
+city-map,1920,no text over the video,N/A,no video on this page yet
+predict,1920,no default Streamlit red or Bootstrap blue,PASS,none found
+predict,1920,no pure black on pure white,PASS,0 text elements
+predict,1920,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+predict,1920,every number has a label chip,PASS,"0/0 stats, 2/2 verdicts, 6 captions for 3 tables"
+predict,1920,no more than 3 hues outside the data ramps,PASS,hues at 175 deg
+predict,1920,map legend present on every map,PASS,1 legends for 1 maps
+predict,1920,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+predict,1920,page loads offline,PASS,all requests went to localhost
+predict,1920,no text over the video,N/A,no video on this page yet
+decide,1920,no default Streamlit red or Bootstrap blue,PASS,none found
+decide,1920,no pure black on pure white,PASS,0 text elements
+decide,1920,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+decide,1920,every number has a label chip,PASS,"3/3 stats, 1/1 verdicts, 8 captions for 4 tables"
+decide,1920,no more than 3 hues outside the data ramps,PASS,hues at 175 deg
+decide,1920,map legend present on every map,PASS,1 legends for 1 maps
+decide,1920,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+decide,1920,page loads offline,PASS,all requests went to localhost
+decide,1920,no text over the video,N/A,no video on this page yet
+fairness,1920,no default Streamlit red or Bootstrap blue,PASS,none found
+fairness,1920,no pure black on pure white,PASS,0 text elements
+fairness,1920,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+fairness,1920,every number has a label chip,PASS,"0/0 stats, 7/7 verdicts, 9 captions for 6 tables"
+fairness,1920,no more than 3 hues outside the data ramps,PASS,hues at 175 deg
+fairness,1920,map legend present on every map,PASS,2 legends for 2 maps
+fairness,1920,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+fairness,1920,page loads offline,PASS,all requests went to localhost
+fairness,1920,no text over the video,N/A,no video on this page yet
+evidence,1920,no default Streamlit red or Bootstrap blue,PASS,none found
+evidence,1920,no pure black on pure white,PASS,0 text elements
+evidence,1920,title font is the display font,PASS,"""Space Grotesk"", ""Segoe UI"", sans-serif"
+evidence,1920,every number has a label chip,PASS,"7/7 stats, 0/0 verdicts, 3 captions for 3 tables"
+evidence,1920,no more than 3 hues outside the data ramps,PASS,hues at 
+evidence,1920,map legend present on every map,PASS,0 legends for 0 maps
+evidence,1920,colour ramps readable in greyscale,PASS,sequential ramp gets darker at every step
+evidence,1920,page loads offline,PASS,all requests went to localhost
+evidence,1920,no text over the video,N/A,no video on this page yet

@@ -513,7 +513,7 @@ def test_new_config_lines_have_no_comments():
     lines = (ROOT / "irat" / "config.py").read_text().splitlines()
     start = next(i for i, l in enumerate(lines) if l.startswith("DASH_DIR"))
     assert all("#" not in l for l in lines[start:])
-    assert len(lines[start:]) == 8
+    assert len(lines[start:]) == 17
 
 
 def test_new_files_do_not_name_the_assistant_or_its_maker():
