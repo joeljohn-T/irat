@@ -8,10 +8,10 @@
   "ultralytics": "8.4.26",
   "opencv": "5.1.0",
   "cores": 16,
-  "start_frame": 30000,
+  "start_frame": 8000,
   "warmup": 20,
   "frames": 500,
-  "stride": 3,
+  "stride": 1,
   "imgsz": 640,
   "conf": 0.3,
   "crop": [
@@ -19,37 +19,40 @@
     0.7
   ],
   "detect": {
-    "median": 61.02485000155866,
-    "p95": 72.19955000618938,
-    "mean": 61.190717400982976,
-    "max": 91.4587999577634
+    "median": 65.74079996789806,
+    "p95": 101.34488498442806,
+    "mean": 70.76091740094125,
+    "max": 155.04250000230968
   },
   "parts_median_ms": {
-    "preprocess": 1.8507499771658331,
-    "inference": 57.93135002022609,
-    "postprocess": 0.39499998092651367
+    "preprocess": 1.5069499786477536,
+    "inference": 63.16874999902211,
+    "postprocess": 0.44914998579770327
   },
-  "grab_ms_per_frame": 0.1266166897645841,
-  "read_crop_median_ms": 4.105350002646446,
-  "boxes_mean": 0.0,
+  "grab_ms_per_frame": 0.14710001414641738,
+  "read_crop_median_ms": 2.7560500020626932,
+  "boxes_mean": 0.026,
+  "frame_step_mean_ms": 40.5735569826376,
+  "frame_step_median_ms": 33.007812500045475,
+  "frames_in_video": 24220,
   "strides": {
-    "3": {
-      "median": 65.62330000451766,
-      "p95": 77.22529505845158,
-      "mean": 65.84135040035471,
-      "max": 96.53699997579679,
-      "budget_ms": 30.0,
+    "1": {
+      "median": 68.6920499720145,
+      "p95": 104.79404500802046,
+      "mean": 73.74266040278599,
+      "max": 158.7298999656923,
+      "budget_ms": 40.5735569826376,
       "over_budget_share": 1.0,
       "verdict": "REPLAY ONLY"
     },
-    "4": {
-      "median": 65.74991669428225,
-      "p95": 77.35191174821617,
-      "mean": 65.96796709011929,
-      "max": 96.66361666556138,
-      "budget_ms": 40.0,
-      "over_budget_share": 1.0,
-      "verdict": "REPLAY ONLY"
+    "2": {
+      "median": 68.83914998616092,
+      "p95": 104.94114502216688,
+      "mean": 73.8897604169324,
+      "max": 158.87699997983873,
+      "budget_ms": 81.1471139652752,
+      "over_budget_share": 0.194,
+      "verdict": "LIVE POSSIBLE"
     }
   },
   "problems": []
