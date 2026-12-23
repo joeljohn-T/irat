@@ -1,0 +1,31 @@
+{
+  "script": "50",
+  "label": "Simulated",
+  "seed": 101,
+  "placement": "P2",
+  "old_threshold": 8.0,
+  "map_threshold": 0.5,
+  "repairs": 1021,
+  "counts": {
+    "new_only": 873,
+    "both": 114,
+    "old_only": 10,
+    "neither": 24
+  },
+  "old_cleared": 124,
+  "new_cleared": 987,
+  "old_share": 0.12144955925563174,
+  "new_share": 0.9666993143976493,
+  "old_missed_share": 0.3777390655723387,
+  "new_missed_share": 0.4877674938646662,
+  "old_false": 112192,
+  "new_false": 13310,
+  "difference_from_script_22": {
+    "new flagged_cell_days": 0,
+    "new fa_cell_days": 0,
+    "old flagged_cell_days": 0,
+    "old fa_cell_days": 0
+  },
+  "scikit_learn": "1.10.0",
+  "problems": []
+}

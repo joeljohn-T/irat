@@ -310,7 +310,7 @@ def expected_problems(summary33, tests39):
 
 def licence_rows():
     rows = [
-        ("OpenStreetMap (Bengaluru, Chicago, PVS drive area)", "ODbL", "road lines, road class, cells", "Checked"),
+        ("OpenStreetMap (Bengaluru, Chicago, Rajshahi, PVS drive area)", "ODbL", "road lines, road class, cells", "Checked"),
         ("BMTC bus routes (Vonter/bmtc-gtfs)", "ODbL 1.0", "bus coverage; a timetable, not real runs", "Checked"),
         ("BBMP citizen grievances, Sahaaya (Vonter)", "ODbL", "complaints per ward", "Checked"),
         ("BBMP Fix My Street (cleaned copy)", "Public domain (OpenCity)", "pothole sizes, costs, ward counts", "Checked"),
@@ -318,11 +318,11 @@ def licence_rows():
         ("BBMP work orders, categorised 2018 to 2023", "Public domain (OpenCity)", "road spending per ward", "Checked"),
         ("Bengaluru Traffic Police crash data", "Public domain (OpenCity)", "harm score", "Checked"),
         ("Open-Meteo (Chicago)", "CC BY 4.0", "rain features", "Checked"),
-        ("RoadSens-4M", "CC BY 4.0 for the data; no licence stated for the videos", "tracking and fusion tests", "Checked"),
-        ("PVS drives 3, 6 and 9", "CC BY-NC-ND 4.0", "live demo; recordings stay on the laptop", "Reported"),
-        ("Chicago Potholes Patched and 311", "Not recorded in the project notes", "prediction", "Open"),
-        ("IMD gridded rainfall", "Not recorded in the project notes", "Bengaluru ward rain", "Open"),
-        ("Chennai MTC GTFS (ungalsoththu)", "README says ODbL or PDDL, LICENSE file says MIT", "second city bus coverage", "Open"),
+        ("RoadSens-4M", "CC BY 4.0 (dataset record); videos hosted separately by the authors", "tracking and fusion tests, both demo pages", "Checked"),
+        ("PVS drives 3, 6 and 9", "CC BY-NC-ND 4.0", "early software test, not shown on this site", "Reported"),
+        ("Chicago Potholes Patched and 311", "City of Chicago Data Terms of Use", "training and testing the prediction", "Checked"),
+        ("IMD gridded rainfall (0.25 degree)", "Free download from IMD Pune; research use, cite Pai et al. 2014", "Bengaluru ward rain", "Reported"),
+        ("Chennai MTC GTFS (ungalsoththu)", "ODbL / PDDL (README), MIT (LICENSE file)", "second city bus coverage", "Open"),
     ]
     return pd.DataFrame(rows, columns=["dataset", "licence", "used_for", "status"])
 

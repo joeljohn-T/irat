@@ -32,11 +32,11 @@
     },
     {
       "path": "irat\\bundle.py",
-      "sha256": "aa530ed02a3509c868e0dec983ad843fb80ab95e865df67b67977bba15e69b23"
+      "sha256": "ac7b15441fae7117309ee7bcfcd4a00389d7f57afc56a1bf6343d4c3782b5fd5"
     },
     {
       "path": "irat\\config.py",
-      "sha256": "a5345d6ad91df01eab4b9831a08f64fd6d98f971683263c656b41dade723cdc4"
+      "sha256": "c52586f423ad2b05f3d704085517b8588398d0ec83c62cc189549db1725f4017"
     },
     {
       "path": "scripts\\46_dashboard_bundle.py",
@@ -80,7 +80,7 @@
       "label": "Simulated",
       "path": "data\\processed\\dashboard\\city\\posterior_101_P2.csv.gz",
       "rows": 365,
-      "sha256": "5fadb0052dcb3830582003865ad20aa5e7ca89e4e52f42556d741249272da64c"
+      "sha256": "4ebe0df8a01711eac2ff1124f499b431713fb9047c44e67a9580ee633018b079"
     },
     {
       "bytes": 349393,
@@ -88,7 +88,7 @@
       "label": "Simulated",
       "path": "data\\processed\\dashboard\\city\\potholes_101_P2.csv.gz",
       "rows": 365,
-      "sha256": "a800a4807f7eaa7aaef84f19e14c6443d8856e8bae422831a89361c1c25fcafd"
+      "sha256": "367294a04f39601dd5ed44209e881c7d09b6f3c57d8006366691d494bbae4738"
     },
     {
       "bytes": 217298,
@@ -442,12 +442,12 @@
       "sha256": "883dd6b98aeb5f5838f88b267cc58fb53e7d32eb94d3cb68f9d048e8bf816206"
     },
     {
-      "bytes": 1228,
+      "bytes": 1344,
       "kind": "table",
       "label": "Measured",
       "path": "data\\processed\\dashboard\\tables\\licences.csv",
       "rows": 13,
-      "sha256": "02593b72c395772ba555f36ac68f90c31da0c1f1ae5ca01d37070d98a9cdbf95"
+      "sha256": "98e194c85d1ab5037f77abb9ee8276523445e4c890bc4788a3a027d5e541adc9"
     }
   ],
   "placement": "P2",

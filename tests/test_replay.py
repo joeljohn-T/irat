@@ -361,7 +361,7 @@ def test_page_plays_to_the_end_and_equals_script_45(monkeypatch):
     assert not at.exception, [e.value for e in at.exception]
     assert at.session_state["replay_done"] is True
     text = " ".join(m.value for m in at.markdown)
-    assert "The lists equal script 45" in text
+    assert "The replay ends with the same lists as the saved run." in text
     assert "983 s of 983 s" in text or "982 s of 983 s" in text or "983 s of 982 s" in text
 
 

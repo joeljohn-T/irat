@@ -178,7 +178,7 @@ CHICAGO_WEATHER_TZ = "America/Chicago"      # daily values by local day
 IMD_DIR = RAW / "imd"                   # IMD 0.25 degree daily rainfall, one file per year (imdlib), not in Git
 IMD_YEARS = (COMPLAINT_YEARS[0] - 1, COMPLAINT_YEARS[1])    # 2019 to 2024: one earlier year for last-month and last-year rain features
 
-# ---------------- Phase 6: Decide, inputs (script 31; design decided 17 Dec 2026, docs/phase6-design.md) ----------------
+# ---------------- Phase 6: Decide, inputs (script 31; design decided 17 Dec 2026) ----------------
 # Constants for the later Phase 6 scripts (fuzzy spread, budgets, crews, exit thresholds) are added with those scripts.
 TIER4_SEVERITY_VALUE = {40: 0.25, 75: 0.50, 100: 0.75, 150: 1.00}   # [Assumed] severity S from the Fix My Street repair class (depth in mm
                                         # the repair is made for: 40, 75, 100, 150); equal steps, highest class = 1
@@ -278,6 +278,30 @@ CHENNAI_CIRCUITY = 3.0
 CHENNAI_CIRCUITY_SWEEP = (2.0, 5.0)
 CHENNAI_CIRCUITY_ADD_M = 500.0
 CHENNAI_BLOCK_RES = 8
+
+RS_DEMO_SESSION = 101
+RS_DEMO_CLIPS = ("T2", "T1")
+RS_DEMO_VIDEO_DIR = RAW / "roadsens4m" / "video" / "101"
+RS_DEMO_BOXES = PROCESSED / "roadsens4m_check" / "06e" / "phase2_06e"
+RS_DEMO_SCORES = RESULTS / "phase2_06_run2"
+RS_DEMO_DIR = PROCESSED / "demo" / "roadsens_clips"
+RS_DEMO_BAND = (0.38, 0.83)
+RS_DEMO_FRAME = (2160, 3840)
+RS_DEMO_TIME_TOL_S = 0.002
+RS_DEMO_SPEEDS = (0.5, 1, 2)
+RS_ROUTE_GPS_DIR = PROCESSED / "roadsens4m_check" / "unpacked" / "combined" / "Combined CSV with GIS and Weather Data" / "Road Anomalies" / "Road Anomalies"
+RS_ROUTE_TRACKS = RESULTS / "phase3_12_tracks"
+RS_ROUTE_ROADS = PROCESSED / "demo" / "rajshahi_osm_roads.csv.gz"
+RS_ROUTE_RESULTS = RESULTS / "phase8_49_bangladesh"
+RS_ROUTE_FIX_STEP_S = 1.0
+
+CMP_RESULTS = RESULTS / "phase8_50_minor_vs_major"
+CMP_BEFORE_DAYS = 20
+CMP_AFTER_DAYS = 40
+
+CHK_RESULTS = RESULTS / "phase8_51_checks"
+CHK_CLOSE_DAYS = (0, 14, 30)
+CHK_BLOCKS = (15, 25, 40)
 
 PVS_RAW = RAW / "pvs"
 DEMO_DIR = PROCESSED / "demo"

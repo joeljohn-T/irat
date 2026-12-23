@@ -1,0 +1,39 @@
+{
+  "script": "49",
+  "labels": {
+    "tracks": "Measured",
+    "drives": "Measured",
+    "position": "Assumed",
+    "km": "Measured",
+    "belief": "Simulated",
+    "flagged": "Simulated",
+    "road_class": "Assumed",
+    "priority_score": "Demo",
+    "cost_rs": "Demo",
+    "repair_list": "Demo"
+  },
+  "drives": 13,
+  "km": 21.206135315679244,
+  "minutes": 41.4095,
+  "marks": 577,
+  "cells": 75,
+  "flagged": 14,
+  "marks_in_flagged": 86,
+  "driven_once": 72,
+  "repair": {
+    "status": "OPTIMAL",
+    "objective": 5386,
+    "bound": 5386.0,
+    "gap": 0.0,
+    "seconds": 0.065543,
+    "budget": 27181,
+    "total_cost": 108724,
+    "spent": 22592,
+    "ranked_objective": 2788,
+    "greedy_objective": 5386,
+    "ranked_spent": 25416,
+    "greedy_spent": 22592
+  },
+  "roads": "saved",
+  "problems": []
+}

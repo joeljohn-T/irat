@@ -26,12 +26,18 @@ html, body, [class*="st-"], .stApp {
 h1 { font-size: 2rem; margin-bottom: var(--s2); }
 h2 { font-size: 1.35rem; margin-top: var(--s4); }
 h3 { font-size: 1.1rem; }
+.stApp h1 *, .stApp h2 *, .stApp h3 * { font-family: var(--display) !important; }
+.stApp h2 { font-size: 1.45rem !important; padding-top: var(--s4); }
+.stApp h3 { font-size: 1.1rem !important; }
+[data-testid="stIconMaterial"] { font-family: "Material Symbols Rounded" !important; }
+[data-testid="stExpander"] { margin-top: var(--s4); }
+[data-testid="stExpanderDetails"] { padding-bottom: var(--s3); }
 [data-testid="stSidebar"] { background: var(--panel); border-right: 1px solid var(--line); }
-[data-testid="stSidebar"] * { font-family: var(--body); }
+[data-testid="stSidebar"] *:not([data-testid="stIconMaterial"]) { font-family: var(--body); }
 code, pre, .mono { font-family: var(--mono); }
 .eyebrow { font-family: var(--mono); font-size: 0.78rem; color: var(--grey); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--s1); }
 .lede { font-size: 1.05rem; color: var(--ink); max-width: 62rem; margin-bottom: var(--s3); }
-.note { color: var(--grey); font-size: 0.9rem; max-width: 62rem; }
+.note { color: var(--grey); font-size: 0.9rem; max-width: 62rem; margin-bottom: var(--s2); }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s3); }
 .chip { display: inline-block; font-family: var(--mono); font-size: 0.72rem; line-height: 1; padding: 4px 8px; border-radius: 999px; border: 1px solid var(--ink); white-space: nowrap; vertical-align: middle; }
 .chip-measured { background: var(--ink); color: #FFFFFF; border-style: solid; }
@@ -45,7 +51,12 @@ code, pre, .mono { font-family: var(--mono); }
 .stat-note { color: var(--grey); font-size: 0.8rem; margin-top: var(--s2); }
 .verdict { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: var(--s3); margin: var(--s2) 0; }
 .verdict-text { font-family: var(--display) !important; font-weight: 700; font-size: 1.05rem; margin-bottom: var(--s2); }
+.answer { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: var(--s3) var(--s4); margin: var(--s3) 0 var(--s4); max-width: 68rem; }
+.answer-title { font-family: var(--display) !important; font-weight: 700; font-size: 1.1rem; margin-bottom: var(--s2); }
+.answer ul { margin: 0; padding-left: 1.1rem; }
+.answer li { margin: 0 0 var(--s2); font-size: 1rem; line-height: 1.5; }
 .legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); align-items: center; margin: var(--s2) 0 var(--s3); }
+.legend-item { display: flex; align-items: center; gap: var(--s1); }
 .legend-text { color: var(--grey); font-size: 0.85rem; margin-left: var(--s1); }
 .map-legend { font-size: 0.85rem; color: var(--grey); margin-top: var(--s1); }
 .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }

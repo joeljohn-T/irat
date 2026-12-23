@@ -1,11 +1,15 @@
 import ast
+import copy
 import io
+import json
+import re
 import sys
 import tokenize
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import plotly.graph_objects as go
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,9 +21,9 @@ from irat import dashfig as F
 from irat import visual as V
 
 VIEWS = ["overview", "demo", "city_map", "predict", "decide", "fairness", "evidence"]
-ALL_VIEWS = VIEWS[:2] + ["replay"] + VIEWS[2:]
+ALL_VIEWS = VIEWS[:1] + ["compare", "potholes", "route"] + VIEWS[1:2] + ["replay"] + VIEWS[2:]
 APP_FILES = [ROOT / "app" / "dashboard.py", ROOT / "app" / "common.py"] + [ROOT / "app" / "views" / f"{v}.py" for v in ALL_VIEWS]
-CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "scripts" / "47a_visual_check.py", Path(__file__)]
+CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", Path(__file__)]
 HAVE_BUNDLE = not D.missing_files() and (Path(C.DASH_DIR) / "tables" / "phase7_tests_39.csv").exists()
 need_bundle = pytest.mark.skipif(not HAVE_BUNDLE, reason="the dashboard bundle is not built; run scripts/46_dashboard_bundle.py")
 
@@ -80,6 +84,34 @@ def test_book_lookup_and_weakest_label():
     assert D.label_counts(bk) == dict(Measured=1, Simulated=1, Assumed=1, Demo=0)
 
 
+def test_book_lookup_keeps_the_first_row_when_a_column_is_listed_twice():
+    twice = pd.concat([labels_frame(), pd.DataFrame([dict(file="a.csv", column="x", role="key", label="Demo", note="z")])], ignore_index=True)
+    bk = D.Book(twice)
+    assert (bk.label("a.csv", "x"), bk.role("a.csv", "x"), bk.note("a.csv", "x"), bk.note("a.csv", "nope")) == ("Measured", "metric", "n", "")
+
+
+def test_shared_map_is_not_copied_and_draws_the_same_map(tmp_path):
+    shape = dict(type="FeatureCollection", features=[dict(type="Feature", properties=dict(ward_no=1), geometry=dict(type="Polygon", coordinates=[[[0, 0], [1, 0], [1, 1], [0, 0]]]))])
+    (tmp_path / "m.geojson").write_text(json.dumps(shape))
+    shared = D.read_map("m.geojson", tmp_path)
+    assert shared == shape and copy.deepcopy(shared) is shared
+    view = dict(lon=0.5, lat=0.5, zoom=5)
+    wards = pd.DataFrame(dict(ward_no=[1], v=[0.5]))
+    assert F.ward_map(shared, wards, "v", view, "v").to_json() == F.ward_map(shape, wards, "v", view, "v").to_json()
+    assert F.map_layout(go.Figure(), view, F.geojson_layers(shared)).to_json() == F.map_layout(go.Figure(), view, F.geojson_layers(shape)).to_json()
+
+
+def test_frozen_arrays_cannot_be_changed():
+    a = D.frozen(np.array([1, 2]))
+    with pytest.raises(ValueError):
+        a[0] = 5
+
+
+def test_share_span_by_hand():
+    t = pd.DataFrame(dict(mode=["a", "a", "b", "b"], v=[0.531, 0.59, 0.05, 0.048]))
+    assert D.share_span(t, "a", "v") == "53 to 59%" and D.share_span(t, "b", "v") == "5%" and D.share_span(t, "a", "v", unit=" points") == "53 to 59 points"
+
+
 def test_weakest_order():
     assert D.weakest(["Measured", "Simulated"]) == "Simulated"
     assert D.weakest(["Measured", "Demo", "Simulated"]) == "Demo"
@@ -93,6 +125,44 @@ def test_labelled_frame_renames_only_metric_columns_and_missing_labels_are_found
     assert D.missing_labels(df, bk, "a.csv") == ["z"]
     out = D.labelled_frame(df[["id", "x", "y"]], bk, "a.csv")
     assert list(out.columns) == ["id", "x [Measured]", "y [Assumed]"]
+
+
+def test_plain_names_and_renamed_values_leave_unknown_codes_alone():
+    assert D.plain("C") == "Belief" and D.plain("something_new") == "something_new" and D.plain("F0", D.MODE_NAMES) == "Bus cameras"
+    df = pd.DataFrame(dict(mode=["F0", "zz"], v=[1, 2]))
+    out = D.rename_values(df, mode=D.MODE_NAMES)
+    assert out["mode"].tolist() == ["Bus cameras", "zz"] and df["mode"].tolist() == ["F0", "zz"] and out["v"].tolist() == [1, 2]
+    for names in (D.MODE_NAMES, D.MAP_NAMES, D.CHICAGO_MODEL_NAMES, D.WARD_MODEL_NAMES, D.SCORE_NAMES, D.SCHEDULER_NAMES, D.PLACEMENT_NAMES, D.GAP_TEST_NAMES, D.WARD_TYPE_NAMES, D.WARD_MEASURE_NAMES, D.ROAD_NAMES, D.CHENNAI_NAMES):
+        assert len(set(names.values())) == len(names)
+    assert set(D.MODE_NAMES) == set(C.FAIR_MODES)
+
+
+def test_answer_box_needs_a_label_on_every_line_and_escapes_text():
+    h = D.answer_html([("a <b>", "1 < 2", "Demo"), ("c", "d", "Measured")])
+    assert h.count("<li>") == h.count('class="chip ') == 2 and "&lt;b&gt;" in h and "1 &lt; 2" in h
+    with pytest.raises(ValueError):
+        D.answer_html([("a", "b", "")])
+
+
+def test_year_shares_by_hand_and_without_division_by_zero():
+    post = np.array([[0.9, 0.9, 0.1, 0.1], [0.9, 0.1, 0.1, 0.1]])
+    count = np.array([[1, 0, 2, 0], [1, 1, 0, 0]])
+    assert D.year_shares(post, count) == dict(right=pytest.approx(2 / 3), missed=pytest.approx(0.5), with_pothole=pytest.approx(0.5))
+    none = D.year_shares(np.zeros((1, 2)), np.zeros((1, 2)))
+    assert np.isnan(none["right"]) and np.isnan(none["missed"]) and none["with_pothole"] == 0
+
+
+def test_place_share_runs_from_zero_to_one_and_survives_one_ward():
+    assert D.place_share([5, 1, 9]).tolist() == [0.5, 0.0, 1.0] and D.place_share([2, 2]).tolist() == [0.5, 0.5] and D.place_share([7]).tolist() == [0.0]
+
+
+def test_long_chart_names_are_wrapped_not_changed():
+    assert F.wrapped(["Buses + van sent by prediction", "map"]) == ["Buses + van sent<br>by prediction", "map"]
+
+
+def test_read_result_returns_none_when_the_file_is_missing(tmp_path):
+    pd.DataFrame(dict(a=[1])).to_csv(tmp_path / "x.csv", index=False)
+    assert D.read_result("x.csv", tmp_path)["a"].tolist() == [1] and D.read_result("y.csv", tmp_path) is None
 
 
 def test_ramps():
@@ -233,7 +303,7 @@ def test_demo_map_adds_rings_and_tracks_only_when_present():
     assert len(none.data) == 1
     tr = pd.DataFrame(dict(lon=[77.5], lat=[12.9], drive=[3], track=[1], surface=["dirt"]))
     some = F.demo_map(cells, [0.9, 0.2, 0.3], [True, False, False], tr, view)
-    assert [t.name for t in some.data][1:] == ["Flagged (posterior at least 0.5)", "Pothole track"]
+    assert [t.name for t in some.data][1:] == ["Flagged cell", "Marked"]
 
 
 def test_ward_map_uses_ward_numbers_as_ids_and_keeps_nan():
@@ -326,6 +396,104 @@ def test_claims_written_on_the_pages_hold_in_the_data():
 
 
 @need_bundle
+def test_plain_answers_on_the_pages_hold_in_the_data():
+    methods = D.read_table("tables/phase4_methods_22.csv")
+    for metric in ("fa_cell_days", "detect_route_never", "repair_never"):
+        assert D.central_metric(methods, "map", metric)["mean"] < D.central_metric(methods, "B1", metric)["mean"]
+    m30 = D.read_table("tables/phase5_metrics_30.csv").set_index("model")["spearman"]
+    assert m30["B0"] < m30["Chicago"] and abs(m30["Chicago"] - m30["B1_mean12"]) < 0.01
+    d30 = D.read_table("tables/phase5_differences_30.csv")
+    row = d30[(d30["model"] == "Chicago") & (d30["versus"] == "B0") & (d30["metric"] == "spearman")].iloc[0]
+    assert row["low"] > 0
+    pred = D.read_table("tables/phase5_transfer_predictions_30.csv.gz")
+    assert pred["Chicago_count"].sum() > 5 * pred["y_count"].sum()
+    m29 = D.read_table("tables/phase5_metrics_29.csv").set_index("model")["ap"]
+    assert m29[["B2", "B3", "MLP", "G"]].min() > m29[["B0", "B1_same_month", "B1_mean12"]].max() and m29[["B2", "B3", "MLP", "G"]].max() - m29[["B2", "B3", "MLP", "G"]].min() < 0.01
+    tests = D.read_table("tables/phase7_tests_39.csv").set_index(["placement", "test"])["verdict"]
+    for pl in ("P1", "P2"):
+        assert tests[(pl, "T1 rho C0")] == "GAP" and tests[(pl, "T1 rho F0")] == "NO GAP FOUND"
+    assert {tests[("P1", "T1 F0 minus C0")], tests[("P2", "T1 F0 minus C0")]} == {"FIXES", "INCONCLUSIVE"}
+    fixes = D.read_table("tables/phase7_fixes_39.csv")
+    assert set(fixes.loc[fixes["verdict"] == "HARMS", "why"]) == {"false alarm cell-days"} and (fixes["group_diff"] > 0).all()
+    grid = D.read_table("tables/phase6_grid_33.csv")
+    wide = grid.pivot_table(index=["budget_share", "crew"], columns="scheduler", values="total_score")
+    tied = wide[wide["OR-Tools CP-SAT"] / wide["ranked list"] - 1 < 0.005]
+    ranked = grid[grid["scheduler"] == "ranked list"].set_index(["budget_share", "crew"])["binding"]
+    assert len(tied) and (ranked.loc[tied.index] == "crew").all()
+    sens = D.read_table("tables/phase6_schedule_summary_34.csv")
+    assert (sens["gain_over_ranked"] > 0).all()
+
+
+@need_bundle
+def test_most_marks_on_the_brazil_drives_are_on_dirt_road_as_the_page_says():
+    marks = D.paved_marks(D.read_table("tables/demo_tracks_45.csv"))
+    assert marks == dict(all=88, asphalt=6, dirt=73)
+    first = D.read_table("tables/demo_tracks_45.csv").query("drive == 3")
+    assert D.paved_marks(first) == dict(all=43, asphalt=3, dirt=35)
+    assert D.paved_marks(first.iloc[:0]) == dict(all=0, asphalt=0, dirt=0)
+
+
+def test_ward_gap_words_by_hand():
+    assert D.ward_gap_word(-0.3, -0.1) == "Less" and D.ward_gap_word(0.1, 0.3) == "More" and D.ward_gap_word(-0.1, 0.1) == "No clear link"
+    assert D.ward_gap_word(-0.3, -0.1, 0.06) == "Less, not certain" and D.ward_gap_word(-0.3, -0.1, 0.05) == "Less" and D.ward_gap_word(-0.1, 0.1, 0.9) == "No clear link"
+    assert D.ward_gap_word(float("nan"), 0.1) == "Not known"
+
+
+@need_bundle
+def test_ward_gap_table_matches_the_saved_results_and_the_page_text():
+    gaps = D.read_table("tables/phase7_gaps_36.csv")
+    assert set(D.WARD_TYPE_NAMES) == set(C.FAIR_TRAITS) and set(D.WARD_MEASURE_NAMES) == set(C.FAIR_MEASURES_MAIN)
+    t = D.ward_gap_table(gaps).set_index("What was measured")
+    assert t["More SC/ST residents"].tolist() == ["Less, not certain (-0.17)", "Less (-0.32)", "No clear link (+0.10)", "More, not certain (+0.17)"]
+    bus = t.loc["Share of roads a bus passes"]
+    assert bus["Lower literacy"] == "Less (-0.34)" and bus["More crowded"] == "Less (-0.36)" and t.shape == (4, 4)
+    main = gaps[gaps["measure"].isin(C.FAIR_MEASURES_MAIN)]
+    assert (main["holm_p"].notna() == (main["trait"] == C.FAIR_PRIMARY_TRAIT)).all()
+    low = main[main["trait"] == "literate_share"]
+    assert np.allclose(low["rho"], -low["raw_rho"])
+    survey = main[(main["trait"] == "sc_st_share") & (main["measure"] == "underreport_ratio")].iloc[0]
+    assert survey["n_wards"] == 188
+
+
+@need_bundle
+def test_every_code_shown_in_a_table_has_a_plain_name():
+    t = D.read_table
+    checks = [("tables/phase7_modes_39.csv", "mode", D.MODE_NAMES), ("tables/phase7_tests_39.csv", "test", D.GAP_TEST_NAMES), ("tables/phase7_tests_39.csv", "verdict", D.VERDICT_NAMES),
+              ("tables/phase7_modes_39.csv", "rho_label", D.VERDICT_NAMES), ("tables/phase7_fixes_39.csv", "verdict", D.VERDICT_NAMES), ("tables/phase7_sensitivity_40.csv", "T1", D.VERDICT_NAMES),
+              ("tables/phase7_sensitivity_40.csv", "T2", D.VERDICT_NAMES), ("tables/phase6_comparison_32.csv", "verdict", D.VERDICT_NAMES), ("tables/phase6_grid_33.csv", "scheduler", D.SCHEDULER_NAMES),
+              ("tables/phase5_metrics_29.csv", "model", D.CHICAGO_MODEL_NAMES), ("tables/phase5_metrics_30.csv", "model", D.WARD_MODEL_NAMES), ("tables/phase7_coverage_41.csv", "variant", D.CHENNAI_NAMES),
+              ("tables/phase7_coverage_41.csv", "group", D.ROAD_NAMES), ("tables/phase4_methods_22.csv", "method", D.MAP_NAMES), ("tables/phase7_moran_36.csv", "variable", D.NEIGHBOUR_NAMES), ("tables/phase7_moran_36.csv", "kind", D.NEIGHBOUR_KINDS)]
+    for name, column, names in checks:
+        assert set(t(name)[column].dropna()) <= set(names), (name, column)
+
+
+def test_minor_and_major_numbers_come_from_the_saved_results():
+    base = D.read_result("phase2_baseline/baseline_results.csv")
+    detect = D.read_result("phase2_comparison/test_results.csv").set_index("model")["map50"]
+    test = base[base["split"] == "test"].set_index("scoring")["map50"]
+    assert test["standard"] == detect["yolov8s"] == 45.57 and test["cut_030"] == 51.22 and detect["yolo11s"] == 45.76
+    f1 = D.read_result("phase3_13_fusion/scores_13.csv")
+    f1 = f1[f1["scope"] == "all sessions"].set_index("arm")["f1"]
+    assert f1["weighted"] <= f1["camera"]
+
+
+@need_bundle
+@pytest.mark.parametrize("view", [v for v in VIEWS if v != "evidence"])
+def test_pages_open_with_a_plain_answer_and_show_no_codes(view):
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app" / "views" / f"{view}.py"), default_timeout=90).run()
+    assert not at.exception
+    text = [re.sub("<[^>]+>", " ", m.value) for m in at.markdown if "<style>" not in m.value]
+    joined = " ".join(text)
+    assert any('class="answer"' in m.value for m in at.markdown)
+    assert re.findall(r"\b(?:C0|F[0-4]|B[0-3]|P[12]|T[12]|CP-SAT|posterior|rho|nan)\b", joined) == []
+    assert "main finding" not in joined.lower() and "fleet of" not in joined.lower()
+    frames = [str(c) for d in at.dataframe for c in d.value.columns] + [str(x) for d in at.dataframe for c in d.value.select_dtypes(["object", "string"]) for x in d.value[c].dropna()]
+    assert [x for x in frames if re.search(r"^(?:C0|F[0-4]|B[0-3]|P[12]|T[12])\b|_", x) and "[" in x] == []
+    assert [x for x in frames if x != "TOPSIS" and re.fullmatch(r"C0|F[0-4]|B[0-3].*|P[12]|[A-Z][A-Z -]{5,}", x)] == []
+
+
+@need_bundle
 @pytest.mark.parametrize("view", VIEWS)
 def test_every_page_runs_and_every_stat_has_a_chip(view):
     from streamlit.testing.v1 import AppTest
@@ -349,7 +517,7 @@ def test_controls_work_on_every_page_that_has_them():
     for day in (0, 364):
         at.slider[0].set_value(day).run()
         assert not at.exception
-    at.radio[0].set_value("Flags against the truth").run()
+    at.radio[0].set_value("Belief").run()
     assert not at.exception
     at.checkbox[1].check().run()
     assert not at.exception
@@ -370,10 +538,13 @@ def test_controls_work_on_every_page_that_has_them():
     for pl in ("P1", "P2"):
         at.radio[0].set_value(pl).run()
         assert not at.exception
-        for mode in at.selectbox[0].options:
-            at.selectbox[0].set_value(mode).run()
+        for mode in at.selectbox[1].options:
+            at.selectbox[1].set_value(mode).run()
             assert not at.exception
-    at.selectbox[1].set_value("circuity_5").run()
+    for trait in C.FAIR_TRAITS:
+        at.selectbox(key="ward_type").set_value(trait).run()
+        assert not at.exception
+    at.selectbox[2].set_value("circuity_5").run()
     assert not at.exception
     at = AppTest.from_file(str(ROOT / "app" / "views" / "evidence.py"), default_timeout=90).run()
     for f in at.selectbox[0].options[:5]:
@@ -400,10 +571,22 @@ def test_every_page_starts_with_a_header_and_the_style():
         assert "K.style()" in text and "K.header(" in text, v
 
 
+def test_chicago_notice_is_shown_where_the_chicago_data_is_used():
+    assert D.CHICAGO_NOTICE.startswith("This site provides applications using data that has been modified") and D.CHICAGO_NOTICE.endswith("own risk.")
+    for v in ("evidence", "predict"):
+        assert "K.note(D.CHICAGO_NOTICE)" in (ROOT / "app" / "views" / f"{v}.py").read_text()
+
+
+def test_roadsens_authors_are_credited_where_their_videos_are_used():
+    assert "Khandakar" in D.ROADSENS_CREDIT and "10.6084/m9.figshare.30341143" in D.ROADSENS_CREDIT and "added for this project" in D.ROADSENS_CREDIT
+    for v in ("potholes", "route", "evidence"):
+        assert "K.note(D.ROADSENS_CREDIT)" in (ROOT / "app" / "views" / f"{v}.py").read_text()
+
+
 def test_navigation_lists_every_page_file():
     text = (ROOT / "app" / "dashboard.py").read_text()
     for v in ALL_VIEWS:
-        assert f"views/{v}.py" in text
+        assert (f"views/{v}.py" in text) == (v not in V.RETIRED_PAGES), v
     assert not (ROOT / "app" / "pages").exists()
 
 
@@ -448,4 +631,4 @@ def test_visual_check_script_loads_and_covers_every_page_and_width():
     spec.loader.exec_module(mod)
     assert callable(mod.main) and callable(mod.check_page) and "stDataFrame" in mod.JS
     names = [f.stem for f in (ROOT / "app" / "views").glob("*.py")]
-    assert sorted(n.replace("_", "-") for n in names) == sorted(V.PAGES)
+    assert sorted(n.replace("_", "-") for n in names) == sorted(V.PAGES + V.RETIRED_PAGES)

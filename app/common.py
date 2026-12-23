@@ -9,6 +9,8 @@ if str(ROOT) not in sys.path:
 import pandas as pd
 import streamlit as st
 
+from irat import clips as P
+from irat import compare as V
 from irat import config as C
 from irat import dash as D
 from irat import dashfig as F
@@ -27,31 +29,60 @@ def jtable(name):
     return D.read_json(name)
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_resource(show_spinner=False)
 def book():
     return D.Book.load()
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_resource(show_spinner=False)
 def geo(name):
-    return D.read_json(name)
+    return D.read_map(name)
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_resource(show_spinner=False)
 def posterior():
     p = D.read_table("city/posterior_101_P2.csv.gz")
-    return p.iloc[:, :2].copy(), p.iloc[:, 2:].to_numpy(dtype="float32")
+    return p.iloc[:, :2].copy(), D.frozen(p.iloc[:, 2:].to_numpy(dtype="float32"))
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_resource(show_spinner=False)
 def potholes():
     p = D.read_table("city/potholes_101_P2.csv.gz")
-    return p.iloc[:, 2:].to_numpy(dtype="int32")
+    return D.frozen(p.iloc[:, 2:].to_numpy(dtype="int32"))
+
+
+def claim_checks():
+    return result_json(f"{C.CHK_RESULTS.name}/summary_51.json") if (C.CHK_RESULTS / "summary_51.json").exists() else None
+
+
+def claim_span(values, unit="%"):
+    v = sorted(round(100 * x) for x in values)
+    return f"{v[0]}{unit}" if v[0] == v[-1] else f"{v[0]} to {v[-1]}{unit}"
+
+
+def need_checks():
+    warn("<b>Some checks on this page need one run.</b> Run <span class=\"mono\">python scripts\\51_claim_checks.py</span> once, then reload.")
+
+
+@st.cache_resource(show_spinner=False)
+def old_flags():
+    runs = D.read_result(f"{C.CMP_RESULTS.name}/old_flags.csv.gz")
+    return D.frozen(V.from_runs(runs, table("city/map_cells_101_P2.csv")["cell"].tolist(), C.SIM_DAYS))
+
+
+@st.cache_resource(show_spinner=False)
+def new_flags():
+    return D.frozen(posterior()[1] >= C.MATCH_FA_THRESHOLD)
 
 
 @st.cache_resource(show_spinner="Reading the saved detections")
 def replay():
     return R.Replay.load()
+
+
+@st.cache_resource(show_spinner="Reading the saved detections")
+def pothole_clip(name):
+    return P.Clip.load(name)
 
 
 def style():
@@ -82,6 +113,24 @@ def verdict(text, label, note=""):
     st.markdown(D.verdict_html(text, label, note), unsafe_allow_html=True)
 
 
+def answer(items, title="In short"):
+    st.markdown(D.answer_html(items, title), unsafe_allow_html=True)
+
+
+def details(title):
+    return st.expander(title, expanded=False)
+
+
+@st.cache_data(show_spinner=False)
+def result(name):
+    return D.read_result(name)
+
+
+@st.cache_data(show_spinner=False)
+def result_json(name):
+    return D.read_json(name, C.RESULTS)
+
+
 def chip(label):
     return D.chip_html(label)
 
@@ -109,7 +158,7 @@ def labelled_table(df, file, columns=None, height=None, formats=None, hide_index
         if kind in fmts and fmts[kind]:
             config[names[c]] = st.column_config.NumberColumn(format=fmts[kind])
     label = D.weakest([bk.label(file, c) for c in cols if bk.role(file, c) == "metric"])
-    caption("Column labels are in brackets. Weakest label in this table: " + (D.chip_html(label) if label else '<span class="no-numbers">none, this table has no numbers</span>'))
+    caption("The word in brackets says where each column comes from. Weakest label in this table: " + (D.chip_html(label) if label else '<span class="no-numbers">none, this table has no numbers</span>'))
     st.dataframe(shown, hide_index=hide_index, column_config=config or None, height=height if height else "auto", width="stretch")
 
 
@@ -140,6 +189,7 @@ def ramp_legend(kind, low, high, label):
                 f'border-radius:5px;background:linear-gradient(90deg,{grad})"></span> <span class="mono">{high}</span> &nbsp; {label}</div>', unsafe_allow_html=True)
 
 
+@st.cache_data(show_spinner=False)
 def bengaluru_view(width=900, height=560):
     fc = geo("geo/wards.geojson")
     pts = F.geojson_points(fc)

@@ -34,6 +34,208 @@ FONT_MONO = "IBM Plex Mono"
 RADIUS_PX = 8
 SPACING_PX = (4, 8, 16, 24, 32)
 
+ROADSENS_CREDIT = ("Road videos, GPS and sensor data: Khandakar et al., RoadSens-4M Dataset, figshare, doi 10.6084/m9.figshare.30341143.v3 (dataset record: CC BY 4.0). "
+                   "The boxes, pothole marks and maps were added for this project.")
+CHICAGO_NOTICE = ("This site provides applications using data that has been modified for use from its original source, www.cityofchicago.org, the official website of the City of Chicago. "
+                  "The City of Chicago makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. "
+                  "The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one\u2019s own risk.")
+MODE_NAMES = {
+    "C0": "Complaints only",
+    "F0": "Bus cameras",
+    "F1": "Buses + re-check van",
+    "F2": "Buses + van sent by prediction",
+    "F3": "Buses + complaints",
+    "F4": "Buses + van + complaints",
+}
+PLACEMENT_NAMES = {"P2": "Potholes spread evenly by road length", "P1": "Potholes spread like the 2022 city survey"}
+MAP_NAMES = {"map": "New map", "B1": "Minor project's method", "B2": "Minor method + clearing rule", "flag_all": "Flag every cell"}
+CHICAGO_MODEL_NAMES = {
+    "B0": "Last month",
+    "B1_same_month": "Same month last year",
+    "B1_mean12": "12-month average",
+    "B2": "Logistic regression",
+    "B3": "Boosted trees",
+    "MLP": "Neural network, no graph",
+    "G": "Road graph network",
+}
+WARD_MODEL_NAMES = {
+    "B0": "Last month",
+    "B1_same_month": "Same month last year",
+    "B1_mean12": "12-month average",
+    "Chicago": "Trained on Chicago",
+    "Bengaluru": "Trained on Bengaluru",
+}
+SCORE_NAMES = {"spearman": "Ranking score", "top_share": "Share in the top 20 wards", "ap": "Yes/no score"}
+CHANGE_NAMES = {"central": "nothing (main setting)", "C fixed at median": "detector certainty fixed at its middle value", "drop C": "detector certainty left out"}
+RANKING_NAMES = {"Harm score S x T x R": "Crash-based score", "Crisp AHP": "Basic method (AHP)"}
+SCHEDULER_NAMES = {"ranked list": "Ranked list", "greedy per rupee": "Best score per rupee", "OR-Tools CP-SAT": "Solver"}
+VERDICT_NAMES = {
+    "HELPS": "Helps",
+    "HARMS": "Fails the false alarm limit",
+    "NO HELP": "No help",
+    "FIRM HELPS": "Helps in both layouts",
+    "FIRM HARMS": "Fails the false alarm limit in both layouts",
+    "PLACEMENT-DEPENDENT": "Depends on where the potholes are",
+    "INCONCLUSIVE": "Not clear",
+    "FIXES": "Gap closed",
+    "UNRELATED": "No link",
+    "DIFFERENT BLIND SPOTS": "They miss different wards",
+    "GAP": "Gap",
+    "NO GAP FOUND": "No gap found",
+    "SAME LIST": "Same list",
+    "DIFFERENT LIST": "Different list",
+    "UNCLEAR": "Not clear",
+    "OR-TOOLS WORTH IT": "Solver is better",
+    "OPTIMAL": "Best possible answer found",
+    "HOLDS": "Same pattern",
+    "false alarm cell-days": "too many false alarms",
+}
+GAP_TEST_NAMES = {
+    "T1 rho C0": "Gap with complaints only",
+    "T1 rho F0": "Gap with bus cameras",
+    "T1 F0 minus C0": "Change from complaints to buses",
+    "T2 rho C0 vs F0": "Do both miss the same wards?",
+}
+WARD_TYPE_NAMES = {
+    "sc_st_share": "More SC/ST residents",
+    "literate_share": "Lower literacy",
+    "density_per_km2": "More crowded",
+    "population": "More residents",
+}
+WARD_MEASURE_NAMES = {
+    "complaints_per_road_km": "Complaints per km of road",
+    "underreport_ratio": "Complaints for each pothole in the city survey",
+    "road_spend_per_road_km_rs": "Planned road spending per km",
+    "bus_covered_share": "Share of roads a bus passes",
+}
+NEIGHBOUR_NAMES = {
+    "sc_st_share": "SC/ST share of residents",
+    "literate_share": "Share of residents who can read and write",
+    "density_per_km2": "Residents per square km",
+    "population": "Residents",
+    **WARD_MEASURE_NAMES,
+    "complaints_per_1000": "Complaints per 1,000 residents",
+    "road_spend_per_person_rs": "Planned road spending per resident",
+    "fms_per_road_km": "Potholes in the city survey per km of road",
+    "bus_trips_mean": "Average bus trips per road",
+    "repaired_share_ranked_list": "Share repaired, ranked list",
+    "repaired_share_greedy_per_rupee": "Share repaired, best score per rupee",
+    "repaired_share_OR_Tools_CP_SAT": "Share repaired, solver",
+}
+NEIGHBOUR_KINDS = {"trait": "Residents", "main": "Main measure", "second": "Extra measure", "descriptive": "Repair plan"}
+ROAD_NAMES = {"arterial": "Main roads", "sub_arterial": "Medium roads", "other": "Small roads", "all": "All roads"}
+CHENNAI_NAMES = {
+    "central": "Main setting",
+    "snap_100": "Stops matched within 100 m",
+    "snap_500": "Stops matched within 500 m",
+    "circuity_2": "Routes at most 2x the straight line",
+    "circuity_5": "Routes at most 5x the straight line",
+    "script 20": "Route shapes from the bus feed",
+}
+COLUMN_NAMES = {
+    "dataset": "Dataset",
+    "licence": "Licence or terms",
+    "used_for": "Used for",
+    "C": "Belief",
+    "S": "Severity value",
+    "T": "Road value",
+    "score": "Score",
+    "band": "Priority",
+    "cell": "Cell",
+    "tracks": "Detections",
+    "potholes": "Potholes",
+    "surface": "Surface",
+    "road_class": "Road type",
+    "road_matched": "Road found",
+    "severity_grade": "Severity",
+    "cost_rs": "Cost (Rs)",
+    "selected": "Chosen for repair",
+    "model": "Model",
+    "versus": "Compared with",
+    "metric": "Score used",
+    "difference": "Difference",
+    "low": "Lowest likely",
+    "high": "Highest likely",
+    "ap": "Yes/no score",
+    "ap_low": "Yes/no, low",
+    "ap_high": "Yes/no, high",
+    "spearman": "Ranking score",
+    "spearman_low": "Ranking, low",
+    "spearman_high": "Ranking, high",
+    "top_share": "Share in the top group",
+    "top_share_low": "Top group, low",
+    "top_share_high": "Top group, high",
+    "roc_auc": "ROC-AUC",
+    "mae": "Average error",
+    "precision": "Share of flags that are right",
+    "recall": "Share found",
+    "method": "Method",
+    "overlap_top10": "Same potholes in the top 10%",
+    "overlap_low": "Top 10%, low",
+    "overlap_high": "Top 10%, high",
+    "tau_b": "Order agreement",
+    "tau_low": "Order, low",
+    "tau_high": "Order, high",
+    "verdict": "Result",
+    "compared_on": "Potholes compared",
+    "budget_share": "Budget share",
+    "crew": "Crew limit",
+    "status": "Status",
+    "gap": "Distance from best",
+    "seconds": "Seconds",
+    "scheduler": "Method",
+    "repaired": "Repaired",
+    "deep_repaired": "Deep repairs",
+    "total_score": "Total score",
+    "spent": "Spent (Rs)",
+    "mean_severity": "Average severity",
+    "wards_with_repair": "Wards with a repair",
+    "binding": "Limited by",
+    "variant": "What was changed",
+    "gain_over_ranked": "Gain over ranked list",
+    "solver_status": "Solver status",
+    "solver_gap": "Distance from best",
+    "mode": "Method",
+    "city_known": "Known, whole city",
+    "group_known": "Known, least-covered wards",
+    "rho": "Link with SC/ST share",
+    "rho_label": "Gap?",
+    "fa": "False alarm cell-days",
+    "group_diff": "Change in least-covered wards",
+    "group_lo": "Change, low",
+    "group_hi": "Change, high",
+    "city_known_diff": "Change, whole city",
+    "fa_change": "Change in false alarms",
+    "why": "Reason",
+    "test": "Test",
+    "placement": "Pothole layout",
+    "est": "Link",
+    "lo": "Lowest likely",
+    "hi": "Highest likely",
+    "p": "p-value",
+    "holm_p": "p-value, corrected",
+    "label": "What was changed",
+    "T1": "Gap result",
+    "T2": "Blind spot result",
+    "F1_verdict": "Re-check van",
+    "F2_verdict": "Van sent by prediction",
+    "F3_verdict": "Complaints added",
+    "F4_verdict": "Van and complaints",
+    "c0_rho": "Link, complaints",
+    "f0_rho": "Link, buses",
+    "diff": "Change",
+    "variable": "Measure",
+    "kind": "Kind",
+    "n": "Wards",
+    "dropped": "Wards left out",
+    "I": "Likeness of neighbours",
+    "city": "City",
+    "group": "Road type",
+    "road_km": "Road km",
+    "covered_km": "Covered km",
+    "share": "Share covered",
+}
+
 REQUIRED_FILES = ("manifest.json", "labels.csv", "city/map_cells_101_P2.csv", "city/posterior_101_P2.csv.gz", "city/potholes_101_P2.csv.gz",
                   "city/seed101_metrics.csv", "geo/wards.geojson", "geo/roads_main.geojson", "tables/licences.csv")
 
@@ -53,6 +255,31 @@ def read_table(name, root=None):
 
 def read_json(name, root=None):
     return json.loads((bundle_root(root) / name).read_text())
+
+
+class SharedMap(dict):
+    def __deepcopy__(self, memo):
+        return self
+
+
+def read_map(name, root=None):
+    return SharedMap(read_json(name, root))
+
+
+def frozen(values):
+    out = np.asarray(values)
+    out.setflags(write=False)
+    return out
+
+
+def read_result(name, root=None):
+    path = (Path(root) if root is not None else Path(C.RESULTS)) / name
+    return pd.read_csv(path) if path.exists() else None
+
+
+def paved_marks(tracks):
+    counts = tracks["surface"].value_counts()
+    return dict(all=len(tracks), asphalt=int(counts.get("asphalt", 0)), dirt=int(counts.get("dirt", 0)))
 
 
 def weakest(labels):
@@ -81,8 +308,13 @@ def verdict_html(text, label, note=""):
     return (f'<div class="verdict"><div class="verdict-text">{html.escape(str(text))}</div>{chip_html(label)}{note_html}</div>')
 
 
+def answer_html(items, title="In short"):
+    rows = "".join(f'<li><b>{html.escape(str(lead))}</b> {html.escape(str(text))} {chip_html(label)}</li>' for lead, text, label in items)
+    return f'<div class="answer"><div class="answer-title">{html.escape(str(title))}</div><ul>{rows}</ul></div>'
+
+
 def legend_html():
-    return '<div class="legend">' + "".join(f'{chip_html(k)}<span class="legend-text">{html.escape(v)}</span>' for k, v in LABEL_MEANING.items()) + "</div>"
+    return '<div class="legend">' + "".join(f'<div class="legend-item">{chip_html(k)}<span class="legend-text">{html.escape(v)}</span></div>' for k, v in LABEL_MEANING.items()) + "</div>"
 
 
 def fmt(x, kind="dec3"):
@@ -124,6 +356,11 @@ def fmt_interval(est, lo, hi, kind="dec2"):
 class Book:
     frame: pd.DataFrame
 
+    def __post_init__(self):
+        self.index = {}
+        for file, column, role, label, note in self.frame[["file", "column", "role", "label", "note"]].itertuples(index=False):
+            self.index.setdefault((file, column), (role, label, note))
+
     @classmethod
     def load(cls, root=None):
         return cls(pd.read_csv(bundle_root(root) / "labels.csv", keep_default_na=False))
@@ -134,24 +371,19 @@ class Book:
     def has(self, file):
         return not self.rows(file).empty
 
-    def label(self, file, column):
-        r = self.rows(file)
-        r = r[r["column"] == column]
-        if r.empty:
+    def find(self, file, column):
+        if (file, column) not in self.index:
             raise KeyError(f"{file}: no label row for column {column!r}")
-        return r["label"].iloc[0]
+        return self.index[(file, column)]
+
+    def label(self, file, column):
+        return self.find(file, column)[1]
 
     def role(self, file, column):
-        r = self.rows(file)
-        r = r[r["column"] == column]
-        if r.empty:
-            raise KeyError(f"{file}: no label row for column {column!r}")
-        return r["role"].iloc[0]
+        return self.find(file, column)[0]
 
     def note(self, file, column):
-        r = self.rows(file)
-        r = r[r["column"] == column]
-        return "" if r.empty else r["note"].iloc[0]
+        return self.index.get((file, column), ("", "", ""))[2]
 
     def table_label(self, file, columns=None):
         r = self.rows(file)
@@ -166,20 +398,32 @@ class Book:
         return "" if r.empty else r["label"].iloc[0]
 
 
+def plain(code, names=None):
+    return (COLUMN_NAMES if names is None else names).get(code, code)
+
+
+def rename_values(df, **columns):
+    out = df.copy()
+    for column, names in columns.items():
+        out[column] = [plain(v, names) for v in out[column]]
+    return out
+
+
 def display_names(df, book, file):
     out = {}
     for c in df.columns:
         if book.role(file, c) == "key":
-            out[c] = c
+            out[c] = plain(c)
         else:
-            out[c] = f"{c} [{book.label(file, c)}]"
+            out[c] = f"{plain(c)} [{book.label(file, c)}]"
     return out
 
 
 def labelled_frame(df, book, file, columns=None):
     cols = list(columns) if columns is not None else list(df.columns)
     sub = df[cols].copy()
-    sub.columns = [display_names(sub, book, file)[c] for c in cols]
+    names = display_names(sub, book, file)
+    sub.columns = [names[c] for c in cols]
     return sub
 
 
@@ -221,6 +465,12 @@ def map_view(lons, lats, width_px=900, height_px=560, pad=0.12):
     return dict(lon=float((lo_x + hi_x) / 2), lat=float(mid_lat), zoom=float(max(0.0, min(zx, zy, 18.0))))
 
 
+def cells_near(cells, line, res):
+    import h3
+    driven = {h3.latlng_to_cell(a, b, res) for a, b in zip(line["lat"], line["lon"])}
+    return cells["cell"].isin(driven).to_numpy()
+
+
 def cell_day_state(post, count, day, threshold=None):
     thr = C.MATCH_FA_THRESHOLD if threshold is None else threshold
     p = np.asarray(post)[day]
@@ -233,6 +483,21 @@ def cell_day_state(post, count, day, threshold=None):
 def day_counts(state):
     return dict(flagged=int(state["flagged"].sum()), false_alarm=int(state["false_alarm"].sum()), hit=int(state["hit"].sum()),
                 missed=int(state["missed"].sum()), with_pothole=int(state["has_pothole"].sum()))
+
+
+def year_shares(post, count, threshold=None):
+    thr = C.MATCH_FA_THRESHOLD if threshold is None else threshold
+    flagged = np.asarray(post) >= thr
+    has = np.asarray(count) > 0
+    n_flagged, n_has = int(flagged.sum()), int(has.sum())
+    return dict(right=float((flagged & has).sum() / n_flagged) if n_flagged else float("nan"),
+                missed=float((has & ~flagged).sum() / n_has) if n_has else float("nan"),
+                with_pothole=float(has.mean()) if has.size else float("nan"))
+
+
+def place_share(values):
+    v = pd.Series(np.asarray(values, float))
+    return ((v.rank(method="average") - 1) / (v.notna().sum() - 1)).to_numpy() if v.notna().sum() > 1 else np.zeros(len(v))
 
 
 def share_known(known, total):
@@ -276,6 +541,33 @@ def ward_repair_counts(selected, scheduler_column):
 
 def test_rows(tests, placement):
     return tests[tests["placement"] == placement].reset_index(drop=True)
+
+
+def share_span(frame, mode, column, scale=100, unit="%"):
+    v = sorted(round(scale * x) for x in frame.loc[frame["mode"] == mode, column])
+    return f"{v[0]}{unit}" if v[0] == v[-1] else f"{v[0]} to {v[-1]}{unit}"
+
+
+def ward_gap_word(lo, hi, corrected_p=float("nan")):
+    if pd.isna(lo) or pd.isna(hi):
+        return "Not known"
+    if lo <= 0 <= hi:
+        return "No clear link"
+    word = "Less" if hi < 0 else "More"
+    return word + ", not certain" if corrected_p > 1 - C.EVAL_CONF else word
+
+
+def ward_gap_rows(gaps, trait):
+    g = gaps[(gaps["trait"] == trait) & gaps["measure"].isin(C.FAIR_MEASURES_MAIN)].set_index("measure").loc[list(C.FAIR_MEASURES_MAIN)].reset_index()
+    return g.assign(measure=[WARD_MEASURE_NAMES[m] for m in g["measure"]], answer=[ward_gap_word(*r) for r in zip(g["lo"], g["hi"], g["holm_p"])])
+
+
+def ward_gap_table(gaps):
+    out = pd.DataFrame({"What was measured": [WARD_MEASURE_NAMES[m] for m in C.FAIR_MEASURES_MAIN]})
+    for trait in C.FAIR_TRAITS:
+        g = ward_gap_rows(gaps, trait)
+        out[WARD_TYPE_NAMES[trait]] = [f"{answer} ({fmt(rho, 'signed2')})" for answer, rho in zip(g["answer"], g["rho"])]
+    return out
 
 
 def verdict_summary(summary_39):

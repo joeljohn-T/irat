@@ -109,11 +109,11 @@ def stat_seconds(page):
     return float(text.split(" s of ")[0])
 
 
-def check_replay(page, width):
-    page.goto(f"http://localhost:{C.DASH_APP_PORT}/replay", wait_until="networkidle")
+def check_replay(page, width, name):
+    page.goto(f"http://localhost:{C.DASH_APP_PORT}/{name}", wait_until="networkidle")
     page.wait_for_timeout(4000)
     if page.locator('[data-testid="stImage"] img').count() == 0:
-        return [V.result_row("replay", width, "replay plays and stops", None, "no video on this computer")]
+        return [V.result_row(name, width, "replay plays and stops", None, "no video on this computer")]
     start = stat_seconds(page)
     page.get_by_role("button", name="Play from the start").click()
     page.wait_for_timeout(6000)
@@ -124,7 +124,7 @@ def check_replay(page, width):
     page.wait_for_timeout(2500)
     later = stat_seconds(page)
     ok = start == 0.0 and 2.0 <= playing <= 12.0 and stopped == later and stopped >= playing
-    return [V.result_row("replay", width, "replay plays and stops", ok, f"video time {start:.0f} s, after 6 s {playing:.0f} s, after Stop {stopped:.0f} s then {later:.0f} s")]
+    return [V.result_row(name, width, "replay plays and stops", ok, f"video time {start:.0f} s, after 6 s {playing:.0f} s, after Stop {stopped:.0f} s then {later:.0f} s")]
 
 
 def main():
@@ -156,7 +156,7 @@ def main():
                 for name in V.PAGES:
                     outside.clear()
                     rows += check_page(pg, name, width, lambda: sorted(outside))
-                rows += check_replay(pg, width)
+                rows += check_replay(pg, width, "potholes")
                 ctx.close()
             browser.close()
     finally:

@@ -8,7 +8,8 @@ STREAMLIT_RED = (255, 75, 75)
 STREAMLIT_BLUE = (28, 131, 225)
 BOOTSTRAP_BLUE = (13, 110, 253)
 DEFAULT_COLOURS = {"streamlit red": STREAMLIT_RED, "streamlit blue": STREAMLIT_BLUE, "bootstrap blue": BOOTSTRAP_BLUE}
-PAGES = ("overview", "demo", "replay", "city-map", "predict", "decide", "fairness", "evidence")
+PAGES = ("overview", "compare", "potholes", "route", "city-map", "predict", "decide", "fairness", "evidence")
+RETIRED_PAGES = ("demo", "replay")
 HUE_BUCKET_DEG = 40
 SATURATION_MIN = 0.25
 

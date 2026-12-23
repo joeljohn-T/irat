@@ -1,57 +1,68 @@
 import common as K
 import streamlit as st
+from irat import config as C
 from irat import dash as D
 
 K.style()
 K.header("IRAT", "Intelligent road quality assessment",
-         "A working prototype in five tiers: Detect, Map, Predict, Decide and Fairness. Bengaluru is the main city. Chicago is used only to train the prediction. "
-         "The main finding is the fairness study. Every number on every page carries one of four labels.")
-
-st.markdown(D.legend_html(), unsafe_allow_html=True)
+         "Software that finds potholes in road video, keeps a city map of them, predicts where complaints will come next, plans the repairs, and checks whether any ward is left out. "
+         "Bengaluru is the main city. Chicago is used only to train the prediction.")
 
 book = K.book()
-tests = K.table("tables/phase7_tests_39.csv")
 grid = K.table("tables/phase6_grid_33.csv")
-metrics = K.table("city/seed101_metrics.csv")
+methods = K.table("tables/phase4_methods_22.csv")
+modes = K.table("tables/phase7_modes_39.csv")
+wards = K.table("tables/phase5_metrics_30.csv").set_index("model")
 
 
-def pick(placement, name, column="est"):
-    r = tests[(tests["placement"] == placement) & (tests["test"] == name)]
-    return r.iloc[0][column]
+def city(method, metric):
+    return D.central_metric(methods, method, metric)["mean"]
 
 
-central = grid[grid["central"]]
-ranked = central[central["scheduler"] == "ranked list"].iloc[0]
-cpsat = central[central["scheduler"] == "OR-Tools CP-SAT"].iloc[0]
-map_row = metrics[metrics["method"] == "map"].iloc[0]
-all_row = metrics[metrics["method"] == "flag_all"].iloc[0]
-cells = K.table("city/map_cells_101_P2.csv")
+def known(mode):
+    return D.share_span(modes, mode, "city_known")
 
-K.stats([
-    ("Bus route cells in the wards (H3 resolution 9)", D.fmt(len(cells), "int"), book.label("map_cells_101_P2.csv", "trips_wd"), "from the BMTC timetable; a timetable, not real runs"),
-    ("False alarm cell-days, map vs flag-all (seed 101)", f"{D.fmt(map_row['fa_cell_days'], 'int')} vs {D.fmt(all_row['fa_cell_days'], 'int')}",
-     book.label("seed101_metrics.csv", "fa_cell_days"), "one test seed, central settings"),
-    ("Potholes repaired, CP-SAT vs ranked list", f"{D.fmt(cpsat['repaired'], 'int')} vs {D.fmt(ranked['repaired'], 'int')}",
-     book.label("phase6_grid_33.csv", "repaired"), "25% budget, crew limit 2,000 repairs"),
-    ("Complaint gap, SC/ST share vs potholes known (rho, P2)", D.fmt_interval(pick("P2", "T1 rho C0"), pick("P2", "T1 rho C0", "lo"), pick("P2", "T1 rho C0", "hi")),
-     book.label("phase7_tests_39.csv", "est"), "wards with a high share have fewer potholes known"),
-])
 
-st.markdown("## The five tiers")
+checks = K.claim_checks()
+if checks:
+    seen = [f["seen"] for f in checks["fairness"].values()]
+    fairness_line = (f"Bus cameras can really see {K.claim_span([s['bus_seen'] for s in seen])} of potholes before they are repaired. Complaints alone reveal {known('C0')}. "
+                     f"Buses drive on roads with only about {K.claim_span([s['on_route'] for s in seen])} of the potholes.")
+else:
+    fairness_line = f"Bus cameras flag the area around {known('F0')} of potholes before they are repaired. Complaints alone reveal {known('C0')}."
+central = grid[grid["central"]].set_index("scheduler")
+map_label = book.label("phase4_methods_22.csv", "mean")
+
+K.answer([
+    ("Detect.", f"One drive past finds {D.fmt(C.SIM_DETECT_PER_PASS, 'pct0')} of the clear potholes in the test clips.", "Measured"),
+    ("Map.", f"After a flagged cell is fully repaired, the new map removes its flag {D.fmt(1 - city('map', 'repair_never'), 'pct0')} of the time. "
+             f"The minor project's method does so {D.fmt(1 - city('B1', 'repair_never'), 'pct0')} of the time.", map_label),
+    ("Predict.", f"A model trained on Chicago ranks Bengaluru wards better than last month's complaints ({D.fmt(wards.loc['Chicago', 'spearman'], 'dec2')} against "
+                 f"{D.fmt(wards.loc['B0', 'spearman'], 'dec2')}, where 1 is perfect), but no better than a 12-month average ({D.fmt(wards.loc['B1_mean12', 'spearman'], 'dec2')}).",
+     book.label("phase5_metrics_30.csv", "spearman")),
+    ("Decide.", f"On the same budget, the solver repairs {D.fmt(central.loc['OR-Tools CP-SAT', 'repaired'], 'int')} potholes and a simple ranked list repairs "
+                f"{D.fmt(central.loc['ranked list', 'repaired'], 'int')}.", book.label("phase6_grid_33.csv", "repaired")),
+    ("Fairness.", fairness_line, book.label("phase7_modes_39.csv", "city_known")),
+], "The five parts, one line each")
+
+st.markdown("## How it works")
 st.markdown(
-    "| Tier | What it does | Where to look |\n|---|---|---|\n"
-    "| 1 Detect | Finds potholes in drive video with YOLO11s, tracks them so one pothole counts once, places them with the drive's GPS | Demo |\n"
-    "| 2 Map | Keeps a belief per H3 cell of the bus routes and updates it day by day | City map |\n"
-    "| 3 Predict | Predicts complaints per ward and month, trained on Chicago and transferred to Bengaluru | Predict |\n"
-    "| 4 Decide | Ranks potholes with AHP variants and schedules repairs under a budget and a crew limit | Decide |\n"
-    "| 5 Fairness | Tests whether a fleet of vans finds the potholes that complaints miss | Fairness |")
+    "| Step | What happens | Page |\n|---|---|---|\n"
+    "| 1 Detect | A model finds potholes in road video. Tracking makes sure each one is counted once. | Watch it find potholes |\n"
+    "| 2 Map | The city is cut into small cells. Each cell has a belief from 0 to 1 that it holds a pothole. Seeing one raises it. Driving past and seeing nothing lowers it. | City map |\n"
+    "| 3 Predict | A model guesses which wards will get more complaints next month. | Predict |\n"
+    "| 4 Decide | Potholes are ranked, then a solver picks repairs that fit the money and the crews. | Decide |\n"
+    "| 5&nbsp;Fairness | Each way of finding potholes is checked ward by ward, to see who gets missed. | Fairness |")
 
-st.markdown("## What this site shows and does not show")
-K.note("It shows saved results from the earlier phases and one demo run of the software on a Brazilian public drive dataset. It adds no new research result. "
-       "The demo shows that the software runs from video to repair list; it does not show detection accuracy. Detection accuracy was measured on RoadSens-4M and stays as reported in Phase 2 and 3. "
-       "The Brazilian drive is never placed on Bengaluru.")
+st.markdown("## Two things on this site, kept apart")
+K.note("Demo pages: real roads in Bangladesh. One shows potholes being found on video, checked against potholes marked by eye. The other runs every step from video to repair list on 13 drives. "
+       "They show that the steps work, not how accurate they are. "
+       "Results pages: saved study results for Bengaluru, mostly from a simulated year on the real road and bus network. The Bangladesh drives are never placed on Bengaluru.")
 
-counts = D.label_counts(book)
-st.markdown("## Labels in the data bundle")
-K.caption("Metric columns by label (identifier columns carry no label).")
-K.stats([(k, D.fmt(v, "int"), k, "metric columns") for k, v in counts.items()])
+st.markdown("## What is new since the minor project")
+K.note("The Minor vs major page runs both methods on the same roads and the same days, side by side, and lists what changed in every part, including what did not get better.")
+
+with K.details("Details: what the labels mean"):
+    st.markdown(D.legend_html(), unsafe_allow_html=True)
+    K.caption("Number columns behind these pages, by label.")
+    K.stats([(k, D.fmt(v, "int"), k, "columns") for k, v in D.label_counts(book).items()])

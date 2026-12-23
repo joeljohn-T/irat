@@ -6,9 +6,9 @@ from irat import dash as D
 from irat import dashfig as F
 
 K.style()
-K.header("Tier 2 · Map · Bengaluru bus routes", "City map: one simulated year",
-         "The map's belief for each route cell, day by day, for one test seed (101) under placement P2 with the central settings. "
-         "The pothole truth, the van detections and the complaints are simulated; the roads and the bus timetable are real.")
+K.header("Results · Bengaluru · step 2 Map", "City map: potholes the bus cameras have found",
+         "This page is not a prediction. It shows what the map believes on the day you pick, from the bus drives up to that day. The city is cut into small cells. Cameras on some city buses look for potholes, and each cell on a bus route keeps a belief from 0 to 1 that it holds one. "
+         "At 0.5 the cell is flagged. The roads and bus timetable are real. The potholes and what the buses see are simulated for one year.")
 
 book = K.book()
 cells = K.table("city/map_cells_101_P2.csv")
@@ -17,63 +17,85 @@ count = K.potholes()
 metrics = K.table("city/seed101_metrics.csv")
 methods = K.table("tables/phase4_methods_22.csv")
 days = post.shape[0]
-
 lab_post = "Simulated"
+lab_mean = book.label("phase4_methods_22.csv", "mean")
+year = D.year_shares(post, count)
 
-day = st.slider("Day of the simulated year", 0, days - 1, 120, help="Day 0 is 1 April 2027")
-state = D.cell_day_state(post, count, day)
-counts = D.day_counts(state)
-st.markdown(f"**{D.date_for_day(day)}**, day {day}.")
 
-K.stats([
-    ("Cells flagged today", D.fmt(counts["flagged"], "int"), lab_post, "posterior at least 0.5"),
-    ("False alarms today", D.fmt(counts["false_alarm"], "int"), lab_post, "flagged, no pothole there"),
-    ("Flagged and a pothole is there", D.fmt(counts["hit"], "int"), lab_post, "flagged cells with a pothole"),
-    ("Cells holding a pothole", D.fmt(counts["with_pothole"], "int"), lab_post, "simulated truth"),
+def mean_of(method, metric):
+    return D.central_metric(methods, method, metric)["mean"]
+
+
+K.answer([
+    ("A flag is usually right.", f"Over the year, {D.fmt(year['right'], 'pct0')} of flagged cells really held a pothole. Potholes are common on these routes, though: "
+                                 f"flagging every cell would be right {D.fmt(year['with_pothole'], 'pct0')} of the time.", lab_post),
+    ("But it misses a lot.", f"On an average day, {D.fmt(year['missed'], 'pct0')} of the cells holding a pothole are not flagged.", lab_post),
+    ("Its clearest gain is removing flags after a repair.", f"The new map never clears {D.fmt(mean_of('map', 'repair_never'), 'pct0')} of repaired cells. "
+                                                       f"The minor project's method never clears {D.fmt(mean_of('B1', 'repair_never'), 'pct0')}.", lab_mean),
 ])
 
-left, right = st.columns([3, 1])
-with right:
-    mode = st.radio("Colour cells by", ["Posterior", "Flags against the truth"])
-    show_wards = st.checkbox("Ward outlines", value=True)
-    show_roads = st.checkbox("Arterial and sub-arterial roads", value=False)
-wards_gj = K.geo("geo/wards.geojson") if show_wards else None
-roads_gj = K.geo("geo/roads_main.geojson") if show_roads else None
-layers = F.geojson_layers(wards_gj, roads_gj)
-view = K.bengaluru_view(900, 560)
-with left:
-    if mode == "Posterior":
-        fig = F.cell_map(cells, state["posterior"], view, "Posterior", layers=layers)
-        K.plot(fig, key="city_post")
-        K.ramp_legend("sequential", "0", "1", "posterior that the cell holds a pothole")
-    else:
-        fig = F.flag_map(cells, state, view, layers=layers)
-        K.plot(fig, key="city_flags")
-        K.map_legend([(D.ACCENT, "flagged, pothole there"), (D.AMBER, "false alarm"), (D.INK, "pothole not flagged"), ("#D6D3D1", "nothing flagged, no pothole")])
+
+@st.fragment
+def city_day():
+    day = st.slider("Pick a day of the year", 0, days - 1, 120, help="Day 0 is 1 April 2027")
+    state = D.cell_day_state(post, count, day)
+    counts = D.day_counts(state)
+    st.markdown(f"**{D.date_for_day(day)}**, day {day}.")
+
+    K.stats([
+        ("Cells flagged", D.fmt(counts["flagged"], "int"), lab_post, "belief of 0.5 or more"),
+        ("Right", D.fmt(counts["hit"], "int"), lab_post, "flagged, and a pothole is there"),
+        ("False alarms", D.fmt(counts["false_alarm"], "int"), lab_post, "flagged, but no pothole there"),
+        ("Missed", D.fmt(counts["missed"], "int"), lab_post, "a pothole is there, but not flagged"),
+    ])
+
+    left, right = st.columns([3, 1])
+    with right:
+        mode = st.radio("Colour the cells by", ["Right and wrong flags", "Belief"])
+        show_wards = st.checkbox("Ward outlines", value=True)
+        show_roads = st.checkbox("Main and medium roads", value=False)
+    wards_gj = K.geo("geo/wards.geojson") if show_wards else None
+    roads_gj = K.geo("geo/roads_main.geojson") if show_roads else None
+    layers = F.geojson_layers(wards_gj, roads_gj)
+    view = K.bengaluru_view(900, 560)
+    with left:
+        if mode == "Belief":
+            K.plot(F.cell_map(cells, state["posterior"], view, "Belief", layers=layers), key="city_post")
+            K.ramp_legend("sequential", "0", "1", "belief that the cell holds a pothole")
+        else:
+            K.plot(F.flag_map(cells, state, view, layers=layers, legend=False), key="city_flags")
+            K.map_legend([(D.ACCENT, "right: flagged, and a pothole is there"), (D.AMBER, "false alarm"), (D.INK, "missed"), ("#D6D3D1", "no pothole, no flag")])
+
+
+city_day()
 
 st.markdown("## Over the year")
 flag_all = post >= 0.5
 series = pd.DataFrame(dict(day=np.arange(days), flagged=flag_all.sum(axis=1), false_alarms=(flag_all & (count == 0)).sum(axis=1)))
 K.plot(F.lines(series, "day", ["flagged", "false_alarms"], ["Cells flagged", "False alarms"], [D.ACCENT, D.AMBER], height=300), key="city_year")
-K.caption("Label: " + D.chip_html(lab_post))
-exact = int(cells["flagged_days"].sum())
-drift = int(flag_all.sum()) - exact
-K.note(f"Daily counts use posteriors saved to four decimals; against the run's exact total of {D.fmt(exact, 'int')} flagged cell-days they differ by {D.fmt(abs(drift), 'int')}.")
+K.caption("Days since 1 April 2027. The rise is the monsoon, when more potholes are assumed to form. Label: " + D.chip_html(lab_post))
 
-st.markdown("## This seed and the 20-seed means")
-row = metrics[metrics["method"] == "map"].iloc[0]
-K.stats([
-    ("False alarm cell-days (seed 101)", D.fmt(row["fa_cell_days"], "int"), book.label("seed101_metrics.csv", "fa_cell_days"), "map at posterior 0.5"),
-    ("Flagged cell-days (seed 101)", D.fmt(row["flagged_cell_days"], "int"), book.label("seed101_metrics.csv", "flagged_cell_days"), ""),
-    ("Covered potholes never flagged", D.fmt(row["detect_route_never"], "pct"), book.label("seed101_metrics.csv", "detect_route_never"), "share of potholes on the route"),
-    ("Repairs never cleared", D.fmt(row["repair_never"], "pct"), book.label("seed101_metrics.csv", "repair_never"), "share of repaired potholes the map kept flagged"),
-])
+st.markdown("## New map against the old method")
+order = ["map", "B1", "B2", "flag_all"]
+share = pd.DataFrame([dict(method=D.MAP_NAMES[m], missed=mean_of(m, "detect_route_never"), stuck=mean_of(m, "repair_never")) for m in order])
+K.plot(F.grouped_bars(share, "method", ["missed", "stuck"], ["Potholes never flagged", "Repaired cells never cleared"], [D.INK, D.AMBER], height=320, percent=True), key="map_methods")
+K.caption("Average of 20 simulated years. Lower is better for both bars. Label: " + D.chip_html(lab_mean))
+K.note("Never flagged means not flagged on any day before the repair, so it is far lower than the share missed on one average day. Only potholes on roads a bus passes are counted. The Fairness page counts every pothole in the city, so smaller shares are found there.")
+K.note("The minor method runs here at the setting that gave it the fewest false alarms, and it still raises about "
+       f"{mean_of('B1', 'fa_cell_days') / mean_of('map', 'fa_cell_days'):.0f} times the false alarms of the new map. The new map wins up to about 1 false detection per km of road. From 2 per km the result is mixed.")
 
-central = methods[methods["variant"] == "central"]
-shown = ["fa_cell_days", "flagged_cell_days", "detect_route_never", "repair_never"]
-wide = central[central["metric"].isin(shown)].pivot_table(index="metric", columns="method", values="mean").reindex(shown).reset_index()
-wide = wide[["metric", "map", "flag_all", "B1", "B2"]]
-wide.columns = ["metric", "map", "flag_all", "B1", "B2"]
-K.fixed_table(wide, book.table_label("phase4_methods_22.csv", ["mean"]), "Means over the 20 test seeds, central settings, by method. B1 and B2 are the two baselines.",
-              formats=dict(map="dec3", flag_all="dec3", B1="dec3", B2="dec3"))
-K.note("One seed is one example. The means show how far a single year can sit from the average.")
+with K.details("Details: exact numbers"):
+    table = pd.DataFrame([{"Method": D.MAP_NAMES[m], "False alarm cell-days": mean_of(m, "fa_cell_days"), "Flagged cell-days": mean_of(m, "flagged_cell_days"),
+                           "Potholes never flagged (%)": 100 * mean_of(m, "detect_route_never"), "Repaired cells never cleared (%)": 100 * mean_of(m, "repair_never")} for m in order])
+    K.fixed_table(table, book.table_label("phase4_methods_22.csv", ["mean"]), "Average of 20 simulated years. One cell-day is one cell flagged for one day. Potholes counted are those a bus can see.",
+                  formats={"False alarm cell-days": "int", "Flagged cell-days": "int", "Potholes never flagged (%)": "dec1", "Repaired cells never cleared (%)": "dec1"})
+    row = metrics[metrics["method"] == "map"].iloc[0]
+    K.stats([
+        ("False alarm cell-days, year shown", D.fmt(row["fa_cell_days"], "int"), book.label("seed101_metrics.csv", "fa_cell_days"), "simulated year 101"),
+        ("Flagged cell-days, year shown", D.fmt(row["flagged_cell_days"], "int"), book.label("seed101_metrics.csv", "flagged_cell_days"), "simulated year 101"),
+        ("Potholes never flagged, year shown", D.fmt(row["detect_route_never"], "pct"), book.label("seed101_metrics.csv", "detect_route_never"), "of those a bus can see"),
+        ("Repairs never cleared, year shown", D.fmt(row["repair_never"], "pct"), book.label("seed101_metrics.csv", "repair_never"), "of flagged cells that were fully repaired"),
+    ])
+    exact = int(cells["flagged_days"].sum())
+    K.note(f"The map above is one simulated year, picked because it is the first test year. Its beliefs are saved to four decimals, so daily counts differ from the exact run by "
+           f"{D.fmt(abs(int(flag_all.sum()) - exact), 'int')} of {D.fmt(exact, 'int')} flagged cell-days.")
