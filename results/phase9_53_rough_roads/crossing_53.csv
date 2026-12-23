@@ -1,0 +1,13 @@
+version,baseline,metric,kind,rough_share,label
+patched_smooth,B1,fa_cell_days,does not cross,0.4,Simulated
+patched_smooth,B1,detect_route_never,does not cross,0.4,Simulated
+patched_smooth,B1,repair_never,does not cross,0.4,Simulated
+patched_smooth,B2,fa_cell_days,does not cross,0.4,Simulated
+patched_smooth,B2,detect_route_never,does not cross,0.4,Simulated
+patched_smooth,B2,repair_never,does not cross,0.4,Simulated
+stays_rough,B1,fa_cell_days,does not cross,0.4,Simulated
+stays_rough,B1,detect_route_never,does not cross,0.4,Simulated
+stays_rough,B1,repair_never,does not cross,0.4,Simulated
+stays_rough,B2,fa_cell_days,does not cross,0.4,Simulated
+stays_rough,B2,detect_route_never,does not cross,0.4,Simulated
+stays_rough,B2,repair_never,does not cross,0.4,Simulated

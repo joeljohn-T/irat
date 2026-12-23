@@ -1,0 +1,30 @@
+network_or_operator,relations,distinct_refs,kept,examples
+CTA | Chicago Transit Authority,398,142,True,1 10 100 103 106 108 11 111 111A 112 115 119
+Pace | RTA | Regional Transportation Authority,368,137,False,208 209 210 213 215 221 223-E 223-W 223-X 225 226 230
+Metro Transit | MetroBus,41,18,False,1 12 12X 13 14 15 16 17 17X 2 21 21X
+MTD,33,30,False,10E 10W 12W 13S 14E 14W 16A 16B 1N 1S 21 22N
+RMTD | Rockford Mass Transit District,33,33,False,1 11 12 13 14 15 16 17 18 19 2 20
+Metro Rock Island County Metropolitan Mass Transit District | MetroLINK,32,31,False,10 20 30 31 32 34 35 36 38 40 41 43
+Connect Transit,31,16,False,AQUA BLUE BROWN GOLD GREEN LIME MINT ORANGE PINK PURPLE RED REDBIRDEXPRESS
+CityLink | Citylink,17,17,False,1 10 11 12 13 14 15 16 20 23 3 4
+DPTS | Decatur Public Transit System,16,16,False,11 12 21 21C 22 31 32 41 51 52 53 61
+DMT | Danville Mass Transit,14,14,False,1 10 11 12 13 14 2 3 4 5 6 7
+RVMMTD | River Valley Metro Mass Transit District,13,13,False,1 10 11 12 14 2 3 4 5 6 7 8
+Champaign-Urbana Mass Transit District | MTD,9,9,False,110N 12E 13N 17E 17W 180A 20C 22N 5E
+(no network or operator),7,1,False,1
+Beloit Transit System,6,6,False,1 2 3 5 6 BROWN
+O'Hare International Airport | TTB,6,6,False,T1-T5 T3G-T5 T3K-T5 T5-T1 T5-T3G T5-T3K
+Baron's Bus | Greyhound,3,3,False,0021 0023 0024
+CityLink,3,3,False,17 18 2
+"GPTC | Gary Transit, Inc. & Gary Intercity Lines, Inc.",3,3,False,R1 R4 R6
+C-CARTS,2,0,False,
+Cardinal Lines | Flixbus,2,1,False,2511
+Champaign Urbana MTD | MTD,2,2,False,110S 180B
+Greyhound,2,1,False,US0185
+Huskie Bus System,2,2,False,10 11
+SMTD | Sangamon Mass Transit District,2,1,False,0E
+CDA | Chicago Department of Aviation,1,0,False,
+Champaign Urbana Mass Transit District | MTD,1,1,False,24S
+Chicago Botanic Garden,1,0,False,
+Huskie Bus Line,1,1,False,2L
+Vincennes Trolley | YMCA VanGo,1,1,False,1

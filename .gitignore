@@ -27,3 +27,5 @@ data/raw/weather/
 data/raw/imd/
 # trained detector weights (large)
 models/
+
+data/raw/osm_cache_chicago_bus/

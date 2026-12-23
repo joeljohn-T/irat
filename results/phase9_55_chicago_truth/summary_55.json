@@ -1,0 +1,882 @@
+{
+  "script": "55",
+  "first_month": "2020-07",
+  "last_month": "2024-12",
+  "reports": 216711,
+  "kept": 118685,
+  "road_cells": 5329,
+  "road_km": 7024.92894,
+  "main_case": "cap_90",
+  "shares": [
+    {
+      "year": 2021,
+      "use": "tune",
+      "case": "cap_90",
+      "main_case": true,
+      "potholes_in_year": 21800,
+      "open_on_1_january": 246,
+      "standing_per_day": 1791.1013698630136,
+      "standing_per_road_km": 0.25496362812504314,
+      "cells_ever_share": 0.8209795458810283,
+      "cell_days_share": 0.21433870499232682,
+      "cell_days_share_by_report_place": 0.21457314204777683,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8502607400049664,
+      "main_road_cell_days_share": 0.2243799558459848
+    },
+    {
+      "year": 2021,
+      "use": "tune",
+      "case": "as_recorded",
+      "main_case": false,
+      "potholes_in_year": 21881,
+      "open_on_1_january": 327,
+      "standing_per_day": 2369.405479452055,
+      "standing_per_road_km": 0.33728533052635473,
+      "cells_ever_share": 0.8215425032839182,
+      "cell_days_share": 0.25763244279812963,
+      "cell_days_share_by_report_place": 0.25771264494867835,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8505090638192203,
+      "main_road_cell_days_share": 0.2697442945052403
+    },
+    {
+      "year": 2021,
+      "use": "tune",
+      "case": "cap_30",
+      "main_case": false,
+      "potholes_in_year": 21765,
+      "open_on_1_january": 211,
+      "standing_per_day": 927.9945205479452,
+      "standing_per_road_km": 0.13210020036842468,
+      "cells_ever_share": 0.8200412835428786,
+      "cell_days_share": 0.13167136654696324,
+      "cell_days_share_by_report_place": 0.13197315284422018,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8492674447479513,
+      "main_road_cell_days_share": 0.1390293600389154
+    },
+    {
+      "year": 2021,
+      "use": "tune",
+      "case": "cap_90_and_30_on_bulk_days",
+      "main_case": false,
+      "potholes_in_year": 21800,
+      "open_on_1_january": 246,
+      "standing_per_day": 1645.4219178082192,
+      "standing_per_road_km": 0.23422612981024962,
+      "cells_ever_share": 0.8209795458810283,
+      "cell_days_share": 0.200618996085004,
+      "cell_days_share_by_report_place": 0.20098607515866915,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8502607400049664,
+      "main_road_cell_days_share": 0.21041803443196777
+    },
+    {
+      "year": 2022,
+      "use": "test",
+      "case": "cap_90",
+      "main_case": true,
+      "potholes_in_year": 37126,
+      "open_on_1_january": 1463,
+      "standing_per_day": 2461.1616438356164,
+      "standing_per_road_km": 0.35034683836041997,
+      "cells_ever_share": 0.8767123287671232,
+      "cell_days_share": 0.27740021644298324,
+      "cell_days_share_by_report_place": 0.2779636879622227,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.9026570648125155,
+      "main_road_cell_days_share": 0.29013814287803896
+    },
+    {
+      "year": 2022,
+      "use": "test",
+      "case": "as_recorded",
+      "main_case": false,
+      "potholes_in_year": 38576,
+      "open_on_1_january": 2913,
+      "standing_per_day": 2932.5287671232877,
+      "standing_per_road_km": 0.417446039977066,
+      "cells_ever_share": 0.881778945393132,
+      "cell_days_share": 0.31855008907065757,
+      "cell_days_share_by_report_place": 0.3191526334324721,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.907871864911845,
+      "main_road_cell_days_share": 0.3340914580009593
+    },
+    {
+      "year": 2022,
+      "use": "test",
+      "case": "cap_30",
+      "main_case": false,
+      "potholes_in_year": 36316,
+      "open_on_1_january": 653,
+      "standing_per_day": 1510.0383561643835,
+      "standing_per_road_km": 0.21495425349660313,
+      "cells_ever_share": 0.8753987614937137,
+      "cell_days_share": 0.1936861371096893,
+      "cell_days_share_by_report_place": 0.1940295668312696,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.9011671219269928,
+      "main_road_cell_days_share": 0.20436913845243238
+    },
+    {
+      "year": 2022,
+      "use": "test",
+      "case": "cap_90_and_30_on_bulk_days",
+      "main_case": false,
+      "potholes_in_year": 36752,
+      "open_on_1_january": 1089,
+      "standing_per_day": 2375.3397260273973,
+      "standing_per_road_km": 0.3381300716797567,
+      "cells_ever_share": 0.8763370238318634,
+      "cell_days_share": 0.269055079855122,
+      "cell_days_share_by_report_place": 0.2696139243272145,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.902160417184008,
+      "main_road_cell_days_share": 0.28202373703528577
+    },
+    {
+      "year": 2023,
+      "use": "test",
+      "case": "cap_90",
+      "main_case": true,
+      "potholes_in_year": 27649,
+      "open_on_1_january": 347,
+      "standing_per_day": 1355.3753424657534,
+      "standing_per_road_km": 0.19293794343573153,
+      "cells_ever_share": 0.8549446425220492,
+      "cell_days_share": 0.17836752635488937,
+      "cell_days_share_by_report_place": 0.17877676296922757,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8827911596722126,
+      "main_road_cell_days_share": 0.19083991278051235
+    },
+    {
+      "year": 2023,
+      "use": "test",
+      "case": "as_recorded",
+      "main_case": false,
+      "potholes_in_year": 27805,
+      "open_on_1_january": 503,
+      "standing_per_day": 1477.2410958904109,
+      "standing_per_road_km": 0.2102855571220071,
+      "cells_ever_share": 0.8560705573278289,
+      "cell_days_share": 0.19234686401879608,
+      "cell_days_share_by_report_place": 0.1926121480552264,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8837844549292277,
+      "main_road_cell_days_share": 0.205929836616537
+    },
+    {
+      "year": 2023,
+      "use": "test",
+      "case": "cap_30",
+      "main_case": false,
+      "potholes_in_year": 27585,
+      "open_on_1_january": 283,
+      "standing_per_day": 911.6630136986302,
+      "standing_per_road_km": 0.12977540719417302,
+      "cells_ever_share": 0.8543816851191594,
+      "cell_days_share": 0.1318641601780899,
+      "cell_days_share_by_report_place": 0.13196646933167444,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8820461882294512,
+      "main_road_cell_days_share": 0.14191808035486494
+    },
+    {
+      "year": 2023,
+      "use": "test",
+      "case": "cap_90_and_30_on_bulk_days",
+      "main_case": false,
+      "potholes_in_year": 27649,
+      "open_on_1_january": 347,
+      "standing_per_day": 1355.2109589041097,
+      "standing_per_road_km": 0.19291454340378136,
+      "cells_ever_share": 0.8549446425220492,
+      "cell_days_share": 0.1783366793739091,
+      "cell_days_share_by_report_place": 0.1787459159882473,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8827911596722126,
+      "main_road_cell_days_share": 0.19079909242748436
+    },
+    {
+      "year": 2024,
+      "use": "test",
+      "case": "cap_90",
+      "main_case": true,
+      "potholes_in_year": 26755,
+      "open_on_1_january": 527,
+      "standing_per_day": 1945.0300546448088,
+      "standing_per_road_km": 0.27687540632187646,
+      "cells_ever_share": 0.8510039407018203,
+      "cell_days_share": 0.24248544155240886,
+      "cell_days_share_by_report_place": 0.2433155217302583,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8798112739011671,
+      "main_road_cell_days_share": 0.2558596956879859
+    },
+    {
+      "year": 2024,
+      "use": "test",
+      "case": "as_recorded",
+      "main_case": false,
+      "potholes_in_year": 26825,
+      "open_on_1_january": 597,
+      "standing_per_day": 2810.532786885246,
+      "standing_per_road_km": 0.40007988847859377,
+      "cells_ever_share": 0.8519422030399699,
+      "cell_days_share": 0.30874727109218864,
+      "cell_days_share_by_report_place": 0.3090518218183422,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8808045691581823,
+      "main_road_cell_days_share": 0.32401644093624865
+    },
+    {
+      "year": 2024,
+      "use": "test",
+      "case": "cap_30",
+      "main_case": false,
+      "potholes_in_year": 26731,
+      "open_on_1_january": 503,
+      "standing_per_day": 1012.327868852459,
+      "standing_per_road_km": 0.14410506889091165,
+      "cells_ever_share": 0.8508162882341903,
+      "cell_days_share": 0.14636995017468085,
+      "cell_days_share_by_report_place": 0.1468759965832895,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8798112739011671,
+      "main_road_cell_days_share": 0.1568829797772142
+    },
+    {
+      "year": 2024,
+      "use": "test",
+      "case": "cap_90_and_30_on_bulk_days",
+      "main_case": false,
+      "potholes_in_year": 26755,
+      "open_on_1_january": 527,
+      "standing_per_day": 1829.9234972677596,
+      "standing_per_road_km": 0.2604899655067201,
+      "cells_ever_share": 0.8510039407018203,
+      "cell_days_share": 0.23091302667023514,
+      "cell_days_share_by_report_place": 0.23186359408822949,
+      "main_road_cells": 4027,
+      "main_road_cells_ever_share": 0.8798112739011671,
+      "main_road_cell_days_share": 0.24455214189467
+    }
+  ],
+  "years": [
+    {
+      "year": 2021,
+      "use": "tune",
+      "kept_reported_in_year": 21554,
+      "capped_at_90_days": 3589,
+      "capped_at_30_days": 7846,
+      "median_open_days": 12.89802662037037,
+      "january_stock_older_than_184_days": 0.0,
+      "closed_after_last_file_month": 15
+    },
+    {
+      "year": 2022,
+      "use": "test",
+      "kept_reported_in_year": 35663,
+      "capped_at_90_days": 2636,
+      "capped_at_30_days": 9836,
+      "median_open_days": 12.023252314814815,
+      "january_stock_older_than_184_days": 0.17301750772399588,
+      "closed_after_last_file_month": 31
+    },
+    {
+      "year": 2023,
+      "use": "test",
+      "kept_reported_in_year": 27302,
+      "capped_at_90_days": 870,
+      "capped_at_30_days": 5277,
+      "median_open_days": 7.086388888888889,
+      "january_stock_older_than_184_days": 0.17892644135188868,
+      "closed_after_last_file_month": 51
+    },
+    {
+      "year": 2024,
+      "use": "test",
+      "kept_reported_in_year": 26228,
+      "capped_at_90_days": 4370,
+      "capped_at_30_days": 7830,
+      "median_open_days": 8.595347222222223,
+      "january_stock_older_than_184_days": 0.08040201005025126,
+      "closed_after_last_file_month": 2931
+    }
+  ],
+  "drops": [
+    {
+      "year": 2020,
+      "reports": 13707,
+      "no_created_date": 0,
+      "canceled": 3,
+      "never_closed": 0,
+      "other_status": 0,
+      "flagged_duplicate": 2438,
+      "completed_without_closing_date": 0,
+      "closed_before_created": 0,
+      "exact_duplicate": 0,
+      "no_coordinates": 65,
+      "outside_box": 0,
+      "closed_within_1_day": 3250,
+      "no_road_cell": 13,
+      "kept": 7938,
+      "of_these_within_1_hour": 2622
+    },
+    {
+      "year": 2021,
+      "reports": 38557,
+      "no_created_date": 0,
+      "canceled": 20,
+      "never_closed": 3,
+      "other_status": 0,
+      "flagged_duplicate": 6978,
+      "completed_without_closing_date": 0,
+      "closed_before_created": 0,
+      "exact_duplicate": 0,
+      "no_coordinates": 184,
+      "outside_box": 0,
+      "closed_within_1_day": 9783,
+      "no_road_cell": 35,
+      "kept": 21554,
+      "of_these_within_1_hour": 7088
+    },
+    {
+      "year": 2022,
+      "reports": 64138,
+      "no_created_date": 0,
+      "canceled": 201,
+      "never_closed": 6,
+      "other_status": 0,
+      "flagged_duplicate": 18836,
+      "completed_without_closing_date": 0,
+      "closed_before_created": 0,
+      "exact_duplicate": 0,
+      "no_coordinates": 207,
+      "outside_box": 0,
+      "closed_within_1_day": 9165,
+      "no_road_cell": 60,
+      "kept": 35663,
+      "of_these_within_1_hour": 7358
+    },
+    {
+      "year": 2023,
+      "reports": 49066,
+      "no_created_date": 0,
+      "canceled": 10,
+      "never_closed": 5,
+      "other_status": 0,
+      "flagged_duplicate": 8816,
+      "completed_without_closing_date": 0,
+      "closed_before_created": 0,
+      "exact_duplicate": 0,
+      "no_coordinates": 56,
+      "outside_box": 0,
+      "closed_within_1_day": 12821,
+      "no_road_cell": 56,
+      "kept": 27302,
+      "of_these_within_1_hour": 10782
+    },
+    {
+      "year": 2024,
+      "reports": 51243,
+      "no_created_date": 0,
+      "canceled": 74,
+      "never_closed": 64,
+      "other_status": 0,
+      "flagged_duplicate": 14417,
+      "completed_without_closing_date": 0,
+      "closed_before_created": 0,
+      "exact_duplicate": 0,
+      "no_coordinates": 62,
+      "outside_box": 0,
+      "closed_within_1_day": 10348,
+      "no_road_cell": 50,
+      "kept": 26228,
+      "of_these_within_1_hour": 8528
+    }
+  ],
+  "fast_closings": {
+    "within_1_day": 45367,
+    "within_1_hour": 36378,
+    "phone_call_share": 0.7481208808164524,
+    "generated_in_house_share": 0.11365089161725483
+  },
+  "distance": {
+    "beyond_25_m": 0.1784977040064035,
+    "beyond_50_m": 0.013834941230989594
+  },
+  "distance_median_m": 15.603561600994448,
+  "other_cell_than_piece_share": 0.06157475670893542,
+  "same_piece_overlap_share": 0.04440325230652568,
+  "same_spot_overlap_share": 0.016337363609554702,
+  "long_open": {
+    "potholes": 0.10322281669966718,
+    "open_days": 0.5090856152723433
+  },
+  "road_tie_share": 0.1661793823987867,
+  "patch_records_by_open_time": {
+    "year": 2021,
+    "result": "the first group below 80% of the first one starts at 180 days: this does NOT agree with the 90 day cap",
+    "first_drop_from_days": 180.0,
+    "table": [
+      {
+        "open_days": "1 to 7",
+        "from_days": 1.0,
+        "potholes": 8777,
+        "patch_record_share": 0.8705708100717785
+      },
+      {
+        "open_days": "7 to 30",
+        "from_days": 7.0,
+        "potholes": 4898,
+        "patch_record_share": 0.8027766435279706
+      },
+      {
+        "open_days": "30 to 90",
+        "from_days": 30.0,
+        "potholes": 4265,
+        "patch_record_share": 0.7324736225087924
+      },
+      {
+        "open_days": "90 to 180",
+        "from_days": 90.0,
+        "potholes": 2554,
+        "patch_record_share": 0.7317932654659358
+      },
+      {
+        "open_days": "over 180",
+        "from_days": 180.0,
+        "potholes": 1060,
+        "patch_record_share": 0.6783018867924528
+      }
+    ]
+  },
+  "batch": {
+    "days": 22,
+    "days_after_the_last_file_month": 7,
+    "closings": 4009,
+    "closings_open_over_90_days": 1721
+  },
+  "closing_months": [
+    {
+      "month": "2020-07",
+      "closings": 744,
+      "long_closings": 0,
+      "all_closings_complete": true,
+      "long_share": 0.0
+    },
+    {
+      "month": "2020-08",
+      "closings": 1067,
+      "long_closings": 0,
+      "all_closings_complete": true,
+      "long_share": 0.0
+    },
+    {
+      "month": "2020-09",
+      "closings": 1244,
+      "long_closings": 0,
+      "all_closings_complete": true,
+      "long_share": 0.0
+    },
+    {
+      "month": "2020-10",
+      "closings": 867,
+      "long_closings": 97,
+      "all_closings_complete": true,
+      "long_share": 0.1118800461361015
+    },
+    {
+      "month": "2020-11",
+      "closings": 1192,
+      "long_closings": 209,
+      "all_closings_complete": true,
+      "long_share": 0.17533557046979867
+    },
+    {
+      "month": "2020-12",
+      "closings": 2497,
+      "long_closings": 289,
+      "all_closings_complete": true,
+      "long_share": 0.1157388866639968
+    },
+    {
+      "month": "2021-01",
+      "closings": 1163,
+      "long_closings": 9,
+      "all_closings_complete": true,
+      "long_share": 0.007738607050730868
+    },
+    {
+      "month": "2021-02",
+      "closings": 1061,
+      "long_closings": 5,
+      "all_closings_complete": true,
+      "long_share": 0.00471253534401508
+    },
+    {
+      "month": "2021-03",
+      "closings": 3793,
+      "long_closings": 16,
+      "all_closings_complete": true,
+      "long_share": 0.004218296862641709
+    },
+    {
+      "month": "2021-04",
+      "closings": 2293,
+      "long_closings": 34,
+      "all_closings_complete": true,
+      "long_share": 0.014827736589620584
+    },
+    {
+      "month": "2021-05",
+      "closings": 1316,
+      "long_closings": 14,
+      "all_closings_complete": true,
+      "long_share": 0.010638297872340425
+    },
+    {
+      "month": "2021-06",
+      "closings": 1185,
+      "long_closings": 26,
+      "all_closings_complete": true,
+      "long_share": 0.021940928270042195
+    },
+    {
+      "month": "2021-07",
+      "closings": 889,
+      "long_closings": 23,
+      "all_closings_complete": true,
+      "long_share": 0.025871766029246346
+    },
+    {
+      "month": "2021-08",
+      "closings": 1010,
+      "long_closings": 84,
+      "all_closings_complete": true,
+      "long_share": 0.08316831683168317
+    },
+    {
+      "month": "2021-09",
+      "closings": 1255,
+      "long_closings": 175,
+      "all_closings_complete": true,
+      "long_share": 0.1394422310756972
+    },
+    {
+      "month": "2021-10",
+      "closings": 1151,
+      "long_closings": 333,
+      "all_closings_complete": true,
+      "long_share": 0.2893136403127715
+    },
+    {
+      "month": "2021-11",
+      "closings": 1593,
+      "long_closings": 574,
+      "all_closings_complete": true,
+      "long_share": 0.3603264281230383
+    },
+    {
+      "month": "2021-12",
+      "closings": 2259,
+      "long_closings": 799,
+      "all_closings_complete": true,
+      "long_share": 0.3536963258078796
+    },
+    {
+      "month": "2022-01",
+      "closings": 3042,
+      "long_closings": 1170,
+      "all_closings_complete": true,
+      "long_share": 0.38461538461538464
+    },
+    {
+      "month": "2022-02",
+      "closings": 3369,
+      "long_closings": 315,
+      "all_closings_complete": true,
+      "long_share": 0.09349955476402494
+    },
+    {
+      "month": "2022-03",
+      "closings": 6537,
+      "long_closings": 71,
+      "all_closings_complete": true,
+      "long_share": 0.010861251338534496
+    },
+    {
+      "month": "2022-04",
+      "closings": 6713,
+      "long_closings": 21,
+      "all_closings_complete": true,
+      "long_share": 0.0031282586027111575
+    },
+    {
+      "month": "2022-05",
+      "closings": 2974,
+      "long_closings": 38,
+      "all_closings_complete": true,
+      "long_share": 0.012777404169468728
+    },
+    {
+      "month": "2022-06",
+      "closings": 2637,
+      "long_closings": 56,
+      "all_closings_complete": true,
+      "long_share": 0.02123625331816458
+    },
+    {
+      "month": "2022-07",
+      "closings": 3881,
+      "long_closings": 342,
+      "all_closings_complete": true,
+      "long_share": 0.08812161813965473
+    },
+    {
+      "month": "2022-08",
+      "closings": 1945,
+      "long_closings": 339,
+      "all_closings_complete": true,
+      "long_share": 0.17429305912596402
+    },
+    {
+      "month": "2022-09",
+      "closings": 1613,
+      "long_closings": 353,
+      "all_closings_complete": true,
+      "long_share": 0.21884686918784874
+    },
+    {
+      "month": "2022-10",
+      "closings": 1547,
+      "long_closings": 424,
+      "all_closings_complete": true,
+      "long_share": 0.27407886231415646
+    },
+    {
+      "month": "2022-11",
+      "closings": 1640,
+      "long_closings": 488,
+      "all_closings_complete": true,
+      "long_share": 0.2975609756097561
+    },
+    {
+      "month": "2022-12",
+      "closings": 2175,
+      "long_closings": 502,
+      "all_closings_complete": true,
+      "long_share": 0.23080459770114942
+    },
+    {
+      "month": "2023-01",
+      "closings": 2565,
+      "long_closings": 62,
+      "all_closings_complete": true,
+      "long_share": 0.024171539961013646
+    },
+    {
+      "month": "2023-02",
+      "closings": 2827,
+      "long_closings": 10,
+      "all_closings_complete": true,
+      "long_share": 0.003537318712415989
+    },
+    {
+      "month": "2023-03",
+      "closings": 5304,
+      "long_closings": 46,
+      "all_closings_complete": true,
+      "long_share": 0.008672699849170438
+    },
+    {
+      "month": "2023-04",
+      "closings": 2269,
+      "long_closings": 6,
+      "all_closings_complete": true,
+      "long_share": 0.002644336712208021
+    },
+    {
+      "month": "2023-05",
+      "closings": 1853,
+      "long_closings": 14,
+      "all_closings_complete": true,
+      "long_share": 0.007555315704263357
+    },
+    {
+      "month": "2023-06",
+      "closings": 1745,
+      "long_closings": 30,
+      "all_closings_complete": true,
+      "long_share": 0.017191977077363897
+    },
+    {
+      "month": "2023-07",
+      "closings": 1911,
+      "long_closings": 153,
+      "all_closings_complete": true,
+      "long_share": 0.08006279434850863
+    },
+    {
+      "month": "2023-08",
+      "closings": 2018,
+      "long_closings": 250,
+      "all_closings_complete": true,
+      "long_share": 0.12388503468780972
+    },
+    {
+      "month": "2023-09",
+      "closings": 1832,
+      "long_closings": 89,
+      "all_closings_complete": true,
+      "long_share": 0.048580786026200876
+    },
+    {
+      "month": "2023-10",
+      "closings": 1340,
+      "long_closings": 90,
+      "all_closings_complete": true,
+      "long_share": 0.06716417910447761
+    },
+    {
+      "month": "2023-11",
+      "closings": 2072,
+      "long_closings": 179,
+      "all_closings_complete": true,
+      "long_share": 0.08638996138996138
+    },
+    {
+      "month": "2023-12",
+      "closings": 1472,
+      "long_closings": 54,
+      "all_closings_complete": true,
+      "long_share": 0.036684782608695655
+    },
+    {
+      "month": "2024-01",
+      "closings": 2750,
+      "long_closings": 16,
+      "all_closings_complete": true,
+      "long_share": 0.005818181818181818
+    },
+    {
+      "month": "2024-02",
+      "closings": 4433,
+      "long_closings": 7,
+      "all_closings_complete": true,
+      "long_share": 0.0015790660951951275
+    },
+    {
+      "month": "2024-03",
+      "closings": 3646,
+      "long_closings": 1,
+      "all_closings_complete": true,
+      "long_share": 0.00027427317608337906
+    },
+    {
+      "month": "2024-04",
+      "closings": 2845,
+      "long_closings": 0,
+      "all_closings_complete": true,
+      "long_share": 0.0
+    },
+    {
+      "month": "2024-05",
+      "closings": 1477,
+      "long_closings": 2,
+      "all_closings_complete": true,
+      "long_share": 0.0013540961408259986
+    },
+    {
+      "month": "2024-06",
+      "closings": 967,
+      "long_closings": 8,
+      "all_closings_complete": true,
+      "long_share": 0.008273009307135471
+    },
+    {
+      "month": "2024-07",
+      "closings": 1294,
+      "long_closings": 88,
+      "all_closings_complete": true,
+      "long_share": 0.06800618238021638
+    },
+    {
+      "month": "2024-08",
+      "closings": 1814,
+      "long_closings": 331,
+      "all_closings_complete": true,
+      "long_share": 0.1824696802646086
+    },
+    {
+      "month": "2024-09",
+      "closings": 993,
+      "long_closings": 258,
+      "all_closings_complete": true,
+      "long_share": 0.2598187311178248
+    },
+    {
+      "month": "2024-10",
+      "closings": 1055,
+      "long_closings": 354,
+      "all_closings_complete": true,
+      "long_share": 0.3355450236966825
+    },
+    {
+      "month": "2024-11",
+      "closings": 1232,
+      "long_closings": 538,
+      "all_closings_complete": true,
+      "long_share": 0.4366883116883117
+    },
+    {
+      "month": "2024-12",
+      "closings": 1388,
+      "long_closings": 697,
+      "all_closings_complete": true,
+      "long_share": 0.5021613832853026
+    },
+    {
+      "month": "2025-01",
+      "closings": 1892,
+      "long_closings": 1245,
+      "all_closings_complete": false,
+      "long_share": NaN
+    },
+    {
+      "month": "2025-02",
+      "closings": 762,
+      "long_closings": 651,
+      "all_closings_complete": false,
+      "long_share": NaN
+    },
+    {
+      "month": "2025-03",
+      "closings": 228,
+      "long_closings": 217,
+      "all_closings_complete": false,
+      "long_share": NaN
+    }
+  ],
+  "patched": {
+    "months": 54,
+    "first_month": "2020-07",
+    "last_month": "2024-12",
+    "patch_records": 140695,
+    "patch_records_with_place": 140339,
+    "potholes": 118685,
+    "patch_record_share": 0.8107595736613725,
+    "same_second_share": 0.7913636938113494,
+    "same_second_of_matched": 0.9760769030917121,
+    "shuffled_dates_share": 0.040417912962884946,
+    "median_holes_per_record": 7.0
+  },
+  "bengaluru_cell_days_share": 0.8367311372559336,
+  "test_years_below_minimum": [],
+  "problems": [],
+  "labels": "311 reports, closing dates and patch records Measured (Chicago Data Portal); roads Measured (OpenStreetMap, ODbL); report date as formation date, closing date as repair date, the 1 day rule, the 90 and 30 day caps and the batch rule Assumed; Bengaluru share Simulated"
+}

@@ -53,7 +53,7 @@ def _flat(seed, method, param, r):
     return row
 
 
-def run_seed(seed, cfg, inp, grid, hdbscan=None):
+def run_seed(seed, cfg, inp, grid, hdbscan=None, pass_options=None):
     """Score the methods in `grid` on one simulated year.
     grid: dict with 'map': [theta], 'b1': [theta], 'b2': [(theta, N)]. Returns a list of flat result rows."""
     hdbscan = C.BASELINE_HDBSCAN if hdbscan is None else hdbscan
@@ -63,7 +63,8 @@ def run_seed(seed, cfg, inp, grid, hdbscan=None):
     months = S.day_months(C.SIM_START_DATE, days)
     rates = S.arrival_rates(inp.standing, mean, cfg["arrival_scale"], months, C.SIM_MONSOON_MONTHS, cfg["monsoon_mult"])
     truth = S.make_truth(seed, inp.probs(cfg["mode"]), inp.standing, mean, rates, cfg["arrival_scale"])
-    ps = P.simulate_passes(seed, truth, cov, share=cfg["share"], d=cfg["d"], fa_per_km=cfg["fa"], repeat_share=cfg["repeat_share"], repeat_p=cfg["repeat_p"])
+    extra = {} if pass_options is None else pass_options(seed, truth, cov, cfg)
+    ps = P.simulate_passes(seed, truth, cov, share=cfg["share"], d=cfg["d"], fa_per_km=cfg["fa"], repeat_share=cfg["repeat_share"], repeat_p=cfg["repeat_p"], **extra)
     ncell = len(cov["cells"])
     route_cell = cov["N"].sum(axis=0) > 0
     pidx = truth["piece_idx"].to_numpy()

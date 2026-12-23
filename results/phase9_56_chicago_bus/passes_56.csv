@@ -1,0 +1,5 @@
+passes_per_route_per_day,share,median_passes_per_cell_per_day,cells_under_1_per_day
+1,0.01,1.5,0.09550215650030808
+3,0.03,4.5,0.008934072704867528
+5,0.05,7.5,0.0009242144177449168
+10,0.1,15.0,0.0

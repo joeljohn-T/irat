@@ -1,0 +1,13 @@
+layout,baseline,metric,kind,hidden_share,label
+P2,B1,fa_cell_days,does not cross,0.51,Simulated
+P2,B1,detect_route_never,at,0.30115263810446635,Simulated
+P2,B1,repair_never,does not cross,0.51,Simulated
+P2,B2,fa_cell_days,does not cross,0.51,Simulated
+P2,B2,detect_route_never,at,0.43177721309104133,Simulated
+P2,B2,repair_never,does not cross,0.51,Simulated
+P1,B1,fa_cell_days,does not cross,0.51,Simulated
+P1,B1,detect_route_never,at,0.35642812121302403,Simulated
+P1,B1,repair_never,does not cross,0.51,Simulated
+P1,B2,fa_cell_days,does not cross,0.51,Simulated
+P1,B2,detect_route_never,at,0.4680317080713601,Simulated
+P1,B2,repair_never,does not cross,0.51,Simulated

@@ -135,7 +135,7 @@ def build_coverage(res, piece_cell, piece_T, cell_table, stay, alt_cell):
 
 
 def simulate_passes(seed, truth, cov, share=None, d=None, fa_per_km=None, repeat_share=None, repeat_p=None,
-                    start_date=None, days=None):
+                    start_date=None, days=None, d_each=None, fa_by_day=None):
     """One simulated year of passes over the potholes in `truth` (output of sim_truth.make_truth).
     Returns dict: n_pass, n_seen, n_events (days x cells int32) and diagnostics.
       n_pass   equipped passes through the cell (plus passes whose detection was reported here because of GPS error)
@@ -162,6 +162,14 @@ def simulate_passes(seed, truth, cov, share=None, d=None, fa_per_km=None, repeat
     pc, fall = pc[on], fall[on]
     stay, alt = cov["stay"][truth["piece_idx"].to_numpy()][on], cov["alt"][truth["piece_idx"].to_numpy()][on]
 
+    if d_each is not None:
+        d_each = np.asarray(d_each, float)
+        if d_each.shape != (len(truth),) or not ((d_each >= 0) & (d_each <= 1)).all():
+            raise ValueError("d_each needs one chance between 0 and 1 per pothole")
+        d_each = d_each[on]
+    if fa_by_day is not None and (np.shape(fa_by_day) != (days, ncell) or not (np.asarray(fa_by_day) >= 0).all()):
+        raise ValueError("fa_by_day needs one rate of at least 0 per day and cell")
+
     n_pass = np.zeros((days, ncell), np.int32)
     n_seen = np.zeros((days, ncell), np.int32)
     n_events = np.zeros((days, ncell), np.int32)
@@ -172,7 +180,7 @@ def simulate_passes(seed, truth, cov, share=None, d=None, fa_per_km=None, repeat
         ex = np.flatnonzero((appear <= t) & (repair > t))
         cj = pc[ex]
         nj = rng.binomial(n[cj], fall[ex, k]) if len(ex) else np.zeros(0, int)
-        det = rng.binomial(nj, d) if len(ex) else np.zeros(0, int)
+        det = rng.binomial(nj, d if d_each is None else d_each[ex]) if len(ex) else np.zeros(0, int)
         spill = rng.binomial(det, 1.0 - stay[ex]) if len(ex) else np.zeros(0, int)
         has_alt = alt[ex] >= 0
         spill = np.where(has_alt, spill, 0)
@@ -180,6 +188,9 @@ def simulate_passes(seed, truth, cov, share=None, d=None, fa_per_km=None, repeat
         with np.errstate(divide="ignore", invalid="ignore"):
             p_occ = np.where(n > 0, 1.0 - (1.0 - 1.0 / np.maximum(n, 1)) ** D, 0.0)
         real_seen = np.clip(rng.binomial(n, p_occ), np.minimum(D, 1), np.minimum(D, n))
+        if fa_by_day is not None:
+            q_day = 1.0 - np.exp(-fa_by_day[t] * cov["Lbar_m"] / 1000.0)
+            qeff = 1.0 - (1.0 - q_day) * (1.0 - rep_p * rep)
         fe = rng.binomial(n, qeff)
         ff = np.zeros(ncell, np.int64)
         m = fe > 0                                                       # false events on passes without a real detection

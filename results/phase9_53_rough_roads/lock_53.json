@@ -1,0 +1,189 @@
+{
+  "script": "53",
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+  ],
+  "base": {
+    "res": 9,
+    "mode": "P2",
+    "share": 0.05,
+    "d": 0.4852941176470588,
+    "fa": 0.52,
+    "map_fa": null,
+    "prior": 0.2,
+    "gps_sd": 5.0,
+    "repair_median": 45,
+    "arrival_scale": 1.0,
+    "monsoon_mult": 3.0,
+    "repeat_share": 0.0,
+    "repeat_p": 0.3,
+    "map_d": null
+  },
+  "settings": {
+    "map": [
+      0.5,
+      true
+    ],
+    "B1": [
+      8.0,
+      false
+    ],
+    "B2": [
+      [
+        8.0,
+        2
+      ],
+      false
+    ]
+  },
+  "hdbscan": [
+    3,
+    3
+  ],
+  "variants": [
+    {
+      "name": "no_rough_roads",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.0,
+        "patched_smooth",
+        14.3
+      ]
+    },
+    {
+      "name": "patched_smooth_5",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.05,
+        "patched_smooth",
+        14.3
+      ]
+    },
+    {
+      "name": "patched_smooth_10",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.1,
+        "patched_smooth",
+        14.3
+      ]
+    },
+    {
+      "name": "patched_smooth_20",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.2,
+        "patched_smooth",
+        14.3
+      ]
+    },
+    {
+      "name": "patched_smooth_40",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.4,
+        "patched_smooth",
+        14.3
+      ]
+    },
+    {
+      "name": "stays_rough_5",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.05,
+        "stays_rough",
+        14.3
+      ]
+    },
+    {
+      "name": "stays_rough_10",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.1,
+        "stays_rough",
+        14.3
+      ]
+    },
+    {
+      "name": "stays_rough_20",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.2,
+        "stays_rough",
+        14.3
+      ]
+    },
+    {
+      "name": "stays_rough_40",
+      "cfg": {
+        "mode": "P2"
+      },
+      "kind": "rough",
+      "params": [
+        0.4,
+        "stays_rough",
+        14.3
+      ]
+    }
+  ],
+  "exit_rule": "map minus baseline, seed by seed, 95% t interval, on fa_cell_days, detect_route_never, repair_never (lower is better): WIN at least one better and none worse, LOSE at least one worse and none better, MIXED both, TIE neither, UNDECIDED no interval",
+  "exit_metrics": [
+    "fa_cell_days",
+    "detect_route_never",
+    "repair_never"
+  ],
+  "confidence": 0.95,
+  "also_reported": "rough share at which each exit metric of map minus baseline reaches 0, straight line between the shares tried, and the first share tried without a WIN",
+  "inputs_sha256": {
+    "data/processed/osm/road_pieces.csv.gz": "0714022192b7be89cc8787bca25e39a8e8152bd9c4b56cf8919b15a8d6f0eab5",
+    "data/processed/sim/piece_trips.csv.gz": "97802f00c5159716a15235a7044598ed6dec83faf43f6e71989c169f0066c12f",
+    "data/processed/sim/cover_cells_res9.csv.gz": "67d464d205e5cfa571879bfe4534a3ec14db7f15795f73aafff9584881336f4b",
+    "data/processed/sim/jitter_res9_sd5.csv.gz": "f8a7da9a51bad2770a4bf1bbeeff9f39c80f8082287fccdc50c915861648f404",
+    "data/processed/dashboard/tables/phase7_wards_35.csv": "7bcbd4fc210e9cb79e856dbf547a7eb322ee84630830eac653cc67735a9aec37",
+    "results/phase4_21_map/summary_21.json": "78fb842c6c9ab3b007ebe778ee212f285a881ae405e647fa09d2b7fb32ae037f",
+    "results/phase4_21_map/tuning_grid.csv": "d71247451f36a068b86217b6f55e7f328db26f29e50d209f7bb71add04c7345d"
+  }
+}

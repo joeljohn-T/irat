@@ -1,0 +1,246 @@
+{
+  "script": "56",
+  "osm_time": "2026-12-22T21:21:12Z",
+  "downloaded": "2026-12-23",
+  "map_file": "https://download.geofabrik.de/north-america/us/illinois/illinois-261222.osm.pbf",
+  "map_md5": "44cac7b1dc1fb6e8f9aca0a6b07373d1",
+  "relations_listed": 1050,
+  "relations_kept": 398,
+  "distinct_refs": 142,
+  "relations_without_ref": 0,
+  "enough_routes": true,
+  "same_relation_twice": 0,
+  "relations_with_missing_ways": 0,
+  "shapes": 398,
+  "shapes_with_gaps": 7,
+  "shapes_outside_city": 1,
+  "route_km_in_city": 5106.225487412894,
+  "road_km": 7024.9294820000005,
+  "road_km_on_route": 1728.28789,
+  "road_km_on_route_share": 0.24602209807634337,
+  "by_class": [
+    {
+      "kind": "feature_class",
+      "road": "motorway_trunk",
+      "road_km": 509.092573,
+      "km_on_route": 110.694943,
+      "share": 0.21743578451300644
+    },
+    {
+      "kind": "feature_class",
+      "road": "other",
+      "road_km": 130.877638,
+      "km_on_route": 24.834120000000002,
+      "share": 0.18975067383169006
+    },
+    {
+      "kind": "feature_class",
+      "road": "primary",
+      "road_km": 189.904902,
+      "km_on_route": 141.75507299999998,
+      "share": 0.7464529430630494
+    },
+    {
+      "kind": "feature_class",
+      "road": "residential",
+      "road_km": 4414.125836,
+      "km_on_route": 257.51597899999996,
+      "share": 0.058339066118096035
+    },
+    {
+      "kind": "feature_class",
+      "road": "secondary",
+      "road_km": 1029.957283,
+      "km_on_route": 849.56452,
+      "share": 0.8248541313533292
+    },
+    {
+      "kind": "feature_class",
+      "road": "tertiary",
+      "road_km": 750.97125,
+      "km_on_route": 343.923255,
+      "share": 0.45797126720896436
+    },
+    {
+      "kind": "road_class",
+      "road": "arterial",
+      "road_km": 698.997475,
+      "km_on_route": 252.450016,
+      "share": 0.3611601257930152
+    },
+    {
+      "kind": "road_class",
+      "road": "other",
+      "road_km": 4545.003473999999,
+      "km_on_route": 282.350099,
+      "share": 0.06212318661915286
+    },
+    {
+      "kind": "road_class",
+      "road": "sub_arterial",
+      "road_km": 1780.928533,
+      "km_on_route": 1193.487775,
+      "share": 0.6701491681923657
+    }
+  ],
+  "route_cells": 3246,
+  "passes": [
+    {
+      "passes_per_route_per_day": 1,
+      "share": 0.01,
+      "median_passes_per_cell_per_day": 1.5,
+      "cells_under_1_per_day": 0.09550215650030808
+    },
+    {
+      "passes_per_route_per_day": 3,
+      "share": 0.03,
+      "median_passes_per_cell_per_day": 4.5,
+      "cells_under_1_per_day": 0.008934072704867528
+    },
+    {
+      "passes_per_route_per_day": 5,
+      "share": 0.05,
+      "median_passes_per_cell_per_day": 7.5,
+      "cells_under_1_per_day": 0.0009242144177449168
+    },
+    {
+      "passes_per_route_per_day": 10,
+      "share": 0.1,
+      "median_passes_per_cell_per_day": 15.0,
+      "cells_under_1_per_day": 0.0
+    }
+  ],
+  "real_potholes": [
+    {
+      "year": 2021,
+      "case": "cap_90",
+      "potholes": 21800,
+      "on_route_share": 0.2842201834862385,
+      "on_route_and_road_tie_share": 0.32440284054228535,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.8795440542205791,
+      "route_cell_days_share": 0.23374100051485916
+    },
+    {
+      "year": 2021,
+      "case": "as_recorded",
+      "potholes": 21881,
+      "on_route_share": 0.28426488734518535,
+      "on_route_and_road_tie_share": 0.32491961414791,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.8798521256931608,
+      "route_cell_days_share": 0.28172587547160255
+    },
+    {
+      "year": 2021,
+      "case": "cap_30",
+      "potholes": 21765,
+      "on_route_share": 0.28403399954054676,
+      "on_route_and_road_tie_share": 0.3243286962148172,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.8783117683302526,
+      "route_cell_days_share": 0.14433697110880409
+    },
+    {
+      "year": 2022,
+      "case": "cap_90",
+      "potholes": 37126,
+      "on_route_share": 0.30550018854710986,
+      "on_route_and_road_tie_share": 0.3483512608005643,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.9349969192852742,
+      "route_cell_days_share": 0.3050110146101841
+    },
+    {
+      "year": 2022,
+      "case": "as_recorded",
+      "potholes": 38576,
+      "on_route_share": 0.3039195354624637,
+      "on_route_and_road_tie_share": 0.34834527465029,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.941158348736907,
+      "route_cell_days_share": 0.3514462478582702
+    },
+    {
+      "year": 2022,
+      "case": "cap_30",
+      "potholes": 36316,
+      "on_route_share": 0.30710981385615155,
+      "on_route_and_road_tie_share": 0.347978122478257,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.9340727048675292,
+      "route_cell_days_share": 0.2157006726930511
+    },
+    {
+      "year": 2023,
+      "case": "cap_90",
+      "potholes": 27649,
+      "on_route_share": 0.3050381568953669,
+      "on_route_and_road_tie_share": 0.34657339340763577,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.9137399876771412,
+      "route_cell_days_share": 0.20198516192743018
+    },
+    {
+      "year": 2023,
+      "case": "as_recorded",
+      "potholes": 27805,
+      "on_route_share": 0.3061319906491638,
+      "on_route_and_road_tie_share": 0.34515977443609025,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.9155884165126309,
+      "route_cell_days_share": 0.2192050911975962
+    },
+    {
+      "year": 2023,
+      "case": "cap_30",
+      "potholes": 27585,
+      "on_route_share": 0.3046220772158782,
+      "on_route_and_road_tie_share": 0.34701892181363797,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.9128157732593962,
+      "route_cell_days_share": 0.15091028789912136
+    },
+    {
+      "year": 2024,
+      "case": "cap_90",
+      "potholes": 26755,
+      "on_route_share": 0.31952905998878717,
+      "on_route_and_road_tie_share": 0.3467072172183881,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.9143561306223044,
+      "route_cell_days_share": 0.2683411950479615
+    },
+    {
+      "year": 2024,
+      "case": "as_recorded",
+      "potholes": 26825,
+      "on_route_share": 0.3201118359739049,
+      "on_route_and_road_tie_share": 0.3462210317922441,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.9152803450400493,
+      "route_cell_days_share": 0.338496476537748
+    },
+    {
+      "year": 2024,
+      "case": "cap_30",
+      "potholes": 26731,
+      "on_route_share": 0.3194044367962291,
+      "on_route_and_road_tie_share": 0.3470367767627079,
+      "route_cells": 3246,
+      "route_cells_ever_share": 0.9143561306223044,
+      "route_cell_days_share": 0.1652887622933985
+    }
+  ],
+  "points_near_road": 0.9925916383419381,
+  "capped": {
+    "covered": 78104,
+    "capped_share": 0.0014851992215507528,
+    "no_cell_share": 0.0005889583119942641,
+    "passes_lost_share": 0.0013292960787263987
+  },
+  "buffer_m": 15.0,
+  "gps_sd_m": 5.0,
+  "problems": [],
+  "labels": "routes Measured (OpenStreetMap contributors, ODbL); passes per route and day, their even split over directions and branches, buffer and GPS error Assumed; real_potholes are data counts, no method was run"
+}

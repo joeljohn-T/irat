@@ -1,0 +1,158 @@
+{
+  "script": "53",
+  "trial": false,
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+  ],
+  "settings": {
+    "map": [
+      0.5,
+      true
+    ],
+    "B1": [
+      8.0,
+      false
+    ],
+    "B2": [
+      [
+        8.0,
+        2
+      ],
+      false
+    ]
+  },
+  "rough_fa_per_km": 14.3,
+  "good_fa_per_km": 0.52,
+  "map_believes_fa_per_km": 0.52,
+  "rough_shares": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.4
+  ],
+  "inputs_from": "ward table",
+  "verdicts": {
+    "no_rough_roads": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "patched_smooth_5": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "patched_smooth_10": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "patched_smooth_20": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "patched_smooth_40": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "stays_rough_5": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "stays_rough_10": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "stays_rough_20": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "stays_rough_40": {
+      "B1": "WIN",
+      "B2": "WIN"
+    }
+  },
+  "first_share_without_a_win": [
+    {
+      "version": "patched_smooth",
+      "baseline": "B1",
+      "rough_share": null,
+      "verdict": null
+    },
+    {
+      "version": "patched_smooth",
+      "baseline": "B2",
+      "rough_share": null,
+      "verdict": null
+    },
+    {
+      "version": "stays_rough",
+      "baseline": "B1",
+      "rough_share": null,
+      "verdict": null
+    },
+    {
+      "version": "stays_rough",
+      "baseline": "B2",
+      "rough_share": null,
+      "verdict": null
+    }
+  ],
+  "realised": {
+    "no_rough_roads": {
+      "rough_cell_days": 0.0,
+      "rough_and_empty_cell_days": 0.0
+    },
+    "patched_smooth_5": {
+      "rough_cell_days": 0.04183192050454096,
+      "rough_and_empty_cell_days": 0.0
+    },
+    "patched_smooth_10": {
+      "rough_cell_days": 0.08370997441782461,
+      "rough_and_empty_cell_days": 0.0
+    },
+    "patched_smooth_20": {
+      "rough_cell_days": 0.16761651727290064,
+      "rough_and_empty_cell_days": 0.0
+    },
+    "patched_smooth_40": {
+      "rough_cell_days": 0.33472464635437554,
+      "rough_and_empty_cell_days": 0.0
+    },
+    "stays_rough_5": {
+      "rough_cell_days": 0.0499279884781565,
+      "rough_and_empty_cell_days": 0.008096067973615454
+    },
+    "stays_rough_10": {
+      "rough_cell_days": 0.1000960153624579,
+      "rough_and_empty_cell_days": 0.016386040944633286
+    },
+    "stays_rough_20": {
+      "rough_cell_days": 0.19995199231877103,
+      "rough_and_empty_cell_days": 0.03233547504587031
+    },
+    "stays_rough_40": {
+      "rough_cell_days": 0.39990398463754206,
+      "rough_and_empty_cell_days": 0.06517933828316638
+    }
+  },
+  "problems": [],
+  "labels": "Simulated; the rough share is Assumed; 0.52 and 14.3 false alarms per km are Measured on small samples and 14.3 is an upper value"
+}

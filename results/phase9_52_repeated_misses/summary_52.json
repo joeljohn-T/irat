@@ -1,0 +1,173 @@
+{
+  "script": "52",
+  "trial": false,
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220
+  ],
+  "settings": {
+    "map": [
+      0.5,
+      true
+    ],
+    "B1": [
+      8.0,
+      false
+    ],
+    "B2": [
+      [
+        8.0,
+        2
+      ],
+      false
+    ]
+  },
+  "detect_per_pass": 0.4852941176470588,
+  "hidden_shares": [
+    0.0,
+    0.2,
+    0.4117647058823529,
+    0.51
+  ],
+  "inputs_from": "ward table",
+  "verdicts": {
+    "P2_hidden0": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "P2_hidden20": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "P2_hidden41": {
+      "B1": "MIXED",
+      "B2": "WIN"
+    },
+    "P2_hidden51": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    },
+    "P1_hidden0": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "P1_hidden20": {
+      "B1": "WIN",
+      "B2": "WIN"
+    },
+    "P1_hidden41": {
+      "B1": "MIXED",
+      "B2": "WIN"
+    },
+    "P1_hidden51": {
+      "B1": "MIXED",
+      "B2": "MIXED"
+    }
+  },
+  "never_flagged_crossing": [
+    {
+      "layout": "P2",
+      "baseline": "B1",
+      "kind": "at",
+      "hidden_share": 0.30115263810446635
+    },
+    {
+      "layout": "P2",
+      "baseline": "B2",
+      "kind": "at",
+      "hidden_share": 0.43177721309104133
+    },
+    {
+      "layout": "P1",
+      "baseline": "B1",
+      "kind": "at",
+      "hidden_share": 0.35642812121302403
+    },
+    {
+      "layout": "P1",
+      "baseline": "B2",
+      "kind": "at",
+      "hidden_share": 0.4680317080713601
+    }
+  ],
+  "first_share_without_a_win": [
+    {
+      "layout": "P2",
+      "baseline": "B1",
+      "hidden_share": 0.4117647058823529,
+      "verdict": "MIXED"
+    },
+    {
+      "layout": "P2",
+      "baseline": "B2",
+      "hidden_share": 0.51,
+      "verdict": "MIXED"
+    },
+    {
+      "layout": "P1",
+      "baseline": "B1",
+      "hidden_share": 0.4117647058823529,
+      "verdict": "MIXED"
+    },
+    {
+      "layout": "P1",
+      "baseline": "B2",
+      "hidden_share": 0.51,
+      "verdict": "MIXED"
+    }
+  ],
+  "realised": {
+    "P2_hidden0": {
+      "hidden": 0.0,
+      "detect": 0.4852941176470587
+    },
+    "P2_hidden20": {
+      "hidden": 0.20077713828100854,
+      "detect": 0.484822691851594
+    },
+    "P2_hidden41": {
+      "hidden": 0.4124975182301253,
+      "detect": 0.4846895474601466
+    },
+    "P2_hidden51": {
+      "hidden": 0.5111114650586042,
+      "detect": 0.48419332692275097
+    },
+    "P1_hidden0": {
+      "hidden": 0.0,
+      "detect": 0.4852941176470587
+    },
+    "P1_hidden20": {
+      "hidden": 0.20026423888354553,
+      "detect": 0.4851338256772609
+    },
+    "P1_hidden41": {
+      "hidden": 0.4122028699133219,
+      "detect": 0.48493263232150935
+    },
+    "P1_hidden51": {
+      "hidden": 0.5107391758454223,
+      "detect": 0.4845620407293236
+    }
+  },
+  "problems": [],
+  "labels": "Simulated; the hidden share is Assumed; the average detection chance per pass is Measured on a small sample"
+}

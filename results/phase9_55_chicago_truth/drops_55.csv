@@ -1,0 +1,6 @@
+year,reports,no_created_date,canceled,never_closed,other_status,flagged_duplicate,completed_without_closing_date,closed_before_created,exact_duplicate,no_coordinates,outside_box,closed_within_1_day,no_road_cell,kept,of_these_within_1_hour
+2020,13707,0,3,0,0,2438,0,0,0,65,0,3250,13,7938,2622
+2021,38557,0,20,3,0,6978,0,0,0,184,0,9783,35,21554,7088
+2022,64138,0,201,6,0,18836,0,0,0,207,0,9165,60,35663,7358
+2023,49066,0,10,5,0,8816,0,0,0,56,0,12821,56,27302,10782
+2024,51243,0,74,64,0,14417,0,0,0,62,0,10348,50,26228,8528
