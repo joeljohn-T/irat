@@ -302,6 +302,22 @@ CMP_AFTER_DAYS = 40
 CHK_RESULTS = RESULTS / "phase8_51_checks"
 CHK_CLOSE_DAYS = (0, 14, 30)
 CHK_BLOCKS = (15, 25, 40)
+FAIR_SEEDS = tuple(range(221, 241))
+FAIR_THRESHOLDS = (0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0)
+FAIR_CLEAR = (1, 2, 5, 10, 20)
+FAIR_DAYS = (3, 7, 14, 30)
+FAIR_SHARES = (0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.7, 0.9)
+FAIR_LEAST = (1, 2, 3, 4, 6, 8)
+FAIR_FINE_DAYS = (3, 5, 7, 10, 14, 21, 30)
+FAIR_FINE_SHARES = (0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9)
+FAIR_FINE_LEAST = (1, 2, 3, 4, 5, 6, 8)
+FAIR_TOL = 0.10
+FAIR_MAX_NEVER = 0.90
+FAIR_MARGINS = dict(fa_cell_days=0.10, detect_route_never=0.05, repair_never=0.05, unflagged_share=0.05)
+FAIR_HIDDEN = 13 / 68
+FAIR_ROUGH = (0.2, 0.4, 0.6, 0.8)
+FAIR_BELIEFS = (0.5, 2.0)
+FAIR_RESULTS = RESULTS / "phase9_60_fair_baselines"
 
 SIM_SEEDS_NEW = tuple(range(201, 221))
 MISS_SHARES = (0.0, 0.2, 28 / 68, 0.51)

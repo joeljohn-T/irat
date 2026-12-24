@@ -1,0 +1,301 @@
+{
+  "script": "60",
+  "trial": false,
+  "seeds": [
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240
+  ],
+  "settings": {
+    "map": {
+      "param": "0.5",
+      "status": "reference"
+    },
+    "B1": {
+      "param": "256.0",
+      "status": "matched"
+    },
+    "B2": {
+      "param": "(256.0, 1)",
+      "status": "matched"
+    },
+    "share": {
+      "param": "(14, 0.3, 2)",
+      "status": "matched"
+    },
+    "share_fine": {
+      "param": "(3, 0.25, 2)",
+      "status": "matched"
+    },
+    "share_alt": {
+      "param": "(3, 0.25, 2)",
+      "status": "matched"
+    }
+  },
+  "target_fa_cell_days": 13009.6,
+  "same_share_picks": [
+    [
+      "share_fine",
+      "share_alt"
+    ]
+  ],
+  "margins": {
+    "fa_cell_days": 0.1,
+    "detect_route_never": 0.05,
+    "repair_never": 0.05,
+    "unflagged_share": 0.05
+  },
+  "verdict_rule": "map minus baseline, seed by seed, mean and 95% t interval, on fa_cell_days, detect_route_never, repair_never, unflagged_share (lower is better). BETTER: mean below minus the margin and the interval entirely below 0. WORSE: mean above the margin and the interval entirely above 0. LEVEL otherwise. WIN at least one better and none worse, LOSE at least one worse and none better, MIXED both, TIE neither, UNDECIDED if an interval cannot be computed. The margin of fa_cell_days is a share of the mean of the baseline, the others are absolute. Strict column: the whole interval must lie beyond the margin. The main verdict of a case on the share rule is the one against share",
+  "claim_rule": "'the map beats the share rule' may be said for a case only if the verdict is WIN against share, share_fine and share_alt. Otherwise the verdict against each of them is listed and the claim is not made",
+  "map_beats_share_rule": {
+    "central_P2": false,
+    "central_P1": false,
+    "hidden": false,
+    "rough_20": false,
+    "rough_40": false,
+    "rough_60": false,
+    "rough_80": false,
+    "belief_x0.5": false,
+    "belief_x2": false
+  },
+  "verdicts": {
+    "central_P2": {
+      "B1": "WIN",
+      "B2": "WIN",
+      "share": "WIN",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "central_P1": {
+      "B1": "WIN",
+      "B2": "WIN",
+      "share": "WIN",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "hidden": {
+      "B1": "WIN",
+      "B2": "WIN",
+      "share": "TIE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "rough_20": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "TIE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "rough_40": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "LOSE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "rough_60": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "LOSE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "rough_80": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "LOSE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "belief_x0.5": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "belief_x2": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    }
+  },
+  "verdicts_strict": {
+    "central_P2": {
+      "B1": "WIN",
+      "B2": "WIN",
+      "share": "TIE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "central_P1": {
+      "B1": "WIN",
+      "B2": "WIN",
+      "share": "WIN",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "hidden": {
+      "B1": "WIN",
+      "B2": "WIN",
+      "share": "TIE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "rough_20": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "TIE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "rough_40": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "LOSE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "rough_60": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "LOSE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "rough_80": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "LOSE",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "belief_x0.5": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    },
+    "belief_x2": {
+      "B1": "MIXED",
+      "B2": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED",
+      "share_alt": "MIXED"
+    }
+  },
+  "false_alarms_within_tolerance": {
+    "central_P2": {
+      "B1": true,
+      "B2": true,
+      "share": true,
+      "share_fine": true,
+      "share_alt": true
+    },
+    "central_P1": {
+      "B1": false,
+      "B2": false,
+      "share": false,
+      "share_fine": false,
+      "share_alt": false
+    },
+    "hidden": {
+      "B1": true,
+      "B2": true,
+      "share": true,
+      "share_fine": true,
+      "share_alt": true
+    },
+    "rough_20": {
+      "B1": false,
+      "B2": false,
+      "share": true,
+      "share_fine": false,
+      "share_alt": false
+    },
+    "rough_40": {
+      "B1": false,
+      "B2": false,
+      "share": true,
+      "share_fine": false,
+      "share_alt": false
+    },
+    "rough_60": {
+      "B1": false,
+      "B2": false,
+      "share": false,
+      "share_fine": false,
+      "share_alt": false
+    },
+    "rough_80": {
+      "B1": false,
+      "B2": false,
+      "share": false,
+      "share_fine": false,
+      "share_alt": false
+    },
+    "belief_x0.5": {
+      "B1": false,
+      "B2": false,
+      "share": false,
+      "share_fine": false,
+      "share_alt": false
+    },
+    "belief_x2": {
+      "B1": false,
+      "B2": false,
+      "share": false,
+      "share_fine": false,
+      "share_alt": false
+    }
+  },
+  "realised": {
+    "hidden": {
+      "hidden": 0.19076143679396773,
+      "detect": 0.4855431379236193
+    },
+    "rough_20": {
+      "rough": 0.19995199231877103
+    },
+    "rough_40": {
+      "rough": 0.39990398463754206
+    },
+    "rough_60": {
+      "rough": 0.6000960153624582
+    },
+    "rough_80": {
+      "rough": 0.800048007681229
+    }
+  },
+  "problems": [],
+  "beside_rule": "beside the verdict, in no verdict, margin, tuning pick or claim: repair_uncleared_all is the repairs flagged at the time and never cleared over all repairs that empty a route cell, the same repairs for every method; repair_both is the never cleared share of the map and of the baseline on the repairs that both had flagged; map minus baseline, seed by seed, 95% t interval",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1"
+  },
+  "labels": "Simulated; the hidden share, the rough share and the wrong beliefs are Assumed; the detection chance and the false alarm rates are Measured on small samples"
+}

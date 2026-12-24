@@ -1,0 +1,811 @@
+method,param,metric,in_verdict,mean,low,high,seeds,case,label,input_label,trial
+map,0.5,fa_cell_days,True,12976.85,12610.64144787141,13343.05855212859,20,central_P2,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.09597616970013267,0.09480549343694052,0.09714684596332483,20,central_P2,Simulated,Assumed,False
+map,0.5,repair_never,True,0.1535152628308663,0.1486196608826455,0.1584108647790871,20,central_P2,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.24558667092634195,0.24344597603247303,0.24772736582021088,20,central_P2,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,9.552220355256843,9.50163117509026,9.602809535423425,20,central_P2,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,45770.1,45143.176929228204,46397.02307077179,20,central_P2,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,662165.1,659626.1401417293,664704.0598582707,20,central_P2,Simulated,Assumed,False
+map,0.5,appear_median,False,1.1,0.9559482051647539,1.2440517948352463,20,central_P2,Simulated,Assumed,False
+map,0.5,appear_never,False,0.18484388578643032,0.1822721729441868,0.18741559862867385,20,central_P2,Simulated,Assumed,False
+map,0.5,detect_route_median,False,0.0,0.0,0.0,20,central_P2,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.46009826198790227,0.4588770464792146,0.4613194774965899,20,central_P2,Simulated,Assumed,False
+map,0.5,repair_median,False,0.0,0.0,0.0,20,central_P2,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,0.2,0.007930940219671695,0.39206905978032836,20,central_P2,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,central_P2,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.05472566331909123,0.05291180917216894,0.056539517466013524,20,central_P2,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,12453.55,12177.834736112492,12729.265263887506,20,central_P2,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.545485629780714,0.5434083658519157,0.5475628937095124,20,central_P2,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.4787584454779682,0.47032015214464024,0.48719673881129616,20,central_P2,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.7034326226599716,0.7017114062618567,0.7051538390580866,20,central_P2,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,3.3710513682189145,3.30637456789636,3.435728168541469,20,central_P2,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,25174.0,24815.047932316465,25532.952067683535,20,central_P2,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,267484.3,265887.8882681235,269080.7117318765,20,central_P2,Simulated,Assumed,False
+B1,256.0,appear_median,False,4.0,3.8481560757617808,4.15184392423822,20,central_P2,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.7278126958645422,0.7254681834171073,0.7301572083119772,20,central_P2,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,central_P2,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7909295550708503,0.789696852798008,0.7921622573436925,20,central_P2,Simulated,Assumed,False
+B1,256.0,repair_median,False,6.175,5.898379292157101,6.451620707842898,20,central_P2,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,69.925,18.935600257550668,120.91439974244932,20,central_P2,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,central_P2,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.07097467762117551,0.06941468091670504,0.07253467432564599,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,12444.9,12170.523495169198,12719.276504830801,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.5455169336933197,0.5434477629081843,0.547586104478455,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.47883300304208076,0.47034764776436483,0.4873183583197967,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.703480459133728,0.7017591579278516,0.7052017603396045,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,3.3719035045607297,3.307310854500936,3.4364961546205235,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,25158.85,24800.096522701446,25517.60347729855,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,267430.15,265830.53281840455,269029.7671815955,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,3.95,3.8453487972795846,4.054651202720415,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.7278854074507575,0.7255152172911726,0.7302555976103423,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7909654349221019,0.7897389039712837,0.7921919658729202,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,6.125,5.863371993198961,6.386628006801039,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,69.875,18.875280208119605,120.8747197918804,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,central_P2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.07095088423132043,0.06938734578912374,0.07251442267351711,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,13281.85,13064.46712425358,13499.23287574642,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.13515006136501553,0.1337980266329471,0.13650209609708397,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.15083678028146222,0.146645102433727,0.15502845812919744,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.2958713327861232,0.2935961451789252,0.29814652039332123,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,7.1008761401824305,7.073149110533418,7.128603169831443,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,41135.05,40794.12574589812,41475.974254101886,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,616443.4,613929.0321830865,618957.7678169135,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,7.0,7.0,7.0,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.24279254327673558,0.23996031760416156,0.2456247689493096,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.48452812073757257,0.4832057877858994,0.48585045368924573,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,5.7,5.479957248724412,5.920042751275588,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,6.1,5.955948205164753,6.244051794835246,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,central_P2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.04929997791647788,0.047834606343597395,0.05076534948935837,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,13880.65,13625.36521517168,14135.93478482832,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.09486803386033174,0.09394600373598844,0.09579006398467504,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.046339290912593666,0.0445001734539812,0.048178408371206134,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.3212668076026771,0.3187956464578593,0.32373796874749494,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,21.320919347095536,21.25760962937976,21.38422906481131,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,43249.7,42882.12323900933,43617.276760990666,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,597805.2,595591.3990972158,600019.000902784,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.16102017944955122,0.15885336158542301,0.16318699731367942,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.4406331154993722,0.43977600045369525,0.4414902305450491,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,1.0,1.0,1.0,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,central_P2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.015413009064302086,0.014792464078486747,0.016033554050117426,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,13880.65,13625.36521517168,14135.93478482832,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.09486803386033174,0.09394600373598844,0.09579006398467504,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.046339290912593666,0.0445001734539812,0.048178408371206134,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.3212668076026771,0.3187956464578593,0.32373796874749494,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,21.320919347095536,21.25760962937976,21.38422906481131,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,43249.7,42882.12323900933,43617.276760990666,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,597805.2,595591.3990972158,600019.000902784,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.16102017944955122,0.15885336158542301,0.16318699731367942,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.4406331154993722,0.43977600045369525,0.4414902305450491,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,1.0,1.0,1.0,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,central_P2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.015413009064302086,0.014792464078486747,0.016033554050117426,20,central_P2,Simulated,Assumed,False
+map,0.5,fa_cell_days,True,13324.0,12912.46850771158,13735.53149228842,20,central_P1,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.07678845345329903,0.07592687494263406,0.077650031963964,20,central_P1,Simulated,Assumed,False
+map,0.5,repair_never,True,0.1293717189119172,0.12473537574162286,0.13400806208221155,20,central_P1,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.227348842771356,0.22610402705464075,0.22859365848807126,20,central_P1,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,7.574831973115698,7.5125027725362505,7.637161173695145,20,central_P1,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,36433.05,35688.731040270766,37177.36895972924,20,central_P1,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,573458.75,571201.5031604641,575715.9968395359,20,central_P1,Simulated,Assumed,False
+map,0.5,appear_median,False,1.0,1.0,1.0,20,central_P1,Simulated,Assumed,False
+map,0.5,appear_never,False,0.19257424600959877,0.18968292169371567,0.19546557032548187,20,central_P1,Simulated,Assumed,False
+map,0.5,detect_route_median,False,0.0,0.0,0.0,20,central_P1,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.4033774100352213,0.4017541077430312,0.4050007123274114,20,central_P1,Simulated,Assumed,False
+map,0.5,repair_median,False,0.0,0.0,0.0,20,central_P1,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,0.05,-0.05465120272041542,0.15465120272041544,20,central_P1,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4561.35,4534.750309606596,4587.949690393405,20,central_P1,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.04082006090766647,0.03916909858399677,0.04247102323133617,20,central_P1,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,21352.65,21030.950046427137,21674.349953572866,20,central_P1,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.48521688367722937,0.4831975322529363,0.4872362351015224,20,central_P1,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.4762249515073285,0.4630844164215353,0.48936548659312173,20,central_P1,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.6718004793108932,0.6703220761700057,0.6732788824517806,20,central_P1,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,2.9897503600576085,2.949205773526443,3.030294946588774,20,central_P1,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,32222.2,31913.343351555603,32531.0566484444,20,central_P1,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,260335.7,259028.24868523295,261643.15131476708,20,central_P1,Simulated,Assumed,False
+B1,256.0,appear_median,False,3.85,3.6785440695301586,4.021455930469842,20,central_P1,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.71162669714385,0.7095376797864588,0.7137157145012412,20,central_P1,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,central_P1,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7405074396484532,0.7391971908816058,0.7418176884153006,20,central_P1,Simulated,Assumed,False
+B1,256.0,repair_median,False,6.3,6.043657952366419,6.5563420476335805,20,central_P1,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,70.9,23.048705463779648,118.75129453622037,20,central_P1,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4561.35,4534.750309606596,4587.949690393405,20,central_P1,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.06311800785119327,0.06114255389410673,0.06509346180827981,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,21349.15,21028.801015781693,21669.49898421831,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.4852899117534788,0.48327373402718693,0.48730608947977067,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.47641429610044056,0.4630541591259943,0.48977443307488683,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.6718405995805956,0.6703672412967098,0.6733139578644814,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,2.9871219395103212,2.944494350798031,3.0297495282226117,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,32214.75,31906.502911498326,32522.997088501674,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,260300.3,258996.14656612734,261604.45343387264,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,3.8,3.6079309402196715,3.992069059780328,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.7117856733794661,0.7097057887425982,0.713865558016334,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7405471473488855,0.7392403324032722,0.7418539622944987,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,6.25,5.9925360999709305,6.5074639000290695,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,71.95,23.91767800096366,119.98232199903634,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4561.35,4534.750309606596,4587.949690393405,20,central_P1,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.06310788243129996,0.06111498427290496,0.06510078058969496,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,17789.4,17595.869071851434,17982.93092814857,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.11119072508137282,0.11018876150767688,0.11219268865506875,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.12848463948807212,0.1250710432855223,0.13189823569062195,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.280601551036188,0.27943597520981245,0.28176712686256356,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,6.121591454632741,6.090169775483172,6.153013133782309,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,38353.25,38062.315342232316,38644.184657767684,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,538363.3,536676.6255011762,540049.9744988239,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,7.0,7.0,7.0,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.2524402051228887,0.24974574457540025,0.25513466567037707,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.4305613589679987,0.4291007410663116,0.4320219768696858,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,5.75,5.542079143686554,5.957920856313446,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,6.0,6.0,6.0,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4561.35,4534.750309606596,4587.949690393405,20,central_P1,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.03803916533721822,0.036857217821608675,0.03922111285282776,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,25557.2,25295.230475944605,25819.169524055396,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.08647397862715892,0.08568490299824065,0.08726305425607718,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.03999002507654468,0.03782932072633621,0.042150729426753145,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.3113793075920157,0.30988144857990385,0.31287716660412757,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,20.14266682669227,20.08335407499894,20.2019795783856,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,49154.25,48833.0362504697,49475.4637495303,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,527771.75,526124.1913489441,529419.3086510559,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.16654515611031856,0.1637975175014502,0.16929279471918693,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.4049785543341389,0.4039770923151948,0.40598001635308295,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,1.0,1.0,1.0,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4561.35,4534.750309606596,4587.949690393405,20,central_P1,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.012450107657114965,0.011736671120095545,0.013163544194134385,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,25557.2,25295.230475944605,25819.169524055396,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.08647397862715892,0.08568490299824065,0.08726305425607718,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.03999002507654468,0.03782932072633621,0.042150729426753145,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.3113793075920157,0.30988144857990385,0.31287716660412757,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,20.14266682669227,20.08335407499894,20.2019795783856,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,49154.25,48833.0362504697,49475.4637495303,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,527771.75,526124.1913489441,529419.3086510559,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.16654515611031856,0.1637975175014502,0.16929279471918693,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.4049785543341389,0.4039770923151948,0.40598001635308295,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,1.0,1.0,1.0,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4561.35,4534.750309606596,4587.949690393405,20,central_P1,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.012450107657114965,0.011736671120095545,0.013163544194134385,20,central_P1,Simulated,Assumed,False
+map,0.5,fa_cell_days,True,12812.8,12398.479095708311,13227.120904291687,20,hidden,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.13151545067889966,0.1302696885860256,0.13276121277177372,20,hidden,Simulated,Assumed,False
+map,0.5,repair_never,True,0.1649611416779816,0.16032312986252814,0.16959915349343505,20,hidden,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.30491527879507496,0.30250348634713164,0.3073270712430183,20,hidden,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,7.6713754200672115,7.636168999003121,7.706581841131302,20,hidden,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,44374.1,43825.06508498044,44923.13491501956,20,hidden,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,612283.35,610246.8375991648,614319.8624008351,20,hidden,Simulated,Assumed,False
+map,0.5,appear_median,False,1.05,0.9453487972795847,1.1546512027204154,20,hidden,Simulated,Assumed,False
+map,0.5,appear_never,False,0.24353118245330402,0.24104712315117696,0.24601524175543107,20,hidden,Simulated,Assumed,False
+map,0.5,detect_route_median,False,0.0,0.0,0.0,20,hidden,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.4875650103780722,0.4864905761603202,0.4886394445958242,20,hidden,Simulated,Assumed,False
+map,0.5,repair_median,False,0.0,0.0,0.0,20,hidden,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,0.65,0.42097224312031256,0.8790277568796875,20,hidden,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,hidden,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.05273528594780626,0.0511481315936022,0.05432244030201031,20,hidden,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,12303.1,12000.737112746974,12605.462887253027,20,hidden,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.5528873320938319,0.5507386072748925,0.5550360569127712,20,hidden,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.4967967944257863,0.4869597580565953,0.5066338307949773,20,hidden,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.7180766924114514,0.716136981472963,0.7200164033499399,20,hidden,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,3.390254440710513,3.3341263998347554,3.4463824815862707,20,hidden,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,24756.0,24368.52462176484,25143.47537823516,20,hidden,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,255098.5,253475.77157793916,256721.22842206084,20,hidden,Simulated,Assumed,False
+B1,256.0,appear_median,False,4.1,3.890697594559169,4.309302405440831,20,hidden,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.734302554643633,0.7321403953731848,0.7364647139140813,20,hidden,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,hidden,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7953389363770371,0.793947442731617,0.7967304300224572,20,hidden,Simulated,Assumed,False
+B1,256.0,repair_median,False,6.775,6.50684388774094,7.0431561122590605,20,hidden,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,203.45,125.2339469559291,281.66605304407085,20,hidden,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,hidden,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.06878874637339893,0.06712577809903417,0.0704517146477637,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,12294.65,11990.630467318613,12598.669532681386,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.5529253311588453,0.5507959670417373,0.5550546952759534,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.49715242913610586,0.48741557964530857,0.5068892786269031,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.7181339567813818,0.7161892740264628,0.7200786395363008,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,3.3891742678828605,3.3349498778709883,3.4433986578947327,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,24738.6,24349.65080551066,25127.549194489337,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,255034.35,253406.19442360572,256662.5055763943,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,4.05,3.881939572692213,4.218060427307787,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.7343464287721899,0.7322286132977327,0.7364642442466471,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7953639721118094,0.7939791509305236,0.7967487932930952,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,6.775,6.50684388774094,7.0431561122590605,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,231.1,152.33146374145673,309.86853625854326,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,hidden,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.068776455819443,0.06712175268085223,0.07043115895803377,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,13464.7,13263.75505505884,13665.644944941161,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.16447420290409706,0.1631302006168484,0.1658182051913457,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.16773909823871752,0.16379177265707995,0.1716864238203551,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.3461427168386679,0.34354157209646846,0.3487438615808673,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,6.391982717234757,6.369169383527503,6.414796050942011,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,41451.6,41110.60264865271,41792.597351347285,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,575676.85,573395.7865246617,577957.9134753383,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,6.05,5.945348797279585,6.154651202720415,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.28320758674237645,0.2812527659694351,0.2851624075153178,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.5057559666718017,0.5044794576930528,0.5070324756505505,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,6.3,6.079957248724412,6.520042751275588,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,7.0,7.0,7.0,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,hidden,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.04989728070907129,0.048549702842344514,0.051244858575798066,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,13865.45,13603.852862718548,14127.047137281454,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.1186177222807806,0.11739936928520588,0.11983607527635533,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.050428373006312976,0.04731222247807601,0.05354452353454994,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.3734904179081534,0.3706858106622994,0.3762950251540074,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,20.15130820931349,20.068148393244634,20.23446802538235,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,43316.8,42921.637846213176,43711.96215378683,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,555195.9,552986.4669887444,557405.3330112556,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.20130015508148666,0.1992935513259873,0.203306758836986,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.45684118676802354,0.4558746501049972,0.45780772343104986,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,1.2,1.0079309402196717,1.3920690597803282,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,hidden,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.014865957926034776,0.013924298870187883,0.01580761698188167,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,13865.45,13603.852862718548,14127.047137281454,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.1186177222807806,0.11739936928520588,0.11983607527635533,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.050428373006312976,0.04731222247807601,0.05354452353454994,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.3734904179081534,0.3706858106622994,0.3762950251540074,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,20.15130820931349,20.068148393244634,20.23446802538235,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,43316.8,42921.637846213176,43711.96215378683,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,555195.9,552986.4669887444,557405.3330112556,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.20130015508148666,0.1992935513259873,0.203306758836986,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.45684118676802354,0.4558746501049972,0.45780772343104986,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,1.2,1.0079309402196717,1.3920690597803282,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,hidden,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.014865957926034776,0.013924298870187883,0.01580761698188167,20,hidden,Simulated,Assumed,False
+map,0.5,fa_cell_days,True,58780.5,57866.29179721574,59694.70820278426,20,rough_20,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.07675193478805267,0.07583412623461504,0.07766974334149031,20,rough_20,Simulated,Assumed,False
+map,0.5,repair_never,True,0.49549340138417974,0.48964950674523555,0.5013372960231239,20,rough_20,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.19695169412194408,0.19536518543992584,0.1985382028039623,20,rough_20,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,7.7629140662506,7.710462221290075,7.815365911211125,20,rough_20,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,175584.85,174190.88779000862,176978.8122099914,20,rough_20,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,831715.8,829649.0276948755,833782.5723051246,20,rough_20,Simulated,Assumed,False
+map,0.5,appear_median,False,0.0,0.0,0.0,20,rough_20,Simulated,Assumed,False
+map,0.5,appear_never,False,0.14786121818982456,0.14545177015393068,0.15027066622571844,20,rough_20,Simulated,Assumed,False
+map,0.5,detect_route_median,False,0.0,0.0,0.0,20,rough_20,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.4210874921206317,0.41985917770879266,0.4223158065324707,20,rough_20,Simulated,Assumed,False
+map,0.5,repair_median,False,0.0,0.0,0.0,20,rough_20,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,144.1,74.06555569335247,214.13444430664754,20,rough_20,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_20,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.23974019298302904,0.236142817312034,0.2433375686540241,20,rough_20,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,22928.2,22379.56593039767,23476.83406960233,20,rough_20,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.5224667541852261,0.520273471209148,0.5246600371613043,20,rough_20,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.603476672390026,0.5928323760940909,0.6141209686859611,20,rough_20,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.6712907223973864,0.669105291075919,0.6734761537188538,20,rough_20,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,3.376524243879021,3.292403573901472,3.46064491385657,20,rough_20,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,50168.15,49366.66569332502,50969.63430667498,20,rough_20,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,318738.55,316644.0104482209,320833.0895517791,20,rough_20,Simulated,Assumed,False
+B1,256.0,appear_median,False,1.6,1.3647644040810385,1.8352355959189617,20,rough_20,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.7011442423455339,0.6989804557548837,0.703308028936184,20,rough_20,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,rough_20,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7722521395472866,0.7709627470832351,0.773541532011338,20,rough_20,Simulated,Assumed,False
+B1,256.0,repair_median,False,6.3,6.032651183438205,6.567348816561795,20,rough_20,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,365.0,365.0,365.0,20,rough_20,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_20,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.11061088987524867,0.10839364124608669,0.11282813850441065,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,22925.25,22374.568149333958,23475.931850666042,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.5225068992999748,0.520307555698572,0.5247062429013777,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.6032565953315017,0.5928073131173831,0.6137058775456202,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.6713235851924153,0.6691400720557383,0.6735070983290923,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,3.3795487277964478,3.2948951725428115,3.464202283050084,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,50158.75,49355.344458715714,50962.155541284286,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,318702.35,316605.0713829297,320799.62861707027,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,1.55,1.3111171230771161,1.788882876922884,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.7011877170688264,0.6990462309410089,0.7033292031966439,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7722773425607976,0.7709874249465208,0.7735672601750744,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,6.25,5.9925360999709305,6.5074639000290695,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,365.0,365.0,365.0,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_20,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.11062259163386079,0.10838517267880565,0.11286001058891593,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,53916.25,53110.37229452338,54722.12770547662,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.11044496386286928,0.10903861112878084,0.11185131659695773,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.4761849333343327,0.4709279208175587,0.4814419458511067,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.24531990396546682,0.24327656731912412,0.24736324061180953,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,6.317714834373499,6.2763318768676255,6.359097791879372,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,157010.0,155930.5156553167,158089.4843446833,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,773623.45,771366.9619441723,775879.9380558276,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,5.35,5.120972243120312,5.579027756879687,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.19765188253179788,0.19572575882099075,0.19957800624260502,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.44449257280886156,0.4432713612148769,0.4457137844028462,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,5.85,5.678544069530158,6.021455930469841,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,13.5,11.765386688246599,15.234613311753401,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_20,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.2122755217515307,0.2095411726732813,0.2150098708297801,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,48601.45,47861.930531479746,49340.96946852025,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.08211779987816983,0.08116236256843581,0.08307323718790385,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.3533169776311818,0.34753329068866995,0.35910066457369366,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.28302393736018294,0.28070283285975156,0.2853450418606143,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,20.1428828612578,20.049500101835328,20.23626562068027,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,139921.7,139026.0785541921,140817.32144580793,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,725726.4,723426.7834760858,728026.0165239143,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.13912808604690813,0.1374652336935805,0.14079093840023577,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.4142431351812072,0.41322186551627355,0.41526440484614086,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,2.0,2.0,2.0,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_20,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.15065611164462653,0.14803583802711212,0.15327638526214094,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,48601.45,47861.930531479746,49340.96946852025,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.08211779987816983,0.08116236256843581,0.08307323718790385,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.3533169776311818,0.34753329068866995,0.35910066457369366,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.28302393736018294,0.28070283285975156,0.2853450418606143,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,20.1428828612578,20.049500101835328,20.23626562068027,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,139921.7,139026.0785541921,140817.32144580793,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,725726.4,723426.7834760858,728026.0165239143,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.13912808604690813,0.1374652336935805,0.14079093840023577,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.4142431351812072,0.41322186551627355,0.41526440484614086,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,2.0,2.0,2.0,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_20,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.15065611164462653,0.14803583802711212,0.15327638526214094,20,rough_20,Simulated,Assumed,False
+map,0.5,fa_cell_days,True,105087.95,103733.93399439334,106441.96600560665,20,rough_40,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.05813117561571459,0.05696924494189602,0.05929310628953316,20,rough_40,Simulated,Assumed,False
+map,0.5,repair_never,True,0.6964023894115615,0.6907802961233088,0.7020244826998142,20,rough_40,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.1489540031124304,0.147617991656128,0.1502900145687328,20,rough_40,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,5.942306769083054,5.891400756016232,5.993212782149877,20,rough_40,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,304727.5,302531.09435558517,306923.90564441483,20,rough_40,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,1000075.7,997881.2042528562,1002270.1957471437,20,rough_40,Simulated,Assumed,False
+map,0.5,appear_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+map,0.5,appear_never,False,0.11102276391337573,0.10884296450260049,0.11320256332415098,20,rough_40,Simulated,Assumed,False
+map,0.5,detect_route_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.38320869161385956,0.3820549861157688,0.3843623971119503,20,rough_40,Simulated,Assumed,False
+map,0.5,repair_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,365.0,365.0,365.0,20,rough_40,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_40,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.42661940576954765,0.4226319817030145,0.4306068298360808,20,rough_40,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,34716.8,34039.90109804729,35393.69890195272,20,rough_40,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.4978544391256281,0.4962772926358131,0.4994315856154431,20,rough_40,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.7123598859853283,0.7050773869498228,0.7196423850208338,20,rough_40,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.6355059996660829,0.6337757021449161,0.6372362971872497,20,rough_40,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,3.1602496399423905,3.0871299201195357,3.2333693597652453,20,rough_40,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,78578.55,77646.48602445038,79510.61397554963,20,rough_40,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,376386.85,374375.38712862786,378398.3128713721,20,rough_40,Simulated,Assumed,False
+B1,256.0,appear_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.67179595906724,0.6697222215815347,0.6738696965529453,20,rough_40,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7515576723331161,0.7505462926472929,0.7525690520189393,20,rough_40,Simulated,Assumed,False
+B1,256.0,repair_median,False,6.7,6.267844615494262,7.132155384505738,20,rough_40,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,365.0,365.0,365.0,20,rough_40,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_40,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.15966888271924795,0.1574087428695155,0.1619290225689804,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,34712.1,34034.86552848534,35389.33447151466,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.4979114151421514,0.4963256772808844,0.49949715300341846,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.7123703406060662,0.7051381410667101,0.7196025401454222,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.6355344706923045,0.6338024591513529,0.6372664822332561,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,3.1606697071531444,3.0873879314138346,3.2339514828924543,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,78570.7,77638.37076123568,79503.02923876431,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,376355.75,374341.98991226195,378369.51008773805,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.6718542874805793,0.6697754105726329,0.6739331643885257,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7515915395614261,0.7505674698050063,0.7526156093178459,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,6.65,6.269631727488228,7.030368272511772,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,365.0,365.0,365.0,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_40,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.15965697349502456,0.15737897266853937,0.16193497432150974,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,94974.6,93842.10718815221,96107.0928118478,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.08553444167618454,0.08400295261853424,0.08706593073383484,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.6650954409247605,0.6610940860885578,0.6690967957609631,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.195465481917732,0.193874701020916,0.197056262814548,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,5.524951992318771,5.491106787927413,5.558797196710128,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,272999.45,271073.401674887,274925.49832511303,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,930346.65,927974.7415893953,932718.5584106047,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,0.05,-0.05465120272041542,0.15465120272041544,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.15288439592356295,0.15024743733889298,0.15552135450823293,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.40479150200719277,0.403754183685533,0.40582882032885254,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,6.0,6.0,6.0,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_40,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.37718500378046055,0.373556219964573,0.3808137875963481,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,83215.65,82309.11705952731,84122.18294047267,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.06954043398361703,0.0685566570596433,0.07052421090759077,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.5464524605502723,0.5408388651654911,0.5520660559350535,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.24532896881496685,0.24356078267442513,0.24709715495550857,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,18.99888382141143,18.889535497734823,19.108232145088035,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,235959.2,234342.6624824529,237575.73751754712,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,852563.9,850190.5448458402,854937.2551541599,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.11613170747186596,0.11448362907118381,0.11777978587254812,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.38800852080880616,0.38731094249472386,0.38870609912288845,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_40,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.28550189367667644,0.28232139861850164,0.28868238873485125,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,83215.65,82309.11705952731,84122.18294047267,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.06954043398361703,0.0685566570596433,0.07052421090759077,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.5464524605502723,0.5408388651654911,0.5520660559350535,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.24532896881496685,0.24356078267442513,0.24709715495550857,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,18.99888382141143,18.889535497734823,19.108232145088035,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,235959.2,234342.6624824529,237575.73751754712,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,852563.9,850190.5448458402,854937.2551541599,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.11613170747186596,0.11448362907118381,0.11777978587254812,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.38800852080880616,0.38731094249472386,0.38870609912288845,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_40,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.28550189367667644,0.28232139861850164,0.28868238873485125,20,rough_40,Simulated,Assumed,False
+map,0.5,fa_cell_days,True,151188.35,149691.37653428683,152685.32346571318,20,rough_60,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.03838019655206558,0.03769678880492874,0.03906360429920242,20,rough_60,Simulated,Assumed,False
+map,0.5,repair_never,True,0.827869632226648,0.8243939188205767,0.8313453456327193,20,rough_60,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.10030232845675455,0.09921959423753753,0.10138506267597157,20,rough_60,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,4.114822371579453,4.073344694583747,4.156300048575159,20,rough_60,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,433204.45,430664.9239677058,435743.9760322942,20,rough_60,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,1168302.7,1166436.79767609,1170168.60232391,20,rough_60,Simulated,Assumed,False
+map,0.5,appear_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+map,0.5,appear_never,False,0.07385014340196872,0.07225596480358475,0.07544432200035268,20,rough_60,Simulated,Assumed,False
+map,0.5,detect_route_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.34441316018811424,0.34340916191509446,0.345417158461134,20,rough_60,Simulated,Assumed,False
+map,0.5,repair_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,365.0,365.0,365.0,20,rough_60,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_60,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.6108103198357564,0.6066881566490508,0.614932483022462,20,rough_60,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,48014.45,47170.74950896706,48858.15049103293,20,rough_60,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.4714687347742691,0.4700318514541769,0.47290561809436127,20,rough_60,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.806274922999504,0.8000314115850163,0.8125184344139916,20,rough_60,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.5970742216425059,0.5949141204817421,0.5992343228032697,20,rough_60,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,2.8530604896783482,2.759902623158301,2.9462183561983957,20,rough_60,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,110327.2,108995.22254681164,111659.17745318836,20,rough_60,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,439532.0,437024.9258477135,442039.0741522865,20,rough_60,Simulated,Assumed,False
+B1,256.0,appear_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.6402243673453295,0.638250714641111,0.642198020049548,20,rough_60,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7299055178970877,0.7285957696579454,0.73121526613623,20,rough_60,Simulated,Assumed,False
+B1,256.0,repair_median,False,6.95,6.507954195975885,7.392045804024115,20,rough_60,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,365.0,365.0,365.0,20,rough_60,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_60,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.21734380110998947,0.21405587264542905,0.22063172957454988,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,48015.1,47171.621667385196,48858.5783326148,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.471502395018171,0.4700576383507001,0.4729471516856419,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.8064471307891846,0.8001825766680128,0.8127116849103564,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.597094932986066,0.5949336323066935,0.5992562336654385,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,2.852340374459913,2.7589042790884735,2.945776469831353,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,110326.45,108993.60490528923,111659.29509471076,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,439514.35,437004.28600036295,442024.413999637,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.6402242971668811,0.6382446784332461,0.6422039159005162,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7299300080893723,0.7286170774185199,0.7312429387602246,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,6.95,6.507954195975885,7.392045804024115,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,365.0,365.0,365.0,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_60,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.21733138666078192,0.21402972733771847,0.22063304598384537,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,136022.7,134743.2380987531,137302.16190124693,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.061001815094344526,0.05997556787230935,0.0620280623163797,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.7893255486551557,0.7856692152250573,0.7929818820852541,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.14488628669238302,0.14359513501347843,0.1461774383712876,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,4.730292846855497,4.687794099554926,4.772791594156068,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,388637.3,386502.4526538041,390772.1473461959,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,1087307.05,1085298.8911878562,1089315.208812144,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.10800341761604018,0.106123615667664,0.10988321956441637,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.36475433821960584,0.3637155868863688,0.3657930895528429,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,6.0,6.0,6.0,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_60,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.5398118221635163,0.5358724221321242,0.5437512221949085,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,117859.35,116813.95490773409,118904.74509226592,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.05690169840603119,0.05623683591847987,0.05756656089358251,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.6828059908270558,0.6778846191930542,0.6877273624610575,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.2070157615078903,0.20536024525894844,0.20867127775683217,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,17.771795487277963,17.680661169796743,17.862929804759183,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,331918.4,330035.1704203859,333801.62957961415,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,979824.8,977734.6409893596,981914.9590106405,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.09383326144381379,0.0922329543183483,0.09543356856927929,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.36186054090138164,0.36102541027320284,0.36269567152956045,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,1.2,1.0079309402196717,1.3920690597803282,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_60,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.42037026378340386,0.41705351264808094,0.4236870149187268,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,117859.35,116813.95490773409,118904.74509226592,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.05690169840603119,0.05623683591847987,0.05756656089358251,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.6828059908270558,0.6778846191930542,0.6877273624610575,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.2070157615078903,0.20536024525894844,0.20867127775683217,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,17.771795487277963,17.680661169796743,17.862929804759183,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,331918.4,330035.1704203859,333801.62957961415,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,979824.8,977734.6409893596,981914.9590106405,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.09383326144381379,0.0922329543183483,0.09543356856927929,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.36186054090138164,0.36102541027320284,0.36269567152956045,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,1.2,1.0079309402196717,1.3920690597803282,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_60,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.42037026378340386,0.41705351264808094,0.4236870149187268,20,rough_60,Simulated,Assumed,False
+map,0.5,fa_cell_days,True,197647.6,196162.41336302026,199132.78663697976,20,rough_80,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.019313959842410966,0.01873057603753373,0.019897343647288204,20,rough_80,Simulated,Assumed,False
+map,0.5,repair_never,True,0.9224470777978688,0.920074387379548,0.9248197682161896,20,rough_80,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.051769427561071446,0.05091823349713712,0.05262062162500577,20,rough_80,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,2.3057849255880942,2.2693926911342137,2.3421771600419747,20,rough_80,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,562859.5,560125.1405988666,565593.8594011334,20,rough_80,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,1337608.85,1336089.1416049926,1339128.5583950076,20,rough_80,Simulated,Assumed,False
+map,0.5,appear_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+map,0.5,appear_never,False,0.03743497393631558,0.0359843555469533,0.038885592325677856,20,rough_80,Simulated,Assumed,False
+map,0.5,detect_route_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.3060823279109788,0.3050229220291738,0.30714173379278376,20,rough_80,Simulated,Assumed,False
+map,0.5,repair_median,False,0.075,-0.03951387843984373,0.18951387843984374,20,rough_80,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,365.0,365.0,365.0,20,rough_80,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_80,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.7956901357816593,0.7923557616590904,0.7990245099042281,20,rough_80,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,62890.0,61892.30553533302,63887.69446466698,20,rough_80,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.4447681759543808,0.44311203354827233,0.44642431836048924,20,rough_80,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.898966414172885,0.8949505013773387,0.9029823269684314,20,rough_80,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.554984505639913,0.5528508101266674,0.5571182011531586,20,rough_80,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,2.1346615458473357,2.0395840229539655,2.229739068740706,20,rough_80,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,146701.3,145356.37826307447,148046.2217369255,20,rough_80,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,510296.85,507998.19248391496,512595.507516085,20,rough_80,Simulated,Assumed,False
+B1,256.0,appear_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.6083378027752584,0.6061236371438095,0.6105519684067073,20,rough_80,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7068285856207169,0.7057142808829026,0.7079428903585313,20,rough_80,Simulated,Assumed,False
+B1,256.0,repair_median,False,7.2,6.723442252521889,7.676557747478111,20,rough_80,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,365.0,365.0,365.0,20,rough_80,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_80,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.28601631263950544,0.28270853919544425,0.28932408608356663,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,62887.55,61889.425871445346,63885.67412855466,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.4447870599659679,0.4431296234521603,0.4464444964797755,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.8989944416715014,0.89498921090936,0.9029996724336429,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.5549971588741576,0.5528612208350405,0.5571330969132746,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,2.133917426788286,2.0397393722732624,2.2280954813033094,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,146696.55,145350.2259037547,148042.87409624527,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,510281.75,507979.2947833399,512584.2052166601,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.6083739814467866,0.6061607718110911,0.610587191082482,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7068394936544864,0.7057232973528078,0.707955689956165,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,7.2,6.723442252521889,7.676557747478111,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,365.0,365.0,365.0,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_80,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.2860045645192047,0.2826878061415107,0.2893213228968987,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,176666.85,175219.5213192968,178114.17868070322,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.0365316242996907,0.03564576694987647,0.03741748164950493,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.8745017317457691,0.8713575584752001,0.877645905016338,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.09509018591737103,0.0941015724634414,0.09607879937130066,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,3.970271243398944,3.9398436994145785,4.0006987873833095,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,503794.45,501107.8384619077,506481.0615380923,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,1243147.35,1241553.3348038218,1244741.3651961784,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.06363519364489725,0.06209572747001983,0.06517465981977467,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.3250481494945751,0.3241112533126139,0.3259850456765363,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,6.375,6.148821351700392,6.601178648299608,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_80,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.7018121392585868,0.6983419012851646,0.7052823772320089,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,152251.35,151088.82105303823,153413.87894696178,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.044551513233665456,0.043836994443506715,0.0452660320238242,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.7773306980337646,0.7724799546089648,0.7821814414585645,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.16913520461469347,0.16780030096927218,0.17047010826011477,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,16.514078252520402,16.437020362807907,16.591136142232898,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,427649.85,425440.14438614,429859.55561385996,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,1106503.35,1105019.531014821,1107987.1689851792,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.07184402119553586,0.07010708127751254,0.07358096111355918,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.33619651024228603,0.33542699166491524,0.3369660288196568,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,2.0,2.0,2.0,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_80,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.5541281181283078,0.5503442813051367,0.5579119549514788,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,152251.35,151088.82105303823,153413.87894696178,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.044551513233665456,0.043836994443506715,0.0452660320238242,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.7773306980337646,0.7724799546089648,0.7821814414585645,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.16913520461469347,0.16780030096927218,0.17047010826011477,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,16.514078252520402,16.437020362807907,16.591136142232898,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,427649.85,425440.14438614,429859.55561385996,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,1106503.35,1105019.531014821,1107987.1689851792,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.07184402119553586,0.07010708127751254,0.07358096111355918,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.33619651024228603,0.33542699166491524,0.3369660288196568,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,2.0,2.0,2.0,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,365.0,365.0,365.0,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,rough_80,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.5541281181283078,0.5503442813051367,0.5579119549514788,20,rough_80,Simulated,Assumed,False
+map,0.5,fa_cell_days,True,103141.95,102317.50385970976,103966.39614029024,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.024468213314178977,0.02383535189393707,0.025101074734420883,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,repair_never,True,0.46370879416464633,0.45948249147875564,0.467935096850537,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.07382271082044023,0.07276956522377268,0.07487585641710778,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,13.225720115218433,13.146934746602959,13.304505483833907,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,308202.8,307017.0735209016,309388.52647909836,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,1064932.2,1063380.0748353202,1066484.3251646797,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,appear_median,False,0.0,0.0,0.0,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,appear_never,False,0.0522229200005279,0.050503589522134996,0.05394225047892081,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,detect_route_median,False,0.0,0.0,0.0,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.3422614294488019,0.3412403052991987,0.3432825535984051,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,repair_median,False,4.15,3.978544069530159,4.321455930469842,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,34.6,32.15323881360863,37.04676118639137,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.3094591091779512,0.3062998624941391,0.31261835586176334,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,12453.55,12177.834736112492,12729.265263887506,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.545485629780714,0.5434083658519157,0.5475628937095124,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.4787584454779682,0.47032015214464024,0.48719673881129616,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.7034326226599716,0.7017114062618567,0.7051538390580866,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,3.3710513682189145,3.30637456789636,3.435728168541469,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,25174.0,24815.047932316465,25532.952067683535,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,267484.3,265887.8882681235,269080.7117318765,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,appear_median,False,4.0,3.8481560757617808,4.15184392423822,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.7278126958645422,0.7254681834171073,0.7301572083119772,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7909295550708503,0.789696852798008,0.7921622573436925,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,repair_median,False,6.175,5.898379292157101,6.451620707842898,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,69.925,18.935600257550668,120.91439974244932,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x0.5,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.07097467762117551,0.06941468091670504,0.07253467432564599,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,12444.9,12170.523495169198,12719.276504830801,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.5455169336933197,0.5434477629081843,0.547586104478455,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.47883300304208076,0.47034764776436483,0.4873183583197967,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.703480459133728,0.7017591579278516,0.7052017603396045,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,3.3719035045607297,3.307310854500936,3.4364961546205235,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,25158.85,24800.096522701446,25517.60347729855,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,267430.15,265830.53281840455,269029.7671815955,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,3.95,3.8453487972795846,4.054651202720415,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.7278854074507575,0.7255152172911726,0.7302555976103423,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7909654349221019,0.7897389039712837,0.7921919658729202,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,6.125,5.863371993198961,6.386628006801039,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,69.875,18.875280208119605,120.8747197918804,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x0.5,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.07095088423132043,0.06938734578912374,0.07251442267351711,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,13281.85,13064.46712425358,13499.23287574642,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.13515006136501553,0.1337980266329471,0.13650209609708397,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.15083678028146222,0.146645102433727,0.15502845812919744,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.2958713327861232,0.2935961451789252,0.29814652039332123,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,7.1008761401824305,7.073149110533418,7.128603169831443,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,41135.05,40794.12574589812,41475.974254101886,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,616443.4,613929.0321830865,618957.7678169135,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,7.0,7.0,7.0,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.24279254327673558,0.23996031760416156,0.2456247689493096,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.48452812073757257,0.4832057877858994,0.48585045368924573,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,5.7,5.479957248724412,5.920042751275588,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,6.1,5.955948205164753,6.244051794835246,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x0.5,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.04929997791647788,0.047834606343597395,0.05076534948935837,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,13880.65,13625.36521517168,14135.93478482832,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.09486803386033174,0.09394600373598844,0.09579006398467504,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.046339290912593666,0.0445001734539812,0.048178408371206134,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.3212668076026771,0.3187956464578593,0.32373796874749494,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,21.320919347095536,21.25760962937976,21.38422906481131,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,43249.7,42882.12323900933,43617.276760990666,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,597805.2,595591.3990972158,600019.000902784,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.16102017944955122,0.15885336158542301,0.16318699731367942,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.4406331154993722,0.43977600045369525,0.4414902305450491,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,1.0,1.0,1.0,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x0.5,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.015413009064302086,0.014792464078486747,0.016033554050117426,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,13880.65,13625.36521517168,14135.93478482832,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.09486803386033174,0.09394600373598844,0.09579006398467504,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.046339290912593666,0.0445001734539812,0.048178408371206134,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.3212668076026771,0.3187956464578593,0.32373796874749494,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,21.320919347095536,21.25760962937976,21.38422906481131,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,43249.7,42882.12323900933,43617.276760990666,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,597805.2,595591.3990972158,600019.000902784,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.16102017944955122,0.15885336158542301,0.16318699731367942,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.4406331154993722,0.43977600045369525,0.4414902305450491,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,1.0,1.0,1.0,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x0.5,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.015413009064302086,0.014792464078486747,0.016033554050117426,20,belief_x0.5,Simulated,Assumed,False
+map,0.5,fa_cell_days,True,790.55,710.9344678181716,870.1655321818283,20,belief_x2,Simulated,Assumed,False
+map,0.5,detect_route_never,True,0.4904496347272763,0.4878908583519513,0.49300841110260135,20,belief_x2,Simulated,Assumed,False
+map,0.5,repair_never,True,0.13503733932856976,0.11412498566137183,0.1559496929957677,20,belief_x2,Simulated,Assumed,False
+map,0.5,unflagged_share,True,0.8857076968407966,0.8847249136530337,0.8866904800285595,20,belief_x2,Simulated,Assumed,False
+map,0.5,changes_per_cell_year,False,9.258101296207393,9.175801773675152,9.340400818739633,20,belief_x2,Simulated,Assumed,False
+map,0.5,strict_fa_cell_days,False,2850.45,2716.282898320151,2984.6171016798485,20,belief_x2,Simulated,Assumed,False
+map,0.5,flagged_cell_days,False,96234.1,95393.5077945835,97074.69220541652,20,belief_x2,Simulated,Assumed,False
+map,0.5,appear_median,False,30.15,29.66326975433425,30.636730245665746,20,belief_x2,Simulated,Assumed,False
+map,0.5,appear_never,False,0.6244188369081264,0.6219485173556484,0.6268891564606044,20,belief_x2,Simulated,Assumed,False
+map,0.5,detect_route_median,False,5.0,5.0,5.0,20,belief_x2,Simulated,Assumed,False
+map,0.5,detect_all_never,False,0.7359999200840217,0.7346118417269438,0.7373879984410996,20,belief_x2,Simulated,Assumed,False
+map,0.5,repair_median,False,1.45,1.1669423977084952,1.7330576022915047,20,belief_x2,Simulated,Assumed,False
+map,0.5,repair_median_cens,False,2.125,1.7241564853275875,2.5258435146724123,20,belief_x2,Simulated,Assumed,False
+map,0.5,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x2,Simulated,Assumed,False
+map,0.5,repair_uncleared_all,False,0.002247624281444818,0.0018480648531161129,0.0026471837097735234,20,belief_x2,Simulated,Assumed,False
+B1,256.0,fa_cell_days,True,12453.55,12177.834736112492,12729.265263887506,20,belief_x2,Simulated,Assumed,False
+B1,256.0,detect_route_never,True,0.545485629780714,0.5434083658519157,0.5475628937095124,20,belief_x2,Simulated,Assumed,False
+B1,256.0,repair_never,True,0.4787584454779682,0.47032015214464024,0.48719673881129616,20,belief_x2,Simulated,Assumed,False
+B1,256.0,unflagged_share,True,0.7034326226599716,0.7017114062618567,0.7051538390580866,20,belief_x2,Simulated,Assumed,False
+B1,256.0,changes_per_cell_year,False,3.3710513682189145,3.30637456789636,3.435728168541469,20,belief_x2,Simulated,Assumed,False
+B1,256.0,strict_fa_cell_days,False,25174.0,24815.047932316465,25532.952067683535,20,belief_x2,Simulated,Assumed,False
+B1,256.0,flagged_cell_days,False,267484.3,265887.8882681235,269080.7117318765,20,belief_x2,Simulated,Assumed,False
+B1,256.0,appear_median,False,4.0,3.8481560757617808,4.15184392423822,20,belief_x2,Simulated,Assumed,False
+B1,256.0,appear_never,False,0.7278126958645422,0.7254681834171073,0.7301572083119772,20,belief_x2,Simulated,Assumed,False
+B1,256.0,detect_route_median,False,0.0,0.0,0.0,20,belief_x2,Simulated,Assumed,False
+B1,256.0,detect_all_never,False,0.7909295550708503,0.789696852798008,0.7921622573436925,20,belief_x2,Simulated,Assumed,False
+B1,256.0,repair_median,False,6.175,5.898379292157101,6.451620707842898,20,belief_x2,Simulated,Assumed,False
+B1,256.0,repair_median_cens,False,69.925,18.935600257550668,120.91439974244932,20,belief_x2,Simulated,Assumed,False
+B1,256.0,repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x2,Simulated,Assumed,False
+B1,256.0,repair_uncleared_all,False,0.07097467762117551,0.06941468091670504,0.07253467432564599,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",fa_cell_days,True,12444.9,12170.523495169198,12719.276504830801,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_never,True,0.5455169336933197,0.5434477629081843,0.547586104478455,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_never,True,0.47883300304208076,0.47034764776436483,0.4873183583197967,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",unflagged_share,True,0.703480459133728,0.7017591579278516,0.7052017603396045,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",changes_per_cell_year,False,3.3719035045607297,3.307310854500936,3.4364961546205235,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",strict_fa_cell_days,False,25158.85,24800.096522701446,25517.60347729855,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",flagged_cell_days,False,267430.15,265830.53281840455,269029.7671815955,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_median,False,3.95,3.8453487972795846,4.054651202720415,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",appear_never,False,0.7278854074507575,0.7255152172911726,0.7302555976103423,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_route_median,False,0.0,0.0,0.0,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",detect_all_never,False,0.7909654349221019,0.7897389039712837,0.7921919658729202,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median,False,6.125,5.863371993198961,6.386628006801039,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_median_cens,False,69.875,18.875280208119605,120.8747197918804,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x2,Simulated,Assumed,False
+B2,"(256.0, 1)",repair_uncleared_all,False,0.07095088423132043,0.06938734578912374,0.07251442267351711,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",fa_cell_days,True,13281.85,13064.46712425358,13499.23287574642,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_never,True,0.13515006136501553,0.1337980266329471,0.13650209609708397,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_never,True,0.15083678028146222,0.146645102433727,0.15502845812919744,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",unflagged_share,True,0.2958713327861232,0.2935961451789252,0.29814652039332123,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",changes_per_cell_year,False,7.1008761401824305,7.073149110533418,7.128603169831443,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",strict_fa_cell_days,False,41135.05,40794.12574589812,41475.974254101886,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",flagged_cell_days,False,616443.4,613929.0321830865,618957.7678169135,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_median,False,7.0,7.0,7.0,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",appear_never,False,0.24279254327673558,0.23996031760416156,0.2456247689493096,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_route_median,False,0.0,0.0,0.0,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",detect_all_never,False,0.48452812073757257,0.4832057877858994,0.48585045368924573,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median,False,5.7,5.479957248724412,5.920042751275588,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_median_cens,False,6.1,5.955948205164753,6.244051794835246,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x2,Simulated,Assumed,False
+share,"(14, 0.3, 2)",repair_uncleared_all,False,0.04929997791647788,0.047834606343597395,0.05076534948935837,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",fa_cell_days,True,13880.65,13625.36521517168,14135.93478482832,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_never,True,0.09486803386033174,0.09394600373598844,0.09579006398467504,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_never,True,0.046339290912593666,0.0445001734539812,0.048178408371206134,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",unflagged_share,True,0.3212668076026771,0.3187956464578593,0.32373796874749494,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",changes_per_cell_year,False,21.320919347095536,21.25760962937976,21.38422906481131,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",strict_fa_cell_days,False,43249.7,42882.12323900933,43617.276760990666,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",flagged_cell_days,False,597805.2,595591.3990972158,600019.000902784,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",appear_never,False,0.16102017944955122,0.15885336158542301,0.16318699731367942,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",detect_all_never,False,0.4406331154993722,0.43977600045369525,0.4414902305450491,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_median_cens,False,1.0,1.0,1.0,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x2,Simulated,Assumed,False
+share_fine,"(3, 0.25, 2)",repair_uncleared_all,False,0.015413009064302086,0.014792464078486747,0.016033554050117426,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",fa_cell_days,True,13880.65,13625.36521517168,14135.93478482832,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_never,True,0.09486803386033174,0.09394600373598844,0.09579006398467504,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_never,True,0.046339290912593666,0.0445001734539812,0.048178408371206134,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",unflagged_share,True,0.3212668076026771,0.3187956464578593,0.32373796874749494,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",changes_per_cell_year,False,21.320919347095536,21.25760962937976,21.38422906481131,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",strict_fa_cell_days,False,43249.7,42882.12323900933,43617.276760990666,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",flagged_cell_days,False,597805.2,595591.3990972158,600019.000902784,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_median,False,1.0,1.0,1.0,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",appear_never,False,0.16102017944955122,0.15885336158542301,0.16318699731367942,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_route_median,False,0.0,0.0,0.0,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",detect_all_never,False,0.4406331154993722,0.43977600045369525,0.4414902305450491,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median,False,1.0,1.0,1.0,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_median_cens,False,1.0,1.0,1.0,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_all_n,False,4224.9,4196.094082972384,4253.705917027615,20,belief_x2,Simulated,Assumed,False
+share_alt,"(3, 0.25, 2)",repair_uncleared_all,False,0.015413009064302086,0.014792464078486747,0.016033554050117426,20,belief_x2,Simulated,Assumed,False
