@@ -1,0 +1,72 @@
+{
+  "rule": [
+    "A pothole belongs to window [a, b) only if a <= last_s < b; every other labelled hole is context and never a hit or a miss.",
+    "Setting 1 is the headline result: script 06 run 2, 'inside filter + any third', boxes of 0.30 and above, over the longer stretch (3 s before and after, cut at the video ends).",
+    "Setting 2 is the declared alternative, shown beside it and never put in its place: setting 1, then tracks merged when the boxes overlap by half of the smaller box in at least half of their shared frames, and a track needs 3 boxed frames.",
+    "Tracks are matched to all labelled holes of the longer stretch, context included, tolerance 0.25 s, any third.",
+    "Hit = a sure pothole of the window with at least one track; further tracks on it are duplicates.",
+    "False alarm = a track whose last box time is in [a, b) and that matches no labelled hole. Tracks on unsure or context holes are neither.",
+    "Hit rate = hits / sure potholes, and again with unsure holes counted as real.",
+    "False alarms per km use the km driven from a to b: phone GPS position at a, every second after it and b, straight lines between fixes, steps over script 16's speed limit dropped; if the GPS starts or ends up to 1 s inside the window the distance is scaled to the full window. Script 16's own value, which misses part of a second at the edges, is given beside it.",
+    "Never seen = a sure pothole of the window with no box of 0.30 or above anywhere in the road band from first_s to last_s; also given for its own third only.",
+    "95% intervals: the 10 drives are drawn again with replacement.",
+    "Whole drives (setting 1 only): the windows stand for all time outside the X or G1 clip of their drive, the clip stands for itself."
+  ],
+  "setting": [
+    "inside filter + any third",
+    true,
+    "any",
+    1,
+    0.7,
+    0.0
+  ],
+  "high": 0.3,
+  "low": 0.3,
+  "inside": 0.7,
+  "max_lost": 30,
+  "tol_s": 0.25,
+  "merge": [
+    0.5,
+    0.5,
+    3
+  ],
+  "bootstrap": [
+    10000,
+    42,
+    0.95
+  ],
+  "labels_sha256": "570ab381a286ca717a378d3ada4e325baa62262036bb8b52fd74646076ef191a",
+  "windows_sha256": "d69c2b023b6a20831c3717cf6739ee627bdfaabb3e9f8d01ef61a240918a29d7",
+  "boxes_sha256": {
+    "frames_11.csv": "a64be3398d157af84754249ed043b1b65a9342234484aa8bcff9cb93de997aaf",
+    "detections_11.csv": "4d463378f6347dda2d1c490df33ef21952acc4b88cdee26acfda6b27facd5c2e",
+    "summary_11.json": "6430d1057d05ca6497c6cc6335b7c33815c108182c6eacd2eb1b5a8525e2b31b"
+  },
+  "gps_sha256": {
+    "88.csv": "ba69820400a9312fa18f4ad170422513e00342c1e4dd9b79d29e362a6a77f554",
+    "89.csv": "c05f686473fa81ae124fb68624c9fd980e8decf99efc8c848b97fdc2369bebed",
+    "91.csv": "152adb80ccfac3afde3cb36ed797cd5f369abbc92119fce6b5e82b217886dcc1",
+    "92.csv": "fe0139867c03ae695e4ee8986237af6a03a241aff489590907d3d04d35628304",
+    "93.csv": "1fb0b28be6c410e4dff966c6aa9c550ea32a222232235d02d51ee9aad6537cee",
+    "95.csv": "b9e6df34103db2bfb72a116109732b8d49fe565bfcc2a01b97313f9792fdef6b",
+    "96.csv": "fc162008600a891e7209b9420764ff453f1d0ef01d7b34a79b0f697cf6e76ad7",
+    "100.csv": "790688de9733919b288d3b7d5f7b4ff4caadd0df0bdc1196facada418491350d",
+    "102.csv": "65c8a72e247756d8e79f42a6532d91f3eb0eafd553465d7f301533804ca17a89",
+    "103.csv": "dbd53848b4c8471a6ff469ed5fc19aebc96fbaa5b61a09a22b6b60a6539312c7"
+  },
+  "old_clips_sha256": {
+    "clips_06.csv": "acb6b7287596831855d11c5c7a4f15142fe6a887bc066af1ffab984aff1054de",
+    "potholes_06.csv": "638d162fb7415243aa43993fc221676a15e57e1a1cba8a715829294f1475ec11",
+    "tracking_clips.csv": "d53ddddc4961f4961c7ff7c64b775993ec0c7c63465665ce050a19f48f5b1a47"
+  },
+  "code_sha256": {
+    "scripts/59_ordinary_roads.py": "88cf799a5fd55333cbea27171cfbe5bae3bcf578bbb80606b99e8b3224995a37",
+    "irat/label_files.py": "7297d8de199e489af21d9fe798d4c8f2d49bb26a974dd90d23261599c0cd3680",
+    "irat/tracking.py": "8936e0b4a722f09dece69c34cc60d26ad6e94200e1bcd61d800860a8c34c1b22",
+    "irat/ordinary_roads.py": "d649fa8decd1ef43086594f7afef43629b4f77167fcf602c69b4a82b60fadc8d",
+    "scripts/06_tracking.py": "7431f2dec589ad08cf2be4d1ba4e64d8dd9924bec27591f05c274becfcfd7e15",
+    "scripts/12_fusion_tracks.py": "75b37819ec9792a562c5dccd621abfb7801f5d1dbef01711ca8d87d5e6472a3a",
+    "scripts/16_false_alarm_rate.py": "69bb246160562915882536d0b091d04c1f1e7aee32f1ec37ffb5480faf64725b"
+  },
+  "written_utc": "2026-12-24T18:35:16+00:00"
+}

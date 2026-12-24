@@ -1,0 +1,313 @@
+setting,clip,track,t0,t1,frames,pothole_id,kind
+setting 1,R02,1,82.147,82.181,2,,false
+setting 1,R04,1,0.866,1.1,8,R04-01,context sure
+setting 1,R04,4,13.63,14.096,15,,false
+setting 1,R04,7,26.26,26.76,8,,false
+setting 1,R04,9,27.194,27.294,3,,false
+setting 1,R04,10,31.792,31.992,3,,outside
+setting 1,R04,13,34.192,34.292,4,R04-06,context unsure
+setting 2,R04,1,0.866,1.1,8,R04-01,context sure
+setting 2,R04,4,13.63,14.096,15,,false
+setting 2,R04,7,26.26,26.76,8,,false
+setting 2,R04,9,27.194,27.294,3,,false
+setting 2,R04,10,31.792,31.992,3,,outside
+setting 2,R04,13,34.192,34.292,4,R04-06,context unsure
+setting 1,R05,2,34.192,34.292,4,R05-01,context unsure
+setting 1,R05,3,42.889,42.922,2,,false
+setting 1,R05,5,43.856,43.89,2,R05-02,unsure
+setting 1,R05,8,44.789,44.823,2,R05-04,unsure
+setting 1,R05,9,55.087,55.154,3,,false
+setting 1,R05,10,56.92,56.953,2,,false
+setting 1,R05,12,61.185,61.352,4,R05-07,unsure
+setting 1,R05,14,63.652,63.818,5,R05-09,unsure
+setting 2,R05,2,34.192,34.292,4,R05-01,context unsure
+setting 2,R05,9,55.087,55.154,3,,false
+setting 2,R05,12,61.185,61.352,4,R05-07,unsure
+setting 2,R05,14,63.652,63.818,5,R05-09,unsure
+setting 1,R06,9,104.442,104.475,2,R06-08,context unsure
+setting 1,R07,1,179.924,180.058,5,,outside
+setting 1,R07,5,186.123,186.256,4,,false
+setting 1,R07,8,200.719,200.786,3,,false
+setting 1,R07,9,201.519,201.552,2,R07-02,sure
+setting 1,R07,19,209.817,210.184,11,R07-03,unsure
+setting 1,R07,21,210.084,210.117,2,R07-03,unsure
+setting 1,R07,23,210.984,211.084,4,,outside
+setting 1,R07,25,212.617,212.75,3,R07-04,context unsure
+setting 1,R07,28,212.983,213.183,4,R07-04,context unsure
+setting 1,R07,31,213.95,213.983,2,R07-04,context unsure
+setting 2,R07,1,179.924,180.058,5,,outside
+setting 2,R07,5,186.123,186.256,4,,false
+setting 2,R07,8,200.719,200.786,3,,false
+setting 2,R07,19,209.817,210.184,11,R07-03,unsure
+setting 2,R07,23,210.984,211.084,4,,outside
+setting 2,R07,25,212.617,212.75,3,R07-04,context unsure
+setting 2,R07,28,212.983,213.183,4,R07-04,context unsure
+setting 1,R08,3,26.86,27.26,13,R08-03,sure
+setting 1,R08,4,27.227,27.56,6,R08-04,sure
+setting 1,R08,6,29.126,29.16,2,,false
+setting 1,R08,9,32.092,32.392,8,R08-06,sure
+setting 1,R08,10,32.226,33.026,17,R08-06,sure
+setting 1,R08,11,32.392,32.859,11,R08-06,sure
+setting 1,R08,14,32.626,32.826,5,R08-09,unsure
+setting 1,R08,15,32.692,32.792,4,R08-06,sure
+setting 1,R08,17,32.792,34.792,57,R08-11,sure
+setting 1,R08,20,32.892,33.859,27,R08-11,sure
+setting 1,R08,22,32.992,33.325,7,R08-08,sure
+setting 1,R08,25,33.425,33.525,4,R08-09,unsure
+setting 1,R08,28,34.159,34.992,8,R08-11,sure
+setting 1,R08,29,34.492,36.491,46,R08-12,sure
+setting 1,R08,34,35.392,35.725,11,R08-12,sure
+setting 1,R08,36,36.125,36.991,27,R08-13,sure
+setting 1,R08,46,37.691,37.724,2,R08-14,unsure
+setting 1,R08,51,40.89,41.424,12,R08-15,sure
+setting 1,R08,62,45.723,46.589,26,R08-16,sure
+setting 1,R08,82,46.189,46.389,7,R08-16,sure
+setting 1,R08,85,46.356,46.622,8,R08-16,sure
+setting 1,R08,87,46.422,46.522,4,,false
+setting 1,R08,89,46.489,46.522,2,R08-19,unsure
+setting 1,R08,90,46.556,46.589,2,R08-16,sure
+setting 1,R08,93,46.922,47.022,4,R08-21,context sure
+setting 1,R08,94,46.989,48.122,34,R08-21,context sure
+setting 1,R08,96,47.056,48.689,50,R08-22,context sure
+setting 1,R08,100,47.256,50.088,72,R08-27,context sure
+setting 1,R08,103,47.356,47.389,2,R08-21,context sure
+setting 1,R08,106,47.622,48.255,20,R08-21,context sure
+setting 1,R08,108,47.722,49.622,54,R08-26,context sure
+setting 1,R08,111,47.955,49.222,38,R08-25,context sure
+setting 1,R08,113,48.289,48.555,9,R08-23,context sure
+setting 1,R08,114,48.455,49.355,26,R08-25,context sure
+setting 1,R08,117,48.522,49.055,12,R08-26,context sure
+setting 1,R08,121,48.655,48.922,6,R08-26,context sure
+setting 1,R08,126,48.889,48.922,2,R08-26,context sure
+setting 1,R08,132,48.989,49.055,3,R08-26,context sure
+setting 1,R08,134,49.089,49.122,2,R08-26,context sure
+setting 1,R08,137,49.222,49.255,2,R08-25,context sure
+setting 1,R08,140,49.322,49.388,3,R08-26,context sure
+setting 1,R08,144,49.488,49.522,2,R08-31,context sure
+setting 1,R08,146,49.522,49.788,9,R08-31,context sure
+setting 1,R08,147,49.555,49.588,2,R08-27,context sure
+setting 1,R08,151,49.655,50.488,8,R08-31,context sure
+setting 1,R08,152,49.688,50.322,17,R08-31,context sure
+setting 1,R08,154,49.688,49.755,3,R08-27,context sure
+setting 1,R08,162,49.988,50.488,14,R08-31,context sure
+setting 1,R08,167,50.122,50.488,12,R08-31,context sure
+setting 1,R08,173,50.288,50.322,2,R08-31,context sure
+setting 2,R08,3,26.86,27.26,13,R08-03,sure
+setting 2,R08,4,27.227,27.56,6,R08-04,sure
+setting 2,R08,9,32.092,33.026,23,R08-06,sure
+setting 2,R08,14,32.626,32.826,5,R08-09,unsure
+setting 2,R08,15,32.692,32.792,4,R08-06,sure
+setting 2,R08,17,32.792,34.992,60,R08-11,sure
+setting 2,R08,20,32.892,33.859,27,R08-11,sure
+setting 2,R08,22,32.992,33.325,7,R08-08,sure
+setting 2,R08,25,33.425,33.525,4,R08-09,unsure
+setting 2,R08,29,34.492,36.491,46,R08-12,sure
+setting 2,R08,34,35.392,35.725,11,R08-12,sure
+setting 2,R08,36,36.125,36.991,27,R08-13,sure
+setting 2,R08,51,40.89,41.424,12,R08-15,sure
+setting 2,R08,62,45.723,46.589,27,R08-16,sure
+setting 2,R08,82,46.189,46.389,7,R08-16,sure
+setting 2,R08,85,46.356,46.622,8,R08-16,sure
+setting 2,R08,93,46.922,47.022,4,R08-21,context sure
+setting 2,R08,94,46.989,48.122,34,R08-21,context sure
+setting 2,R08,96,47.056,48.689,50,R08-22,context sure
+setting 2,R08,100,47.256,50.088,73,R08-27,context sure
+setting 2,R08,106,47.622,48.255,20,R08-21,context sure
+setting 2,R08,108,47.722,49.622,57,R08-26,context sure
+setting 2,R08,111,47.955,49.222,38,R08-25,context sure
+setting 2,R08,113,48.289,48.555,9,R08-23,context sure
+setting 2,R08,114,48.455,49.355,26,R08-25,context sure
+setting 2,R08,132,48.989,49.055,3,R08-26,context sure
+setting 2,R08,140,49.322,49.388,3,R08-26,context sure
+setting 2,R08,146,49.522,49.788,9,R08-31,context sure
+setting 2,R08,151,49.655,50.488,8,R08-31,context sure
+setting 2,R08,152,49.688,50.322,17,R08-31,context sure
+setting 2,R08,154,49.688,49.755,3,R08-27,context sure
+setting 2,R08,162,49.988,50.488,14,R08-31,context sure
+setting 2,R08,167,50.122,50.488,12,R08-31,context sure
+setting 1,R09,11,29.959,30.125,6,,false
+setting 2,R09,11,29.959,30.125,6,,false
+setting 1,R12,1,25.894,26.094,4,R12-02,sure
+setting 1,R12,3,26.894,27.094,7,,false
+setting 1,R12,4,29.127,29.16,2,,false
+setting 1,R12,8,39.191,39.491,10,R12-05,context sure
+setting 2,R12,1,25.894,26.094,4,R12-02,sure
+setting 2,R12,3,26.894,27.094,7,,false
+setting 2,R12,8,39.191,39.491,10,R12-05,context sure
+setting 1,R13,1,39.191,39.491,10,R13-01,context sure
+setting 1,R13,8,46.556,46.623,3,,false
+setting 1,R13,9,47.089,47.422,10,,false
+setting 1,R13,10,47.389,48.121,19,,false
+setting 1,R13,16,48.121,48.188,3,R13-06,sure
+setting 1,R13,17,48.454,48.488,2,R13-06,sure
+setting 1,R13,21,50.622,51.421,23,R13-10,sure
+setting 1,R13,22,50.888,51.521,13,R13-10,sure
+setting 1,R13,27,52.288,52.321,2,,false
+setting 1,R13,29,52.921,53.154,4,,false
+setting 1,R13,31,53.021,53.888,26,R13-11,sure
+setting 1,R13,35,57.753,58.92,27,R13-13,sure
+setting 1,R13,37,58.02,58.52,15,R13-16,unsure
+setting 1,R13,47,71.717,72.35,13,R13-27,context sure
+setting 1,R13,48,74.316,74.349,2,,outside
+setting 2,R13,1,39.191,39.491,10,R13-01,context sure
+setting 2,R13,8,46.556,46.623,3,,false
+setting 2,R13,9,47.089,47.422,10,,false
+setting 2,R13,10,47.389,48.121,19,,false
+setting 2,R13,16,48.121,48.188,3,R13-06,sure
+setting 2,R13,21,50.622,51.521,27,R13-10,sure
+setting 2,R13,29,52.921,53.888,28,R13-11,sure
+setting 2,R13,35,57.753,58.92,27,R13-13,sure
+setting 2,R13,37,58.02,58.52,15,R13-16,unsure
+setting 2,R13,47,71.717,72.35,13,R13-27,context sure
+setting 1,R14,1,74.316,74.349,2,,outside
+setting 1,R14,12,88.313,88.346,2,,false
+setting 1,R14,14,88.946,90.446,30,R14-09,sure
+setting 1,R14,36,95.045,95.278,5,R14-12,sure
+setting 1,R14,41,95.678,95.844,5,R14-13,unsure
+setting 1,R14,44,96.444,96.478,2,R14-12,sure
+setting 1,R14,45,98.81,99.21,11,R14-15,unsure
+setting 1,R14,49,100.043,101.077,25,,false
+setting 1,R14,53,101.676,102.01,11,,false
+setting 1,R14,55,102.076,102.11,2,,false
+setting 1,R14,62,102.609,102.643,2,R14-17,unsure
+setting 1,R14,65,103.043,103.576,16,R14-20,sure
+setting 1,R14,70,103.709,103.843,5,R14-23,sure
+setting 1,R14,72,103.809,103.976,5,R14-20,sure
+setting 1,R14,74,104.276,104.476,5,R14-23,sure
+setting 1,R14,76,105.609,106.409,21,R14-24,sure
+setting 2,R14,14,88.946,90.446,30,R14-09,sure
+setting 2,R14,36,95.045,95.278,5,R14-12,sure
+setting 2,R14,41,95.678,95.844,5,R14-13,unsure
+setting 2,R14,45,98.81,99.21,11,R14-15,unsure
+setting 2,R14,49,100.043,101.077,25,,false
+setting 2,R14,53,101.676,102.01,11,,false
+setting 2,R14,65,103.043,103.576,16,R14-20,sure
+setting 2,R14,70,103.709,103.843,5,R14-23,sure
+setting 2,R14,72,103.809,103.976,5,R14-20,sure
+setting 2,R14,74,104.276,104.476,5,R14-23,sure
+setting 2,R14,76,105.609,106.409,21,R14-24,sure
+setting 1,R15,2,112.107,112.407,10,R15-03,sure
+setting 1,R15,7,117.406,117.439,2,R15-04,sure
+setting 1,R15,8,117.473,117.839,7,R15-04,sure
+setting 1,R15,9,123.105,123.971,27,R15-05,sure
+setting 1,R15,10,125.138,125.371,4,R15-06,unsure
+setting 1,R15,12,126.737,126.87,4,R15-07,unsure
+setting 1,R15,21,129.37,129.936,14,R15-09,sure
+setting 1,R15,26,130.403,130.436,2,R15-11,sure
+setting 1,R15,28,131.469,131.603,4,R15-12,sure
+setting 1,R15,30,134.435,134.935,16,R15-14,unsure
+setting 1,R15,41,137.001,137.235,7,R15-16,unsure
+setting 1,R15,43,138.134,138.334,7,R15-17,unsure
+setting 1,R15,47,141.933,142.7,23,R15-20,context sure
+setting 1,R15,56,144.733,144.999,9,R15-22,context sure
+setting 2,R15,2,112.107,112.407,10,R15-03,sure
+setting 2,R15,8,117.473,117.839,7,R15-04,sure
+setting 2,R15,9,123.105,123.971,27,R15-05,sure
+setting 2,R15,10,125.138,125.371,4,R15-06,unsure
+setting 2,R15,12,126.737,126.87,4,R15-07,unsure
+setting 2,R15,21,129.37,129.936,14,R15-09,sure
+setting 2,R15,28,131.469,131.603,4,R15-12,sure
+setting 2,R15,30,134.435,134.935,16,R15-14,unsure
+setting 2,R15,41,137.001,137.235,7,R15-16,unsure
+setting 2,R15,43,138.134,138.334,7,R15-17,unsure
+setting 2,R15,47,141.933,142.7,23,R15-20,context sure
+setting 2,R15,56,144.733,144.999,9,R15-22,context sure
+setting 1,R16,2,164.195,166.061,39,R16-04,context unsure
+setting 1,R16,3,165.228,165.461,8,R16-03,context sure
+setting 2,R16,2,164.195,166.061,39,R16-04,context unsure
+setting 2,R16,3,165.228,165.461,8,R16-03,context sure
+setting 1,R17,2,185.023,185.423,7,,false
+setting 1,R17,7,199.386,199.486,3,,false
+setting 2,R17,2,185.023,185.423,7,,false
+setting 2,R17,7,199.386,199.486,3,,false
+setting 1,R18,1,63.819,64.517,10,R18-04,sure
+setting 1,R18,9,68.019,68.885,8,R18-09,sure
+setting 1,R18,10,68.152,69.085,12,R18-09,sure
+setting 1,R18,11,68.918,69.152,3,R18-10,unsure
+setting 1,R18,13,70.784,71.417,10,R18-11,unsure
+setting 1,R18,26,72.084,72.151,3,R18-13,unsure
+setting 1,R18,30,72.684,72.751,3,R18-14,sure
+setting 1,R18,31,72.851,75.25,18,R18-18,unsure
+setting 1,R18,32,73.551,74.684,15,R18-14,sure
+setting 1,R18,35,74.517,75.284,12,R18-17,sure
+setting 1,R18,36,74.551,75.617,4,R18-17,sure
+setting 1,R18,37,74.617,74.784,4,R18-17,sure
+setting 1,R18,40,76.584,76.65,3,R18-21,sure
+setting 1,R18,44,78.217,79.45,25,R18-21,sure
+setting 1,R18,45,86.38,86.847,13,R18-25,unsure
+setting 1,R18,48,87.38,87.413,2,R18-25,unsure
+setting 1,R18,50,88.314,88.747,7,,false
+setting 1,R18,53,89.314,89.781,10,,false
+setting 1,R18,54,89.814,90.047,8,R18-29,unsure
+setting 2,R18,1,63.819,64.517,10,R18-04,sure
+setting 2,R18,9,68.019,68.885,8,R18-09,sure
+setting 2,R18,10,68.152,69.085,12,R18-09,sure
+setting 2,R18,11,68.918,69.152,3,R18-10,unsure
+setting 2,R18,13,70.784,71.417,10,R18-11,unsure
+setting 2,R18,26,72.084,72.151,3,R18-13,unsure
+setting 2,R18,30,72.684,72.751,3,R18-14,sure
+setting 2,R18,31,72.851,75.25,18,R18-18,unsure
+setting 2,R18,32,73.551,74.684,15,R18-14,sure
+setting 2,R18,35,74.517,75.617,14,R18-17,sure
+setting 2,R18,37,74.617,74.784,4,R18-17,sure
+setting 2,R18,40,76.584,76.65,3,R18-21,sure
+setting 2,R18,44,78.217,79.45,25,R18-21,sure
+setting 2,R18,45,86.38,86.847,13,R18-25,unsure
+setting 2,R18,50,88.314,88.747,7,,false
+setting 2,R18,53,89.314,89.781,10,,false
+setting 2,R18,54,89.814,90.047,8,R18-29,unsure
+setting 1,R21,7,28.987,29.054,3,,false
+setting 1,R21,11,29.624,29.891,9,,false
+setting 1,R21,14,31.292,31.359,3,,false
+setting 1,R21,18,40.557,40.591,2,,false
+setting 2,R21,7,28.987,29.054,3,,false
+setting 2,R21,11,29.624,29.891,9,,false
+setting 2,R21,14,31.292,31.359,3,,false
+setting 1,R22,11,192.055,192.289,7,R22-05,sure
+setting 1,R22,12,192.122,192.155,2,R22-03,sure
+setting 1,R22,14,192.289,192.689,13,R22-05,sure
+setting 1,R22,15,193.922,196.254,22,,false
+setting 1,R22,18,195.555,195.621,3,,false
+setting 1,R22,23,197.821,197.854,2,,false
+setting 1,R22,28,200.153,200.453,10,R22-07,unsure
+setting 1,R22,33,201.786,202.686,24,,false
+setting 1,R22,39,204.085,205.985,31,R22-06,sure
+setting 1,R22,45,206.685,208.685,50,R22-09,sure
+setting 1,R22,47,206.985,208.485,19,R22-09,sure
+setting 1,R22,52,208.085,208.418,9,R22-09,sure
+setting 1,R22,53,208.418,208.452,2,R22-09,sure
+setting 1,R22,55,208.785,208.818,2,R22-09,sure
+setting 1,R22,56,210.518,211.518,6,,false
+setting 1,R22,57,211.018,212.284,22,R22-09,sure
+setting 2,R22,11,192.055,192.289,7,R22-05,sure
+setting 2,R22,14,192.289,192.689,13,R22-05,sure
+setting 2,R22,15,193.922,196.254,22,,false
+setting 2,R22,18,195.555,195.621,3,,false
+setting 2,R22,28,200.153,200.453,10,R22-07,unsure
+setting 2,R22,33,201.786,202.686,24,,false
+setting 2,R22,39,204.085,205.985,31,R22-06,sure
+setting 2,R22,45,206.685,208.685,55,R22-09,sure
+setting 2,R22,47,206.985,208.485,19,R22-09,sure
+setting 2,R22,56,210.518,211.518,6,,false
+setting 2,R22,57,211.018,212.284,22,R22-09,sure
+setting 1,R23,5,20.229,21.095,26,R23-03,unsure
+setting 1,R23,10,21.195,21.228,2,R23-03,unsure
+setting 1,R23,11,21.595,21.628,2,,false
+setting 1,R23,12,21.628,21.828,6,,false
+setting 1,R23,17,28.16,28.727,11,,false
+setting 1,R23,19,32.026,32.259,7,,outside
+setting 2,R23,5,20.229,21.095,26,R23-03,unsure
+setting 2,R23,12,21.628,21.828,6,,false
+setting 2,R23,17,28.16,28.727,11,,false
+setting 2,R23,19,32.026,32.259,7,,outside
+setting 1,R24,1,32.026,32.259,7,,outside
+setting 1,R24,5,46.289,46.622,10,,false
+setting 1,R24,10,52.654,52.854,4,,false
+setting 1,R24,11,57.153,57.186,2,,false
+setting 1,R24,18,61.152,61.652,16,R24-02,sure
+setting 1,R24,19,65.284,65.818,14,R24-03,context unsure
+setting 2,R24,1,32.026,32.259,7,,outside
+setting 2,R24,5,46.289,46.622,10,,false
+setting 2,R24,10,52.654,52.854,4,,false
+setting 2,R24,18,61.152,61.652,16,R24-02,sure
+setting 2,R24,19,65.284,65.818,14,R24-03,context unsure

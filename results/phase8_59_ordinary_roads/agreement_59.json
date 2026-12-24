@@ -1,0 +1,23 @@
+{
+  "all_labels": {
+    "matched": 181,
+    "only_1": 5,
+    "only_2": 30,
+    "sure_unsure": 15,
+    "edge": 0
+  },
+  "in_window": {
+    "matched": 133,
+    "only_1": 4,
+    "only_2": 27
+  },
+  "agreement_all": 0.9118387909319899,
+  "agreement_in_window": 0.8956228956228957,
+  "same_sure": 0.9171270718232044,
+  "kappa_sure": 0.8268826117452017,
+  "windows_both_empty": 3,
+  "sha256": [
+    "67f742c7eae71022a96b57c25ec0c131acfe28bb036f11ed04241090589911d9",
+    "3857faefde5b723d4ed04e507eb4edf4d1ad74b5dbb7d216a03bd7158dc9045e"
+  ]
+}
