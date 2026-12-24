@@ -10,13 +10,13 @@ K.header("IRAT", "Intelligent road quality assessment",
 
 book = K.book()
 grid = K.table("tables/phase6_grid_33.csv")
-methods = K.table("tables/phase4_methods_22.csv")
+fair = K.fair_test()
 modes = K.table("tables/phase7_modes_39.csv")
 wards = K.table("tables/phase5_metrics_30.csv").set_index("model")
 
 
-def city(method, metric):
-    return D.central_metric(methods, method, metric)["mean"]
+def same(method):
+    return D.fair_metric(fair, method, "detect_route_never")
 
 
 def known(mode):
@@ -31,12 +31,11 @@ if checks:
 else:
     fairness_line = f"Bus cameras flag the area around {known('F0')} of potholes before they are repaired. Complaints alone reveal {known('C0')}."
 central = grid[grid["central"]].set_index("scheduler")
-map_label = book.label("phase4_methods_22.csv", "mean")
 
 K.answer([
     ("Detect.", f"One drive past finds {D.fmt(C.SIM_DETECT_PER_PASS, 'pct0')} of the clear potholes in the test clips.", "Measured"),
-    ("Map.", f"After a flagged cell is fully repaired, the new map removes its flag {D.fmt(1 - city('map', 'repair_never'), 'pct0')} of the time. "
-             f"The minor project's method does so {D.fmt(1 - city('B1', 'repair_never'), 'pct0')} of the time.", map_label),
+    ("Map.", f"Set to raise about the same number of false alarms, the new map never finds {D.fmt(same('map'), 'pct0')} of the potholes on bus routes and the minor project's method never finds {D.fmt(same('B1'), 'pct0')}. "
+             "A simple rule that counts recent passes does about as well as the new map.", "Simulated"),
     ("Predict.", f"A model trained on Chicago ranks Bengaluru wards better than last month's complaints ({D.fmt(wards.loc['Chicago', 'spearman'], 'dec2')} against "
                  f"{D.fmt(wards.loc['B0', 'spearman'], 'dec2')}, where 1 is perfect), but no better than a 12-month average ({D.fmt(wards.loc['B1_mean12', 'spearman'], 'dec2')}).",
      book.label("phase5_metrics_30.csv", "spearman")),

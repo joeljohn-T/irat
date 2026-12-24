@@ -16,6 +16,7 @@ dates, post = K.posterior()
 count = K.potholes()
 metrics = K.table("city/seed101_metrics.csv")
 methods = K.table("tables/phase4_methods_22.csv")
+fair = K.fair_test()
 days = post.shape[0]
 lab_post = "Simulated"
 lab_mean = book.label("phase4_methods_22.csv", "mean")
@@ -26,12 +27,18 @@ def mean_of(method, metric):
     return D.central_metric(methods, method, metric)["mean"]
 
 
+def same(method, metric):
+    return D.fair_metric(fair, method, metric)
+
+
 K.answer([
     ("A flag is usually right.", f"Over the year, {D.fmt(year['right'], 'pct0')} of flagged cells really held a pothole. Potholes are common on these routes, though: "
                                  f"flagging every cell would be right {D.fmt(year['with_pothole'], 'pct0')} of the time.", lab_post),
     ("But it misses a lot.", f"On an average day, {D.fmt(year['missed'], 'pct0')} of the cells holding a pothole are not flagged.", lab_post),
-    ("Its clearest gain is removing flags after a repair.", f"The new map never clears {D.fmt(mean_of('map', 'repair_never'), 'pct0')} of repaired cells. "
-                                                       f"The minor project's method never clears {D.fmt(mean_of('B1', 'repair_never'), 'pct0')}.", lab_mean),
+    ("Its clearest gain is finding potholes without more false alarms.", f"Set to raise about the same number of false alarms, the new map never finds {D.fmt(same('map', 'detect_route_never'), 'pct0')} of the potholes on bus routes. "
+                                                                         f"The minor project's method never finds {D.fmt(same('B1', 'detect_route_never'), 'pct0')}.", "Simulated"),
+    ("A simple rule does about as well.", f"It flags a cell when enough of the last 3 days' passes saw a pothole. It finds as many potholes and leaves fewer repaired cells flagged: {D.fmt(same('share_fine', 'repair_never'), 'pct0')} never cleared, against {D.fmt(same('map', 'repair_never'), 'pct0')} for the new map. "
+                                          f"But of the potholes a bus can see, it leaves more pothole days without a flag, {D.fmt(same('share_fine', 'unflagged_share'), 'pct0')} against {D.fmt(same('map', 'unflagged_share'), 'pct0')}, and its flags switch on and off about twice as often.", "Simulated"),
 ])
 
 
@@ -81,8 +88,13 @@ share = pd.DataFrame([dict(method=D.MAP_NAMES[m], missed=mean_of(m, "detect_rout
 K.plot(F.grouped_bars(share, "method", ["missed", "stuck"], ["Potholes never flagged", "Repaired cells never cleared"], [D.INK, D.AMBER], height=320, percent=True), key="map_methods")
 K.caption("Average of 20 simulated years. Lower is better for both bars. Label: " + D.chip_html(lab_mean))
 K.note("Never flagged means not flagged on any day before the repair, so it is far lower than the share missed on one average day. Only potholes on roads a bus passes are counted. The Fairness page counts every pothole in the city, so smaller shares are found there.")
-K.note("The minor method runs here at the setting that gave it the fewest false alarms, and it still raises about "
-       f"{mean_of('B1', 'fa_cell_days') / mean_of('map', 'fa_cell_days'):.0f} times the false alarms of the new map. The new map wins up to about 1 false detection per km of road. From 2 per km the result is mixed.")
+K.note("The methods in this chart are not at the same false alarm level: here the minor method still raises about "
+       f"{mean_of('B1', 'fa_cell_days') / mean_of('map', 'fa_cell_days'):.0f} times as many as the new map. In this first test the new map wins up to about 1 false detection per km of road, and from 2 per km the result is mixed.")
+K.note("A second test, on 20 other simulated years, set them to about the same level. The new map still wins against the minor method, but not clearly against a simple rule. "
+       "Once a fifth of the cells are rough road with many false detections, the result against the minor method is mixed.")
+
+with K.details("Details: every method at about the same false alarm level"):
+    K.fair_table()
 
 with K.details("Details: exact numbers"):
     table = pd.DataFrame([{"Method": D.MAP_NAMES[m], "False alarm cell-days": mean_of(m, "fa_cell_days"), "Flagged cell-days": mean_of(m, "flagged_cell_days"),

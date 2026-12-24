@@ -48,6 +48,7 @@ MODE_NAMES = {
     "F4": "Buses + van + complaints",
 }
 PLACEMENT_NAMES = {"P2": "Potholes spread evenly by road length", "P1": "Potholes spread like the 2022 city survey"}
+FAIR_NAMES = {"map": "New map", "B1": "Minor project's method", "share": "Simple rule, 14 days", "share_fine": "Simple rule, 3 days"}
 MAP_NAMES = {"map": "New map", "B1": "Minor project's method", "B2": "Minor method + clearing rule", "flag_all": "Flag every cell"}
 CHICAGO_MODEL_NAMES = {
     "B0": "Last month",
@@ -519,6 +520,19 @@ def central_metric(methods, method, metric, variant="central"):
     if r.empty:
         raise KeyError((method, metric, variant))
     return r.iloc[0]
+
+
+def fair_metric(table, method, metric, case="central_P2"):
+    r = table[(table["method"] == method) & (table["metric"] == metric) & (table["case"] == case)]
+    if len(r) != 1:
+        raise KeyError((method, metric, case))
+    return float(r.iloc[0]["mean"])
+
+
+def fair_frame(table):
+    return pd.DataFrame([{"Method": name, "False alarm cell-days": fair_metric(table, m, "fa_cell_days"), "Potholes never found (%)": 100 * fair_metric(table, m, "detect_route_never"),
+                          "Repaired cells never cleared (%)": 100 * fair_metric(table, m, "repair_never"), "Pothole cell-days not flagged (%)": 100 * fair_metric(table, m, "unflagged_share"),
+                          "Flag changes per cell per year": fair_metric(table, m, "changes_per_cell_year")} for m, name in FAIR_NAMES.items()])
 
 
 def pick_scheduler_row(grid, budget_share, crew, scheduler):

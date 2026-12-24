@@ -218,6 +218,38 @@ def test_central_metric_and_scheduler_pick():
         D.pick_scheduler_row(grid, 0.5, 2000, "x")
 
 
+def fair_rows():
+    keys = ("fa_cell_days", "detect_route_never", "repair_never", "unflagged_share", "changes_per_cell_year")
+    return pd.DataFrame([dict(method=m, metric=k, case=c, mean=10 * i + j + (0 if c == "central_P2" else 500)) for i, m in enumerate(D.FAIR_NAMES) for j, k in enumerate(keys) for c in ("central_P2", "hidden")])
+
+
+def test_fair_metric_and_table_by_hand():
+    t = fair_rows()
+    assert D.fair_metric(t, "B1", "repair_never") == 12.0 and D.fair_metric(t, "B1", "repair_never", "hidden") == 512.0
+    with pytest.raises(KeyError):
+        D.fair_metric(t, "B1", "speed")
+    with pytest.raises(KeyError):
+        D.fair_metric(pd.concat([t, t]), "B1", "repair_never")
+    f = D.fair_frame(t)
+    assert f["Method"].tolist() == list(D.FAIR_NAMES.values()) and f.iloc[1, 1:].tolist() == [10.0, 1100.0, 1200.0, 1300.0, 14.0]
+
+
+def test_words_about_the_fair_test_hold_in_its_saved_results():
+    t = D.read_result(f"{C.FAIR_RESULTS.name}/methods_60.csv")
+    c = D.read_result(f"{C.FAIR_RESULTS.name}/compare_60.csv")
+    m = lambda method, metric: D.fair_metric(t, method, metric)
+    params = t[t["case"] == "central_P2"].groupby("method")["param"].first()
+    assert params["share"] == "(14, 0.3, 2)" and params["share_fine"] == "(3, 0.25, 2)"
+    assert all(abs(m(x, "fa_cell_days") / m("map", "fa_cell_days") - 1) < 0.1 for x in D.FAIR_NAMES)
+    assert m("map", "detect_route_never") < 0.2 * m("B1", "detect_route_never")
+    assert abs(m("share_fine", "detect_route_never") - m("map", "detect_route_never")) < 0.01
+    assert m("share_fine", "repair_never") < m("map", "repair_never") and m("share_fine", "unflagged_share") > m("map", "unflagged_share")
+    assert 1.9 < m("share_fine", "changes_per_cell_year") / m("map", "changes_per_cell_year") < 2.5
+    v = c.groupby(["case", "baseline"])["verdict"].first()
+    assert v[("central_P2", "B1")] == "WIN" and v[("central_P2", "share_fine")] == "MIXED" and v[("rough_20", "B1")] == "MIXED"
+    assert not c["may_claim_share"].any()
+
+
 def test_ward_repair_counts():
     sel = pd.DataFrame(dict(ward_no=[1, 1, 2], a=[1, 1, 0]))
     assert D.ward_repair_counts(sel, "a").to_dict() == {1: 2, 2: 0}

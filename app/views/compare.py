@@ -24,6 +24,7 @@ checks = K.claim_checks()
 lab = s["label"]
 book = K.book()
 methods = K.table("tables/phase4_methods_22.csv")
+fair = K.fair_test()
 lab_mean = book.label("phase4_methods_22.csv", "mean")
 base = K.result("phase2_baseline/baseline_results.csv")
 detect = K.result("phase2_comparison/test_results.csv")
@@ -35,12 +36,17 @@ def mean_of(method, metric):
     return D.central_metric(methods, method, metric)["mean"]
 
 
+def same(method):
+    return D.fair_metric(fair, method, "detect_route_never")
+
+
 lines = [
     ("The new map notices repairs.", f"Both maps had flagged {D.fmt(s['repairs'], 'int')} spots that were then fully repaired. The new map removed its flag on {D.fmt(s['new_share'], 'pct0')} of them before a new pothole came. "
                                      f"The old map did so on {D.fmt(s['old_share'], 'pct0')}. "
                                      + (f"An improved old map, which clears a spot after {checks['improved_old_map']['empty_passes']} bus passes in a row see nothing, reaches {D.fmt(checks['improved_old_map']['share'], 'pct0')}. " if checks else "") +
                                      f"When each map is judged on every spot it had flagged itself, over 20 simulated years, the shares are {D.fmt(1 - mean_of('map', 'repair_never'), 'pct0')} and {D.fmt(1 - mean_of('B1', 'repair_never'), 'pct0')}.", D.weakest([lab, lab_mean])),
-    ("It gives far fewer false alarms.", f"In this year the old map raises {s['old_false'] / s['new_false']:.0f} times as many. Over 20 simulated years it is {mean_of('B1', 'fa_cell_days') / mean_of('map', 'fa_cell_days'):.0f} times.", D.weakest([lab, lab_mean])),
+    ("At the settings shown here, it gives far fewer false alarms.", f"In this year the old map raises {s['old_false'] / s['new_false']:.0f} times as many. Over 20 simulated years it is {mean_of('B1', 'fa_cell_days') / mean_of('map', 'fa_cell_days'):.0f} times. "
+                                                                     f"The old map can be made strict enough to raise about as few, but then it never finds {D.fmt(same('B1'), 'pct0')} of the potholes on bus routes. The new map never finds {D.fmt(same('map'), 'pct0')}.", D.weakest([lab, lab_mean, "Simulated"])),
     ("The price: it is more careful.", f"On an average day it leaves {D.fmt(s['new_missed_share'], 'pct0')} of the cells holding a pothole unflagged. The old map leaves {D.fmt(s['old_missed_share'], 'pct0')}, because it flags more of the city.", lab),
 ]
 if detect is not None:
@@ -104,11 +110,11 @@ st.markdown(
     "| Detect | Single images | Video, with tracking so each pothole counts once | Counting: yes. Finding them: hardly |\n"
     "| Motion sensor | Camera and sensor data came from different roads | Both tested on the same drives | No |\n"
     "| Severity | Guessed from the size of the box | Checked against real depth | Yes: it showed that size in dashcam video says almost nothing about depth |\n"
-    "| Map | Porto GPS points placed on Chennai. Zones never cleared | Real Bengaluru roads and bus routes. Updates daily and clears repaired cells | Yes, while false detections stay low |\n"
+    "| Map | Porto GPS points placed on Chennai. Zones never cleared | Real Bengaluru roads and bus routes. Updates daily and clears repaired cells | Yes against the old method, while false detections stay low. A simple rule that counts recent passes does about as well |\n"
     "| Predict | Not there | Trained on Chicago, tested on Bengaluru | Better than last month's count, level with a 12-month average |\n"
     "| Decide | One ranked list | Five ranking methods compared, plus a repair plan with budget and crew limits | The repair plan: yes. The ranking methods mostly agree |\n"
     "| Fairness | Not there | Complaints, buses and four additions compared ward by ward | New question |")
-items = [("Repaired cells never cleared", f"{D.fmt(mean_of('B1', 'repair_never'), 'pct0')} to {D.fmt(mean_of('map', 'repair_never'), 'pct0')}", lab_mean, "minor to major, average of 20 simulated years")]
+items = [("Repaired cells never cleared", f"{D.fmt(mean_of('B1', 'repair_never'), 'pct0')} to {D.fmt(mean_of('map', 'repair_never'), 'pct0')}", lab_mean, "minor to major, at the settings shown here, average of 20 simulated years")]
 if detect is not None:
     items.append(("Detection score (mAP@0.5)", f"{m50['yolov8s']:.2f}% to {m50['yolo11s']:.2f}%", "Measured", "minor to major, same test images"))
 if fusion is not None:
@@ -120,8 +126,11 @@ if base is not None:
     K.note(f"Why the detection score looks lower than in the minor paper: the paper reported {t['cut_030']:.2f}%, but it scored only confident boxes, which raises the number. Scored the standard way, that same model gets {t['standard']:.2f}%.")
 
 with K.details("Details: how fair is this comparison"):
-    K.note("The minor project's method runs at the strictest setting tried, which gave it the fewest false alarms, and it still raises more than the new map. "
-           "The new map wins up to about 1 false detection per km of road. From 2 per km the result is mixed. The rate measured on good road was 0.35 to 0.52 per km, on a small sample.")
+    K.note("On this page the minor project's method runs at the setting that gave it the fewest false alarms in the first test, and it still raises more than the new map. "
+           "In that test the new map wins up to about 1 false detection per km of road. From 2 per km the result is mixed. The rate measured on good road was 0.35 to 0.52 per km, on a small sample.")
+    K.note("A second test tried stricter settings, until every method raised about the same number of false alarms. The new map still wins against the minor method. It does not clearly beat a simple rule that counts recent passes. "
+           "Once a fifth of the cells are rough road with many false detections, the result against the minor method is mixed.")
+    K.fair_table()
     names = {"map": NEW, "B1": OLD}
     table = [{"Project": names[m], "False alarm cell-days": mean_of(m, "fa_cell_days"), "Flagged cell-days": mean_of(m, "flagged_cell_days"), "Potholes never flagged (%)": 100 * mean_of(m, "detect_route_never"),
               "Repaired cells never cleared (%)": 100 * mean_of(m, "repair_never")} for m in ("B1", "map")]
