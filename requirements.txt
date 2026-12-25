@@ -24,3 +24,5 @@ streamlit>=1.52
 plotly>=6.1
 opencv-python>=4.8
 osmium>=4.0
+# Phase 9 (fast daily checks, script 63)
+numba>=0.61
