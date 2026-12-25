@@ -30,12 +30,17 @@ if checks:
                      f"Buses drive on roads with only about {K.claim_span([s['on_route'] for s in seen])} of the potholes.")
 else:
     fairness_line = f"Bus cameras flag the area around {known('F0')} of potholes before they are repaired. Complaints alone reveal {known('C0')}."
+catch, false_per_km = C.RATE_PAIRS["main"]
+checked = K.ordinary_map()
 central = grid[grid["central"]].set_index("scheduler")
 
 K.answer([
-    ("Detect.", f"One drive past finds {D.fmt(C.SIM_DETECT_PER_PASS, 'pct0')} of the clear potholes in the test clips.", "Measured"),
-    ("Map.", f"Set to raise about the same number of false alarms, the new map never finds {D.fmt(same('map'), 'pct0')} of the potholes on bus routes and the minor project's method never finds {D.fmt(same('B1'), 'pct0')}. "
-             "A simple rule that counts recent passes does about as well as the new map.", "Simulated"),
+    ("Detect.", f"On ordinary roads one drive past finds {D.fmt(catch, 'pct0')} of the clear potholes and raises {D.fmt(false_per_km, 'dec1')} false alarms per km. "
+                f"In clips of the worst minute of each drive it finds {D.fmt(C.SIM_DETECT_PER_PASS, 'pct0')}.", "Measured"),
+    ("Map.", f"On good roads, with both set to raise about the same number of false alarms, the new map never finds {D.fmt(same('map'), 'pct0')} of the potholes on bus routes and the minor project's method never finds {D.fmt(same('B1'), 'pct0')}. "
+             "A simple rule that counts recent passes does about as well as the new map. "
+             f"Ordinary roads give about {false_per_km / C.SIM_FA_PER_KM:.0f} times as many false alarms. If half of them come back at the same spot, the map needs a person to check {D.RERUN_CHECKS} photos a day. "
+             f"It then flags a cell on {D.fmt(checked['found_share'], 'pct0')} of the days it holds a pothole and on {D.fmt(checked['false_share'], 'pct0')} of the days it does not.", "Simulated"),
     ("Predict.", f"A model trained on Chicago ranks Bengaluru wards better than last month's complaints ({D.fmt(wards.loc['Chicago', 'spearman'], 'dec2')} against "
                  f"{D.fmt(wards.loc['B0', 'spearman'], 'dec2')}, where 1 is perfect), but no better than a 12-month average ({D.fmt(wards.loc['B1_mean12', 'spearman'], 'dec2')}).",
      book.label("phase5_metrics_30.csv", "spearman")),

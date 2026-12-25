@@ -2,6 +2,7 @@ import common as K
 import numpy as np
 import pandas as pd
 import streamlit as st
+from irat import config as C
 from irat import dash as D
 from irat import dashfig as F
 
@@ -21,6 +22,8 @@ days = post.shape[0]
 lab_post = "Simulated"
 lab_mean = book.label("phase4_methods_22.csv", "mean")
 year = D.year_shares(post, count)
+false_per_km = C.RATE_PAIRS["main"][1]
+checked = K.ordinary_map()
 
 
 def mean_of(method, metric):
@@ -32,6 +35,10 @@ def same(method, metric):
 
 
 K.answer([
+    ("This page shows good roads only.", f"It assumes {D.fmt(C.SIM_FA_PER_KM, 'dec2')} false alarms per km, none of them coming back at the same spot. On ordinary roads the camera raised {D.fmt(false_per_km, 'dec1')} per km. "
+                                         f"There this map does not work: if half of the false alarms come back, it cannot stay within the {D.fmt(C.RATE_BUDGET_MAIN, 'pct0')} false alarm limit.", "Simulated"),
+    ("A newer map works on ordinary roads, with help.", f"A person checks {D.RERUN_CHECKS} photos a day, and an area is flagged only after a check. With half of the false alarms coming back, it flags {D.fmt(checked['found_share'], 'pct0')} of the days a cell holds a pothole a bus can see, "
+                                                        f"and {D.fmt(checked['false_share'], 'pct0')} of the days a cell holds none. The Fairness page uses it. This page does not show it.", "Simulated"),
     ("A flag is usually right.", f"Over the year, {D.fmt(year['right'], 'pct0')} of flagged cells really held a pothole. Potholes are common on these routes, though: "
                                  f"flagging every cell would be right {D.fmt(year['with_pothole'], 'pct0')} of the time.", lab_post),
     ("But it misses a lot.", f"On an average day, {D.fmt(year['missed'], 'pct0')} of the cells holding a pothole are not flagged.", lab_post),

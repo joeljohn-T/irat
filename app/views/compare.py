@@ -9,7 +9,7 @@ from irat import replay as R
 K.style()
 K.header("Same roads, same days", "Minor vs major",
          "Both projects watch the same year in Bengaluru: the same potholes, the same repairs and the same bus cameras. Only the way each one keeps its map is different. "
-         "The roads and bus timetable are real. The potholes, repairs and camera passes are simulated, because no public dataset follows every pothole from the day it forms to the day it is fixed.")
+         "The roads and bus timetable are real. False alarms are set to the low level measured on good roads. The potholes, repairs and camera passes are simulated, because no public dataset follows every pothole from the day it forms to the day it is fixed.")
 
 gone = [p for p in V.saved_files() if not p.exists()]
 if gone:
@@ -127,7 +127,8 @@ if base is not None:
 
 with K.details("Details: how fair is this comparison"):
     K.note("On this page the minor project's method runs at the setting that gave it the fewest false alarms in the first test, and it still raises more than the new map. "
-           "In that test the new map wins up to about 1 false detection per km of road. From 2 per km the result is mixed. The rate measured on good road was 0.35 to 0.52 per km, on a small sample.")
+           "In that test the new map wins up to about 1 false detection per km of road. From 2 per km the result is mixed. The rate measured on good road was 0.35 to 0.52 per km, on a small sample. "
+           f"On ordinary roads it was {D.fmt(C.RATE_PAIRS['main'][1], 'dec1')} per km, so this page holds for good roads only. The City map page says what works on ordinary roads.")
     K.note("A second test tried stricter settings, until every method raised about the same number of false alarms. The new map still wins against the minor method. It does not clearly beat a simple rule that counts recent passes. "
            "Once a fifth of the cells are rough road with many false detections, the result against the minor method is mixed.")
     K.fair_table()

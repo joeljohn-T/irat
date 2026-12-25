@@ -52,6 +52,7 @@ RERUN_SHARE, RERUN_METHOD, RERUN_COUNT = 0.5, "M3", "known"
 RERUN_CHECKS, RERUN_WRONG, RERUN_LATE_DAYS = 200, 0.1, 14
 RERUN_NAMES = {"C0": MODE_NAMES["C0"], "F0": MODE_NAMES["F0"], "F3": MODE_NAMES["F3"], "F3_late": f"Buses + complaints closed {RERUN_LATE_DAYS} days late"}
 RERUN_METHODS = {"M3": "Map with photo checks", "S2": "Simple rule with photo checks"}
+ORDINARY_FILE = "phase9_63_spot_map/methods_63.csv"
 PLACEMENT_NAMES = {"P2": "Potholes spread evenly by road length", "P1": "Potholes spread like the 2022 city survey"}
 FAIR_NAMES = {"map": "New map", "B1": "Minor project's method", "share": "Simple rule, 14 days", "share_fine": "Simple rule, 3 days"}
 MAP_NAMES = {"map": "New map", "B1": "Minor project's method", "B2": "Minor method + clearing rule", "flag_all": "Flag every cell"}
@@ -604,6 +605,13 @@ def sc_st_ward_table(wards_35, wards_39, placement, mode):
 
 def rerun_main(frame, share_column="share"):
     return frame[np.isclose(frame[share_column], RERUN_SHARE) & frame["method"].isin([RERUN_METHOD, "none"])].reset_index(drop=True)
+
+
+def ordinary_road_map(methods):
+    r = methods[(methods["case"] == "fixed50") & (methods["method"] == RERUN_METHOD) & (methods["checks"] == RERUN_CHECKS) & np.isclose(methods["error"], RERUN_WRONG)]
+    if len(r) != 1:
+        raise KeyError("the checked map has no single row for ordinary roads")
+    return r.iloc[0]
 
 
 def rerun_modes(city, wards, least_covered):

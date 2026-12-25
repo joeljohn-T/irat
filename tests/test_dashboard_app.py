@@ -323,6 +323,28 @@ def test_fairness_page_words_hold_in_script_64():
     assert strict["verdict"].tolist() == ["UNRELATED"]
 
 
+def test_words_about_ordinary_roads_hold_in_the_saved_results():
+    rates = {(r["setting"], r["rate"]): r["value"] for r in D.read_json("phase8_59_ordinary_roads/summary_59.json", C.RESULTS)["rates"] if r["table"] == "windows"}
+    assert C.RATE_PAIRS["main"] == pytest.approx((rates[("setting 1", "hit rate, sure")], rates[("setting 1", "false alarms per km")]))
+    assert round(C.RATE_PAIRS["main"][1] / C.SIM_FA_PER_KM) == 13 and C.SIM_REPEAT_FA_SHARE == 0
+    old = D.read_json("phase9_61_real_rates/summary_61.json", C.RESULTS)["settings"]
+    budget = f"{C.RATE_BUDGET_MAIN:g}"
+    assert old["main_fixed50"][budget]["map_now"]["status"] != "within budget" and old["main_fixed0"][budget]["map_now"]["found_share"] < 0.1
+    methods = D.read_result(D.ORDINARY_FILE)
+    r = D.ordinary_road_map(methods)
+    assert bool(r["useful"]) and r["seeds"] == 20 and (D.fmt(r["found_share"], "pct0"), D.fmt(r["false_share"], "pct0")) == ("70%", "7%")
+    with pytest.raises(KeyError):
+        D.ordinary_road_map(methods[methods["method"] != "M3"])
+
+
+@need_bundle
+@pytest.mark.parametrize("view,words", [("overview", "13 times as many"), ("city_map", "good roads only"), ("compare", "good roads only")])
+def test_pages_with_the_old_map_say_that_it_holds_for_good_roads(view, words):
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app" / "views" / f"{view}.py"), default_timeout=90).run()
+    assert not at.exception and words in " ".join(m.value for m in at.markdown)
+
+
 def test_font_faces_cover_every_file_and_the_files_exist():
     css = D.font_face_css()
     for f in D.font_files():
