@@ -1,0 +1,411 @@
+{
+  "script": "64",
+  "label": "Simulated",
+  "verdicts": {
+    "0|M3|known": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0|M3|known_strict": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0|M3|known_spot": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0|S2|known": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0|S2|known_strict": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0|S2|known_spot": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.5|M3|known": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.5|M3|known_strict": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.5|M3|known_spot": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.5|S2|known": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.5|S2|known_strict": {
+      "T1": "FIRM FIXES",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.5|S2|known_spot": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.97|M3|known": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.97|M3|known_strict": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.97|M3|known_spot": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.97|S2|known": {
+      "T1": "PLACEMENT-DEPENDENT",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.97|S2|known_strict": {
+      "T1": "FIRM FIXES",
+      "T2": "PLACEMENT-DEPENDENT",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    },
+    "0.97|S2|known_spot": {
+      "T1": "FIRM FIXES",
+      "T2": "FIRM UNRELATED",
+      "F3": "FIRM HARMS",
+      "F3_by_layout": {
+        "P2": "HARMS",
+        "P1": "HARMS"
+      }
+    }
+  },
+  "checks_against_sc_st_share": {
+    "P2|0|M3": {
+      "road_km": {
+        "est": 0.15641273588369473,
+        "lo": 0.014974832068762035,
+        "hi": 0.29600088700087324,
+        "p": 0.03196803196803197,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": -0.0973356244381421,
+        "lo": -0.23505861911560685,
+        "hi": 0.05414546723653122,
+        "p": 0.22577422577422576,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P1|0|M3": {
+      "road_km": {
+        "est": 0.19216448339219555,
+        "lo": 0.058314596017287425,
+        "hi": 0.3226364495857597,
+        "p": 0.007992007992007992,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": 0.14465111281681442,
+        "lo": 0.006450559620657436,
+        "hi": 0.27593904537465236,
+        "p": 0.04795204795204795,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P2|0|S2": {
+      "road_km": {
+        "est": 0.09783032992991414,
+        "lo": -0.04934364292004185,
+        "hi": 0.24479788538009803,
+        "p": 0.16383616383616384,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": -0.02439748349500154,
+        "lo": -0.15272855439210836,
+        "hi": 0.10842316738741231,
+        "p": 0.7412587412587412,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P1|0|S2": {
+      "road_km": {
+        "est": 0.16342827813888702,
+        "lo": 0.039886955178806055,
+        "hi": 0.29551065191844045,
+        "p": 0.013986013986013986,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": 0.12070891296970934,
+        "lo": -0.014679216139770933,
+        "hi": 0.24982568805552,
+        "p": 0.08591408591408592,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P2|0.5|M3": {
+      "road_km": {
+        "est": 0.13531045475029355,
+        "lo": -0.007594330686341443,
+        "hi": 0.2896120930352841,
+        "p": 0.06993006993006994,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": -0.1556552180994188,
+        "lo": -0.2914659660925119,
+        "hi": -0.009164206111984236,
+        "p": 0.03796203796203796,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P1|0.5|M3": {
+      "road_km": {
+        "est": 0.19076848633260132,
+        "lo": 0.052924085289394976,
+        "hi": 0.31818901443072495,
+        "p": 0.013986013986013986,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": 0.1204507385411908,
+        "lo": -0.019685595045896363,
+        "hi": 0.24694602914793393,
+        "p": 0.0959040959040959,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P2|0.5|S2": {
+      "road_km": {
+        "est": 0.1015483508915134,
+        "lo": -0.04280616511449642,
+        "hi": 0.24979954407639826,
+        "p": 0.17582417582417584,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.518338614733329
+      },
+      "bus_covered_km": {
+        "est": -0.08226256648571267,
+        "lo": -0.2172647944223811,
+        "hi": 0.058569282721588796,
+        "p": 0.3016983016983017,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.363064812155137
+      }
+    },
+    "P1|0.5|S2": {
+      "road_km": {
+        "est": 0.17329919865440105,
+        "lo": 0.03797859947085012,
+        "hi": 0.30744204235354344,
+        "p": 0.02197802197802198,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.525774301578128
+      },
+      "bus_covered_km": {
+        "est": 0.10339112884836427,
+        "lo": -0.029034908926387937,
+        "hi": 0.23136524541159711,
+        "p": 0.14385614385614387,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.393197929827398
+      }
+    },
+    "P2|0.97|M3": {
+      "road_km": {
+        "est": 0.11335635259824735,
+        "lo": -0.030222688951398593,
+        "hi": 0.26010163354471144,
+        "p": 0.12787212787212787,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": -0.20494489058119392,
+        "lo": -0.34020493401464036,
+        "hi": -0.06142189147805751,
+        "p": 0.001998001998001998,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P1|0.97|M3": {
+      "road_km": {
+        "est": 0.17142550160431444,
+        "lo": 0.02731090236607701,
+        "hi": 0.30650942150059324,
+        "p": 0.025974025974025976,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": 0.0701453738466212,
+        "lo": -0.06762433386159743,
+        "hi": 0.19781873925380633,
+        "p": 0.33166833166833165,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P2|0.97|S2": {
+      "road_km": {
+        "est": 0.09451889504436503,
+        "lo": -0.04580692820260786,
+        "hi": 0.24470149318836706,
+        "p": 0.2077922077922078,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": -0.1739933322975437,
+        "lo": -0.30667271238048355,
+        "hi": -0.030250872249231404,
+        "p": 0.013986013986013986,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    },
+    "P1|0.97|S2": {
+      "road_km": {
+        "est": 0.1688174760898787,
+        "lo": 0.030396281707212997,
+        "hi": 0.3074932616568227,
+        "p": 0.01998001998001998,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 5.561528070392308
+      },
+      "bus_covered_km": {
+        "est": 0.07482343265319058,
+        "lo": -0.06142093478841109,
+        "hi": 0.21141545573270581,
+        "p": 0.3256743256743257,
+        "blank": 0,
+        "wards": 198,
+        "per_km_year": 22.53809006224123
+      }
+    }
+  },
+  "problems": []
+}
