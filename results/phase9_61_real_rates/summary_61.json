@@ -1,0 +1,1291 @@
+{
+  "script": "61",
+  "trial": false,
+  "seeds": [
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260
+  ],
+  "settings": {
+    "main_fixed0": {
+      "0.05": {
+        "map_fixed": {
+          "param": "0.5",
+          "status": "within budget",
+          "false_share": 0.044056003955319334,
+          "found_share": 0.5032493791533349
+        },
+        "map_now": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.04460388975795711,
+          "found_share": 0.0524226379387621
+        },
+        "share": {
+          "param": "(3, 0.95, 8)",
+          "status": "within budget",
+          "false_share": 0.04985775183713098,
+          "found_share": 0.2924059571445853
+        },
+        "share_fine": {
+          "param": "(3, 0.95, 8)",
+          "status": "within budget",
+          "false_share": 0.04985775183713098,
+          "found_share": 0.2924059571445853
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.08010829973175637,
+          "found_share": 0.5594312472479631
+        },
+        "map_now": {
+          "param": "0.2",
+          "status": "within budget",
+          "false_share": 0.08381159162605663,
+          "found_share": 0.06261881073138262
+        },
+        "share": {
+          "param": "(14, 0.95, 3)",
+          "status": "within budget",
+          "false_share": 0.09410362242826878,
+          "found_share": 0.3776555468523477
+        },
+        "share_fine": {
+          "param": "(10, 0.95, 3)",
+          "status": "within budget",
+          "false_share": 0.09611047845532242,
+          "found_share": 0.37801462869773533
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": "0.2",
+          "status": "within budget",
+          "false_share": 0.14590626932558945,
+          "found_share": 0.6118346069365359
+        },
+        "map_now": {
+          "param": "0.1",
+          "status": "within budget",
+          "false_share": 0.15016140929716948,
+          "found_share": 0.08095259701354848
+        },
+        "share": {
+          "param": "(3, 0.9, 6)",
+          "status": "within budget",
+          "false_share": 0.18489010417775317,
+          "found_share": 0.5224901966609963
+        },
+        "share_fine": {
+          "param": "(5, 0.9, 8)",
+          "status": "within budget",
+          "false_share": 0.1912560413194737,
+          "found_share": 0.5386682495134705
+        }
+      }
+    },
+    "main_fixed50": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2469462438614578,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.1468833041437752,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.06040038028650644,
+          "lowest_param": "(30, 1.0, 8)"
+        },
+        "share_fine": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.06040038028650644,
+          "lowest_param": "(30, 1.0, 8)"
+        },
+        "B1": {
+          "param": "2048.0",
+          "status": "within budget",
+          "false_share": 0.012424416557137951,
+          "found_share": 0.10317337439862802
+        },
+        "B2": {
+          "param": "(2048.0, 1)",
+          "status": "within budget",
+          "false_share": 0.012424416557137951,
+          "found_share": 0.10317337439862802
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2469462438614578,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.1468833041437752,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 4)",
+          "status": "within budget",
+          "false_share": 0.0996816615702961,
+          "found_share": 0.1933598658484985
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 4)",
+          "status": "within budget",
+          "false_share": 0.0996816615702961,
+          "found_share": 0.1933598658484985
+        },
+        "B1": {
+          "param": "1024.0",
+          "status": "within budget",
+          "false_share": 0.07154758819140852,
+          "found_share": 0.23560445202874977
+        },
+        "B2": {
+          "param": "(1024.0, 1)",
+          "status": "within budget",
+          "false_share": 0.07154758819140852,
+          "found_share": 0.23560445202874977
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2469462438614578,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": "0.8",
+          "status": "within budget",
+          "false_share": 0.19784264365149426,
+          "found_share": 0.10235207579653172
+        },
+        "share": {
+          "param": "(7, 0.95, 8)",
+          "status": "within budget",
+          "false_share": 0.1985734695484291,
+          "found_share": 0.43397280389606363
+        },
+        "share_fine": {
+          "param": "(7, 0.95, 8)",
+          "status": "within budget",
+          "false_share": 0.1985734695484291,
+          "found_share": 0.43397280389606363
+        },
+        "B1": {
+          "param": "512.0",
+          "status": "within budget",
+          "false_share": 0.17285806938435638,
+          "found_share": 0.3743283160642326
+        },
+        "B2": {
+          "param": "(512.0, 1)",
+          "status": "within budget",
+          "false_share": 0.17285806938435638,
+          "found_share": 0.3743283160642326
+        }
+      }
+    },
+    "main_fixed100": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.34092593875749705,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.16249500021406332,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.10037164600813328,
+          "lowest_param": "(30, 1.0, 8)"
+        },
+        "share_fine": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.10037164600813328,
+          "lowest_param": "(30, 1.0, 8)"
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.34092593875749705,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.16249500021406332,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.10037164600813328,
+          "lowest_param": "(30, 1.0, 8)"
+        },
+        "share_fine": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.10037164600813328,
+          "lowest_param": "(30, 1.0, 8)"
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.34092593875749705,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": "0.98",
+          "status": "within budget",
+          "false_share": 0.18497504552473393,
+          "found_share": 0.10012592852059514
+        },
+        "share": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.17023236122175048,
+          "found_share": 0.2877430585709386
+        },
+        "share_fine": {
+          "param": "(5, 1.0, 2)",
+          "status": "within budget",
+          "false_share": 0.19662021602168037,
+          "found_share": 0.29796219091751813
+        }
+      }
+    },
+    "low_fixed0": {
+      "0.05": {
+        "map_fixed": {
+          "param": "0.4",
+          "status": "within budget",
+          "false_share": 0.0488501033329922,
+          "found_share": 0.6048426409979999
+        },
+        "map_now": {
+          "param": "0.9",
+          "status": "within budget",
+          "false_share": 0.04773977815346282,
+          "found_share": 0.3122323301593659
+        },
+        "share": {
+          "param": "(14, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.04348835375028568,
+          "found_share": 0.1790244419253582
+        },
+        "share_fine": {
+          "param": "(14, 0.8, 2)",
+          "status": "within budget",
+          "false_share": 0.04544064127093343,
+          "found_share": 0.4103547347013607
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": "0.2",
+          "status": "within budget",
+          "false_share": 0.09035683345979531,
+          "found_share": 0.648231229188849
+        },
+        "map_now": {
+          "param": "0.4",
+          "status": "within budget",
+          "false_share": 0.09663178255451514,
+          "found_share": 0.3646698963103431
+        },
+        "share": {
+          "param": "(14, 0.7, 6)",
+          "status": "within budget",
+          "false_share": 0.0905958421578641,
+          "found_share": 0.5930079322924644
+        },
+        "share_fine": {
+          "param": "(14, 0.7, 5)",
+          "status": "within budget",
+          "false_share": 0.09697266765313091,
+          "found_share": 0.6039153320606627
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": "0.05",
+          "status": "within budget",
+          "false_share": 0.17272963456123502,
+          "found_share": 0.7126260482914462
+        },
+        "map_now": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.11907774501776465,
+          "found_share": 0.38018717540502633
+        },
+        "share": {
+          "param": "(14, 0.7, 1)",
+          "status": "within budget",
+          "false_share": 0.1429642279409646,
+          "found_share": 0.6604477684182288
+        },
+        "share_fine": {
+          "param": "(14, 0.7, 1)",
+          "status": "within budget",
+          "false_share": 0.1429642279409646,
+          "found_share": 0.6604477684182288
+        }
+      }
+    },
+    "low_fixed50": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.20020808263406525,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.22234163350107697,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(7, 0.95, 3)",
+          "status": "within budget",
+          "false_share": 0.044891061600185696,
+          "found_share": 0.16768585460934565
+        },
+        "share_fine": {
+          "param": "(10, 0.95, 3)",
+          "status": "within budget",
+          "false_share": 0.04557976995824237,
+          "found_share": 0.16824175380969592
+        },
+        "B1": {
+          "param": "1024.0",
+          "status": "within budget",
+          "false_share": 0.035954047812625164,
+          "found_share": 0.18226982209575426
+        },
+        "B2": {
+          "param": "(1024.0, 1)",
+          "status": "within budget",
+          "false_share": 0.035954047812625164,
+          "found_share": 0.18226982209575426
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.20020808263406525,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.22234163350107697,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 0.9, 2)",
+          "status": "within budget",
+          "false_share": 0.09695606697715878,
+          "found_share": 0.2851708267378434
+        },
+        "share_fine": {
+          "param": "(3, 0.9, 2)",
+          "status": "within budget",
+          "false_share": 0.09695606697715878,
+          "found_share": 0.2851708267378434
+        },
+        "B1": {
+          "param": "1024.0",
+          "status": "within budget",
+          "false_share": 0.035954047812625164,
+          "found_share": 0.18226982209575426
+        },
+        "B2": {
+          "param": "(1024.0, 1)",
+          "status": "within budget",
+          "false_share": 0.035954047812625164,
+          "found_share": 0.18226982209575426
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.20020808263406525,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.22234163350107697,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.135661299762714,
+          "found_share": 0.3279785999422254
+        },
+        "share_fine": {
+          "param": "(14, 0.8, 1)",
+          "status": "within budget",
+          "false_share": 0.19834894198659048,
+          "found_share": 0.5130656204436467
+        },
+        "B1": {
+          "param": "256.0",
+          "status": "within budget",
+          "false_share": 0.19468062869335495,
+          "found_share": 0.42120326620089565
+        },
+        "B2": {
+          "param": "(256.0, 20)",
+          "status": "within budget",
+          "false_share": 0.19466707351384036,
+          "found_share": 0.421189188199647
+        }
+      }
+    },
+    "low_fixed100": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.28452711815969955,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2592834243936033,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.04828390023556052,
+          "found_share": 0.10072535240624363
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.04828390023556052,
+          "found_share": 0.10072535240624363
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.28452711815969955,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2592834243936033,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 0.9, 8)",
+          "status": "within budget",
+          "false_share": 0.09951590235173041,
+          "found_share": 0.28382113771438133
+        },
+        "share_fine": {
+          "param": "(3, 0.9, 8)",
+          "status": "within budget",
+          "false_share": 0.09951590235173041,
+          "found_share": 0.28382113771438133
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.28452711815969955,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2592834243936033,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(7, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.18470741991468936,
+          "found_share": 0.40181211597776334
+        },
+        "share_fine": {
+          "param": "(3, 0.8, 8)",
+          "status": "within budget",
+          "false_share": 0.1900753382105646,
+          "found_share": 0.41349709100171345
+        }
+      }
+    },
+    "merged_fixed0": {
+      "0.05": {
+        "map_fixed": {
+          "param": "0.5",
+          "status": "within budget",
+          "false_share": 0.04471305113649575,
+          "found_share": 0.554180039362483
+        },
+        "map_now": {
+          "param": "0.4",
+          "status": "within budget",
+          "false_share": 0.040342042111562094,
+          "found_share": 0.07838056463198498
+        },
+        "share": {
+          "param": "(14, 0.9, 3)",
+          "status": "within budget",
+          "false_share": 0.045972500957951676,
+          "found_share": 0.2991239513458437
+        },
+        "share_fine": {
+          "param": "(14, 0.9, 3)",
+          "status": "within budget",
+          "false_share": 0.045972500957951676,
+          "found_share": 0.2991239513458437
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.0746442861376588,
+          "found_share": 0.6008164573701162
+        },
+        "map_now": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.054250186352409066,
+          "found_share": 0.08380917333170015
+        },
+        "share": {
+          "param": "(14, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.0884517699109401,
+          "found_share": 0.33342052501255137
+        },
+        "share_fine": {
+          "param": "(10, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.09462608272116027,
+          "found_share": 0.3399106685220108
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": "0.1",
+          "status": "within budget",
+          "false_share": 0.17321983841846772,
+          "found_share": 0.6822288040170232
+        },
+        "map_now": {
+          "param": "0.1",
+          "status": "within budget",
+          "false_share": 0.18723538640522683,
+          "found_share": 0.12350177584001354
+        },
+        "share": {
+          "param": "(3, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.11773990070173149,
+          "found_share": 0.35590881081077147
+        },
+        "share_fine": {
+          "param": "(21, 0.8, 8)",
+          "status": "within budget",
+          "false_share": 0.19867977184031047,
+          "found_share": 0.618087094204707
+        }
+      }
+    },
+    "merged_fixed50": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.23238479376269994,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.19536423943069803,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 4)",
+          "status": "within budget",
+          "false_share": 0.048278188018594036,
+          "found_share": 0.10230769161178957
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 4)",
+          "status": "within budget",
+          "false_share": 0.048278188018594036,
+          "found_share": 0.10230769161178957
+        },
+        "B1": {
+          "param": "2048.0",
+          "status": "within budget",
+          "false_share": 0.00879499238823581,
+          "found_share": 0.08496517924751268
+        },
+        "B2": {
+          "param": "(2048.0, 1)",
+          "status": "within budget",
+          "false_share": 0.00879499238823581,
+          "found_share": 0.08496517924751268
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.23238479376269994,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.19536423943069803,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(14, 0.95, 6)",
+          "status": "within budget",
+          "false_share": 0.09731532621692952,
+          "found_share": 0.2660720127428614
+        },
+        "share_fine": {
+          "param": "(14, 0.95, 6)",
+          "status": "within budget",
+          "false_share": 0.09731532621692952,
+          "found_share": 0.2660720127428614
+        },
+        "B1": {
+          "param": "1024.0",
+          "status": "within budget",
+          "false_share": 0.05258264619301981,
+          "found_share": 0.20543125313252206
+        },
+        "B2": {
+          "param": "(1024.0, 1)",
+          "status": "within budget",
+          "false_share": 0.05258264619301981,
+          "found_share": 0.20543125313252206
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.23238479376269994,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": "0.99",
+          "status": "within budget",
+          "false_share": 0.19536423943069803,
+          "found_share": 0.10348137453028346
+        },
+        "share": {
+          "param": "(14, 0.9, 4)",
+          "status": "within budget",
+          "false_share": 0.19437942606548864,
+          "found_share": 0.4299550466819199
+        },
+        "share_fine": {
+          "param": "(10, 0.9, 3)",
+          "status": "within budget",
+          "false_share": 0.1984524839985183,
+          "found_share": 0.43517497254854176
+        },
+        "B1": {
+          "param": "512.0",
+          "status": "within budget",
+          "false_share": 0.1396753588191236,
+          "found_share": 0.341997108955469
+        },
+        "B2": {
+          "param": "(512.0, 1)",
+          "status": "within budget",
+          "false_share": 0.1396753588191236,
+          "found_share": 0.341997108955469
+        }
+      }
+    },
+    "merged_fixed100": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.3159570064625795,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.1961766751157233,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 8)",
+          "status": "within budget",
+          "false_share": 0.045782413468573285,
+          "found_share": 0.10696433423254467
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 8)",
+          "status": "within budget",
+          "false_share": 0.045782413468573285,
+          "found_share": 0.10696433423254467
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.3159570064625795,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.1961766751157233,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.0890318536810987,
+          "found_share": 0.1650177035083572
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.0890318536810987,
+          "found_share": 0.1650177035083572
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.3159570064625795,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": "0.989",
+          "status": "within budget",
+          "false_share": 0.19934303074425225,
+          "found_share": 0.1333606895775086
+        },
+        "share": {
+          "param": "(3, 0.9, 6)",
+          "status": "within budget",
+          "false_share": 0.19368362383002885,
+          "found_share": 0.42258667223578694
+        },
+        "share_fine": {
+          "param": "(5, 0.9, 8)",
+          "status": "within budget",
+          "false_share": 0.19723482654028615,
+          "found_share": 0.43295733827602306
+        }
+      }
+    }
+  },
+  "useful": {
+    "main_fixed0": {
+      "map_fixed": true,
+      "map_now": false,
+      "share": false,
+      "share_fine": false
+    },
+    "main_fixed50": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false,
+      "B1": false,
+      "B2": false
+    },
+    "main_fixed100": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false
+    },
+    "low_fixed0": {
+      "map_fixed": true,
+      "map_now": false,
+      "share": true,
+      "share_fine": true
+    },
+    "low_fixed50": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false,
+      "B1": false,
+      "B2": false
+    },
+    "low_fixed100": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false
+    },
+    "merged_fixed0": {
+      "map_fixed": true,
+      "map_now": false,
+      "share": false,
+      "share_fine": false
+    },
+    "merged_fixed50": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false,
+      "B1": false,
+      "B2": false
+    },
+    "merged_fixed100": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false
+    },
+    "main_fixed0_P1": {
+      "map_fixed": true,
+      "map_now": false,
+      "share": false,
+      "share_fine": false
+    },
+    "main_fixed50_P1": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false,
+      "B1": false,
+      "B2": false
+    },
+    "main_fixed0_believes_alarms_low": {
+      "map_fixed": false,
+      "map_now": false
+    },
+    "main_fixed0_believes_alarms_high": {
+      "map_fixed": false,
+      "map_now": false
+    },
+    "main_fixed0_believes_hits_low": {
+      "map_fixed": true,
+      "map_now": false
+    },
+    "main_fixed0_believes_hits_high": {
+      "map_fixed": false,
+      "map_now": false
+    },
+    "main_fixed50_tuned_at_0": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false
+    },
+    "main_fixed100_tuned_at_0": {
+      "map_fixed": false,
+      "map_now": false,
+      "share": false,
+      "share_fine": false
+    }
+  },
+  "map_beats_share_rule": {
+    "main_fixed0 at 0.05": false,
+    "main_fixed0 at 0.1": false,
+    "main_fixed0 at 0.2": false,
+    "main_fixed50 at 0.05": false,
+    "main_fixed50 at 0.1": false,
+    "main_fixed50 at 0.2": false,
+    "main_fixed100 at 0.05": false,
+    "main_fixed100 at 0.1": false,
+    "main_fixed100 at 0.2": false,
+    "low_fixed0 at 0.05": true,
+    "low_fixed0 at 0.1": true,
+    "low_fixed0 at 0.2": false,
+    "low_fixed50 at 0.05": false,
+    "low_fixed50 at 0.1": false,
+    "low_fixed50 at 0.2": false,
+    "low_fixed100 at 0.05": false,
+    "low_fixed100 at 0.1": false,
+    "low_fixed100 at 0.2": false,
+    "merged_fixed0 at 0.05": true,
+    "merged_fixed0 at 0.1": false,
+    "merged_fixed0 at 0.2": false,
+    "merged_fixed50 at 0.05": false,
+    "merged_fixed50 at 0.1": false,
+    "merged_fixed50 at 0.2": false,
+    "merged_fixed100 at 0.05": false,
+    "merged_fixed100 at 0.1": false,
+    "merged_fixed100 at 0.2": false,
+    "main_fixed0_P1 at 0.05": false,
+    "main_fixed0_P1 at 0.1": false,
+    "main_fixed0_P1 at 0.2": false,
+    "main_fixed50_P1 at 0.05": false,
+    "main_fixed50_P1 at 0.1": false,
+    "main_fixed50_P1 at 0.2": false,
+    "main_fixed50_tuned_at_0 at 0.05": false,
+    "main_fixed50_tuned_at_0 at 0.1": false,
+    "main_fixed50_tuned_at_0 at 0.2": false,
+    "main_fixed100_tuned_at_0 at 0.05": false,
+    "main_fixed100_tuned_at_0 at 0.1": false,
+    "main_fixed100_tuned_at_0 at 0.2": false
+  },
+  "verdicts": {
+    "main_fixed0 at 0.05": {
+      "map_now": "WIN",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    },
+    "main_fixed0 at 0.1": {
+      "map_now": "WIN",
+      "share": "WIN",
+      "share_fine": "MIXED"
+    },
+    "main_fixed0 at 0.2": {
+      "map_now": "WIN",
+      "share": "MIXED",
+      "share_fine": "WIN"
+    },
+    "main_fixed50 at 0.05": {
+      "map_now": "NEITHER REACHES",
+      "share": "NEITHER REACHES",
+      "share_fine": "NEITHER REACHES",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "main_fixed50 at 0.1": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "main_fixed50 at 0.2": {
+      "map_now": "MAP CANNOT REACH",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "main_fixed100 at 0.05": {
+      "map_now": "NEITHER REACHES",
+      "share": "NEITHER REACHES",
+      "share_fine": "NEITHER REACHES"
+    },
+    "main_fixed100 at 0.1": {
+      "map_now": "NEITHER REACHES",
+      "share": "NEITHER REACHES",
+      "share_fine": "NEITHER REACHES"
+    },
+    "main_fixed100 at 0.2": {
+      "map_now": "MAP CANNOT REACH",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH"
+    },
+    "low_fixed0 at 0.05": {
+      "map_now": "WIN",
+      "share": "WIN",
+      "share_fine": "WIN"
+    },
+    "low_fixed0 at 0.1": {
+      "map_now": "WIN",
+      "share": "WIN",
+      "share_fine": "WIN"
+    },
+    "low_fixed0 at 0.2": {
+      "map_now": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    },
+    "low_fixed50 at 0.05": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "low_fixed50 at 0.1": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "low_fixed50 at 0.2": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "low_fixed100 at 0.05": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH"
+    },
+    "low_fixed100 at 0.1": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH"
+    },
+    "low_fixed100 at 0.2": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH"
+    },
+    "merged_fixed0 at 0.05": {
+      "map_now": "MIXED",
+      "share": "WIN",
+      "share_fine": "WIN"
+    },
+    "merged_fixed0 at 0.1": {
+      "map_now": "MIXED",
+      "share": "WIN",
+      "share_fine": "MIXED"
+    },
+    "merged_fixed0 at 0.2": {
+      "map_now": "WIN",
+      "share": "MIXED",
+      "share_fine": "WIN"
+    },
+    "merged_fixed50 at 0.05": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "merged_fixed50 at 0.1": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "merged_fixed50 at 0.2": {
+      "map_now": "MAP CANNOT REACH",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "merged_fixed100 at 0.05": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH"
+    },
+    "merged_fixed100 at 0.1": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH"
+    },
+    "merged_fixed100 at 0.2": {
+      "map_now": "MAP CANNOT REACH",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH"
+    },
+    "main_fixed0_P1 at 0.05": {
+      "map_now": "WIN",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    },
+    "main_fixed0_P1 at 0.1": {
+      "map_now": "WIN",
+      "share": "WIN",
+      "share_fine": "MIXED"
+    },
+    "main_fixed0_P1 at 0.2": {
+      "map_now": "WIN",
+      "share": "MIXED",
+      "share_fine": "WIN"
+    },
+    "main_fixed50_P1 at 0.05": {
+      "map_now": "NEITHER REACHES",
+      "share": "NEITHER REACHES",
+      "share_fine": "NEITHER REACHES",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "main_fixed50_P1 at 0.1": {
+      "map_now": "NEITHER REACHES",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "main_fixed50_P1 at 0.2": {
+      "map_now": "MAP CANNOT REACH",
+      "share": "MAP CANNOT REACH",
+      "share_fine": "MAP CANNOT REACH",
+      "B1": "MAP CANNOT REACH",
+      "B2": "MAP CANNOT REACH"
+    },
+    "main_fixed50_tuned_at_0 at 0.05": {
+      "map_now": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    },
+    "main_fixed50_tuned_at_0 at 0.1": {
+      "map_now": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    },
+    "main_fixed50_tuned_at_0 at 0.2": {
+      "map_now": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    },
+    "main_fixed100_tuned_at_0 at 0.05": {
+      "map_now": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    },
+    "main_fixed100_tuned_at_0 at 0.1": {
+      "map_now": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    },
+    "main_fixed100_tuned_at_0 at 0.2": {
+      "map_now": "MIXED",
+      "share": "MIXED",
+      "share_fine": "MIXED"
+    }
+  },
+  "flag_all": {
+    "low_fixed0": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    },
+    "low_fixed100": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    },
+    "low_fixed50": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    },
+    "main_fixed0": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    },
+    "main_fixed0_P1": {
+      "fa_cell_days": 448375.65,
+      "full_share": 0.7051304756706278,
+      "repair_never": 1.0
+    },
+    "main_fixed100": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    },
+    "main_fixed50": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    },
+    "main_fixed50_P1": {
+      "fa_cell_days": 448375.65,
+      "full_share": 0.7051304756706278,
+      "repair_never": 1.0
+    },
+    "merged_fixed0": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    },
+    "merged_fixed100": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    },
+    "merged_fixed50": {
+      "fa_cell_days": 250419.8,
+      "full_share": 0.8353140557283686,
+      "repair_never": 1.0
+    }
+  },
+  "useful_rule": "a method is useful in a case if, on the test seeds and with the setting tuned for the 10% budget, mean false_share is at most 11% (the budget plus the 10% tolerance of script 60), mean found_share is at least 50%, and the 95% interval of found_share minus false_share lies above 0 (flagging the same number of cell-days at random gives 0)",
+  "verdict_rule": "map minus baseline, seed by seed, mean and 95% t interval, on fa_cell_days, detect_route_never, repair_never, unflagged_share (lower is better). BETTER: mean below minus the margin and the interval entirely below 0. WORSE: mean above the margin and the interval entirely above 0. LEVEL otherwise. WIN at least one better and none worse, LOSE at least one worse and none better, MIXED both, TIE neither, UNDECIDED if an interval cannot be computed. The margin of fa_cell_days is a share of the mean of the baseline, the others are absolute. Strict column: the whole interval must lie beyond the margin.. If only one of the two can reach the budget: BASELINE CANNOT REACH or MAP CANNOT REACH. If neither can: NEITHER REACHES",
+  "claim_rule": "'the map beats the share rule' may be said for a case and budget only if the corrected map has the verdict WIN against both share and share_fine",
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1"
+  },
+  "problems": [],
+  "labels": "Simulated; hit rates, false alarm rates and never-seen share Measured on 24 windows; fixed-spot shares, fixed-spot chance, budgets, useful bar and margins Assumed"
+}

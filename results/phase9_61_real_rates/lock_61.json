@@ -1,0 +1,2366 @@
+{
+  "script": "61",
+  "trial": false,
+  "tuning_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_seeds": [
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260
+  ],
+  "settings": {
+    "main_fixed0": {
+      "0.05": {
+        "map_fixed": {
+          "param": "0.5",
+          "status": "within budget",
+          "false_share": 0.044056003955319334,
+          "found_share": 0.5032493791533349
+        },
+        "map_now": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.04460388975795711,
+          "found_share": 0.0524226379387621
+        },
+        "share": {
+          "param": "(3, 0.95, 8)",
+          "status": "within budget",
+          "false_share": 0.04985775183713098,
+          "found_share": 0.2924059571445853
+        },
+        "share_fine": {
+          "param": "(3, 0.95, 8)",
+          "status": "within budget",
+          "false_share": 0.04985775183713098,
+          "found_share": 0.2924059571445853
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.08010829973175637,
+          "found_share": 0.5594312472479631
+        },
+        "map_now": {
+          "param": "0.2",
+          "status": "within budget",
+          "false_share": 0.08381159162605663,
+          "found_share": 0.06261881073138262
+        },
+        "share": {
+          "param": "(14, 0.95, 3)",
+          "status": "within budget",
+          "false_share": 0.09410362242826878,
+          "found_share": 0.3776555468523477
+        },
+        "share_fine": {
+          "param": "(10, 0.95, 3)",
+          "status": "within budget",
+          "false_share": 0.09611047845532242,
+          "found_share": 0.37801462869773533
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": "0.2",
+          "status": "within budget",
+          "false_share": 0.14590626932558945,
+          "found_share": 0.6118346069365359
+        },
+        "map_now": {
+          "param": "0.1",
+          "status": "within budget",
+          "false_share": 0.15016140929716948,
+          "found_share": 0.08095259701354848
+        },
+        "share": {
+          "param": "(3, 0.9, 6)",
+          "status": "within budget",
+          "false_share": 0.18489010417775317,
+          "found_share": 0.5224901966609963
+        },
+        "share_fine": {
+          "param": "(5, 0.9, 8)",
+          "status": "within budget",
+          "false_share": 0.1912560413194737,
+          "found_share": 0.5386682495134705
+        }
+      }
+    },
+    "main_fixed50": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2469462438614578,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.1468833041437752,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.06040038028650644,
+          "lowest_param": "(30, 1.0, 8)"
+        },
+        "share_fine": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.06040038028650644,
+          "lowest_param": "(30, 1.0, 8)"
+        },
+        "B1": {
+          "param": "2048.0",
+          "status": "within budget",
+          "false_share": 0.012424416557137951,
+          "found_share": 0.10317337439862802
+        },
+        "B2": {
+          "param": "(2048.0, 1)",
+          "status": "within budget",
+          "false_share": 0.012424416557137951,
+          "found_share": 0.10317337439862802
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2469462438614578,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.1468833041437752,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 4)",
+          "status": "within budget",
+          "false_share": 0.0996816615702961,
+          "found_share": 0.1933598658484985
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 4)",
+          "status": "within budget",
+          "false_share": 0.0996816615702961,
+          "found_share": 0.1933598658484985
+        },
+        "B1": {
+          "param": "1024.0",
+          "status": "within budget",
+          "false_share": 0.07154758819140852,
+          "found_share": 0.23560445202874977
+        },
+        "B2": {
+          "param": "(1024.0, 1)",
+          "status": "within budget",
+          "false_share": 0.07154758819140852,
+          "found_share": 0.23560445202874977
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2469462438614578,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": "0.8",
+          "status": "within budget",
+          "false_share": 0.19784264365149426,
+          "found_share": 0.10235207579653172
+        },
+        "share": {
+          "param": "(7, 0.95, 8)",
+          "status": "within budget",
+          "false_share": 0.1985734695484291,
+          "found_share": 0.43397280389606363
+        },
+        "share_fine": {
+          "param": "(7, 0.95, 8)",
+          "status": "within budget",
+          "false_share": 0.1985734695484291,
+          "found_share": 0.43397280389606363
+        },
+        "B1": {
+          "param": "512.0",
+          "status": "within budget",
+          "false_share": 0.17285806938435638,
+          "found_share": 0.3743283160642326
+        },
+        "B2": {
+          "param": "(512.0, 1)",
+          "status": "within budget",
+          "false_share": 0.17285806938435638,
+          "found_share": 0.3743283160642326
+        }
+      }
+    },
+    "main_fixed100": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.34092593875749705,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.16249500021406332,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.10037164600813328,
+          "lowest_param": "(30, 1.0, 8)"
+        },
+        "share_fine": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.10037164600813328,
+          "lowest_param": "(30, 1.0, 8)"
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.34092593875749705,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.16249500021406332,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.10037164600813328,
+          "lowest_param": "(30, 1.0, 8)"
+        },
+        "share_fine": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.10037164600813328,
+          "lowest_param": "(30, 1.0, 8)"
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.34092593875749705,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": "0.98",
+          "status": "within budget",
+          "false_share": 0.18497504552473393,
+          "found_share": 0.10012592852059514
+        },
+        "share": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.17023236122175048,
+          "found_share": 0.2877430585709386
+        },
+        "share_fine": {
+          "param": "(5, 1.0, 2)",
+          "status": "within budget",
+          "false_share": 0.19662021602168037,
+          "found_share": 0.29796219091751813
+        }
+      }
+    },
+    "low_fixed0": {
+      "0.05": {
+        "map_fixed": {
+          "param": "0.4",
+          "status": "within budget",
+          "false_share": 0.0488501033329922,
+          "found_share": 0.6048426409979999
+        },
+        "map_now": {
+          "param": "0.9",
+          "status": "within budget",
+          "false_share": 0.04773977815346282,
+          "found_share": 0.3122323301593659
+        },
+        "share": {
+          "param": "(14, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.04348835375028568,
+          "found_share": 0.1790244419253582
+        },
+        "share_fine": {
+          "param": "(14, 0.8, 2)",
+          "status": "within budget",
+          "false_share": 0.04544064127093343,
+          "found_share": 0.4103547347013607
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": "0.2",
+          "status": "within budget",
+          "false_share": 0.09035683345979531,
+          "found_share": 0.648231229188849
+        },
+        "map_now": {
+          "param": "0.4",
+          "status": "within budget",
+          "false_share": 0.09663178255451514,
+          "found_share": 0.3646698963103431
+        },
+        "share": {
+          "param": "(14, 0.7, 6)",
+          "status": "within budget",
+          "false_share": 0.0905958421578641,
+          "found_share": 0.5930079322924644
+        },
+        "share_fine": {
+          "param": "(14, 0.7, 5)",
+          "status": "within budget",
+          "false_share": 0.09697266765313091,
+          "found_share": 0.6039153320606627
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": "0.05",
+          "status": "within budget",
+          "false_share": 0.17272963456123502,
+          "found_share": 0.7126260482914462
+        },
+        "map_now": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.11907774501776465,
+          "found_share": 0.38018717540502633
+        },
+        "share": {
+          "param": "(14, 0.7, 1)",
+          "status": "within budget",
+          "false_share": 0.1429642279409646,
+          "found_share": 0.6604477684182288
+        },
+        "share_fine": {
+          "param": "(14, 0.7, 1)",
+          "status": "within budget",
+          "false_share": 0.1429642279409646,
+          "found_share": 0.6604477684182288
+        }
+      }
+    },
+    "low_fixed50": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.20020808263406525,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.22234163350107697,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(7, 0.95, 3)",
+          "status": "within budget",
+          "false_share": 0.044891061600185696,
+          "found_share": 0.16768585460934565
+        },
+        "share_fine": {
+          "param": "(10, 0.95, 3)",
+          "status": "within budget",
+          "false_share": 0.04557976995824237,
+          "found_share": 0.16824175380969592
+        },
+        "B1": {
+          "param": "1024.0",
+          "status": "within budget",
+          "false_share": 0.035954047812625164,
+          "found_share": 0.18226982209575426
+        },
+        "B2": {
+          "param": "(1024.0, 1)",
+          "status": "within budget",
+          "false_share": 0.035954047812625164,
+          "found_share": 0.18226982209575426
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.20020808263406525,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.22234163350107697,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 0.9, 2)",
+          "status": "within budget",
+          "false_share": 0.09695606697715878,
+          "found_share": 0.2851708267378434
+        },
+        "share_fine": {
+          "param": "(3, 0.9, 2)",
+          "status": "within budget",
+          "false_share": 0.09695606697715878,
+          "found_share": 0.2851708267378434
+        },
+        "B1": {
+          "param": "1024.0",
+          "status": "within budget",
+          "false_share": 0.035954047812625164,
+          "found_share": 0.18226982209575426
+        },
+        "B2": {
+          "param": "(1024.0, 1)",
+          "status": "within budget",
+          "false_share": 0.035954047812625164,
+          "found_share": 0.18226982209575426
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.20020808263406525,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.22234163350107697,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.135661299762714,
+          "found_share": 0.3279785999422254
+        },
+        "share_fine": {
+          "param": "(14, 0.8, 1)",
+          "status": "within budget",
+          "false_share": 0.19834894198659048,
+          "found_share": 0.5130656204436467
+        },
+        "B1": {
+          "param": "256.0",
+          "status": "within budget",
+          "false_share": 0.19468062869335495,
+          "found_share": 0.42120326620089565
+        },
+        "B2": {
+          "param": "(256.0, 20)",
+          "status": "within budget",
+          "false_share": 0.19466707351384036,
+          "found_share": 0.421189188199647
+        }
+      }
+    },
+    "low_fixed100": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.28452711815969955,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2592834243936033,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.04828390023556052,
+          "found_share": 0.10072535240624363
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.04828390023556052,
+          "found_share": 0.10072535240624363
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.28452711815969955,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2592834243936033,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 0.9, 8)",
+          "status": "within budget",
+          "false_share": 0.09951590235173041,
+          "found_share": 0.28382113771438133
+        },
+        "share_fine": {
+          "param": "(3, 0.9, 8)",
+          "status": "within budget",
+          "false_share": 0.09951590235173041,
+          "found_share": 0.28382113771438133
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.28452711815969955,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.2592834243936033,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(7, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.18470741991468936,
+          "found_share": 0.40181211597776334
+        },
+        "share_fine": {
+          "param": "(3, 0.8, 8)",
+          "status": "within budget",
+          "false_share": 0.1900753382105646,
+          "found_share": 0.41349709100171345
+        }
+      }
+    },
+    "merged_fixed0": {
+      "0.05": {
+        "map_fixed": {
+          "param": "0.5",
+          "status": "within budget",
+          "false_share": 0.04471305113649575,
+          "found_share": 0.554180039362483
+        },
+        "map_now": {
+          "param": "0.4",
+          "status": "within budget",
+          "false_share": 0.040342042111562094,
+          "found_share": 0.07838056463198498
+        },
+        "share": {
+          "param": "(14, 0.9, 3)",
+          "status": "within budget",
+          "false_share": 0.045972500957951676,
+          "found_share": 0.2991239513458437
+        },
+        "share_fine": {
+          "param": "(14, 0.9, 3)",
+          "status": "within budget",
+          "false_share": 0.045972500957951676,
+          "found_share": 0.2991239513458437
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.0746442861376588,
+          "found_share": 0.6008164573701162
+        },
+        "map_now": {
+          "param": "0.3",
+          "status": "within budget",
+          "false_share": 0.054250186352409066,
+          "found_share": 0.08380917333170015
+        },
+        "share": {
+          "param": "(14, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.0884517699109401,
+          "found_share": 0.33342052501255137
+        },
+        "share_fine": {
+          "param": "(10, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.09462608272116027,
+          "found_share": 0.3399106685220108
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": "0.1",
+          "status": "within budget",
+          "false_share": 0.17321983841846772,
+          "found_share": 0.6822288040170232
+        },
+        "map_now": {
+          "param": "0.1",
+          "status": "within budget",
+          "false_share": 0.18723538640522683,
+          "found_share": 0.12350177584001354
+        },
+        "share": {
+          "param": "(3, 0.9, 1)",
+          "status": "within budget",
+          "false_share": 0.11773990070173149,
+          "found_share": 0.35590881081077147
+        },
+        "share_fine": {
+          "param": "(21, 0.8, 8)",
+          "status": "within budget",
+          "false_share": 0.19867977184031047,
+          "found_share": 0.618087094204707
+        }
+      }
+    },
+    "merged_fixed50": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.23238479376269994,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.19536423943069803,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 4)",
+          "status": "within budget",
+          "false_share": 0.048278188018594036,
+          "found_share": 0.10230769161178957
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 4)",
+          "status": "within budget",
+          "false_share": 0.048278188018594036,
+          "found_share": 0.10230769161178957
+        },
+        "B1": {
+          "param": "2048.0",
+          "status": "within budget",
+          "false_share": 0.00879499238823581,
+          "found_share": 0.08496517924751268
+        },
+        "B2": {
+          "param": "(2048.0, 1)",
+          "status": "within budget",
+          "false_share": 0.00879499238823581,
+          "found_share": 0.08496517924751268
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.23238479376269994,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.19536423943069803,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(14, 0.95, 6)",
+          "status": "within budget",
+          "false_share": 0.09731532621692952,
+          "found_share": 0.2660720127428614
+        },
+        "share_fine": {
+          "param": "(14, 0.95, 6)",
+          "status": "within budget",
+          "false_share": 0.09731532621692952,
+          "found_share": 0.2660720127428614
+        },
+        "B1": {
+          "param": "1024.0",
+          "status": "within budget",
+          "false_share": 0.05258264619301981,
+          "found_share": 0.20543125313252206
+        },
+        "B2": {
+          "param": "(1024.0, 1)",
+          "status": "within budget",
+          "false_share": 0.05258264619301981,
+          "found_share": 0.20543125313252206
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.23238479376269994,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": "0.99",
+          "status": "within budget",
+          "false_share": 0.19536423943069803,
+          "found_share": 0.10348137453028346
+        },
+        "share": {
+          "param": "(14, 0.9, 4)",
+          "status": "within budget",
+          "false_share": 0.19437942606548864,
+          "found_share": 0.4299550466819199
+        },
+        "share_fine": {
+          "param": "(10, 0.9, 3)",
+          "status": "within budget",
+          "false_share": 0.1984524839985183,
+          "found_share": 0.43517497254854176
+        },
+        "B1": {
+          "param": "512.0",
+          "status": "within budget",
+          "false_share": 0.1396753588191236,
+          "found_share": 0.341997108955469
+        },
+        "B2": {
+          "param": "(512.0, 1)",
+          "status": "within budget",
+          "false_share": 0.1396753588191236,
+          "found_share": 0.341997108955469
+        }
+      }
+    },
+    "merged_fixed100": {
+      "0.05": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.3159570064625795,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.1961766751157233,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 8)",
+          "status": "within budget",
+          "false_share": 0.045782413468573285,
+          "found_share": 0.10696433423254467
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 8)",
+          "status": "within budget",
+          "false_share": 0.045782413468573285,
+          "found_share": 0.10696433423254467
+        }
+      },
+      "0.1": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.3159570064625795,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.1961766751157233,
+          "lowest_param": "0.99"
+        },
+        "share": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.0890318536810987,
+          "found_share": 0.1650177035083572
+        },
+        "share_fine": {
+          "param": "(3, 1.0, 3)",
+          "status": "within budget",
+          "false_share": 0.0890318536810987,
+          "found_share": 0.1650177035083572
+        }
+      },
+      "0.2": {
+        "map_fixed": {
+          "param": null,
+          "status": "cannot reach this budget",
+          "lowest_false_share": 0.3159570064625795,
+          "lowest_param": "0.99"
+        },
+        "map_now": {
+          "param": "0.989",
+          "status": "within budget",
+          "false_share": 0.19934303074425225,
+          "found_share": 0.1333606895775086
+        },
+        "share": {
+          "param": "(3, 0.9, 6)",
+          "status": "within budget",
+          "false_share": 0.19368362383002885,
+          "found_share": 0.42258667223578694
+        },
+        "share_fine": {
+          "param": "(5, 0.9, 8)",
+          "status": "within budget",
+          "false_share": 0.19723482654028615,
+          "found_share": 0.43295733827602306
+        }
+      }
+    }
+  },
+  "rate_pairs": {
+    "main": [
+      0.6206896551724138,
+      6.709711223348328
+    ],
+    "low": [
+      0.6206896551724138,
+      2.901619069433059
+    ],
+    "merged": [
+      0.5689655172413793,
+      4.473140815565552
+    ]
+  },
+  "hidden": 0.08620689655172414,
+  "fixed_shares": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "fixed_p": 0.6206896551724138,
+  "budgets": [
+    0.05,
+    0.1,
+    0.2
+  ],
+  "tuning_rule": "per rate pair, fixed-spot share, budget and method, on the means over the tuning seeds: among the settings whose false_share is at most the budget, the highest found_share, then the lowest detect_route_never, then grid order. No such setting: cannot reach this budget, nothing is scored. false_share = flagged share of route cell-days with no pothole, found_share = flagged share of cell-days with a pothole a bus can see",
+  "useful_rule": "a method is useful in a case if, on the test seeds and with the setting tuned for the 10% budget, mean false_share is at most 11% (the budget plus the 10% tolerance of script 60), mean found_share is at least 50%, and the 95% interval of found_share minus false_share lies above 0 (flagging the same number of cell-days at random gives 0)",
+  "verdict_rule": "map minus baseline, seed by seed, mean and 95% t interval, on fa_cell_days, detect_route_never, repair_never, unflagged_share (lower is better). BETTER: mean below minus the margin and the interval entirely below 0. WORSE: mean above the margin and the interval entirely above 0. LEVEL otherwise. WIN at least one better and none worse, LOSE at least one worse and none better, MIXED both, TIE neither, UNDECIDED if an interval cannot be computed. The margin of fa_cell_days is a share of the mean of the baseline, the others are absolute. Strict column: the whole interval must lie beyond the margin.. If only one of the two can reach the budget: BASELINE CANNOT REACH or MAP CANNOT REACH. If neither can: NEITHER REACHES",
+  "claim_rule": "'the map beats the share rule' may be said for a case and budget only if the corrected map has the verdict WIN against both share and share_fine",
+  "margins": {
+    "fa_cell_days": 0.1,
+    "detect_route_never": 0.05,
+    "repair_never": 0.05,
+    "unflagged_share": 0.05
+  },
+  "confidence": 0.95,
+  "cases": [
+    {
+      "name": "main_fixed0",
+      "world": {
+        "name": "main_fixed0",
+        "pair": "main",
+        "share": 0.0,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed0",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    },
+    {
+      "name": "main_fixed50",
+      "world": {
+        "name": "main_fixed50",
+        "pair": "main",
+        "share": 0.5,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed50",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine",
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "name": "main_fixed100",
+      "world": {
+        "name": "main_fixed100",
+        "pair": "main",
+        "share": 1.0,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed100",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    },
+    {
+      "name": "low_fixed0",
+      "world": {
+        "name": "low_fixed0",
+        "pair": "low",
+        "share": 0.0,
+        "mode": "P2"
+      },
+      "tuned": "low_fixed0",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    },
+    {
+      "name": "low_fixed50",
+      "world": {
+        "name": "low_fixed50",
+        "pair": "low",
+        "share": 0.5,
+        "mode": "P2"
+      },
+      "tuned": "low_fixed50",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine",
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "name": "low_fixed100",
+      "world": {
+        "name": "low_fixed100",
+        "pair": "low",
+        "share": 1.0,
+        "mode": "P2"
+      },
+      "tuned": "low_fixed100",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    },
+    {
+      "name": "merged_fixed0",
+      "world": {
+        "name": "merged_fixed0",
+        "pair": "merged",
+        "share": 0.0,
+        "mode": "P2"
+      },
+      "tuned": "merged_fixed0",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    },
+    {
+      "name": "merged_fixed50",
+      "world": {
+        "name": "merged_fixed50",
+        "pair": "merged",
+        "share": 0.5,
+        "mode": "P2"
+      },
+      "tuned": "merged_fixed50",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine",
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "name": "merged_fixed100",
+      "world": {
+        "name": "merged_fixed100",
+        "pair": "merged",
+        "share": 1.0,
+        "mode": "P2"
+      },
+      "tuned": "merged_fixed100",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    },
+    {
+      "name": "main_fixed0_P1",
+      "world": {
+        "name": "main_fixed0_P1",
+        "pair": "main",
+        "share": 0.0,
+        "mode": "P1"
+      },
+      "tuned": "main_fixed0",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    },
+    {
+      "name": "main_fixed50_P1",
+      "world": {
+        "name": "main_fixed50_P1",
+        "pair": "main",
+        "share": 0.5,
+        "mode": "P1"
+      },
+      "tuned": "main_fixed50",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine",
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "name": "main_fixed0_believes_alarms_low",
+      "world": {
+        "name": "main_fixed0",
+        "pair": "main",
+        "share": 0.0,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed0",
+      "belief": {
+        "map_fa": 2.901619069433059
+      },
+      "methods": [
+        "map_fixed",
+        "map_now"
+      ]
+    },
+    {
+      "name": "main_fixed0_believes_alarms_high",
+      "world": {
+        "name": "main_fixed0",
+        "pair": "main",
+        "share": 0.0,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed0",
+      "belief": {
+        "map_fa": 12.816903298237566
+      },
+      "methods": [
+        "map_fixed",
+        "map_now"
+      ]
+    },
+    {
+      "name": "main_fixed0_believes_hits_low",
+      "world": {
+        "name": "main_fixed0",
+        "pair": "main",
+        "share": 0.0,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed0",
+      "belief": {
+        "map_d": 0.5116149870801034
+      },
+      "methods": [
+        "map_fixed",
+        "map_now"
+      ]
+    },
+    {
+      "name": "main_fixed0_believes_hits_high",
+      "world": {
+        "name": "main_fixed0",
+        "pair": "main",
+        "share": 0.0,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed0",
+      "belief": {
+        "map_d": 0.75
+      },
+      "methods": [
+        "map_fixed",
+        "map_now"
+      ]
+    },
+    {
+      "name": "main_fixed50_tuned_at_0",
+      "world": {
+        "name": "main_fixed50",
+        "pair": "main",
+        "share": 0.5,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed0",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    },
+    {
+      "name": "main_fixed100_tuned_at_0",
+      "world": {
+        "name": "main_fixed100",
+        "pair": "main",
+        "share": 1.0,
+        "mode": "P2"
+      },
+      "tuned": "main_fixed0",
+      "belief": {},
+      "methods": [
+        "map_fixed",
+        "map_now",
+        "share",
+        "share_fine"
+      ]
+    }
+  ],
+  "base": {
+    "res": 9,
+    "mode": "P2",
+    "share": 0.05,
+    "d": 0.4852941176470588,
+    "fa": 0.52,
+    "map_fa": null,
+    "prior": 0.2,
+    "gps_sd": 5.0,
+    "repair_median": 45,
+    "arrival_scale": 1.0,
+    "monsoon_mult": 3.0,
+    "repeat_share": 0.0,
+    "repeat_p": 0.3,
+    "map_d": null
+  },
+  "hdbscan": [
+    3,
+    3
+  ],
+  "grid": {
+    "map_fixed": [
+      "0.02",
+      "0.05",
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8",
+      "0.9",
+      "0.95",
+      "0.98",
+      "0.985",
+      "0.989",
+      "0.99"
+    ],
+    "map_now": [
+      "0.02",
+      "0.05",
+      "0.1",
+      "0.2",
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7",
+      "0.8",
+      "0.9",
+      "0.95",
+      "0.98",
+      "0.985",
+      "0.989",
+      "0.99"
+    ],
+    "share": [
+      "(3, 0.05, 1)",
+      "(3, 0.05, 2)",
+      "(3, 0.05, 3)",
+      "(3, 0.05, 4)",
+      "(3, 0.05, 6)",
+      "(3, 0.05, 8)",
+      "(3, 0.1, 1)",
+      "(3, 0.1, 2)",
+      "(3, 0.1, 3)",
+      "(3, 0.1, 4)",
+      "(3, 0.1, 6)",
+      "(3, 0.1, 8)",
+      "(3, 0.2, 1)",
+      "(3, 0.2, 2)",
+      "(3, 0.2, 3)",
+      "(3, 0.2, 4)",
+      "(3, 0.2, 6)",
+      "(3, 0.2, 8)",
+      "(3, 0.3, 1)",
+      "(3, 0.3, 2)",
+      "(3, 0.3, 3)",
+      "(3, 0.3, 4)",
+      "(3, 0.3, 6)",
+      "(3, 0.3, 8)",
+      "(3, 0.4, 1)",
+      "(3, 0.4, 2)",
+      "(3, 0.4, 3)",
+      "(3, 0.4, 4)",
+      "(3, 0.4, 6)",
+      "(3, 0.4, 8)",
+      "(3, 0.5, 1)",
+      "(3, 0.5, 2)",
+      "(3, 0.5, 3)",
+      "(3, 0.5, 4)",
+      "(3, 0.5, 6)",
+      "(3, 0.5, 8)",
+      "(3, 0.7, 1)",
+      "(3, 0.7, 2)",
+      "(3, 0.7, 3)",
+      "(3, 0.7, 4)",
+      "(3, 0.7, 6)",
+      "(3, 0.7, 8)",
+      "(3, 0.9, 1)",
+      "(3, 0.9, 2)",
+      "(3, 0.9, 3)",
+      "(3, 0.9, 4)",
+      "(3, 0.9, 6)",
+      "(3, 0.9, 8)",
+      "(3, 0.95, 1)",
+      "(3, 0.95, 2)",
+      "(3, 0.95, 3)",
+      "(3, 0.95, 4)",
+      "(3, 0.95, 6)",
+      "(3, 0.95, 8)",
+      "(3, 1.0, 1)",
+      "(3, 1.0, 2)",
+      "(3, 1.0, 3)",
+      "(3, 1.0, 4)",
+      "(3, 1.0, 6)",
+      "(3, 1.0, 8)",
+      "(7, 0.05, 1)",
+      "(7, 0.05, 2)",
+      "(7, 0.05, 3)",
+      "(7, 0.05, 4)",
+      "(7, 0.05, 6)",
+      "(7, 0.05, 8)",
+      "(7, 0.1, 1)",
+      "(7, 0.1, 2)",
+      "(7, 0.1, 3)",
+      "(7, 0.1, 4)",
+      "(7, 0.1, 6)",
+      "(7, 0.1, 8)",
+      "(7, 0.2, 1)",
+      "(7, 0.2, 2)",
+      "(7, 0.2, 3)",
+      "(7, 0.2, 4)",
+      "(7, 0.2, 6)",
+      "(7, 0.2, 8)",
+      "(7, 0.3, 1)",
+      "(7, 0.3, 2)",
+      "(7, 0.3, 3)",
+      "(7, 0.3, 4)",
+      "(7, 0.3, 6)",
+      "(7, 0.3, 8)",
+      "(7, 0.4, 1)",
+      "(7, 0.4, 2)",
+      "(7, 0.4, 3)",
+      "(7, 0.4, 4)",
+      "(7, 0.4, 6)",
+      "(7, 0.4, 8)",
+      "(7, 0.5, 1)",
+      "(7, 0.5, 2)",
+      "(7, 0.5, 3)",
+      "(7, 0.5, 4)",
+      "(7, 0.5, 6)",
+      "(7, 0.5, 8)",
+      "(7, 0.7, 1)",
+      "(7, 0.7, 2)",
+      "(7, 0.7, 3)",
+      "(7, 0.7, 4)",
+      "(7, 0.7, 6)",
+      "(7, 0.7, 8)",
+      "(7, 0.9, 1)",
+      "(7, 0.9, 2)",
+      "(7, 0.9, 3)",
+      "(7, 0.9, 4)",
+      "(7, 0.9, 6)",
+      "(7, 0.9, 8)",
+      "(7, 0.95, 1)",
+      "(7, 0.95, 2)",
+      "(7, 0.95, 3)",
+      "(7, 0.95, 4)",
+      "(7, 0.95, 6)",
+      "(7, 0.95, 8)",
+      "(7, 1.0, 1)",
+      "(7, 1.0, 2)",
+      "(7, 1.0, 3)",
+      "(7, 1.0, 4)",
+      "(7, 1.0, 6)",
+      "(7, 1.0, 8)",
+      "(14, 0.05, 1)",
+      "(14, 0.05, 2)",
+      "(14, 0.05, 3)",
+      "(14, 0.05, 4)",
+      "(14, 0.05, 6)",
+      "(14, 0.05, 8)",
+      "(14, 0.1, 1)",
+      "(14, 0.1, 2)",
+      "(14, 0.1, 3)",
+      "(14, 0.1, 4)",
+      "(14, 0.1, 6)",
+      "(14, 0.1, 8)",
+      "(14, 0.2, 1)",
+      "(14, 0.2, 2)",
+      "(14, 0.2, 3)",
+      "(14, 0.2, 4)",
+      "(14, 0.2, 6)",
+      "(14, 0.2, 8)",
+      "(14, 0.3, 1)",
+      "(14, 0.3, 2)",
+      "(14, 0.3, 3)",
+      "(14, 0.3, 4)",
+      "(14, 0.3, 6)",
+      "(14, 0.3, 8)",
+      "(14, 0.4, 1)",
+      "(14, 0.4, 2)",
+      "(14, 0.4, 3)",
+      "(14, 0.4, 4)",
+      "(14, 0.4, 6)",
+      "(14, 0.4, 8)",
+      "(14, 0.5, 1)",
+      "(14, 0.5, 2)",
+      "(14, 0.5, 3)",
+      "(14, 0.5, 4)",
+      "(14, 0.5, 6)",
+      "(14, 0.5, 8)",
+      "(14, 0.7, 1)",
+      "(14, 0.7, 2)",
+      "(14, 0.7, 3)",
+      "(14, 0.7, 4)",
+      "(14, 0.7, 6)",
+      "(14, 0.7, 8)",
+      "(14, 0.9, 1)",
+      "(14, 0.9, 2)",
+      "(14, 0.9, 3)",
+      "(14, 0.9, 4)",
+      "(14, 0.9, 6)",
+      "(14, 0.9, 8)",
+      "(14, 0.95, 1)",
+      "(14, 0.95, 2)",
+      "(14, 0.95, 3)",
+      "(14, 0.95, 4)",
+      "(14, 0.95, 6)",
+      "(14, 0.95, 8)",
+      "(14, 1.0, 1)",
+      "(14, 1.0, 2)",
+      "(14, 1.0, 3)",
+      "(14, 1.0, 4)",
+      "(14, 1.0, 6)",
+      "(14, 1.0, 8)",
+      "(30, 0.05, 1)",
+      "(30, 0.05, 2)",
+      "(30, 0.05, 3)",
+      "(30, 0.05, 4)",
+      "(30, 0.05, 6)",
+      "(30, 0.05, 8)",
+      "(30, 0.1, 1)",
+      "(30, 0.1, 2)",
+      "(30, 0.1, 3)",
+      "(30, 0.1, 4)",
+      "(30, 0.1, 6)",
+      "(30, 0.1, 8)",
+      "(30, 0.2, 1)",
+      "(30, 0.2, 2)",
+      "(30, 0.2, 3)",
+      "(30, 0.2, 4)",
+      "(30, 0.2, 6)",
+      "(30, 0.2, 8)",
+      "(30, 0.3, 1)",
+      "(30, 0.3, 2)",
+      "(30, 0.3, 3)",
+      "(30, 0.3, 4)",
+      "(30, 0.3, 6)",
+      "(30, 0.3, 8)",
+      "(30, 0.4, 1)",
+      "(30, 0.4, 2)",
+      "(30, 0.4, 3)",
+      "(30, 0.4, 4)",
+      "(30, 0.4, 6)",
+      "(30, 0.4, 8)",
+      "(30, 0.5, 1)",
+      "(30, 0.5, 2)",
+      "(30, 0.5, 3)",
+      "(30, 0.5, 4)",
+      "(30, 0.5, 6)",
+      "(30, 0.5, 8)",
+      "(30, 0.7, 1)",
+      "(30, 0.7, 2)",
+      "(30, 0.7, 3)",
+      "(30, 0.7, 4)",
+      "(30, 0.7, 6)",
+      "(30, 0.7, 8)",
+      "(30, 0.9, 1)",
+      "(30, 0.9, 2)",
+      "(30, 0.9, 3)",
+      "(30, 0.9, 4)",
+      "(30, 0.9, 6)",
+      "(30, 0.9, 8)",
+      "(30, 0.95, 1)",
+      "(30, 0.95, 2)",
+      "(30, 0.95, 3)",
+      "(30, 0.95, 4)",
+      "(30, 0.95, 6)",
+      "(30, 0.95, 8)",
+      "(30, 1.0, 1)",
+      "(30, 1.0, 2)",
+      "(30, 1.0, 3)",
+      "(30, 1.0, 4)",
+      "(30, 1.0, 6)",
+      "(30, 1.0, 8)"
+    ],
+    "share_fine": [
+      "(3, 0.05, 1)",
+      "(3, 0.05, 2)",
+      "(3, 0.05, 3)",
+      "(3, 0.05, 4)",
+      "(3, 0.05, 5)",
+      "(3, 0.05, 6)",
+      "(3, 0.05, 8)",
+      "(3, 0.1, 1)",
+      "(3, 0.1, 2)",
+      "(3, 0.1, 3)",
+      "(3, 0.1, 4)",
+      "(3, 0.1, 5)",
+      "(3, 0.1, 6)",
+      "(3, 0.1, 8)",
+      "(3, 0.15, 1)",
+      "(3, 0.15, 2)",
+      "(3, 0.15, 3)",
+      "(3, 0.15, 4)",
+      "(3, 0.15, 5)",
+      "(3, 0.15, 6)",
+      "(3, 0.15, 8)",
+      "(3, 0.2, 1)",
+      "(3, 0.2, 2)",
+      "(3, 0.2, 3)",
+      "(3, 0.2, 4)",
+      "(3, 0.2, 5)",
+      "(3, 0.2, 6)",
+      "(3, 0.2, 8)",
+      "(3, 0.25, 1)",
+      "(3, 0.25, 2)",
+      "(3, 0.25, 3)",
+      "(3, 0.25, 4)",
+      "(3, 0.25, 5)",
+      "(3, 0.25, 6)",
+      "(3, 0.25, 8)",
+      "(3, 0.3, 1)",
+      "(3, 0.3, 2)",
+      "(3, 0.3, 3)",
+      "(3, 0.3, 4)",
+      "(3, 0.3, 5)",
+      "(3, 0.3, 6)",
+      "(3, 0.3, 8)",
+      "(3, 0.35, 1)",
+      "(3, 0.35, 2)",
+      "(3, 0.35, 3)",
+      "(3, 0.35, 4)",
+      "(3, 0.35, 5)",
+      "(3, 0.35, 6)",
+      "(3, 0.35, 8)",
+      "(3, 0.4, 1)",
+      "(3, 0.4, 2)",
+      "(3, 0.4, 3)",
+      "(3, 0.4, 4)",
+      "(3, 0.4, 5)",
+      "(3, 0.4, 6)",
+      "(3, 0.4, 8)",
+      "(3, 0.45, 1)",
+      "(3, 0.45, 2)",
+      "(3, 0.45, 3)",
+      "(3, 0.45, 4)",
+      "(3, 0.45, 5)",
+      "(3, 0.45, 6)",
+      "(3, 0.45, 8)",
+      "(3, 0.5, 1)",
+      "(3, 0.5, 2)",
+      "(3, 0.5, 3)",
+      "(3, 0.5, 4)",
+      "(3, 0.5, 5)",
+      "(3, 0.5, 6)",
+      "(3, 0.5, 8)",
+      "(3, 0.6, 1)",
+      "(3, 0.6, 2)",
+      "(3, 0.6, 3)",
+      "(3, 0.6, 4)",
+      "(3, 0.6, 5)",
+      "(3, 0.6, 6)",
+      "(3, 0.6, 8)",
+      "(3, 0.7, 1)",
+      "(3, 0.7, 2)",
+      "(3, 0.7, 3)",
+      "(3, 0.7, 4)",
+      "(3, 0.7, 5)",
+      "(3, 0.7, 6)",
+      "(3, 0.7, 8)",
+      "(3, 0.8, 1)",
+      "(3, 0.8, 2)",
+      "(3, 0.8, 3)",
+      "(3, 0.8, 4)",
+      "(3, 0.8, 5)",
+      "(3, 0.8, 6)",
+      "(3, 0.8, 8)",
+      "(3, 0.9, 1)",
+      "(3, 0.9, 2)",
+      "(3, 0.9, 3)",
+      "(3, 0.9, 4)",
+      "(3, 0.9, 5)",
+      "(3, 0.9, 6)",
+      "(3, 0.9, 8)",
+      "(3, 0.95, 1)",
+      "(3, 0.95, 2)",
+      "(3, 0.95, 3)",
+      "(3, 0.95, 4)",
+      "(3, 0.95, 5)",
+      "(3, 0.95, 6)",
+      "(3, 0.95, 8)",
+      "(3, 1.0, 1)",
+      "(3, 1.0, 2)",
+      "(3, 1.0, 3)",
+      "(3, 1.0, 4)",
+      "(3, 1.0, 5)",
+      "(3, 1.0, 6)",
+      "(3, 1.0, 8)",
+      "(5, 0.05, 1)",
+      "(5, 0.05, 2)",
+      "(5, 0.05, 3)",
+      "(5, 0.05, 4)",
+      "(5, 0.05, 5)",
+      "(5, 0.05, 6)",
+      "(5, 0.05, 8)",
+      "(5, 0.1, 1)",
+      "(5, 0.1, 2)",
+      "(5, 0.1, 3)",
+      "(5, 0.1, 4)",
+      "(5, 0.1, 5)",
+      "(5, 0.1, 6)",
+      "(5, 0.1, 8)",
+      "(5, 0.15, 1)",
+      "(5, 0.15, 2)",
+      "(5, 0.15, 3)",
+      "(5, 0.15, 4)",
+      "(5, 0.15, 5)",
+      "(5, 0.15, 6)",
+      "(5, 0.15, 8)",
+      "(5, 0.2, 1)",
+      "(5, 0.2, 2)",
+      "(5, 0.2, 3)",
+      "(5, 0.2, 4)",
+      "(5, 0.2, 5)",
+      "(5, 0.2, 6)",
+      "(5, 0.2, 8)",
+      "(5, 0.25, 1)",
+      "(5, 0.25, 2)",
+      "(5, 0.25, 3)",
+      "(5, 0.25, 4)",
+      "(5, 0.25, 5)",
+      "(5, 0.25, 6)",
+      "(5, 0.25, 8)",
+      "(5, 0.3, 1)",
+      "(5, 0.3, 2)",
+      "(5, 0.3, 3)",
+      "(5, 0.3, 4)",
+      "(5, 0.3, 5)",
+      "(5, 0.3, 6)",
+      "(5, 0.3, 8)",
+      "(5, 0.35, 1)",
+      "(5, 0.35, 2)",
+      "(5, 0.35, 3)",
+      "(5, 0.35, 4)",
+      "(5, 0.35, 5)",
+      "(5, 0.35, 6)",
+      "(5, 0.35, 8)",
+      "(5, 0.4, 1)",
+      "(5, 0.4, 2)",
+      "(5, 0.4, 3)",
+      "(5, 0.4, 4)",
+      "(5, 0.4, 5)",
+      "(5, 0.4, 6)",
+      "(5, 0.4, 8)",
+      "(5, 0.45, 1)",
+      "(5, 0.45, 2)",
+      "(5, 0.45, 3)",
+      "(5, 0.45, 4)",
+      "(5, 0.45, 5)",
+      "(5, 0.45, 6)",
+      "(5, 0.45, 8)",
+      "(5, 0.5, 1)",
+      "(5, 0.5, 2)",
+      "(5, 0.5, 3)",
+      "(5, 0.5, 4)",
+      "(5, 0.5, 5)",
+      "(5, 0.5, 6)",
+      "(5, 0.5, 8)",
+      "(5, 0.6, 1)",
+      "(5, 0.6, 2)",
+      "(5, 0.6, 3)",
+      "(5, 0.6, 4)",
+      "(5, 0.6, 5)",
+      "(5, 0.6, 6)",
+      "(5, 0.6, 8)",
+      "(5, 0.7, 1)",
+      "(5, 0.7, 2)",
+      "(5, 0.7, 3)",
+      "(5, 0.7, 4)",
+      "(5, 0.7, 5)",
+      "(5, 0.7, 6)",
+      "(5, 0.7, 8)",
+      "(5, 0.8, 1)",
+      "(5, 0.8, 2)",
+      "(5, 0.8, 3)",
+      "(5, 0.8, 4)",
+      "(5, 0.8, 5)",
+      "(5, 0.8, 6)",
+      "(5, 0.8, 8)",
+      "(5, 0.9, 1)",
+      "(5, 0.9, 2)",
+      "(5, 0.9, 3)",
+      "(5, 0.9, 4)",
+      "(5, 0.9, 5)",
+      "(5, 0.9, 6)",
+      "(5, 0.9, 8)",
+      "(5, 0.95, 1)",
+      "(5, 0.95, 2)",
+      "(5, 0.95, 3)",
+      "(5, 0.95, 4)",
+      "(5, 0.95, 5)",
+      "(5, 0.95, 6)",
+      "(5, 0.95, 8)",
+      "(5, 1.0, 1)",
+      "(5, 1.0, 2)",
+      "(5, 1.0, 3)",
+      "(5, 1.0, 4)",
+      "(5, 1.0, 5)",
+      "(5, 1.0, 6)",
+      "(5, 1.0, 8)",
+      "(7, 0.05, 1)",
+      "(7, 0.05, 2)",
+      "(7, 0.05, 3)",
+      "(7, 0.05, 4)",
+      "(7, 0.05, 5)",
+      "(7, 0.05, 6)",
+      "(7, 0.05, 8)",
+      "(7, 0.1, 1)",
+      "(7, 0.1, 2)",
+      "(7, 0.1, 3)",
+      "(7, 0.1, 4)",
+      "(7, 0.1, 5)",
+      "(7, 0.1, 6)",
+      "(7, 0.1, 8)",
+      "(7, 0.15, 1)",
+      "(7, 0.15, 2)",
+      "(7, 0.15, 3)",
+      "(7, 0.15, 4)",
+      "(7, 0.15, 5)",
+      "(7, 0.15, 6)",
+      "(7, 0.15, 8)",
+      "(7, 0.2, 1)",
+      "(7, 0.2, 2)",
+      "(7, 0.2, 3)",
+      "(7, 0.2, 4)",
+      "(7, 0.2, 5)",
+      "(7, 0.2, 6)",
+      "(7, 0.2, 8)",
+      "(7, 0.25, 1)",
+      "(7, 0.25, 2)",
+      "(7, 0.25, 3)",
+      "(7, 0.25, 4)",
+      "(7, 0.25, 5)",
+      "(7, 0.25, 6)",
+      "(7, 0.25, 8)",
+      "(7, 0.3, 1)",
+      "(7, 0.3, 2)",
+      "(7, 0.3, 3)",
+      "(7, 0.3, 4)",
+      "(7, 0.3, 5)",
+      "(7, 0.3, 6)",
+      "(7, 0.3, 8)",
+      "(7, 0.35, 1)",
+      "(7, 0.35, 2)",
+      "(7, 0.35, 3)",
+      "(7, 0.35, 4)",
+      "(7, 0.35, 5)",
+      "(7, 0.35, 6)",
+      "(7, 0.35, 8)",
+      "(7, 0.4, 1)",
+      "(7, 0.4, 2)",
+      "(7, 0.4, 3)",
+      "(7, 0.4, 4)",
+      "(7, 0.4, 5)",
+      "(7, 0.4, 6)",
+      "(7, 0.4, 8)",
+      "(7, 0.45, 1)",
+      "(7, 0.45, 2)",
+      "(7, 0.45, 3)",
+      "(7, 0.45, 4)",
+      "(7, 0.45, 5)",
+      "(7, 0.45, 6)",
+      "(7, 0.45, 8)",
+      "(7, 0.5, 1)",
+      "(7, 0.5, 2)",
+      "(7, 0.5, 3)",
+      "(7, 0.5, 4)",
+      "(7, 0.5, 5)",
+      "(7, 0.5, 6)",
+      "(7, 0.5, 8)",
+      "(7, 0.6, 1)",
+      "(7, 0.6, 2)",
+      "(7, 0.6, 3)",
+      "(7, 0.6, 4)",
+      "(7, 0.6, 5)",
+      "(7, 0.6, 6)",
+      "(7, 0.6, 8)",
+      "(7, 0.7, 1)",
+      "(7, 0.7, 2)",
+      "(7, 0.7, 3)",
+      "(7, 0.7, 4)",
+      "(7, 0.7, 5)",
+      "(7, 0.7, 6)",
+      "(7, 0.7, 8)",
+      "(7, 0.8, 1)",
+      "(7, 0.8, 2)",
+      "(7, 0.8, 3)",
+      "(7, 0.8, 4)",
+      "(7, 0.8, 5)",
+      "(7, 0.8, 6)",
+      "(7, 0.8, 8)",
+      "(7, 0.9, 1)",
+      "(7, 0.9, 2)",
+      "(7, 0.9, 3)",
+      "(7, 0.9, 4)",
+      "(7, 0.9, 5)",
+      "(7, 0.9, 6)",
+      "(7, 0.9, 8)",
+      "(7, 0.95, 1)",
+      "(7, 0.95, 2)",
+      "(7, 0.95, 3)",
+      "(7, 0.95, 4)",
+      "(7, 0.95, 5)",
+      "(7, 0.95, 6)",
+      "(7, 0.95, 8)",
+      "(7, 1.0, 1)",
+      "(7, 1.0, 2)",
+      "(7, 1.0, 3)",
+      "(7, 1.0, 4)",
+      "(7, 1.0, 5)",
+      "(7, 1.0, 6)",
+      "(7, 1.0, 8)",
+      "(10, 0.05, 1)",
+      "(10, 0.05, 2)",
+      "(10, 0.05, 3)",
+      "(10, 0.05, 4)",
+      "(10, 0.05, 5)",
+      "(10, 0.05, 6)",
+      "(10, 0.05, 8)",
+      "(10, 0.1, 1)",
+      "(10, 0.1, 2)",
+      "(10, 0.1, 3)",
+      "(10, 0.1, 4)",
+      "(10, 0.1, 5)",
+      "(10, 0.1, 6)",
+      "(10, 0.1, 8)",
+      "(10, 0.15, 1)",
+      "(10, 0.15, 2)",
+      "(10, 0.15, 3)",
+      "(10, 0.15, 4)",
+      "(10, 0.15, 5)",
+      "(10, 0.15, 6)",
+      "(10, 0.15, 8)",
+      "(10, 0.2, 1)",
+      "(10, 0.2, 2)",
+      "(10, 0.2, 3)",
+      "(10, 0.2, 4)",
+      "(10, 0.2, 5)",
+      "(10, 0.2, 6)",
+      "(10, 0.2, 8)",
+      "(10, 0.25, 1)",
+      "(10, 0.25, 2)",
+      "(10, 0.25, 3)",
+      "(10, 0.25, 4)",
+      "(10, 0.25, 5)",
+      "(10, 0.25, 6)",
+      "(10, 0.25, 8)",
+      "(10, 0.3, 1)",
+      "(10, 0.3, 2)",
+      "(10, 0.3, 3)",
+      "(10, 0.3, 4)",
+      "(10, 0.3, 5)",
+      "(10, 0.3, 6)",
+      "(10, 0.3, 8)",
+      "(10, 0.35, 1)",
+      "(10, 0.35, 2)",
+      "(10, 0.35, 3)",
+      "(10, 0.35, 4)",
+      "(10, 0.35, 5)",
+      "(10, 0.35, 6)",
+      "(10, 0.35, 8)",
+      "(10, 0.4, 1)",
+      "(10, 0.4, 2)",
+      "(10, 0.4, 3)",
+      "(10, 0.4, 4)",
+      "(10, 0.4, 5)",
+      "(10, 0.4, 6)",
+      "(10, 0.4, 8)",
+      "(10, 0.45, 1)",
+      "(10, 0.45, 2)",
+      "(10, 0.45, 3)",
+      "(10, 0.45, 4)",
+      "(10, 0.45, 5)",
+      "(10, 0.45, 6)",
+      "(10, 0.45, 8)",
+      "(10, 0.5, 1)",
+      "(10, 0.5, 2)",
+      "(10, 0.5, 3)",
+      "(10, 0.5, 4)",
+      "(10, 0.5, 5)",
+      "(10, 0.5, 6)",
+      "(10, 0.5, 8)",
+      "(10, 0.6, 1)",
+      "(10, 0.6, 2)",
+      "(10, 0.6, 3)",
+      "(10, 0.6, 4)",
+      "(10, 0.6, 5)",
+      "(10, 0.6, 6)",
+      "(10, 0.6, 8)",
+      "(10, 0.7, 1)",
+      "(10, 0.7, 2)",
+      "(10, 0.7, 3)",
+      "(10, 0.7, 4)",
+      "(10, 0.7, 5)",
+      "(10, 0.7, 6)",
+      "(10, 0.7, 8)",
+      "(10, 0.8, 1)",
+      "(10, 0.8, 2)",
+      "(10, 0.8, 3)",
+      "(10, 0.8, 4)",
+      "(10, 0.8, 5)",
+      "(10, 0.8, 6)",
+      "(10, 0.8, 8)",
+      "(10, 0.9, 1)",
+      "(10, 0.9, 2)",
+      "(10, 0.9, 3)",
+      "(10, 0.9, 4)",
+      "(10, 0.9, 5)",
+      "(10, 0.9, 6)",
+      "(10, 0.9, 8)",
+      "(10, 0.95, 1)",
+      "(10, 0.95, 2)",
+      "(10, 0.95, 3)",
+      "(10, 0.95, 4)",
+      "(10, 0.95, 5)",
+      "(10, 0.95, 6)",
+      "(10, 0.95, 8)",
+      "(10, 1.0, 1)",
+      "(10, 1.0, 2)",
+      "(10, 1.0, 3)",
+      "(10, 1.0, 4)",
+      "(10, 1.0, 5)",
+      "(10, 1.0, 6)",
+      "(10, 1.0, 8)",
+      "(14, 0.05, 1)",
+      "(14, 0.05, 2)",
+      "(14, 0.05, 3)",
+      "(14, 0.05, 4)",
+      "(14, 0.05, 5)",
+      "(14, 0.05, 6)",
+      "(14, 0.05, 8)",
+      "(14, 0.1, 1)",
+      "(14, 0.1, 2)",
+      "(14, 0.1, 3)",
+      "(14, 0.1, 4)",
+      "(14, 0.1, 5)",
+      "(14, 0.1, 6)",
+      "(14, 0.1, 8)",
+      "(14, 0.15, 1)",
+      "(14, 0.15, 2)",
+      "(14, 0.15, 3)",
+      "(14, 0.15, 4)",
+      "(14, 0.15, 5)",
+      "(14, 0.15, 6)",
+      "(14, 0.15, 8)",
+      "(14, 0.2, 1)",
+      "(14, 0.2, 2)",
+      "(14, 0.2, 3)",
+      "(14, 0.2, 4)",
+      "(14, 0.2, 5)",
+      "(14, 0.2, 6)",
+      "(14, 0.2, 8)",
+      "(14, 0.25, 1)",
+      "(14, 0.25, 2)",
+      "(14, 0.25, 3)",
+      "(14, 0.25, 4)",
+      "(14, 0.25, 5)",
+      "(14, 0.25, 6)",
+      "(14, 0.25, 8)",
+      "(14, 0.3, 1)",
+      "(14, 0.3, 2)",
+      "(14, 0.3, 3)",
+      "(14, 0.3, 4)",
+      "(14, 0.3, 5)",
+      "(14, 0.3, 6)",
+      "(14, 0.3, 8)",
+      "(14, 0.35, 1)",
+      "(14, 0.35, 2)",
+      "(14, 0.35, 3)",
+      "(14, 0.35, 4)",
+      "(14, 0.35, 5)",
+      "(14, 0.35, 6)",
+      "(14, 0.35, 8)",
+      "(14, 0.4, 1)",
+      "(14, 0.4, 2)",
+      "(14, 0.4, 3)",
+      "(14, 0.4, 4)",
+      "(14, 0.4, 5)",
+      "(14, 0.4, 6)",
+      "(14, 0.4, 8)",
+      "(14, 0.45, 1)",
+      "(14, 0.45, 2)",
+      "(14, 0.45, 3)",
+      "(14, 0.45, 4)",
+      "(14, 0.45, 5)",
+      "(14, 0.45, 6)",
+      "(14, 0.45, 8)",
+      "(14, 0.5, 1)",
+      "(14, 0.5, 2)",
+      "(14, 0.5, 3)",
+      "(14, 0.5, 4)",
+      "(14, 0.5, 5)",
+      "(14, 0.5, 6)",
+      "(14, 0.5, 8)",
+      "(14, 0.6, 1)",
+      "(14, 0.6, 2)",
+      "(14, 0.6, 3)",
+      "(14, 0.6, 4)",
+      "(14, 0.6, 5)",
+      "(14, 0.6, 6)",
+      "(14, 0.6, 8)",
+      "(14, 0.7, 1)",
+      "(14, 0.7, 2)",
+      "(14, 0.7, 3)",
+      "(14, 0.7, 4)",
+      "(14, 0.7, 5)",
+      "(14, 0.7, 6)",
+      "(14, 0.7, 8)",
+      "(14, 0.8, 1)",
+      "(14, 0.8, 2)",
+      "(14, 0.8, 3)",
+      "(14, 0.8, 4)",
+      "(14, 0.8, 5)",
+      "(14, 0.8, 6)",
+      "(14, 0.8, 8)",
+      "(14, 0.9, 1)",
+      "(14, 0.9, 2)",
+      "(14, 0.9, 3)",
+      "(14, 0.9, 4)",
+      "(14, 0.9, 5)",
+      "(14, 0.9, 6)",
+      "(14, 0.9, 8)",
+      "(14, 0.95, 1)",
+      "(14, 0.95, 2)",
+      "(14, 0.95, 3)",
+      "(14, 0.95, 4)",
+      "(14, 0.95, 5)",
+      "(14, 0.95, 6)",
+      "(14, 0.95, 8)",
+      "(14, 1.0, 1)",
+      "(14, 1.0, 2)",
+      "(14, 1.0, 3)",
+      "(14, 1.0, 4)",
+      "(14, 1.0, 5)",
+      "(14, 1.0, 6)",
+      "(14, 1.0, 8)",
+      "(21, 0.05, 1)",
+      "(21, 0.05, 2)",
+      "(21, 0.05, 3)",
+      "(21, 0.05, 4)",
+      "(21, 0.05, 5)",
+      "(21, 0.05, 6)",
+      "(21, 0.05, 8)",
+      "(21, 0.1, 1)",
+      "(21, 0.1, 2)",
+      "(21, 0.1, 3)",
+      "(21, 0.1, 4)",
+      "(21, 0.1, 5)",
+      "(21, 0.1, 6)",
+      "(21, 0.1, 8)",
+      "(21, 0.15, 1)",
+      "(21, 0.15, 2)",
+      "(21, 0.15, 3)",
+      "(21, 0.15, 4)",
+      "(21, 0.15, 5)",
+      "(21, 0.15, 6)",
+      "(21, 0.15, 8)",
+      "(21, 0.2, 1)",
+      "(21, 0.2, 2)",
+      "(21, 0.2, 3)",
+      "(21, 0.2, 4)",
+      "(21, 0.2, 5)",
+      "(21, 0.2, 6)",
+      "(21, 0.2, 8)",
+      "(21, 0.25, 1)",
+      "(21, 0.25, 2)",
+      "(21, 0.25, 3)",
+      "(21, 0.25, 4)",
+      "(21, 0.25, 5)",
+      "(21, 0.25, 6)",
+      "(21, 0.25, 8)",
+      "(21, 0.3, 1)",
+      "(21, 0.3, 2)",
+      "(21, 0.3, 3)",
+      "(21, 0.3, 4)",
+      "(21, 0.3, 5)",
+      "(21, 0.3, 6)",
+      "(21, 0.3, 8)",
+      "(21, 0.35, 1)",
+      "(21, 0.35, 2)",
+      "(21, 0.35, 3)",
+      "(21, 0.35, 4)",
+      "(21, 0.35, 5)",
+      "(21, 0.35, 6)",
+      "(21, 0.35, 8)",
+      "(21, 0.4, 1)",
+      "(21, 0.4, 2)",
+      "(21, 0.4, 3)",
+      "(21, 0.4, 4)",
+      "(21, 0.4, 5)",
+      "(21, 0.4, 6)",
+      "(21, 0.4, 8)",
+      "(21, 0.45, 1)",
+      "(21, 0.45, 2)",
+      "(21, 0.45, 3)",
+      "(21, 0.45, 4)",
+      "(21, 0.45, 5)",
+      "(21, 0.45, 6)",
+      "(21, 0.45, 8)",
+      "(21, 0.5, 1)",
+      "(21, 0.5, 2)",
+      "(21, 0.5, 3)",
+      "(21, 0.5, 4)",
+      "(21, 0.5, 5)",
+      "(21, 0.5, 6)",
+      "(21, 0.5, 8)",
+      "(21, 0.6, 1)",
+      "(21, 0.6, 2)",
+      "(21, 0.6, 3)",
+      "(21, 0.6, 4)",
+      "(21, 0.6, 5)",
+      "(21, 0.6, 6)",
+      "(21, 0.6, 8)",
+      "(21, 0.7, 1)",
+      "(21, 0.7, 2)",
+      "(21, 0.7, 3)",
+      "(21, 0.7, 4)",
+      "(21, 0.7, 5)",
+      "(21, 0.7, 6)",
+      "(21, 0.7, 8)",
+      "(21, 0.8, 1)",
+      "(21, 0.8, 2)",
+      "(21, 0.8, 3)",
+      "(21, 0.8, 4)",
+      "(21, 0.8, 5)",
+      "(21, 0.8, 6)",
+      "(21, 0.8, 8)",
+      "(21, 0.9, 1)",
+      "(21, 0.9, 2)",
+      "(21, 0.9, 3)",
+      "(21, 0.9, 4)",
+      "(21, 0.9, 5)",
+      "(21, 0.9, 6)",
+      "(21, 0.9, 8)",
+      "(21, 0.95, 1)",
+      "(21, 0.95, 2)",
+      "(21, 0.95, 3)",
+      "(21, 0.95, 4)",
+      "(21, 0.95, 5)",
+      "(21, 0.95, 6)",
+      "(21, 0.95, 8)",
+      "(21, 1.0, 1)",
+      "(21, 1.0, 2)",
+      "(21, 1.0, 3)",
+      "(21, 1.0, 4)",
+      "(21, 1.0, 5)",
+      "(21, 1.0, 6)",
+      "(21, 1.0, 8)",
+      "(30, 0.05, 1)",
+      "(30, 0.05, 2)",
+      "(30, 0.05, 3)",
+      "(30, 0.05, 4)",
+      "(30, 0.05, 5)",
+      "(30, 0.05, 6)",
+      "(30, 0.05, 8)",
+      "(30, 0.1, 1)",
+      "(30, 0.1, 2)",
+      "(30, 0.1, 3)",
+      "(30, 0.1, 4)",
+      "(30, 0.1, 5)",
+      "(30, 0.1, 6)",
+      "(30, 0.1, 8)",
+      "(30, 0.15, 1)",
+      "(30, 0.15, 2)",
+      "(30, 0.15, 3)",
+      "(30, 0.15, 4)",
+      "(30, 0.15, 5)",
+      "(30, 0.15, 6)",
+      "(30, 0.15, 8)",
+      "(30, 0.2, 1)",
+      "(30, 0.2, 2)",
+      "(30, 0.2, 3)",
+      "(30, 0.2, 4)",
+      "(30, 0.2, 5)",
+      "(30, 0.2, 6)",
+      "(30, 0.2, 8)",
+      "(30, 0.25, 1)",
+      "(30, 0.25, 2)",
+      "(30, 0.25, 3)",
+      "(30, 0.25, 4)",
+      "(30, 0.25, 5)",
+      "(30, 0.25, 6)",
+      "(30, 0.25, 8)",
+      "(30, 0.3, 1)",
+      "(30, 0.3, 2)",
+      "(30, 0.3, 3)",
+      "(30, 0.3, 4)",
+      "(30, 0.3, 5)",
+      "(30, 0.3, 6)",
+      "(30, 0.3, 8)",
+      "(30, 0.35, 1)",
+      "(30, 0.35, 2)",
+      "(30, 0.35, 3)",
+      "(30, 0.35, 4)",
+      "(30, 0.35, 5)",
+      "(30, 0.35, 6)",
+      "(30, 0.35, 8)",
+      "(30, 0.4, 1)",
+      "(30, 0.4, 2)",
+      "(30, 0.4, 3)",
+      "(30, 0.4, 4)",
+      "(30, 0.4, 5)",
+      "(30, 0.4, 6)",
+      "(30, 0.4, 8)",
+      "(30, 0.45, 1)",
+      "(30, 0.45, 2)",
+      "(30, 0.45, 3)",
+      "(30, 0.45, 4)",
+      "(30, 0.45, 5)",
+      "(30, 0.45, 6)",
+      "(30, 0.45, 8)",
+      "(30, 0.5, 1)",
+      "(30, 0.5, 2)",
+      "(30, 0.5, 3)",
+      "(30, 0.5, 4)",
+      "(30, 0.5, 5)",
+      "(30, 0.5, 6)",
+      "(30, 0.5, 8)",
+      "(30, 0.6, 1)",
+      "(30, 0.6, 2)",
+      "(30, 0.6, 3)",
+      "(30, 0.6, 4)",
+      "(30, 0.6, 5)",
+      "(30, 0.6, 6)",
+      "(30, 0.6, 8)",
+      "(30, 0.7, 1)",
+      "(30, 0.7, 2)",
+      "(30, 0.7, 3)",
+      "(30, 0.7, 4)",
+      "(30, 0.7, 5)",
+      "(30, 0.7, 6)",
+      "(30, 0.7, 8)",
+      "(30, 0.8, 1)",
+      "(30, 0.8, 2)",
+      "(30, 0.8, 3)",
+      "(30, 0.8, 4)",
+      "(30, 0.8, 5)",
+      "(30, 0.8, 6)",
+      "(30, 0.8, 8)",
+      "(30, 0.9, 1)",
+      "(30, 0.9, 2)",
+      "(30, 0.9, 3)",
+      "(30, 0.9, 4)",
+      "(30, 0.9, 5)",
+      "(30, 0.9, 6)",
+      "(30, 0.9, 8)",
+      "(30, 0.95, 1)",
+      "(30, 0.95, 2)",
+      "(30, 0.95, 3)",
+      "(30, 0.95, 4)",
+      "(30, 0.95, 5)",
+      "(30, 0.95, 6)",
+      "(30, 0.95, 8)",
+      "(30, 1.0, 1)",
+      "(30, 1.0, 2)",
+      "(30, 1.0, 3)",
+      "(30, 1.0, 4)",
+      "(30, 1.0, 5)",
+      "(30, 1.0, 6)",
+      "(30, 1.0, 8)"
+    ],
+    "B1": [
+      "32.0",
+      "64.0",
+      "128.0",
+      "256.0",
+      "512.0",
+      "1024.0",
+      "2048.0",
+      "4096.0"
+    ],
+    "B2": [
+      "(32.0, 1)",
+      "(32.0, 2)",
+      "(32.0, 5)",
+      "(32.0, 10)",
+      "(32.0, 20)",
+      "(64.0, 1)",
+      "(64.0, 2)",
+      "(64.0, 5)",
+      "(64.0, 10)",
+      "(64.0, 20)",
+      "(128.0, 1)",
+      "(128.0, 2)",
+      "(128.0, 5)",
+      "(128.0, 10)",
+      "(128.0, 20)",
+      "(256.0, 1)",
+      "(256.0, 2)",
+      "(256.0, 5)",
+      "(256.0, 10)",
+      "(256.0, 20)",
+      "(512.0, 1)",
+      "(512.0, 2)",
+      "(512.0, 5)",
+      "(512.0, 10)",
+      "(512.0, 20)",
+      "(1024.0, 1)",
+      "(1024.0, 2)",
+      "(1024.0, 5)",
+      "(1024.0, 10)",
+      "(1024.0, 20)",
+      "(2048.0, 1)",
+      "(2048.0, 2)",
+      "(2048.0, 5)",
+      "(2048.0, 10)",
+      "(2048.0, 20)",
+      "(4096.0, 1)",
+      "(4096.0, 2)",
+      "(4096.0, 5)",
+      "(4096.0, 10)",
+      "(4096.0, 20)"
+    ]
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1"
+  },
+  "tuning_sha256": "2b904696746b5b75004db983e0bc7b944f91fd1306870b60c724197a5a03e5bc",
+  "inputs_sha256": {
+    "data/processed/osm/road_pieces.csv.gz": "0714022192b7be89cc8787bca25e39a8e8152bd9c4b56cf8919b15a8d6f0eab5",
+    "data/processed/sim/piece_trips.csv.gz": "97802f00c5159716a15235a7044598ed6dec83faf43f6e71989c169f0066c12f",
+    "data/processed/sim/cover_cells_res9.csv.gz": "67d464d205e5cfa571879bfe4534a3ec14db7f15795f73aafff9584881336f4b",
+    "data/processed/sim/jitter_res9_sd5.csv.gz": "f8a7da9a51bad2770a4bf1bbeeff9f39c80f8082287fccdc50c915861648f404",
+    "data/processed/dashboard/tables/phase7_wards_35.csv": "7bcbd4fc210e9cb79e856dbf547a7eb322ee84630830eac653cc67735a9aec37",
+    "results/phase4_21_map/summary_21.json": "78fb842c6c9ab3b007ebe778ee212f285a881ae405e647fa09d2b7fb32ae037f",
+    "results/phase4_21_map/tuning_grid.csv": "d71247451f36a068b86217b6f55e7f328db26f29e50d209f7bb71add04c7345d"
+  },
+  "code_sha256": {
+    "irat/real_rates.py": "1931627607b1c9d6aea1d30b6dff84471d88c5c6f2627ea4a7b7d10ed0f1b7b1",
+    "scripts/61_real_rates.py": "e2e3e1423902e92b410c28b36c66db986aa0829343913153116870d89337ad51",
+    "irat/fair_baselines.py": "c57ab6ff8632f4724a9ad10f69bf3949688a97f5e83784d2b563e7693f4cad17",
+    "irat/sim_run.py": "ba7364b263b0ac57749df41b51a5717ce6f648ad77f7773c71ad16113b5f51ab",
+    "irat/sim_map.py": "eeb65af04535b72d0370891b315ca9025d7d26b5ffd64e2a3f9c01390b3213b4",
+    "irat/sim_passes.py": "c7b7615b03ca9dfbbaa13dec4f8864be83937b9c830a361a3de1f58fc9001395",
+    "irat/sim_truth.py": "d2413728b41c4b02912f240c2a206fc66a7bd2ac49c8d80e5eea9b32d0690d11",
+    "irat/sim_eval.py": "f5da2a37e2dcca4093a7d8a65bc47057f733340ad15515e1e6e0502e6dcaf5c4",
+    "irat/hard_misses.py": "f4c6b52bfb6a51d4b0923d0c84a243dbdcc1b2df99650bc7aec92a144786d612",
+    "irat/config.py": "e2c72ffa302a5abe7151c224cbd34f53c23e3b90db45cda2c0ed9ea5b7d34e83"
+  }
+}
