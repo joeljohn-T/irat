@@ -265,6 +265,64 @@ def test_sc_st_ward_table_merges_names_and_picks_the_mode():
     assert out["ward_name"].tolist() == ["A", "B"] and out["known_share"].tolist() == [0.5, 0.3]
 
 
+def rerun_rows():
+    head = [dict(placement=p, share=x, method=m, mode=k) for p in ("P1", "P2") for x in (0.0, 0.5) for m, k in (("none", "C0"), ("M3", "F0"), ("S2", "F0"))]
+    return pd.DataFrame(head)
+
+
+def test_rerun_helpers_by_hand():
+    keep = D.rerun_main(rerun_rows())
+    assert len(keep) == 4 and set(keep["method"]) == {"none", "M3"} and set(keep["share"]) == {0.5}
+    city = rerun_rows().assign(known=0.6, known_strict=0.2, fa_cell_days=1.0, checks_done=2.0)
+    wards = pd.concat([rerun_rows().assign(ward_no=n, potholes=pot, known=kn) for n, pot, kn in ((1, 10, 5), (2, 30, 3), (3, 0, 0))], ignore_index=True)
+    out = D.rerun_modes(city, wards, [1, 2])
+    assert len(out) == 4 and np.allclose(out["group_known"], 8 / 40) and set(out["city_seen"]) == {0.2}
+    assert D.rerun_modes(city, wards, [3])["group_known"].isna().all()
+    names = pd.DataFrame(dict(ward_no=[1, 2, 3], ward_name=["a", "b", "c"], sc_st_share=[0.1, 0.2, 0.3]))
+    w = D.rerun_ward_table(names, wards, "P1", "F0")
+    assert w["known_share"].tolist()[:2] == [0.5, 0.1] and np.isnan(w["known_share"].iloc[2]) and w["ward_name"].tolist() == ["a", "b", "c"]
+
+
+def test_rerun_settings_equal_the_lock_of_script_64():
+    lock = D.read_json("phase7_64_rerun/lock_64.json", C.RESULTS)
+    assert (lock["main_share"], lock["main_method"], lock["main_count"]) == (D.RERUN_SHARE, D.RERUN_METHOD, D.RERUN_COUNT)
+    assert (lock["checks"], lock["error"], lock["late_days"]) == (D.RERUN_CHECKS, D.RERUN_WRONG, D.RERUN_LATE_DAYS)
+    assert set(lock["modes"]) == set(D.RERUN_NAMES) and set(lock["methods"]) == set(D.RERUN_METHODS) and lock["rate_pair"] == list(C.RATE_PAIRS["main"])
+
+
+@need_bundle
+def test_fairness_page_words_hold_in_script_64():
+    tests, city, wards = (D.read_result(D.RERUN_FILES[k]) for k in ("tests", "city", "wards"))
+    old = D.read_table("tables/phase7_wards_39.csv")
+    low = old.loc[old["in_bottom_fifth"], "ward_no"].unique()
+    assert sorted(low.tolist()) == D.read_json("phase7_64_rerun/lock_64.json", C.RESULTS)["bottom_fifth_wards"]
+    now, added = D.rerun_modes(city, wards, low), D.rerun_additions(tests)
+    assert len(now) == 8 and len(added) == 4
+    main = D.rerun_main(wards).groupby(["placement", "mode"])[["potholes", "known"]].sum()
+    assert np.allclose(now.set_index(["placement", "mode"])["city_known"], main["known"] / main["potholes"])
+    group = now.set_index(["placement", "mode"])["group_known"]
+    for r in added.itertuples():
+        assert group[(r.placement, r.mode)] - group[(r.placement, "F0")] == pytest.approx(r.group_diff)
+    assert D.share_span(now, "C0", "city_known") == "5%" and D.share_span(now, "F0", "city_seen") == "21 to 23%" and D.share_span(now, "F0", "city_known") == "50 to 56%"
+    on_time, late = (added[added["mode"] == k] for k in ("F3", "F3_late"))
+    assert (on_time["verdict"] == "HELPS").all() and (on_time["fa_change"] == 0).all() and (on_time["group_diff"] > 0).all()
+    assert (late["verdict"] == "HARMS").all() and (late["fa_change"] > C.FAIR_FIX_FA_GUARD).all() and set(late["why"]) == {"false alarm cell-days"}
+    results = {}
+    for pl in ("P1", "P2"):
+        rows = D.rerun_gap_rows(tests, pl).set_index("test")["verdict"]
+        assert len(rows) == 4 and rows["T1 rho C0"] == "GAP" and rows["T1 rho F0"] == "NO GAP FOUND" and rows["T1 F0 minus C0"] in D.VERDICT_NAMES
+        steady = D.rerun_steady(tests, pl)
+        assert steady.shape == (6, 8) and steady["Result"].nunique() == 1 and set(steady["Its result"]) == {"Gap closed"}
+        results[pl] = steady["Result"].iloc[0]
+    assert results == dict(P1="Gap closed", P2="Not clear")
+    assert set(tests["verdict"]) - {"REVERSE"} <= set(D.VERDICT_NAMES)
+    main_key = f"{D.RERUN_SHARE:g}|{D.RERUN_METHOD}|{D.RERUN_COUNT}"
+    top = D.read_json(D.RERUN_FILES["summary"], C.RESULTS)["verdicts"][main_key]
+    assert (top["T1"], top["T2"], top["F3"]) == ("PLACEMENT-DEPENDENT", "PLACEMENT-DEPENDENT", "FIRM HARMS")
+    strict = tests[(tests["method"] == "M3") & (tests["fixed_share"] == 0.5) & (tests["count"] == "known_strict") & (tests["placement"] == "P1") & (tests["test"] == "T2 rho C0 vs F0")]
+    assert strict["verdict"].tolist() == ["UNRELATED"]
+
+
 def test_font_faces_cover_every_file_and_the_files_exist():
     css = D.font_face_css()
     for f in D.font_files():

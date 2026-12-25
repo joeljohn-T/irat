@@ -47,6 +47,11 @@ MODE_NAMES = {
     "F3": "Buses + complaints",
     "F4": "Buses + van + complaints",
 }
+RERUN_FILES = {k: f"phase7_64_rerun/{v}" for k, v in dict(tests="tests_64.csv", city="city_64.csv", wards="wards_64.csv", summary="summary_64.json").items()}
+RERUN_SHARE, RERUN_METHOD, RERUN_COUNT = 0.5, "M3", "known"
+RERUN_CHECKS, RERUN_WRONG, RERUN_LATE_DAYS = 200, 0.1, 14
+RERUN_NAMES = {"C0": MODE_NAMES["C0"], "F0": MODE_NAMES["F0"], "F3": MODE_NAMES["F3"], "F3_late": f"Buses + complaints closed {RERUN_LATE_DAYS} days late"}
+RERUN_METHODS = {"M3": "Map with photo checks", "S2": "Simple rule with photo checks"}
 PLACEMENT_NAMES = {"P2": "Potholes spread evenly by road length", "P1": "Potholes spread like the 2022 city survey"}
 FAIR_NAMES = {"map": "New map", "B1": "Minor project's method", "share": "Simple rule, 14 days", "share_fine": "Simple rule, 3 days"}
 MAP_NAMES = {"map": "New map", "B1": "Minor project's method", "B2": "Minor method + clearing rule", "flag_all": "Flag every cell"}
@@ -595,6 +600,46 @@ def sc_st_ward_table(wards_35, wards_39, placement, mode):
     out.columns = ["ward_no", "sc_st_share", "in_bottom_fifth", "potholes", "known", "known_share"]
     names = wards_35[["ward_no", "ward_name"]]
     return out.merge(names, on="ward_no", how="left")
+
+
+def rerun_main(frame, share_column="share"):
+    return frame[np.isclose(frame[share_column], RERUN_SHARE) & frame["method"].isin([RERUN_METHOD, "none"])].reset_index(drop=True)
+
+
+def rerun_modes(city, wards, least_covered):
+    c, w = rerun_main(city), rerun_main(wards)
+    low = w[w["ward_no"].isin(set(least_covered))].groupby(["placement", "mode"])[["potholes", "known"]].sum()
+    out = c.assign(city_known=c["known"], city_seen=c["known_strict"], group_known=[share_known([low.loc[k, "known"]], [low.loc[k, "potholes"]])[0] for k in zip(c["placement"], c["mode"])])
+    return out[["placement", "mode", "city_known", "city_seen", "group_known", "fa_cell_days", "checks_done"]].sort_values(["placement", "mode"], ignore_index=True)
+
+
+def rerun_additions(tests):
+    t = rerun_main(tests, "fixed_share")
+    t = t[(t["count"] == RERUN_COUNT) & t["test"].str.endswith(" against F0")]
+    return t.assign(mode=t["test"].str.replace(" against F0", "", regex=False), group_diff=t["est"], city_known_diff=t["known_diff"])[["placement", "mode", "verdict", "why", "group_diff", "city_known_diff", "fa_change"]].reset_index(drop=True)
+
+
+def rerun_gap_rows(tests, placement):
+    t = rerun_main(tests, "fixed_share")
+    return t[(t["count"] == RERUN_COUNT) & (t["placement"] == placement) & t["test"].isin(GAP_TEST_NAMES)].reset_index(drop=True)
+
+
+def rerun_steady(tests, placement):
+    t = tests[(tests["placement"] == placement) & (tests["test"] == "T1 F0 minus C0")].set_index(["fixed_share", "method", "count"])
+    rows = []
+    for share in sorted(tests["fixed_share"].unique()):
+        for method, name in RERUN_METHODS.items():
+            plan, strict = t.loc[(share, method, RERUN_COUNT)], t.loc[(share, method, "known_strict")]
+            rows.append({"False alarms that come back": fmt(share, "pct0"), "Method": name, "Change": plan["est"], "Lowest likely": plan["lo"], "Highest likely": plan["hi"], "Result": VERDICT_NAMES[plan["verdict"]],
+                         "Bus routes only": strict["est"], "Its result": VERDICT_NAMES[strict["verdict"]]})
+    return pd.DataFrame(rows)
+
+
+def rerun_ward_table(wards_35, wards, placement, mode):
+    w = rerun_main(wards)
+    w = w[(w["placement"] == placement) & (w["mode"] == mode)]
+    out = wards_35[["ward_no", "ward_name", "sc_st_share"]].merge(w[["ward_no", "potholes", "known"]], on="ward_no", how="left", validate="one_to_one")
+    return out.assign(known_share=share_known(out["known"], out["potholes"]))
 
 
 def licence_open(licences):

@@ -11,7 +11,7 @@ K.header("IRAT", "Intelligent road quality assessment",
 book = K.book()
 grid = K.table("tables/phase6_grid_33.csv")
 fair = K.fair_test()
-modes = K.table("tables/phase7_modes_39.csv")
+modes = D.rerun_main(K.result(D.RERUN_FILES["city"]))
 wards = K.table("tables/phase5_metrics_30.csv").set_index("model")
 
 
@@ -20,13 +20,13 @@ def same(method):
 
 
 def known(mode):
-    return D.share_span(modes, mode, "city_known")
+    return D.share_span(modes, mode, "known")
 
 
 checks = K.claim_checks()
 if checks:
     seen = [f["seen"] for f in checks["fairness"].values()]
-    fairness_line = (f"Bus cameras can really see {K.claim_span([s['bus_seen'] for s in seen])} of potholes before they are repaired. Complaints alone reveal {known('C0')}. "
+    fairness_line = (f"Bus cameras, with a person checking {D.RERUN_CHECKS} photos a day, can really see {D.share_span(modes, 'F0', 'known_strict')} of potholes before they are repaired. Complaints alone reveal {known('C0')}. "
                      f"Buses drive on roads with only about {K.claim_span([s['on_route'] for s in seen])} of the potholes.")
 else:
     fairness_line = f"Bus cameras flag the area around {known('F0')} of potholes before they are repaired. Complaints alone reveal {known('C0')}."
@@ -41,7 +41,7 @@ K.answer([
      book.label("phase5_metrics_30.csv", "spearman")),
     ("Decide.", f"On the same budget, the solver repairs {D.fmt(central.loc['OR-Tools CP-SAT', 'repaired'], 'int')} potholes and a simple ranked list repairs "
                 f"{D.fmt(central.loc['ranked list', 'repaired'], 'int')}.", book.label("phase6_grid_33.csv", "repaired")),
-    ("Fairness.", fairness_line, book.label("phase7_modes_39.csv", "city_known")),
+    ("Fairness.", fairness_line, "Simulated"),
 ], "The five parts, one line each")
 
 st.markdown("## How it works")
