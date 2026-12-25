@@ -1,0 +1,16 @@
+drive,track,class,object,note,same_spot,nearest_on_partner,distance_m,same_object
+3,2,false alarm,paint,lane marking,,,,
+3,111,false alarm,road edge,kerb strip beside cobbles,,,,
+3,124,false alarm,other fixed,"plain road surface, blurred",,,,
+3,152,false alarm,other fixed,"pale area beside shadow, blurred",S1,,,
+3,154,false alarm,other fixed,cobbles with shadow,S1,,,
+3,155,false alarm,other fixed,"plain road surface, blurred",S1,,,
+3,158,cannot tell,pothole,broken strip across the road,,,,
+3,159,false alarm,paint,"yellow marking beside the lane, blurred",,,,
+6,2,false alarm,dirt or gravel,plain gravel in front of the car,,9 track 9,17.4,no
+6,15,false alarm,dirt or gravel,plain gravel in front of the car,,9 track 72,10.2,no
+6,17,false alarm,dirt or gravel,plain gravel in front of the car,,9 track 74,7.2,no
+6,64,false alarm,other fixed,cobbles in shade,,,,
+9,1,false alarm,road edge,grass bank beside the road,,,,
+9,3,false alarm,road edge,grass bank beside the road,,,,
+9,107,false alarm,other fixed,plain cobbles at dusk,,,,

@@ -1,0 +1,43 @@
+item,object_1,object_2,kind_1,kind_2,final
+A01,crack,crack,fixed,fixed,fixed
+A02,stain,patch,fixed,fixed,fixed
+A03,bricks,dirt or gravel,fixed,fixed,fixed
+A04,stain,dirt or gravel,fixed,fixed,fixed
+A05,stain,patch,fixed,fixed,fixed
+A06,vehicle,other fixed,passing,fixed,cannot tell
+A07,dirt or gravel,dirt or gravel,fixed,fixed,fixed
+A08,road edge,crack,fixed,fixed,fixed
+A09,manhole,manhole,fixed,fixed,fixed
+A10,crack,other fixed,fixed,fixed,fixed
+A11,patch,other fixed,fixed,fixed,fixed
+A12,crack,crack,fixed,fixed,fixed
+A13,crack,dirt or gravel,fixed,fixed,fixed
+A14,stain,dirt or gravel,fixed,fixed,fixed
+A15,pothole,unclear,cannot tell,cannot tell,cannot tell
+A16,stain,dirt or gravel,fixed,fixed,fixed
+A17,bricks,dirt or gravel,fixed,fixed,fixed
+A18,bricks,dirt or gravel,fixed,fixed,fixed
+A19,litter,litter,passing,passing,passing
+A20,crack,litter,fixed,passing,cannot tell
+A21,puddle,puddle,cannot tell,cannot tell,cannot tell
+A22,dirt or gravel,other fixed,fixed,fixed,fixed
+A23,pothole,patch,cannot tell,fixed,cannot tell
+A24,other fixed,other fixed,fixed,fixed,fixed
+A25,patch,patch,fixed,fixed,fixed
+A26,litter,dirt or gravel,passing,fixed,cannot tell
+A27,bricks,dirt or gravel,fixed,fixed,fixed
+A28,bricks,dirt or gravel,fixed,fixed,fixed
+A29,pothole,unclear,cannot tell,cannot tell,cannot tell
+A30,litter,litter,passing,passing,passing
+A31,road edge,road edge,fixed,fixed,fixed
+A32,manhole,pothole,fixed,cannot tell,cannot tell
+A33,stain,stain,fixed,fixed,fixed
+A34,other fixed,other fixed,fixed,fixed,fixed
+A35,pothole,pothole,cannot tell,cannot tell,cannot tell
+A36,road edge,unclear,fixed,cannot tell,cannot tell
+A37,crack,other fixed,fixed,fixed,fixed
+A38,litter,litter,passing,passing,passing
+A39,pothole,patch,cannot tell,fixed,cannot tell
+A40,bricks,dirt or gravel,fixed,fixed,fixed
+A41,litter,patch,passing,fixed,cannot tell
+A42,litter,litter,passing,passing,passing

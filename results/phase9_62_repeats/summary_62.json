@@ -1,0 +1,60 @@
+{
+  "script": "62",
+  "label": "Measured by eye; the chance that a fixed spot fools a pass is Assumed",
+  "fixed_spot_chance": 0.6206896551724138,
+  "limit_rate": 0.031034482758620693,
+  "part_a": {
+    "items": 42,
+    "fixed": 26,
+    "passing": 4,
+    "cannot_tell": 12,
+    "same_kind": 34,
+    "same_object": 15,
+    "kappa": 0.5768261964735517,
+    "ceiling": 0.9047619047619048,
+    "ceiling_upper": 0.9668106257758153
+  },
+  "part_b": {
+    "paved": 15,
+    "false_alarms": 14,
+    "spots": 12,
+    "candidates": 3,
+    "returned": 0,
+    "rate": 0.0,
+    "rate_low": 0.0,
+    "rate_high": 0.22092219194555585,
+    "dirt": {
+      "3 to 6": {
+        "tracks": 35,
+        "near": 7,
+        "by_luck": 4.5
+      },
+      "6 to 9": {
+        "tracks": 10,
+        "near": 4,
+        "by_luck": 1.8
+      },
+      "9 to 3": {
+        "tracks": 28,
+        "near": 14,
+        "by_luck": 13.6
+      }
+    },
+    "verdict": "UNDECIDED"
+  },
+  "share_range": {
+    "low": 0.0,
+    "middle": 0.0,
+    "high": 0.9668106257758153,
+    "high_part_b_only": 0.3559301981345066
+  },
+  "zero_returns_needed": 96,
+  "inputs_sha256": {
+    "false_alarm_labels_1.csv": "5b0742f7fe10c1972200264e1c7671d87a3c9a685aa632d96be14f0e3525419a",
+    "false_alarm_labels_2.csv": "d0e716ba304504cd8a4240836356361ea6db41fe7166457fdaded780b45842ee",
+    "false_alarm_key.csv": "f22e131af25b00966fd521266fdd1be3b59c013951d1d94bfa154dcfa7561203",
+    "pvs_repeat_labels.csv": "e1783215d38d8f6da7668534642625700016ab1b046f3d3a70509ab0726de9a3",
+    "tracks.csv": "bb8da9e05aecfea7282cb3ca7332613c6b318682ba9946d19460c8a2132db39a"
+  },
+  "problems": []
+}
