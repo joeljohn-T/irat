@@ -1,0 +1,9 @@
+model,versus,metric,value,low,high
+B0,"ward average, 6-month half-life",spearman,-0.102865,-0.121129,-0.0833496
+B0,"ward average, 6-month half-life",top_share,-0.051739,-0.0772263,-0.0296672
+B1_mean12,"ward average, 6-month half-life",spearman,-0.0108723,-0.0143601,-0.00727262
+B1_mean12,"ward average, 6-month half-life",top_share,-0.0064364,-0.0132965,0.000250224
+Chicago,"ward average, 6-month half-life",spearman,-0.0140112,-0.0245641,-0.00292881
+Chicago,"ward average, 6-month half-life",top_share,-0.00698106,-0.0197926,0.0049725
+Bengaluru,"ward average, 6-month half-life",spearman,0.000239947,-0.0033772,0.0041679
+Bengaluru,"ward average, 6-month half-life",top_share,-0.00240402,-0.0115031,0.00534874

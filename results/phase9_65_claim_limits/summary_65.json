@@ -1,0 +1,10 @@
+{
+  "script": "65",
+  "picks": {
+    "by AP": 18,
+    "by top 10%": 12
+  },
+  "ward_half_life": 6,
+  "problems": [],
+  "label": "post-hoc checks on saved results: Predict, transfer and Detect Measured; Decide and Fairness Simulated; half-life grids, shift test and block sizes Assumed"
+}

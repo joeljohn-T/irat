@@ -1,0 +1,4 @@
+test,found,sure,rate,chance_mean,chance_low,chance_high,chance_rate,runs_reaching_real,rate_above_chance
+"script 59, setting 1",36,58,0.62069,18.494,13,25,0.318862,0,0.443123
+"script 59, setting 2",33,58,0.568966,16.255,11,22,0.280259,0,0.401126
+"script 06, X clips",33,68,0.485294,11.285,6,16,0.165956,0,0.382879

@@ -1,0 +1,25 @@
+model,versus,half_life_chosen,metric,value,low,high
+B2,"seasonal rule, 18 months",by AP,ap,-0.00149515,-0.00826246,0.00572454
+B2,"seasonal rule, 18 months",by AP,top_share,0.00125455,-0.00211835,0.00468379
+B2,"seasonal rule, 18 months",by AP,ap_inside_month,0.00260078,-0.00112752,0.00621601
+B3,"seasonal rule, 18 months",by AP,ap,0.00127483,-0.00666074,0.0096484
+B3,"seasonal rule, 18 months",by AP,top_share,0.0056631,0.00191358,0.0097355
+B3,"seasonal rule, 18 months",by AP,ap_inside_month,0.00693873,0.00367279,0.0103134
+MLP,"seasonal rule, 18 months",by AP,ap,0.00097413,-0.00980383,0.0121476
+MLP,"seasonal rule, 18 months",by AP,top_share,0.00521987,0.0010856,0.00977275
+MLP,"seasonal rule, 18 months",by AP,ap_inside_month,0.00667384,0.00311628,0.0102204
+G,"seasonal rule, 18 months",by AP,ap,0.000762125,-0.0103264,0.0120785
+G,"seasonal rule, 18 months",by AP,top_share,0.00496941,0.000788926,0.00968997
+G,"seasonal rule, 18 months",by AP,ap_inside_month,0.0070707,0.00365914,0.0106906
+B2,"seasonal rule, 12 months",by top 10%,ap,0.000489565,-0.00491671,0.00669996
+B2,"seasonal rule, 12 months",by top 10%,top_share,-0.000771832,-0.00432602,0.00308015
+B2,"seasonal rule, 12 months",by top 10%,ap_inside_month,0.00145847,-0.00215883,0.00496375
+B3,"seasonal rule, 12 months",by top 10%,ap,0.00325954,-0.00316751,0.0106722
+B3,"seasonal rule, 12 months",by top 10%,top_share,0.00363672,-0.000560963,0.00824828
+B3,"seasonal rule, 12 months",by top 10%,ap_inside_month,0.00579642,0.0025179,0.00898289
+MLP,"seasonal rule, 12 months",by top 10%,ap,0.00295885,-0.00677424,0.0131939
+MLP,"seasonal rule, 12 months",by top 10%,top_share,0.00319349,-0.0013873,0.0080109
+MLP,"seasonal rule, 12 months",by top 10%,ap_inside_month,0.00553153,0.0018477,0.00896718
+G,"seasonal rule, 12 months",by top 10%,ap,0.00274684,-0.00734759,0.0130929
+G,"seasonal rule, 12 months",by top 10%,top_share,0.00294303,-0.00143459,0.0078942
+G,"seasonal rule, 12 months",by top 10%,ap_inside_month,0.00592839,0.00262232,0.00939299
