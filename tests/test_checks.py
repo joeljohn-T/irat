@@ -99,5 +99,7 @@ def test_pages_open_with_and_without_the_checks(page, ready, tmp_path, monkeypat
     assert not at.exception
     text = " ".join(re.sub("<[^>]+>", " ", m.value) for m in at.markdown if "<style>" not in m.value)
     assert not re.findall(r"\b(?:nan|None|C0|F[0-4]|B[0-3]|P[12]|T[12]|CP-SAT)\b", text)
-    if page in ("decide", "fairness"):
+    if page == "decide":
         assert ("51_claim_checks.py" in text) is (not ready)
+    if page == "fairness":
+        assert "51_claim_checks.py" not in text
