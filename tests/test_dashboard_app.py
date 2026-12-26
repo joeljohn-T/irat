@@ -3,6 +3,7 @@ import copy
 import io
 import json
 import re
+import shutil
 import sys
 import tokenize
 from pathlib import Path
@@ -23,7 +24,7 @@ from irat import visual as V
 VIEWS = ["overview", "demo", "city_map", "predict", "decide", "fairness", "evidence"]
 ALL_VIEWS = VIEWS[:1] + ["compare", "potholes", "route"] + VIEWS[1:2] + ["replay"] + VIEWS[2:]
 APP_FILES = [ROOT / "app" / "dashboard.py", ROOT / "app" / "common.py"] + [ROOT / "app" / "views" / f"{v}.py" for v in ALL_VIEWS]
-CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", Path(__file__)]
+CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", ROOT / "irat" / "page_facts.py", ROOT / "scripts" / "69_page_facts.py", ROOT / "tests" / "test_page_facts.py", Path(__file__)]
 HAVE_BUNDLE = not D.missing_files() and (Path(C.DASH_DIR) / "tables" / "phase7_tests_39.csv").exists()
 need_bundle = pytest.mark.skipif(not HAVE_BUNDLE, reason="the dashboard bundle is not built; run scripts/46_dashboard_bundle.py")
 
@@ -273,10 +274,10 @@ def rerun_rows():
 def test_rerun_helpers_by_hand():
     keep = D.rerun_main(rerun_rows())
     assert len(keep) == 4 and set(keep["method"]) == {"none", "M3"} and set(keep["share"]) == {0.5}
-    city = rerun_rows().assign(known=0.6, known_strict=0.2, fa_cell_days=1.0, checks_done=2.0)
+    city = rerun_rows().assign(known=0.6, known_strict=0.2, known_spot=0.1, fa_cell_days=1.0, checks_done=2.0)
     wards = pd.concat([rerun_rows().assign(ward_no=n, potholes=pot, known=kn) for n, pot, kn in ((1, 10, 5), (2, 30, 3), (3, 0, 0))], ignore_index=True)
     out = D.rerun_modes(city, wards, [1, 2])
-    assert len(out) == 4 and np.allclose(out["group_known"], 8 / 40) and set(out["city_seen"]) == {0.2}
+    assert len(out) == 4 and np.allclose(out["group_known"], 8 / 40) and set(out["city_seen"]) == {0.2} and set(out["city_spot"]) == {0.1}
     assert D.rerun_modes(city, wards, [3])["group_known"].isna().all()
     names = pd.DataFrame(dict(ward_no=[1, 2, 3], ward_name=["a", "b", "c"], sc_st_share=[0.1, 0.2, 0.3]))
     w = D.rerun_ward_table(names, wards, "P1", "F0")
@@ -330,15 +331,101 @@ def test_words_about_ordinary_roads_hold_in_the_saved_results():
     old = D.read_json("phase9_61_real_rates/summary_61.json", C.RESULTS)["settings"]
     budget = f"{C.RATE_BUDGET_MAIN:g}"
     assert old["main_fixed50"][budget]["map_now"]["status"] != "within budget" and old["main_fixed0"][budget]["map_now"]["found_share"] < 0.1
-    methods = D.read_result(D.ORDINARY_FILE)
-    r = D.ordinary_road_map(methods)
-    assert bool(r["useful"]) and r["seeds"] == 20 and (D.fmt(r["found_share"], "pct0"), D.fmt(r["false_share"], "pct0")) == ("70%", "7%")
+    results = D.read_result(D.MIXED_FILE)
+    r, fooled = D.mixed_road_map(results), D.mixed_road_map(results, "repeat")
+    assert bool(r["useful"]) and not bool(fooled["useful"]) and fooled["fails"] == "false alarms" and r["seeds"] == fooled["seeds"] == 20
+    assert (r["worn"], r["fixed_share"], D.MIXED_WRONG) == (0.5, D.RERUN_SHARE, D.RERUN_WRONG)
+    assert [D.fmt(r[k], "pct0") for k in ("found_share", "false_share", "rule_found", "spot_right")] == ["70%", "7%", "41%", "83%"] and D.fmt(fooled["false_share"], "pct0") == "15%"
     with pytest.raises(KeyError):
-        D.ordinary_road_map(methods[methods["method"] != "M3"])
+        D.mixed_road_map(results[results["setting"] != D.MIXED_SETTING])
+
+
+def test_one_row_refuses_none_and_two():
+    t = pd.DataFrame(dict(a=["x", "x", "y"], b=[0.1, 0.2, 0.1], v=[1, 2, 3]))
+    assert D.one_row(t, a="x", b=0.2)["v"] == 2 and D.one_row(t, a="y")["v"] == 3
+    for values in (dict(a="x"), dict(a="z")):
+        with pytest.raises(KeyError):
+            D.one_row(t, **values)
+
+
+def test_words_from_the_audit_hold_in_the_saved_results():
+    chance = D.read_result("phase9_65_claim_limits/detect_chance_65.csv").set_index("test")
+    assert (round(100 * chance.loc["script 59, setting 1", "chance_rate"]), round(chance.loc["script 06, X clips", "chance_mean"])) == (32, 11)
+    kinds = D.read_result("phase9_65_claim_limits/detect_road_kind_65.csv")
+    assert [round(x, 1) for x in D.road_kind_rates(kinds)] == [0.7, 12.1]
+    rule = D.read_result("phase9_65_claim_limits/decide_simple_rule_65.csv")
+    assert 0 <= rule["short_of_cpsat"].min() and rule["short_of_cpsat"].max() < 0.0003 and rule["inside_limits"].all()
+    blocks = D.read_result("phase9_65_claim_limits/fairness_blocks_65.csv")
+    b = blocks[(blocks["placement"] == "P1") & (blocks["count"] == D.RERUN_COUNT) & (blocks["resampled"] != "single wards")]
+    assert (int((b["low"] <= 0).sum()), len(b)) == (17, 48)
+    history = D.read_result("phase9_65_claim_limits/transfer_differences_65.csv").set_index(["model", "versus", "metric"])
+    assert history.loc[("Chicago", "ward average, 6-month half-life", "spearman"), "high"] < 0
+    season = D.read_result("phase9_65_claim_limits/predict_scores_65.csv").set_index("model")["ap"]
+    assert abs(season["B3"] - season["seasonal rule, 18 months"]) < 0.002
+    last = D.read_result("phase9_66_clean_test/scores_66.csv").set_index("method")["ap_inside_month"]
+    assert last["old"] < last["R"] < last["M"] < last["R"] + 0.005
+    city = D.rerun_main(D.read_result(D.RERUN_FILES["city"]))
+    assert D.share_span(city, "F0", "known_spot") == "15 to 16%" and D.share_span(city, "C0", "known_spot") == "5%"
+    posthoc = D.read_result("phase9_68_severity_fusion/results_68.csv")
+    gap = D.one_row(posthoc, part="Fusion, all sessions, sessions resampled", what="camera minus everything")
+    assert gap["low"] < 0 < gap["high"]
+
+
+OLD_WORDS = ("can really see", "works in Bengaluru", "almost nothing about depth", "does not tell depth", "The solver gets more", "every file the dashboard was built from")
+
+
+@pytest.mark.parametrize("view", [v for v in ALL_VIEWS if v not in V.RETIRED_PAGES])
+def test_words_the_audit_dropped_are_gone(view):
+    text = (ROOT / "app" / "views" / f"{view}.py").read_text(encoding="utf-8")
+    assert not [w for w in OLD_WORDS if w in text]
 
 
 @need_bundle
-@pytest.mark.parametrize("view,words", [("overview", "13 times as many"), ("city_map", "good roads only"), ("compare", "good roads only")])
+@pytest.mark.parametrize("view,words", [
+    ("overview", ("would match 32%", "0.7 false alarms per km on good roads and 12.1 on worn ones", "finds 41%", "becomes 15%", "within 0.03%", "34% of the picked", "15 to 16% at their own spot")),
+    ("city_map", ("from only 2 alarms", "finds 41%", "83% hold a pothole", "rise to 15%")),
+    ("compare", ("no link was found, but 27%", "scores 0.323", "-0.07 to +0.14")),
+    ("route", ("assumes 0.5 false alarms per km", "camera raised 6.7", "only 1 of the 75 cells")),
+    ("predict", ("not simple history", "scores 0.60", "0.507", "0.510", "0.512")),
+    ("decide", ("the solver repairs 2,000 potholes. Going down a ranked list repairs 1,536", "0.03% below", "671 of the 2,000", "34%")),
+    ("fairness", ("15 to 16% at their own spot", "17 of 48 groupings", "0.7 on good ones, 12.1 on worn ones")),
+    ("evidence", ("data bundle only",)),
+])
+def test_pages_say_what_the_audit_asked_for(view, words):
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app" / "views" / f"{view}.py"), default_timeout=90).run()
+    assert not at.exception
+    joined = " ".join(re.sub("<[^>]+>", " ", m.value) for m in at.markdown)
+    assert [w for w in words if w not in joined] == []
+
+
+def test_the_clip_page_gives_the_chance_level_and_the_range_of_its_own_test():
+    from irat import clips
+    text = (ROOT / "app" / "views" / "potholes.py").read_text(encoding="utf-8")
+    assert 'K.chance("script 06, X clips")' in text and "detect_clip_interval_65.csv" in text
+    likely = D.read_result("phase9_65_claim_limits/detect_clip_interval_65.csv").iloc[0]
+    assert (likely["top"], likely["bottom"], D.fmt(likely["low"], "pct0"), D.fmt(likely["high"], "pct0")) == (33, 68, "31%", "67%")
+    if clips.missing_inputs():
+        pytest.skip("the video clips are not on this computer")
+    from streamlit.testing.v1 import AppTest
+    at = AppTest.from_file(str(ROOT / "app" / "views" / "potholes.py"), default_timeout=90).run()
+    joined = " ".join(m.value for m in at.markdown)
+    assert not at.exception and "would match about 11" in joined and "31% to 67%" in joined
+
+
+@need_bundle
+def test_a_missing_result_gives_a_message_and_not_an_error(monkeypatch, tmp_path):
+    from streamlit.testing.v1 import AppTest
+    for name in (D.RERUN_FILES["city"], f"{C.FAIR_RESULTS.name}/methods_60.csv"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(Path(C.RESULTS) / name, tmp_path / name)
+    monkeypatch.setattr(C, "RESULTS", tmp_path)
+    at = AppTest.from_file(str(ROOT / "app" / "views" / "overview.py"), default_timeout=90).run()
+    assert not at.exception and "not on this computer" in " ".join(m.value for m in at.markdown)
+
+
+@need_bundle
+@pytest.mark.parametrize("view,words", [("overview", "On good roads"), ("city_map", "good roads only"), ("compare", "good roads only")])
 def test_pages_with_the_old_map_say_that_it_holds_for_good_roads(view, words):
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / "app" / "views" / f"{view}.py"), default_timeout=90).run()

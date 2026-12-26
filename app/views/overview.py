@@ -11,7 +11,7 @@ K.header("IRAT", "Intelligent road quality assessment",
 book = K.book()
 grid = K.table("tables/phase6_grid_33.csv")
 fair = K.fair_test()
-modes = D.rerun_main(K.result(D.RERUN_FILES["city"]))
+modes = D.rerun_main(K.saved(D.RERUN_FILES["city"]))
 wards = K.table("tables/phase5_metrics_30.csv").set_index("model")
 
 
@@ -26,26 +26,32 @@ def known(mode):
 checks = K.claim_checks()
 if checks:
     seen = [f["seen"] for f in checks["fairness"].values()]
-    fairness_line = (f"Bus cameras, with a person checking {D.RERUN_CHECKS} photos a day, can really see {D.share_span(modes, 'F0', 'known_strict')} of potholes before they are repaired. Complaints alone reveal {known('C0')}. "
+    fairness_line = (f"Before repair, complaints reveal {known('C0')} of potholes. Bus cameras, with a person checking {D.RERUN_CHECKS} photos a day, confirm {D.share_span(modes, 'F0', 'known_spot')} at their own spot. "
                      f"Buses drive on roads with only about {K.claim_span([s['on_route'] for s in seen])} of the potholes.")
 else:
-    fairness_line = f"Bus cameras flag the area around {known('F0')} of potholes before they are repaired. Complaints alone reveal {known('C0')}."
-catch, false_per_km = C.RATE_PAIRS["main"]
-checked = K.ordinary_map()
+    fairness_line = f"Before repair, complaints reveal {known('C0')} of potholes and bus cameras confirm {D.share_span(modes, 'F0', 'known_spot')} at their own spot."
+catch = C.RATE_PAIRS["main"][0]
+by_chance = K.chance("script 59, setting 1")
+good_rate, worn_rate = K.road_kinds()
+checked, fooled = K.mixed_map(), K.mixed_map("repeat")
+rule = K.saved("phase9_65_claim_limits/decide_simple_rule_65.csv")
+picked = K.page_facts()["repairs"]["picked"]["OR-Tools CP-SAT"]
 central = grid[grid["central"]].set_index("scheduler")
 
 K.answer([
-    ("Detect.", f"On ordinary roads one drive past finds {D.fmt(catch, 'pct0')} of the clear potholes and raises {D.fmt(false_per_km, 'dec1')} false alarms per km. "
+    ("Detect.", f"On ordinary roads one drive past finds {D.fmt(catch, 'pct0')} of the clear potholes. Boxes at random moments would match {D.fmt(by_chance['chance_rate'], 'pct0')}. "
+                f"It raises {D.fmt(good_rate, 'dec1')} false alarms per km on good roads and {D.fmt(worn_rate, 'dec1')} on worn ones. "
                 f"In clips of the worst minute of each drive it finds {D.fmt(C.SIM_DETECT_PER_PASS, 'pct0')}.", "Measured"),
-    ("Map.", f"On good roads, with both set to raise about the same number of false alarms, the new map never finds {D.fmt(same('map'), 'pct0')} of the potholes on bus routes and the minor project's method never finds {D.fmt(same('B1'), 'pct0')}. "
+    ("Map.", f"On good roads, at about the same number of false alarms, the new map never finds {D.fmt(same('map'), 'pct0')} of the potholes on bus routes and the minor project's method {D.fmt(same('B1'), 'pct0')}. "
              "A simple rule that counts recent passes does about as well as the new map. "
-             f"Ordinary roads give about {false_per_km / C.SIM_FA_PER_KM:.0f} times as many false alarms. If half of them come back at the same spot, the map needs a person to check {D.RERUN_CHECKS} photos a day. "
-             f"It then flags a cell on {D.fmt(checked['found_share'], 'pct0')} of the days it holds a pothole and on {D.fmt(checked['false_share'], 'pct0')} of the days it does not.", "Simulated"),
+             f"With half of the roads worn, it needs a person to check {D.RERUN_CHECKS} photos a day. It then flags {D.fmt(checked['found_share'], 'pct0')} of the days a cell holds a pothole and {D.fmt(checked['false_share'], 'pct0')} of the days it does not. "
+             f"A rule that only knows road length finds {D.fmt(checked['rule_found'], 'pct0')}. "
+             f"If one spot in ten always fools the checker, the {D.fmt(checked['false_share'], 'pct0')} becomes {D.fmt(fooled['false_share'], 'pct0')} and the map fails its limit.", "Simulated"),
     ("Predict.", f"A model trained on Chicago ranks Bengaluru wards better than last month's complaints ({D.fmt(wards.loc['Chicago', 'spearman'], 'dec2')} against "
                  f"{D.fmt(wards.loc['B0', 'spearman'], 'dec2')}, where 1 is perfect), but no better than a 12-month average ({D.fmt(wards.loc['B1_mean12', 'spearman'], 'dec2')}).",
      book.label("phase5_metrics_30.csv", "spearman")),
-    ("Decide.", f"On the same budget, the solver repairs {D.fmt(central.loc['OR-Tools CP-SAT', 'repaired'], 'int')} potholes and a simple ranked list repairs "
-                f"{D.fmt(central.loc['ranked list', 'repaired'], 'int')}.", book.label("phase6_grid_33.csv", "repaired")),
+    ("Decide.", f"On the same budget, a plan that counts the cost repairs {D.fmt(central.loc['OR-Tools CP-SAT', 'repaired'], 'int')} potholes and a ranked list repairs {D.fmt(central.loc['ranked list', 'repaired'], 'int')}. "
+                f"A simple cost rule scores within {100 * rule['short_of_cpsat'].max():.2f}% of the solver. The city had already marked {D.fmt(picked['done'] / picked['repairs'], 'pct0')} of the picked potholes as done.", book.label("phase6_grid_33.csv", "repaired")),
     ("Fairness.", fairness_line, "Simulated"),
 ], "The five parts, one line each")
 

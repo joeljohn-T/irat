@@ -28,17 +28,20 @@ harm = comp[comp["verdict"] == "DIFFERENT LIST"].iloc[0]
 lo, hi = s33["gain_range_over_draws"]
 checks = K.claim_checks()
 plan = checks["repair_plan"] if checks else None
+rule = K.saved("phase9_65_claim_limits/decide_simple_rule_65.csv")
+picked = K.page_facts()["repairs"]["picked"]["OR-Tools CP-SAT"]
 
 K.answer([
-    ("The solver gets more from the same money.", f"With a budget for a quarter of the total repair cost and crews for {D.fmt(best['crew'], 'int')} repairs, it repairs {D.fmt(best['repaired'], 'int')} potholes. "
+    ("Counting the cost gets more from the same money.", f"With a budget for a quarter of the total repair cost and crews for {D.fmt(best['crew'], 'int')} repairs, the solver repairs {D.fmt(best['repaired'], 'int')} potholes. "
                                                   f"Going down a ranked list repairs {D.fmt(ranked['repaired'], 'int')}.", lab_score),
     ("Its total priority score is higher too,", f"by {D.fmt(s33['gain_cpsat_vs_ranked'], 'pct0')}. Across 20 repeats the gain was {D.fmt(lo, 'pct')} to {D.fmt(hi, 'pct')}."
                                                   + (f" It stays at {D.fmt(plan['central']['cheapest_first'], 'pct0')} when equal scores are repaired cheapest first." if plan else ""), lab_score),
+    ("A simple rule does nearly as well as the solver.", f"It takes a fixed amount off each score for every rupee of cost, then goes down the list. Its total is at most {100 * rule['short_of_cpsat'].max():.2f}% below the solver's. The gain comes from counting the cost, not from the solver.", lab_score),
     ("The ranking method matters less.", f"{' and '.join(same)} pick almost the same top 10% as the basic method (AHP). A score based on crash records picks a different list: only {D.fmt(harm['overlap_top10'], 'pct0')} in common.", lab_comp),
 ])
 
 if plan:
-    K.note(f"This is a test on the 2022 list, not today's repairs. The city had already marked {D.fmt(plan['already_done'], 'int')} of these {D.fmt(plan['potholes'], 'int')} potholes as done.")
+    K.note(f"This is a test on the 2022 list, not today's repairs. The city had already marked {D.fmt(plan['already_done'], 'int')} of these {D.fmt(plan['potholes'], 'int')} potholes as done, and {D.fmt(picked['done'], 'int')} of the {D.fmt(picked['repairs'], 'int')} the solver picks here ({D.fmt(picked['done'] / picked['repairs'], 'pct0')}). On a list of open potholes only, the gain would be different.")
 else:
     K.need_checks()
 st.markdown("## Try a budget and a crew limit")

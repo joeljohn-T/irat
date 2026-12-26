@@ -52,11 +52,28 @@ def potholes():
 
 
 def fair_test():
-    return result(f"{C.FAIR_RESULTS.name}/methods_60.csv")
+    return saved(f"{C.FAIR_RESULTS.name}/methods_60.csv")
 
 
-def ordinary_map():
-    return D.ordinary_road_map(result(D.ORDINARY_FILE))
+def mixed_map(mistakes="random"):
+    return D.mixed_road_map(saved(D.MIXED_FILE), mistakes)
+
+
+def road_kinds():
+    return D.road_kind_rates(saved("phase9_65_claim_limits/detect_road_kind_65.csv"))
+
+
+def good_road_alarms():
+    kinds = saved("phase9_65_claim_limits/detect_road_kind_65.csv")
+    return int(kinds.loc[(kinds["setting"] == "setting 1") & kinds["road"].str.startswith("good"), "top"].iloc[0])
+
+
+def chance(test):
+    return D.one_row(saved("phase9_65_claim_limits/detect_chance_65.csv"), test=test)
+
+
+def page_facts():
+    return saved_json("phase8_69_page_facts/summary_69.json")
 
 
 def fair_table():
@@ -143,6 +160,23 @@ def result(name):
 @st.cache_data(show_spinner=False)
 def result_json(name):
     return D.read_json(name, C.RESULTS)
+
+
+def stop_without(name):
+    warn(f'<b>This page needs a saved result that is not on this computer.</b> Missing: <span class="mono">results/{name}</span>.')
+    st.stop()
+
+
+def saved(name):
+    if not (C.RESULTS / name).exists():
+        stop_without(name)
+    return result(name)
+
+
+def saved_json(name):
+    if not (C.RESULTS / name).exists():
+        stop_without(name)
+    return result_json(name)
 
 
 def chip(label):

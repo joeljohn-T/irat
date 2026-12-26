@@ -29,6 +29,7 @@ lab_mean = book.label("phase4_methods_22.csv", "mean")
 base = K.result("phase2_baseline/baseline_results.csv")
 detect = K.result("phase2_comparison/test_results.csv")
 fusion = K.result("phase3_13_fusion/scores_13.csv")
+posthoc = K.saved("phase9_68_severity_fusion/results_68.csv")
 OLD, NEW = "Minor project", "Major project"
 
 
@@ -105,22 +106,29 @@ K.plot(F.lines(daily, "day", ["old_false", "new_false"], [OLD, NEW], [D.AMBER, D
 K.caption("Cells flagged with no pothole in them, each day from 1 April 2027. Lower is better. Label: " + D.chip_html(lab))
 
 st.markdown("## What changed in every part")
+shallow = D.one_row(posthoc, part="CARD", what="share of spots no deeper than flat road")["value"]
 st.markdown(
     "| Part | Minor project | Major project | Did it help? |\n|---|---|---|---|\n"
     "| Detect | Single images | Video, with tracking so each pothole counts once | Counting: yes. Finding them: hardly |\n"
     "| Motion sensor | Camera and sensor data came from different roads | Both tested on the same drives | No |\n"
-    "| Severity | Guessed from the size of the box | Checked against real depth | Yes: it showed that size in dashcam video says almost nothing about depth |\n"
+    "| Severity | Guessed from the size of the box | Checked against real depth | Partly: in close-ups, bigger holes are deeper. In dashcam video no link was found, but "
+    f"{D.fmt(shallow, 'pct0')} of those spots cannot be told from flat road |\n"
     "| Map | Porto GPS points placed on Chennai. Zones never cleared | Real Bengaluru roads and bus routes. Updates daily and clears repaired cells | Yes against the old method, while false detections stay low. A simple rule that counts recent passes does about as well |\n"
     "| Predict | Not there | Trained on Chicago, tested on Bengaluru | Better than last month's count, level with a 12-month average |\n"
-    "| Decide | One ranked list | Five ranking methods compared, plus a repair plan with budget and crew limits | The repair plan: yes. The ranking methods mostly agree |\n"
+    "| Decide | One ranked list | Five ranking methods compared, plus a repair plan with budget and crew limits | The repair plan: yes, because it counts the cost. The ranking methods mostly agree |\n"
     "| Fairness | Not there | Complaints, buses and four additions compared ward by ward | New question |")
 items = [("Repaired cells never cleared", f"{D.fmt(mean_of('B1', 'repair_never'), 'pct0')} to {D.fmt(mean_of('map', 'repair_never'), 'pct0')}", lab_mean, "minor to major, at the settings shown here, average of 20 simulated years")]
 if detect is not None:
     items.append(("Detection score (mAP@0.5)", f"{m50['yolov8s']:.2f}% to {m50['yolo11s']:.2f}%", "Measured", "minor to major, same test images"))
 if fusion is not None:
     f1 = fusion[fusion["scope"] == "all sessions"].set_index("arm")["f1"]
-    items.append(("Camera with motion sensor (score)", f"{D.fmt(f1['weighted'])} with, {D.fmt(f1['camera'])} without", "Measured", "F-score from 0 to 1, same drives"))
+    in_all = "Fusion, all sessions, sessions resampled"
+    everything = D.one_row(posthoc, part=in_all, what="everything-is-a-pothole F1")["value"]
+    gap = D.one_row(posthoc, part=in_all, what="camera minus everything")
+    items.append(("Camera with motion sensor (score)", f"{D.fmt(f1['weighted'])} with, {D.fmt(f1['camera'])} without", "Measured", f"F-score from 0 to 1, same drives. Calling every 2 seconds a pothole scores {D.fmt(everything)}"))
 K.stats(items)
+if fusion is not None:
+    K.note(f"The motion sensor added nothing. On these roughly marked drives the camera alone is not clearly better than calling everything a pothole: the difference is {D.fmt(gap['value'], 'signed2')}, with a likely range of {D.fmt(gap['low'], 'signed2')} to {D.fmt(gap['high'], 'signed2')}. Label: " + D.chip_html("Measured"))
 if base is not None:
     t = base[base["split"] == "test"].set_index("scoring")["map50"]
     K.note(f"Why the detection score looks lower than in the minor paper: the paper reported {t['cut_030']:.2f}%, but it scored only confident boxes, which raises the number. Scored the standard way, that same model gets {t['standard']:.2f}%.")

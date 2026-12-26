@@ -23,7 +23,8 @@ lab_post = "Simulated"
 lab_mean = book.label("phase4_methods_22.csv", "mean")
 year = D.year_shares(post, count)
 false_per_km = C.RATE_PAIRS["main"][1]
-checked = K.ordinary_map()
+checked, fooled = K.mixed_map(), K.mixed_map("repeat")
+good_rate, worn_rate = K.road_kinds()
 
 
 def mean_of(method, metric):
@@ -35,10 +36,13 @@ def same(method, metric):
 
 
 K.answer([
-    ("This page shows good roads only.", f"It assumes {D.fmt(C.SIM_FA_PER_KM, 'dec2')} false alarms per km, none of them coming back at the same spot. On ordinary roads the camera raised {D.fmt(false_per_km, 'dec1')} per km. "
+    ("This page shows good roads only.", f"It assumes {D.fmt(C.SIM_FA_PER_KM, 'dec2')} false alarms per km, none of them coming back at the same spot. On ordinary roads the camera raised {D.fmt(false_per_km, 'dec1')} per km: {D.fmt(good_rate, 'dec1')} on good ones (from only {K.good_road_alarms()} alarms) and {D.fmt(worn_rate, 'dec1')} on worn ones. "
                                          f"There this map does not work: if half of the false alarms come back, it cannot stay within the {D.fmt(C.RATE_BUDGET_MAIN, 'pct0')} false alarm limit.", "Simulated"),
-    ("A newer map works on ordinary roads, with help.", f"A person checks {D.RERUN_CHECKS} photos a day, and an area is flagged only after a check. With half of the false alarms coming back, it flags {D.fmt(checked['found_share'], 'pct0')} of the days a cell holds a pothole a bus can see, "
-                                                        f"and {D.fmt(checked['false_share'], 'pct0')} of the days a cell holds none. The Fairness page uses it. This page does not show it.", "Simulated"),
+    ("A newer map works on ordinary roads, with help.", f"A person checks {D.RERUN_CHECKS} photos a day, and an area is flagged only after a check. With half of the bus roads worn and half of the false alarms coming back, it flags {D.fmt(checked['found_share'], 'pct0')} of the days a cell holds a pothole a bus can see, "
+                                                        f"and {D.fmt(checked['false_share'], 'pct0')} of the days a cell holds none. A rule that only knows how much road a cell has finds {D.fmt(checked['rule_found'], 'pct0')} at the same level of wrong flags. "
+                                                        f"Of the spots it shows, {D.fmt(checked['spot_right'], 'pct0')} hold a pothole. This page does not show that map.", "Simulated"),
+    ("That holds only if photo mistakes do not repeat.", f"The check is assumed to be wrong {D.fmt(D.RERUN_WRONG, 'pct0')} of the time, at random. If one spot in ten always fools the checker, wrong flags rise to {D.fmt(fooled['false_share'], 'pct0')} and the map misses its limit. "
+                                                         "Nobody has measured which of the two is true.", "Simulated"),
     ("A flag is usually right.", f"Over the year, {D.fmt(year['right'], 'pct0')} of flagged cells really held a pothole. Potholes are common on these routes, though: "
                                  f"flagging every cell would be right {D.fmt(year['with_pothole'], 'pct0')} of the time.", lab_post),
     ("But it misses a lot.", f"On an average day, {D.fmt(year['missed'], 'pct0')} of the cells holding a pothole are not flagged.", lab_post),

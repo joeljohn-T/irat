@@ -14,8 +14,8 @@ K.header("Results · Bengaluru · step 5 Fairness", "Fairness: does any ward get
 book = K.book()
 s39 = K.jtable("tables/phase7_summary_39.json")
 s41 = K.jtable("tables/phase7_summary_41.json")
-s64 = K.result_json(D.RERUN_FILES["summary"])
-tests64, city64, wards64 = (K.result(D.RERUN_FILES[k]) for k in ("tests", "city", "wards"))
+s64 = K.saved_json(D.RERUN_FILES["summary"])
+tests64, city64, wards64 = (K.saved(D.RERUN_FILES[k]) for k in ("tests", "city", "wards"))
 tests = K.table("tables/phase7_tests_39.csv")
 modes = K.table("tables/phase7_modes_39.csv")
 fixes = K.table("tables/phase7_fixes_39.csv")
@@ -31,13 +31,17 @@ now = D.rerun_modes(city64, wards64, least_covered)
 added = D.rerun_additions(tests64)
 catch, false_per_km = C.RATE_PAIRS["main"]
 limit = D.fmt(C.FAIR_FIX_FA_GUARD, "pct0")
+good_rate, worn_rate = K.road_kinds()
+blocks = K.saved("phase9_65_claim_limits/fairness_blocks_65.csv")
+blocks = blocks[(blocks["placement"] == "P1") & (blocks["count"] == D.RERUN_COUNT) & (blocks["resampled"] != "single wards")]
 
 K.answer([
     ("Real complaints show a gap.", "Wards with a higher share of Scheduled Caste and Scheduled Tribe (SC/ST) residents file fewer complaints for the potholes a 2022 city survey found there. "
                                     "Of the four things measured, this is the one that holds up in every check.", lab_gap),
-    ("Both methods miss most potholes.", f"Complaints reveal {D.share_span(now, 'C0', 'city_known')} of potholes before repair. Bus cameras can really see {D.share_span(now, 'F0', 'city_seen')}, and only with a person checking {D.RERUN_CHECKS} photos a day. "
-                                         f"The map flags the area around {D.share_span(now, 'F0', 'city_known')}, but most of those potholes are on side roads that no bus uses.", "Simulated"),
+    ("Both methods miss most potholes.", f"Complaints reveal {D.share_span(now, 'C0', 'city_known')} of potholes before repair. Bus cameras confirm {D.share_span(now, 'F0', 'city_spot')} at their own spot, and only with a person checking {D.RERUN_CHECKS} photos a day. "
+                                         f"The map flags the area around {D.share_span(now, 'F0', 'city_known')}, but that also counts neighbours in the same cell and potholes on side roads that no bus uses.", "Simulated"),
     ("Buses may close the gap.", "In the simulated year it is found with complaints and not with bus cameras. In the test planned in advance, the improvement is clear in only one of the two pothole layouts. "
+                                 f"Even there it is borderline: when neighbouring wards are kept together it is no longer clear in {int((blocks['low'] <= 0).sum())} of {len(blocks)} groupings. "
                                  "That does not depend on how many false alarms come back at the same spot, or on the map: a simple rule gives the same answer. "
                                  "Counting only potholes on a bus route, it is clear in both layouts, but an earlier check had already pointed that way.", "Simulated"),
     ("Buses may also miss other wards.", "Less literate wards and more crowded wards have less bus coverage. This is a hint, not proof.", lab_gap),
@@ -58,7 +62,7 @@ K.caption("Left of 0: less in these wards. Right of 0: more. If the line crosses
 st.markdown("## What happens in a simulated year?")
 K.note(f"Bus cameras here means cameras on {D.fmt(C.SIM_EQUIPPED_SHARE, 'pct0')} of the buses, plus a person who checks {D.RERUN_CHECKS} photos a day and is wrong {D.fmt(D.RERUN_WRONG, 'pct0')} of the time. "
        "An area is flagged only after such a check. These three numbers are assumed. "
-       f"The camera catches {D.fmt(catch, 'pct0')} of clear potholes in one drive past and raises {D.fmt(false_per_km, 'dec1')} false alarms per km, as measured on ordinary roads in Bangladesh. "
+       f"The camera catches {D.fmt(catch, 'pct0')} of clear potholes in one drive past and raises {D.fmt(false_per_km, 'dec1')} false alarms per km, as measured on ordinary roads in Bangladesh ({D.fmt(good_rate, 'dec1')} on good ones, {D.fmt(worn_rate, 'dec1')} on worn ones). "
        f"{D.fmt(D.RERUN_SHARE, 'pct0')} of the false alarms are assumed to come back at the same spot.")
 placement = st.radio("Where are the potholes assumed to be?", ["P2", "P1"], horizontal=True, format_func=lambda x: D.PLACEMENT_NAMES[x])
 K.note("Nobody knows the true number of potholes in each ward, so the study was run with two layouts. A result is only trusted when both agree. This choice changes the charts below.")
@@ -66,7 +70,7 @@ K.note("Nobody knows the true number of potholes in each ward, so the study was 
 st.markdown("## How many potholes does each method find?")
 m = D.rename_values(now[(now["placement"] == placement) & (now["mode"] != "F3_late")], mode=D.RERUN_NAMES)
 K.plot(F.grouped_bars(m, "mode", ["city_known", "group_known"], ["Whole city", "Wards with the least bus coverage"], [D.INK, D.ACCENT], title=None, height=360, percent=True), key="modes")
-K.caption("Share of potholes that are in a flagged area, or complained about, before they are repaired. This counts potholes on side roads near a bus route too. The second bar is the fifth of wards with the least bus coverage. Label: " + D.chip_html("Simulated"))
+K.caption("Share of potholes that are in a flagged area, or complained about, before they are repaired. The two are not counted alike: a complaint is about one pothole, while a flag covers every pothole in its area, on side roads too. The second bar is the fifth of wards with the least bus coverage. Label: " + D.chip_html("Simulated"))
 
 st.markdown("## Is it worth adding complaints?")
 fx = D.rename_values(added[added["placement"] == placement], verdict=D.VERDICT_NAMES)

@@ -16,6 +16,10 @@ d30 = K.table("tables/phase5_differences_30.csv")
 pred = K.table("tables/phase5_transfer_predictions_30.csv.gz")
 by_model = m30.set_index("model")
 chicago = m29.set_index("model")
+limits = "phase9_65_claim_limits"
+history = K.saved(f"{limits}/transfer_scores_65.csv").set_index("model")["spearman"]
+season = K.saved(f"{limits}/predict_scores_65.csv").set_index("model")
+held_back = K.saved("phase9_66_clean_test/scores_66.csv").set_index("method")
 lab30 = book.label("phase5_metrics_30.csv", "spearman")
 lab29 = book.label("phase5_metrics_29.csv", "ap")
 
@@ -29,8 +33,8 @@ def rank(model):
 
 
 K.answer([
-    ("The Chicago model works in Bengaluru.", f"It ranks the wards better than just using last month's complaints: {rank('Chicago')} against {rank('B0')}. A perfect ranking is 1, a random one is 0.", lab30),
-    ("But a simple average is just as good.", f"Each ward's own 12-month average scores {rank('B1_mean12')}. On the yes/no score the average is ahead, {D.fmt(by_model.loc['B1_mean12', 'ap'], 'dec2')} against {D.fmt(by_model.loc['Chicago', 'ap'], 'dec2')}.", lab30),
+    ("The Chicago model beats last month's count.", f"It ranks the Bengaluru wards better than just using last month's complaints: {rank('Chicago')} against {rank('B0')}. A perfect ranking is 1, a random one is 0.", lab30),
+    ("But not simple history.", f"Each ward's own 12-month average scores {rank('B1_mean12')}, and an average that counts recent months more scores {D.fmt(history['ward average, 6-month half-life'], 'dec2')}. On the yes/no score the average is ahead, {D.fmt(by_model.loc['B1_mean12', 'ap'], 'dec2')} against {D.fmt(by_model.loc['Chicago', 'ap'], 'dec2')}.", lab30),
     ("The road graph did not help.", f"In Chicago, the graph model scores {D.fmt(chicago.loc['G', 'ap'], 'dec2')} and ordinary boosted trees score {D.fmt(chicago.loc['B3', 'ap'], 'dec2')} on the yes/no score.", lab29),
     ("Trust its order, not its numbers.", f"It predicts about {by_ward['chicago'].sum() / by_ward['actual'].sum():.0f} times too many complaints, because it learned from a city with far more reports.", lab30),
     ("It predicts complaints, not potholes.", "Places where people complain less will look better than they are.", lab30),
@@ -61,7 +65,11 @@ K.note(f"Use the order, not the numbers. The Chicago model predicts {D.fmt(by_wa
 st.markdown("## The test in Chicago")
 K.plot(F.bars(D.rename_values(m29, model=D.CHICAGO_MODEL_NAMES), "model", "ap", title=None, error_lo="ap_low", error_hi="ap_high", height=340), key="chicago_ap")
 K.caption("Yes/no score: will this small area get a pothole report next month? Test years 2022 to 2024. 1 is perfect. Label: " + D.chip_html(lab29))
-K.note("The four trained models beat the three simple rules, but they are level with each other.")
+K.note("The four trained models beat the three simple rules in this chart, but they are level with each other. A better simple rule matches them. It counts recent months more and adds the usual season, and scores "
+       f"{D.fmt(season.loc['seasonal rule, 18 months', 'ap'], 'dec2')}, against {D.fmt(season.loc['B3', 'ap'], 'dec2')} for the boosted trees. So past reports and the season carry nearly all of the signal.")
+K.note("A last test used January 2025 to November 2026, months no model had been scored on. Ranking areas inside one month, "
+       f"the boosted trees above score {D.fmt(held_back.loc['old', 'ap_inside_month'])}, just below the seasonal rule at {D.fmt(held_back.loc['R', 'ap_inside_month'])}. "
+       f"New boosted trees that are given the rule as an input score {D.fmt(held_back.loc['M', 'ap_inside_month'])}, a very small gain. Label: " + D.chip_html("Measured"))
 
 with K.details("Details: all scores and differences"):
     K.note(D.CHICAGO_NOTICE)

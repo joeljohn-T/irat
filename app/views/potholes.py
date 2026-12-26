@@ -19,11 +19,13 @@ if gone:
 scores = P.score_rows().set_index("Clip")
 total = scores.loc["All six test clips"]
 good = scores.loc["Good road, no potholes"]
+by_chance = K.chance("script 06, X clips")
+likely = K.saved("phase9_65_claim_limits/detect_clip_interval_65.csv").iloc[0]
 K.answer([
     ("The potholes here were marked by eye,", "from still pictures without any boxes. So the software can be checked against them.", "Measured"),
     ("Do not read these two clips as the accuracy.", "They were used to set up the counting, so they flatter it.", "Measured"),
     ("The fair test is six other clips:", f"{D.fmt(total['Found'], 'int')} of {D.fmt(total['Clear potholes'], 'int')} clear potholes found "
-     f"({D.fmt(total['Found'] / total['Clear potholes'], 'pct0')}), with {D.fmt(total['False detections'], 'int')} false detections.", "Measured"),
+     f"({D.fmt(total['Found'] / total['Clear potholes'], 'pct0')}), with {D.fmt(total['False detections'], 'int')} false detections. Boxes at random moments would match about {D.fmt(by_chance['chance_mean'], 'int')}. With only six clips, the likely range is {D.fmt(likely['low'], 'pct0')} to {D.fmt(likely['high'], 'pct0')}.", "Measured"),
 ])
 
 pick, pace = st.columns(2)

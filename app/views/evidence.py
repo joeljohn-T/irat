@@ -5,7 +5,7 @@ from irat import dash as D
 
 K.style()
 K.header("Reference", "Evidence: where every number comes from",
-         "For checking, not for reading through. It lists the label of every column, the licence of every dataset, and a fingerprint of every file the dashboard was built from.")
+         "For checking, not for reading through. It lists the label of every column, the licence of every dataset, and a fingerprint of every file in the dashboard's data bundle.")
 
 book = K.book()
 manifest = K.read_manifest()
@@ -42,5 +42,6 @@ K.stats([("Source files hashed", D.fmt(c["sources"], "int"), "Measured", "SHA-25
          ("Code files hashed", D.fmt(c["code"], "int"), "Measured", "scripts and modules that built it")])
 K.note(f"Built by script {manifest['script']} for simulated year {manifest['seed']}, starting {manifest['start_date']}. "
        "The re-run of that year was compared with the saved results before anything was written.")
+K.note("These fingerprints cover the data bundle only. The pages also read result files that were saved later. Those are kept in the project's version history and have no fingerprint here.")
 src = pd.DataFrame(manifest["sources"])
 K.fixed_table(src, "Measured", "Every input file and its SHA-256.")

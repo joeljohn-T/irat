@@ -1,0 +1,55 @@
+{
+  "script": "69",
+  "note": "post-hoc, from saved files",
+  "demo": {
+    "label": "Simulated",
+    "cells": 75,
+    "marks": 577,
+    "settings": {
+      "shown": {
+        "catch": 0.4852941176470588,
+        "false_per_km": 0.52,
+        "corrected": false,
+        "flagged": 14,
+        "marks_in_flagged": 86,
+        "flagged_without_a_mark": 0
+      },
+      "measured": {
+        "catch": 0.6206896551724138,
+        "false_per_km": 6.709711223348328,
+        "corrected": true,
+        "flagged": 1,
+        "marks_in_flagged": 1,
+        "flagged_without_a_mark": 0
+      },
+      "measured_old_formula": {
+        "catch": 0.6206896551724138,
+        "false_per_km": 6.709711223348328,
+        "corrected": false,
+        "flagged": 9,
+        "marks_in_flagged": 2,
+        "flagged_without_a_mark": 7
+      }
+    }
+  },
+  "repairs": {
+    "label": "Simulated",
+    "potholes": 8422,
+    "done": 2411,
+    "picked": {
+      "ranked list": {
+        "repairs": 1536,
+        "done": 550
+      },
+      "greedy per rupee": {
+        "repairs": 2000,
+        "done": 472
+      },
+      "OR-Tools CP-SAT": {
+        "repairs": 2000,
+        "done": 671
+      }
+    }
+  },
+  "problems": []
+}

@@ -21,6 +21,7 @@ folder = C.RS_ROUTE_RESULTS.name
 drives, cells, tracks, repairs, route = (K.result(f"{folder}/{t}.csv") for t in T.TABLES)
 summary = K.result_json(f"{folder}/summary_49.json")
 labels, rep = summary["labels"], summary["repair"]
+rates = K.page_facts()["demo"]["settings"]
 quality = T.mark_quality()
 chosen = repairs[repairs["selected"]]
 quiet = cells[~cells["flagged"]]
@@ -31,6 +32,8 @@ K.answer([
     ("Potholes marked:", f"{D.fmt(summary['marks'], 'int')}. One pothole should count once, not once per frame.", labels["tracks"]),
     ("Not every mark is right.", f"On the test clips {D.fmt(quality['false'], 'int')} of {D.fmt(quality['marks'], 'int')} marks were false, and {D.fmt(quality['found'], 'int')} of {D.fmt(quality['clear'], 'int')} clear potholes were found.", "Measured"),
     ("Spots flagged:", f"{D.fmt(summary['flagged'], 'int')} of {D.fmt(summary['cells'], 'int')} map cells.", labels["flagged"]),
+    ("That uses a low false alarm rate.", f"The map assumes {D.fmt(rates['shown']['false_per_km'], 'dec1')} false alarms per km, as on good roads. On ten of these drives the camera raised {D.fmt(rates['measured']['false_per_km'], 'dec1')}. "
+     f"At that rate one drive past is not enough: only {D.fmt(rates['measured']['flagged'], 'int')} of the {D.fmt(summary['cells'], 'int')} cells would be flagged. So read this list as proof that the steps run, not as a list to act on.", labels["flagged"]),
     ("Spots to repair:", f"{D.fmt(len(chosen), 'int')}, costing {D.fmt(rep['spent'], 'rs')} of a {D.fmt(rep['budget'], 'rs')} budget.", labels["repair_list"]),
     ("Almost every road was driven once.", f"That is weak evidence, so only {D.fmt(summary['marks_in_flagged'], 'int')} of the {D.fmt(summary['marks'], 'int')} marks are in flagged cells. "
      "The Minor vs major page shows what repeated passes do.", labels["flagged"]),
@@ -55,7 +58,7 @@ st.markdown("## What to repair first")
 shown = D.rename_values(repairs, road_class=D.ROAD_NAMES)
 K.fixed_table(shown[["selected", "potholes", "road_class", "C", "score", "cost_rs"]].rename(columns=dict(selected="Chosen for repair", potholes="Marks", road_class="Road type", C="Belief", score="Score", cost_rs="Cost (Rs)")),
               D.weakest([labels["belief"], labels["road_class"], labels["cost_rs"]]), "One row for each flagged cell, best score first.", formats={"Belief": "dec2", "Score": "dec2", "Cost (Rs)": "int"})
-K.note("The score mixes severity, road type and belief. Severity is Medium everywhere, because dashcam size does not tell depth. The solver picks the cells that give the most score for the money. "
+K.note("The score mixes severity, road type and belief. Severity is Medium everywhere, because no link between size in dashcam video and depth was found. The solver picks the cells that give the most score for the money. "
        f"The cost is the Bengaluru median, {D.fmt(C.DEMO_COST_RS, 'rs')} per pothole, assumed here.")
 
 st.markdown("## Limits")

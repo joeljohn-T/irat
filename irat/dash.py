@@ -52,7 +52,8 @@ RERUN_SHARE, RERUN_METHOD, RERUN_COUNT = 0.5, "M3", "known"
 RERUN_CHECKS, RERUN_WRONG, RERUN_LATE_DAYS = 200, 0.1, 14
 RERUN_NAMES = {"C0": MODE_NAMES["C0"], "F0": MODE_NAMES["F0"], "F3": MODE_NAMES["F3"], "F3_late": f"Buses + complaints closed {RERUN_LATE_DAYS} days late"}
 RERUN_METHODS = {"M3": "Map with photo checks", "S2": "Simple rule with photo checks"}
-ORDINARY_FILE = "phase9_63_spot_map/methods_63.csv"
+MIXED_FILE = "phase9_67_worn_roads/results_67.csv"
+MIXED_CASE, MIXED_SETTING, MIXED_WRONG = "W50", "locked", 0.1
 PLACEMENT_NAMES = {"P2": "Potholes spread evenly by road length", "P1": "Potholes spread like the 2022 city survey"}
 FAIR_NAMES = {"map": "New map", "B1": "Minor project's method", "share": "Simple rule, 14 days", "share_fine": "Simple rule, 3 days"}
 MAP_NAMES = {"map": "New map", "B1": "Minor project's method", "B2": "Minor method + clearing rule", "flag_all": "Flag every cell"}
@@ -607,18 +608,29 @@ def rerun_main(frame, share_column="share"):
     return frame[np.isclose(frame[share_column], RERUN_SHARE) & frame["method"].isin([RERUN_METHOD, "none"])].reset_index(drop=True)
 
 
-def ordinary_road_map(methods):
-    r = methods[(methods["case"] == "fixed50") & (methods["method"] == RERUN_METHOD) & (methods["checks"] == RERUN_CHECKS) & np.isclose(methods["error"], RERUN_WRONG)]
+def one_row(table, **values):
+    r = table
+    for column, value in values.items():
+        r = r[np.isclose(r[column], value) if isinstance(value, float) else r[column] == value]
     if len(r) != 1:
-        raise KeyError("the checked map has no single row for ordinary roads")
+        raise KeyError(f"{len(r)} rows for {values}")
     return r.iloc[0]
+
+
+def mixed_road_map(results, mistakes="random"):
+    return one_row(results, case=MIXED_CASE, setting=MIXED_SETTING, mistakes=mistakes, mistake_share=MIXED_WRONG)
+
+
+def road_kind_rates(kinds, setting="setting 1"):
+    k = kinds[kinds["setting"] == setting].set_index("road")["value"]
+    return tuple(float(k[[name for name in k.index if name.startswith(word)][0]]) for word in ("good", "worn"))
 
 
 def rerun_modes(city, wards, least_covered):
     c, w = rerun_main(city), rerun_main(wards)
     low = w[w["ward_no"].isin(set(least_covered))].groupby(["placement", "mode"])[["potholes", "known"]].sum()
-    out = c.assign(city_known=c["known"], city_seen=c["known_strict"], group_known=[share_known([low.loc[k, "known"]], [low.loc[k, "potholes"]])[0] for k in zip(c["placement"], c["mode"])])
-    return out[["placement", "mode", "city_known", "city_seen", "group_known", "fa_cell_days", "checks_done"]].sort_values(["placement", "mode"], ignore_index=True)
+    out = c.assign(city_known=c["known"], city_seen=c["known_strict"], city_spot=c["known_spot"], group_known=[share_known([low.loc[k, "known"]], [low.loc[k, "potholes"]])[0] for k in zip(c["placement"], c["mode"])])
+    return out[["placement", "mode", "city_known", "city_seen", "city_spot", "group_known", "fa_cell_days", "checks_done"]].sort_values(["placement", "mode"], ignore_index=True)
 
 
 def rerun_additions(tests):
