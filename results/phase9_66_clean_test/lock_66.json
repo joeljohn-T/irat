@@ -1,0 +1,77 @@
+{
+  "script": "66",
+  "rule": "M = LightGBM with the four rule features; R = seasonal rule with a 12-month half-life; scores: AP inside each month and top-10% share, mean over months; 95% intervals from whole months resampled; WORSE if an upper end is below zero on either score; BEATS SIMPLE HISTORY if both lower ends are above zero; PARTLY if one is; LEVEL otherwise; pooled AP, single years and the other methods are shown without a verdict; no second candidate afterwards",
+  "plan": {
+    "train_to": 2023,
+    "stop_on": 2024,
+    "first": "2025-01",
+    "last": "2026-11",
+    "months": 23
+  },
+  "trees": {
+    "binary": {
+      "num_leaves": 63,
+      "min_data_in_leaf": 100,
+      "most_rounds": 600
+    },
+    "poisson": {
+      "num_leaves": 15,
+      "min_data_in_leaf": 100,
+      "most_rounds": 1500
+    }
+  },
+  "rate": 0.05,
+  "stop": 60,
+  "seed": 1,
+  "half_lives": [
+    12,
+    18
+  ],
+  "features": [
+    "n_t",
+    "n_t1",
+    "n_t2",
+    "mean3",
+    "mean12",
+    "same_month_ly",
+    "months_since",
+    "nb_n_t",
+    "nb_n_t1",
+    "nb_n_t2",
+    "nb_mean3",
+    "nb_mean12",
+    "nb_same_month_ly",
+    "nb_months_since",
+    "rain_mm",
+    "heavy_rain_days",
+    "freeze_thaw_days",
+    "km_motorway_trunk",
+    "km_primary",
+    "km_secondary",
+    "km_tertiary",
+    "km_residential",
+    "km_other",
+    "month_of_year",
+    "recent_12",
+    "recent_18",
+    "season_level",
+    "rule_18"
+  ],
+  "top_k": 0.1,
+  "resamples": 1000,
+  "lightgbm": "4.7.0",
+  "panel_sha256": "43c0aae5eb3f24425b14f1eaf431558870fb8d79a5a1e743fb95ef5952f5a2a9",
+  "models_sha256": {
+    "M_binary.txt": "8e6472b7609b66314213a1d6cb76af8e6d7329d99a77fa0da7b59c45615d803a",
+    "M_poisson.txt": "6170f5b639c17fc480bb79bee5c21397a2e9bace6c9587dcc39333c6fc254891",
+    "old_binary.txt": "259bc646ed407a9e30048ed85205324f51719a068dc3cbebb5aef6d5d679b911",
+    "old_poisson.txt": "085c1c07f9d83b1848c0489b2ee3f78a92d97e1b4f521b089df4024926306640"
+  },
+  "code_sha256": {
+    "irat/clean_test.py": "c858af73aa1e1b4792d0466d62cff214ce011975614863ce75ecfcdb8921d4f0",
+    "irat/claim_limits.py": "77e82a9fe78f539700eee1fc5a5b989d69ae7139879bbbcc88a2eb14b7c76247",
+    "scripts/66_clean_test.py": "46bd290f58a90c7571c99ac8e41ea36d9def028de6cbf69ab3f9c21e1c977485",
+    "scripts/27_chicago_baselines.py": "fee1fe785f1fa0d7c15304b109e5a4fce1c65eb7d839ccbbe3c14a19d3cab8b4",
+    "scripts/26_chicago_panel.py": "2a2214e5f58ca3115ad026052e959a1be4024801317ab6fb46d429d37722727d"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "script": "66",
+  "verdict": "BEATS SIMPLE HISTORY",
+  "rows": 122567,
+  "reports": 64086,
+  "base_rate": 0.3045925901751695,
+  "problems": [],
+  "label": "Measured (Chicago 311 reports, 2025-01 to 2026-11, scored once)"
+}
