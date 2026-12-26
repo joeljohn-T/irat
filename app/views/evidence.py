@@ -20,7 +20,9 @@ K.note("Strongest to weakest: Measured, Simulated, Demo, Assumed. A column that 
 st.markdown("## Data licences")
 K.labelled_table(licences, "licences.csv", columns=["dataset", "licence", "used_for"], height=35 * (len(licences) + 1) + 3)
 st.markdown("**Credits**")
-st.markdown("- Roads: OpenStreetMap contributors.\n"
+st.markdown("- Detector images: Arya et al. (2024), RDD2022, Geoscience Data Journal 11(4), 846 to 862, doi 10.1002/gdj3.260. Data: doi 10.6084/m9.figshare.21431547.\n"
+            "- Pothole depth: Yurdakul and Tasdemir (2025), PothRGBD, arXiv 2505.04207, and CARD (2026), arXiv 2605.05014.\n"
+            "- Roads: OpenStreetMap contributors.\n"
             "- Rainfall: India Meteorological Department, Pune. Pai et al. (2014), Mausam 65(1), 1 to 18.\n"
             "- Chicago weather: Open-Meteo.\n"
             "- Chicago pothole and 311 records: City of Chicago.")

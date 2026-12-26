@@ -310,6 +310,9 @@ def expected_problems(summary33, tests39):
 
 def licence_rows():
     rows = [
+        ("RDD2022 road images", "CC BY-SA 4.0 followed; DOI record says CC BY 4.0", "training and testing the detectors", "Checked"),
+        ("PothRGBD close-up photos with depth", "MIT (Kaggle); CC BY 4.0 (IEEE DataPort)", "pothole depth against size", "Checked"),
+        ("CARD, German roads", "CC BY 4.0; no military or surveillance use", "pothole depth against size", "Checked"),
         ("OpenStreetMap (Bengaluru, Chicago, Rajshahi, PVS drive area)", "ODbL", "road lines, road class, cells", "Checked"),
         ("BMTC bus routes (Vonter/bmtc-gtfs)", "ODbL 1.0", "bus coverage; a timetable, not real runs", "Checked"),
         ("BBMP citizen grievances, Sahaaya (Vonter)", "ODbL", "complaints per ward", "Checked"),

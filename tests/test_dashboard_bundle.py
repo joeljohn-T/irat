@@ -306,6 +306,7 @@ def test_licence_rows_are_clean_and_none_is_open():
     assert B.spec_problems(sp, lic) == []
     assert set(lic["status"]) <= {"Checked", "Reported", "Open"}
     assert not (lic["status"] == "Open").any()
+    assert all(lic["dataset"].str.startswith(n).any() for n in ("RDD2022", "PothRGBD", "CARD", "RoadSens-4M", "Chicago", "BMTC"))
     used = lic["dataset"].tolist() + [s["src"] for s in B.table_specs()] + [j[1] for j in B.json_sources()]
     assert not [u for u in used if "chennai" in u.lower()]
     assert not lic["licence"].str.contains("Not recorded").any()
