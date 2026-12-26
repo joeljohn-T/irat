@@ -13,7 +13,6 @@ K.header("Results · Bengaluru · step 5 Fairness", "Fairness: does any ward get
 
 book = K.book()
 s39 = K.jtable("tables/phase7_summary_39.json")
-s41 = K.jtable("tables/phase7_summary_41.json")
 s64 = K.saved_json(D.RERUN_FILES["summary"])
 tests64, city64, wards64 = (K.saved(D.RERUN_FILES[k]) for k in ("tests", "city", "wards"))
 tests = K.table("tables/phase7_tests_39.csv")
@@ -24,7 +23,7 @@ wards39 = K.table("tables/phase7_wards_39.csv")
 sens = K.table("tables/phase7_sensitivity_40.csv")
 moran = K.table("tables/phase7_moran_36.csv")
 gaps = K.table("tables/phase7_gaps_36.csv")
-cover = K.table("tables/phase7_coverage_41.csv")
+cover = D.rename_values(K.saved(D.COVERAGE_FILE), group=D.ROAD_NAMES)
 lab_gap = book.label("phase7_gaps_36.csv", "rho")
 least_covered = wards39.loc[wards39["in_bottom_fifth"], "ward_no"].unique()
 now = D.rerun_modes(city64, wards64, least_covered)
@@ -101,13 +100,8 @@ with colB:
 K.caption("Left map: " + D.chip_html(book.label("phase7_wards_35.csv", "sc_st_share")) + " Right map: " + D.chip_html("Simulated") + " Blank wards have no potholes in this layout.")
 
 st.markdown("## Which roads do buses miss?")
-patterns = "Small roads are the blind spot in both cities." if s41["verdict"] == "HOLDS" else "The two cities differ."
-variant = "central"
-both = cover[((cover["city"] == "Chennai") & (cover["variant"] == variant)) | (cover["city"] == "Bengaluru")]
-wide = both.pivot(index="group", columns="city", values="share").reindex(list(D.ROAD_NAMES)).reset_index()
-wide = D.rename_values(wide, group=D.ROAD_NAMES)
-K.plot(F.grouped_bars(wide, "group", ["Bengaluru", "Chennai"], ["Bengaluru", "Chennai"], [D.INK, D.ACCENT], title=None, height=320, percent=True), key="coverage")
-K.caption(f"Share of road length that a bus passes. {patterns} Label: " + D.chip_html(book.table_label("phase7_coverage_41.csv", ["share"])))
+K.plot(F.grouped_bars(cover, "group", ["share"], ["Bengaluru"], [D.INK], title=None, height=320, percent=True), key="coverage")
+K.caption("Share of Bengaluru's road length that a bus passes. Small roads are the blind spot. It comes from the published routes, not from tracked buses. Label: " + D.chip_html("Measured"))
 
 with K.details("Details: all tests and tables"):
     main_key = f"{D.RERUN_SHARE:g}|{D.RERUN_METHOD}|{D.RERUN_COUNT}"
@@ -139,11 +133,8 @@ with K.details("Details: all tests and tables"):
     K.labelled_table(sv, "phase7_sensitivity_40.csv", columns=["label"] + verdict_cols + ["c0_rho", "f0_rho", "diff"], formats=dict(c0_rho="dec3", f0_rho="dec3", diff="dec3"))
     K.note("Each row changes one assumption. The results for the four additions never change. The gap result changes in some rows. Two rows only re-test the gap, so the additions are blank there. All of this is with the old map.")
     st.markdown("**Bus coverage by road type**")
-    var = st.selectbox("How Chennai bus routes are traced", [v for v in cover[cover["city"] == "Chennai"]["variant"].unique()], index=0, format_func=lambda x: D.CHENNAI_NAMES[x])
-    cv = cover[((cover["city"] == "Chennai") & (cover["variant"] == var)) | (cover["city"] == "Bengaluru")]
-    cv = D.rename_values(cv, variant=D.CHENNAI_NAMES, group=D.ROAD_NAMES)
-    K.labelled_table(cv, "phase7_coverage_41.csv", formats=dict(road_km="dec1", covered_km="dec1", share="dec3", lo="dec3", hi="dec3"))
-    K.note("Bengaluru uses the real route shapes. Chennai's feed has stops only, so routes are assumed to take the shortest road between stops.")
+    K.fixed_table(pd.DataFrame({"Road type": cover["group"], "Road km": cover["road_km"], "Covered km": cover["covered_km"], "Share covered": cover["share"], "Lowest likely": cover["lo"], "Highest likely": cover["hi"]}), "Measured",
+                  f"Roads within {C.SIM_ROUTE_BUFFER_M:g} m of a bus route.", formats={"Road km": "dec1", "Covered km": "dec1", "Share covered": "dec3", "Lowest likely": "dec3", "Highest likely": "dec3"})
     st.markdown("**Which wards get less, in full**")
     full = pd.concat([D.ward_gap_rows(gaps, t) for t in C.FAIR_TRAITS], ignore_index=True)
     full = D.rename_values(full, trait=D.WARD_TYPE_NAMES)

@@ -16,11 +16,11 @@
   "code": [
     {
       "path": "irat\\sim_run.py",
-      "sha256": "29778ca38d5547e0240e095ab1fe198f842688309229a637caa939f94d66d756"
+      "sha256": "ba7364b263b0ac57749df41b51a5717ce6f648ad77f7773c71ad16113b5f51ab"
     },
     {
       "path": "irat\\sim_passes.py",
-      "sha256": "0c496ce8b6417ceb83ee340735caf576dc847379a67c63a83c6856eb1404a732"
+      "sha256": "c7b7615b03ca9dfbbaa13dec4f8864be83937b9c830a361a3de1f58fc9001395"
     },
     {
       "path": "irat\\sim_map.py",
@@ -32,11 +32,11 @@
     },
     {
       "path": "irat\\bundle.py",
-      "sha256": "ac7b15441fae7117309ee7bcfcd4a00389d7f57afc56a1bf6343d4c3782b5fd5"
+      "sha256": "1f348bbf7d61d9683a0964747ac03c24984c79f1cc6b6a7a43d760a3ef344145"
     },
     {
       "path": "irat\\config.py",
-      "sha256": "c52586f423ad2b05f3d704085517b8588398d0ec83c62cc189549db1725f4017"
+      "sha256": "62c9b6dbfa6f16f780df4e0dda41dfa942a5c2b8e85c8bb285cbeb8d450d5861"
     },
     {
       "path": "scripts\\46_dashboard_bundle.py",
@@ -80,7 +80,7 @@
       "label": "Simulated",
       "path": "data\\processed\\dashboard\\city\\posterior_101_P2.csv.gz",
       "rows": 365,
-      "sha256": "4ebe0df8a01711eac2ff1124f499b431713fb9047c44e67a9580ee633018b079"
+      "sha256": "2a8ece99b39e06d75a40d2f56984e40669df73435f6669a1cf0efcdf42f51ca1"
     },
     {
       "bytes": 349393,
@@ -88,7 +88,7 @@
       "label": "Simulated",
       "path": "data\\processed\\dashboard\\city\\potholes_101_P2.csv.gz",
       "rows": 365,
-      "sha256": "367294a04f39601dd5ed44209e881c7d09b6f3c57d8006366691d494bbae4738"
+      "sha256": "dff458b2ed081e4f97215c7e2cc29db555bb791d141e76744dbe92c36b7c7a0a"
     },
     {
       "bytes": 217298,
@@ -323,22 +323,6 @@
       "sha256": "5c3147b28b6bdf7c9af0f290bae157c6180bc8d9a7401247b353bf22b88662d4"
     },
     {
-      "bytes": 1575,
-      "kind": "table",
-      "label": "Assumed",
-      "path": "data\\processed\\dashboard\\tables\\phase7_coverage_41.csv",
-      "rows": 24,
-      "sha256": "daa7c289096cf788debf387ca9d4fa3fc54296fb3c24aab564991f6513398c6d"
-    },
-    {
-      "bytes": 1247,
-      "kind": "table",
-      "label": "Assumed",
-      "path": "data\\processed\\dashboard\\tables\\phase7_contrasts_41.csv",
-      "rows": 18,
-      "sha256": "cd0c7b391948b31f1ddee84bf1d671a90aaf11474b144913e1be7b589511858b"
-    },
-    {
       "bytes": 2304,
       "kind": "table",
       "label": "Measured",
@@ -428,13 +412,6 @@
       "sha256": "1f880aed42a89b69f018fb5ebf3c824f347d538eb4eae9eedfce322c2cb80731"
     },
     {
-      "bytes": 1397,
-      "kind": "summary",
-      "label": "Assumed",
-      "path": "data\\processed\\dashboard\\tables\\phase7_summary_41.json",
-      "sha256": "6ed19b53a4ab0b64a4ef69b816bf8d0cdf020596701afb099f9bf1e4f55bd389"
-    },
-    {
       "bytes": 2523,
       "kind": "summary",
       "label": "Demo",
@@ -442,12 +419,12 @@
       "sha256": "883dd6b98aeb5f5838f88b267cc58fb53e7d32eb94d3cb68f9d048e8bf816206"
     },
     {
-      "bytes": 1344,
+      "bytes": 1238,
       "kind": "table",
       "label": "Measured",
       "path": "data\\processed\\dashboard\\tables\\licences.csv",
-      "rows": 13,
-      "sha256": "98e194c85d1ab5037f77abb9ee8276523445e4c890bc4788a3a027d5e541adc9"
+      "rows": 12,
+      "sha256": "7b5f6a3c38f8b6644abaee795a24186a3d783304abcf7ac9c230ba2baeafa2b0"
     }
   ],
   "placement": "P2",
@@ -607,16 +584,6 @@
       "sha256": "5c3147b28b6bdf7c9af0f290bae157c6180bc8d9a7401247b353bf22b88662d4"
     },
     {
-      "bytes": 1575,
-      "path": "results\\phase7_41_chennai\\coverage_41.csv",
-      "sha256": "daa7c289096cf788debf387ca9d4fa3fc54296fb3c24aab564991f6513398c6d"
-    },
-    {
-      "bytes": 1247,
-      "path": "results\\phase7_41_chennai\\contrasts_41.csv",
-      "sha256": "cd0c7b391948b31f1ddee84bf1d671a90aaf11474b144913e1be7b589511858b"
-    },
-    {
       "bytes": 2304,
       "path": "results\\phase4_17_osm\\road_km_by_ward.csv",
       "sha256": "ad90d2959bd3d1376913bdf1dcc257ca8e9c671e7ad9f21d5385401c9d129ddc"
@@ -675,11 +642,6 @@
       "bytes": 1466,
       "path": "results\\phase7_39_test\\summary_39.json",
       "sha256": "1f880aed42a89b69f018fb5ebf3c824f347d538eb4eae9eedfce322c2cb80731"
-    },
-    {
-      "bytes": 1397,
-      "path": "results\\phase7_41_chennai\\summary_41.json",
-      "sha256": "6ed19b53a4ab0b64a4ef69b816bf8d0cdf020596701afb099f9bf1e4f55bd389"
     },
     {
       "bytes": 2523,

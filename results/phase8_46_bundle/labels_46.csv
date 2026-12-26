@@ -370,20 +370,6 @@ phase7_sensitivity_40.csv,F4_fa_change,metric,Simulated,
 phase7_sensitivity_40.csv,city_known_C0,metric,Simulated,
 phase7_sensitivity_40.csv,city_known_F0,metric,Simulated,
 phase7_sensitivity_40.csv,fa_F0,metric,Simulated,
-phase7_coverage_41.csv,city,key,,
-phase7_coverage_41.csv,variant,key,,
-phase7_coverage_41.csv,group,key,,
-phase7_coverage_41.csv,road_km,metric,Measured,Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column
-phase7_coverage_41.csv,covered_km,metric,Assumed,Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column
-phase7_coverage_41.csv,share,metric,Assumed,Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column
-phase7_coverage_41.csv,lo,metric,Assumed,Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column
-phase7_coverage_41.csv,hi,metric,Assumed,Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column
-phase7_contrasts_41.csv,city,key,,
-phase7_contrasts_41.csv,variant,key,,
-phase7_contrasts_41.csv,contrast,key,,
-phase7_contrasts_41.csv,est,metric,Assumed,Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column
-phase7_contrasts_41.csv,lo,metric,Assumed,Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column
-phase7_contrasts_41.csv,hi,metric,Assumed,Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column
 phase4_road_km_by_ward.csv,ward_no,key,,
 phase4_road_km_by_ward.csv,road_km,metric,Measured,
 demo_tracks_45.csv,drive,key,,

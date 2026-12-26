@@ -1,5 +1,5 @@
 {
-  "bundle_bytes": 4632756,
+  "bundle_bytes": 4625632,
   "fa_cell_days": 13310,
   "flagged_cell_days": 664315,
   "labels": "Simulated city run (test seed 101, placement P2); copied tables keep the label of their phase",
@@ -29,9 +29,9 @@
     "seed": 101.0
   },
   "metric_columns_by_label": {
-    "Assumed": 25,
+    "Assumed": 18,
     "Demo": 6,
-    "Measured": 151,
+    "Measured": 150,
     "Simulated": 188
   },
   "placement": "P2",
@@ -40,7 +40,7 @@
   "route_cells": 4166,
   "script": "46",
   "seed": 101,
-  "summaries": 9,
-  "tables": 37,
+  "summaries": 8,
+  "tables": 35,
   "wards": 198
 }

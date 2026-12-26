@@ -23,7 +23,6 @@ st.markdown("**Credits**")
 st.markdown("- Roads: OpenStreetMap contributors.\n"
             "- Rainfall: India Meteorological Department, Pune. Pai et al. (2014), Mausam 65(1), 1 to 18.\n"
             "- Chicago weather: Open-Meteo.\n"
-            "- Chennai bus timetable: UngalSoththu / ChennaiGTFS.\n"
             "- Chicago pothole and 311 records: City of Chicago.")
 K.note(D.ROADSENS_CREDIT)
 K.note(D.CHICAGO_NOTICE)

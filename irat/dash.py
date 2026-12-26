@@ -53,6 +53,7 @@ RERUN_CHECKS, RERUN_WRONG, RERUN_LATE_DAYS = 200, 0.1, 14
 RERUN_NAMES = {"C0": MODE_NAMES["C0"], "F0": MODE_NAMES["F0"], "F3": MODE_NAMES["F3"], "F3_late": f"Buses + complaints closed {RERUN_LATE_DAYS} days late"}
 RERUN_METHODS = {"M3": "Map with photo checks", "S2": "Simple rule with photo checks"}
 MIXED_FILE = "phase9_67_worn_roads/results_67.csv"
+COVERAGE_FILE = "phase8_70_bus_coverage/coverage_70.csv"
 MIXED_CASE, MIXED_SETTING, MIXED_WRONG = "W50", "locked", 0.1
 PLACEMENT_NAMES = {"P2": "Potholes spread evenly by road length", "P1": "Potholes spread like the 2022 city survey"}
 FAIR_NAMES = {"map": "New map", "B1": "Minor project's method", "share": "Simple rule, 14 days", "share_fine": "Simple rule, 3 days"}
@@ -132,14 +133,6 @@ NEIGHBOUR_NAMES = {
 }
 NEIGHBOUR_KINDS = {"trait": "Residents", "main": "Main measure", "second": "Extra measure", "descriptive": "Repair plan"}
 ROAD_NAMES = {"arterial": "Main roads", "sub_arterial": "Medium roads", "other": "Small roads", "all": "All roads"}
-CHENNAI_NAMES = {
-    "central": "Main setting",
-    "snap_100": "Stops matched within 100 m",
-    "snap_500": "Stops matched within 500 m",
-    "circuity_2": "Routes at most 2x the straight line",
-    "circuity_5": "Routes at most 5x the straight line",
-    "script 20": "Route shapes from the bus feed",
-}
 COLUMN_NAMES = {
     "dataset": "Dataset",
     "licence": "Licence or terms",
@@ -237,11 +230,7 @@ COLUMN_NAMES = {
     "n": "Wards",
     "dropped": "Wards left out",
     "I": "Likeness of neighbours",
-    "city": "City",
-    "group": "Road type",
     "road_km": "Road km",
-    "covered_km": "Covered km",
-    "share": "Share covered",
 }
 
 REQUIRED_FILES = ("manifest.json", "labels.csv", "city/map_cells_101_P2.csv", "city/posterior_101_P2.csv.gz", "city/potholes_101_P2.csv.gz",

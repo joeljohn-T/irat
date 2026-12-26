@@ -24,7 +24,7 @@ from irat import visual as V
 VIEWS = ["overview", "demo", "city_map", "predict", "decide", "fairness", "evidence"]
 ALL_VIEWS = VIEWS[:1] + ["compare", "potholes", "route"] + VIEWS[1:2] + ["replay"] + VIEWS[2:]
 APP_FILES = [ROOT / "app" / "dashboard.py", ROOT / "app" / "common.py"] + [ROOT / "app" / "views" / f"{v}.py" for v in ALL_VIEWS]
-CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", ROOT / "irat" / "page_facts.py", ROOT / "scripts" / "69_page_facts.py", ROOT / "tests" / "test_page_facts.py", Path(__file__)]
+CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", ROOT / "irat" / "page_facts.py", ROOT / "scripts" / "69_page_facts.py", ROOT / "tests" / "test_page_facts.py", ROOT / "scripts" / "70_bus_coverage.py", ROOT / "tests" / "test_bus_coverage.py", Path(__file__)]
 HAVE_BUNDLE = not D.missing_files() and (Path(C.DASH_DIR) / "tables" / "phase7_tests_39.csv").exists()
 need_bundle = pytest.mark.skipif(not HAVE_BUNDLE, reason="the dashboard bundle is not built; run scripts/46_dashboard_bundle.py")
 
@@ -133,7 +133,7 @@ def test_plain_names_and_renamed_values_leave_unknown_codes_alone():
     df = pd.DataFrame(dict(mode=["F0", "zz"], v=[1, 2]))
     out = D.rename_values(df, mode=D.MODE_NAMES)
     assert out["mode"].tolist() == ["Bus cameras", "zz"] and df["mode"].tolist() == ["F0", "zz"] and out["v"].tolist() == [1, 2]
-    for names in (D.MODE_NAMES, D.MAP_NAMES, D.CHICAGO_MODEL_NAMES, D.WARD_MODEL_NAMES, D.SCORE_NAMES, D.SCHEDULER_NAMES, D.PLACEMENT_NAMES, D.GAP_TEST_NAMES, D.WARD_TYPE_NAMES, D.WARD_MEASURE_NAMES, D.ROAD_NAMES, D.CHENNAI_NAMES):
+    for names in (D.MODE_NAMES, D.MAP_NAMES, D.CHICAGO_MODEL_NAMES, D.WARD_MODEL_NAMES, D.SCORE_NAMES, D.SCHEDULER_NAMES, D.PLACEMENT_NAMES, D.GAP_TEST_NAMES, D.WARD_TYPE_NAMES, D.WARD_MEASURE_NAMES, D.ROAD_NAMES):
         assert len(set(names.values())) == len(names)
     assert set(D.MODE_NAMES) == set(C.FAIR_MODES)
 
@@ -399,6 +399,16 @@ def test_pages_say_what_the_audit_asked_for(view, words):
     assert [w for w in words if w not in joined] == []
 
 
+@need_bundle
+@pytest.mark.parametrize("view", [v for v in ALL_VIEWS if v not in ("compare", "replay", "potholes")])
+def test_pages_no_longer_show_the_second_city(view):
+    from streamlit.testing.v1 import AppTest
+    assert "chennai" not in (ROOT / "app" / "views" / f"{view}.py").read_text(encoding="utf-8").lower()
+    if view == "fairness":
+        at = AppTest.from_file(str(ROOT / "app" / "views" / "fairness.py"), default_timeout=90).run()
+        assert not at.exception and any("Small roads are the blind spot" in m.value for m in at.markdown)
+
+
 def test_the_clip_page_gives_the_chance_level_and_the_range_of_its_own_test():
     from irat import clips
     text = (ROOT / "app" / "views" / "potholes.py").read_text(encoding="utf-8")
@@ -585,9 +595,6 @@ def test_claims_written_on_the_pages_hold_in_the_data():
             assert g[col].nunique() == 1
         assert set(sens[sens[col].isna()]["variant"]) == {"partial_density", "weighted_population"}
     assert D.read_json("tables/phase7_summary_39.json")["overall"]["F3 against F0"] == "FIRM HELPS"
-    cover = D.read_table("tables/phase7_coverage_41.csv")
-    assert set(cover.loc[cover["city"] == "Bengaluru", "variant"]) == {"script 20"}
-    assert set(cover.loc[cover["city"] == "Chennai", "variant"]) == {"central", "snap_100", "snap_500", "circuity_2", "circuity_5"}
     bands = D.read_table("tables/phase6_bands_32.csv")
     assert (bands[["high", "medium", "low"]].sum(axis=1) == 8422).all()
     grid = D.read_table("tables/phase6_grid_33.csv")
@@ -660,8 +667,8 @@ def test_every_code_shown_in_a_table_has_a_plain_name():
     checks = [("tables/phase7_modes_39.csv", "mode", D.MODE_NAMES), ("tables/phase7_tests_39.csv", "test", D.GAP_TEST_NAMES), ("tables/phase7_tests_39.csv", "verdict", D.VERDICT_NAMES),
               ("tables/phase7_modes_39.csv", "rho_label", D.VERDICT_NAMES), ("tables/phase7_fixes_39.csv", "verdict", D.VERDICT_NAMES), ("tables/phase7_sensitivity_40.csv", "T1", D.VERDICT_NAMES),
               ("tables/phase7_sensitivity_40.csv", "T2", D.VERDICT_NAMES), ("tables/phase6_comparison_32.csv", "verdict", D.VERDICT_NAMES), ("tables/phase6_grid_33.csv", "scheduler", D.SCHEDULER_NAMES),
-              ("tables/phase5_metrics_29.csv", "model", D.CHICAGO_MODEL_NAMES), ("tables/phase5_metrics_30.csv", "model", D.WARD_MODEL_NAMES), ("tables/phase7_coverage_41.csv", "variant", D.CHENNAI_NAMES),
-              ("tables/phase7_coverage_41.csv", "group", D.ROAD_NAMES), ("tables/phase4_methods_22.csv", "method", D.MAP_NAMES), ("tables/phase7_moran_36.csv", "variable", D.NEIGHBOUR_NAMES), ("tables/phase7_moran_36.csv", "kind", D.NEIGHBOUR_KINDS)]
+              ("tables/phase5_metrics_29.csv", "model", D.CHICAGO_MODEL_NAMES), ("tables/phase5_metrics_30.csv", "model", D.WARD_MODEL_NAMES),
+              ("tables/phase4_methods_22.csv", "method", D.MAP_NAMES), ("tables/phase7_moran_36.csv", "variable", D.NEIGHBOUR_NAMES), ("tables/phase7_moran_36.csv", "kind", D.NEIGHBOUR_KINDS)]
     for name, column, names in checks:
         assert set(t(name)[column].dropna()) <= set(names), (name, column)
 
@@ -743,8 +750,7 @@ def test_controls_work_on_every_page_that_has_them():
     for trait in C.FAIR_TRAITS:
         at.selectbox(key="ward_type").set_value(trait).run()
         assert not at.exception
-    at.selectbox[2].set_value("circuity_5").run()
-    assert not at.exception
+    assert len(at.selectbox) == 2
     at = AppTest.from_file(str(ROOT / "app" / "views" / "evidence.py"), default_timeout=90).run()
     for f in at.selectbox[0].options[:5]:
         at.selectbox[0].set_value(f).run()

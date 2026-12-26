@@ -300,12 +300,14 @@ def test_expected_numbers_check():
     assert any("missing" in p for p in B.expected_problems(s33, t39.iloc[1:]))
 
 
-def test_licence_rows_are_clean_and_only_the_unsettled_one_is_open():
+def test_licence_rows_are_clean_and_none_is_open():
     lic = B.licence_rows()
     sp = [s for s in B.city_specs() if s["out"] == "licences.csv"][0]
     assert B.spec_problems(sp, lic) == []
     assert set(lic["status"]) <= {"Checked", "Reported", "Open"}
-    assert lic.loc[lic["status"] == "Open", "dataset"].tolist() == ["Chennai MTC GTFS (ungalsoththu)"]
+    assert not (lic["status"] == "Open").any()
+    used = lic["dataset"].tolist() + [s["src"] for s in B.table_specs()] + [j[1] for j in B.json_sources()]
+    assert not [u for u in used if "chennai" in u.lower()]
     assert not lic["licence"].str.contains("Not recorded").any()
     assert lic["dataset"].is_unique
 

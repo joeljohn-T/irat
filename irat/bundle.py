@@ -322,7 +322,6 @@ def licence_rows():
         ("PVS drives 3, 6 and 9", "CC BY-NC-ND 4.0", "early software test, not shown on this site", "Reported"),
         ("Chicago Potholes Patched and 311", "City of Chicago Data Terms of Use", "training and testing the prediction", "Checked"),
         ("IMD gridded rainfall (0.25 degree)", "Free download from IMD Pune; research use, cite Pai et al. 2014", "Bengaluru ward rain", "Reported"),
-        ("Chennai MTC GTFS (ungalsoththu)", "ODbL / PDDL (README), MIT (LICENSE file)", "second city bus coverage", "Open"),
     ]
     return pd.DataFrame(rows, columns=["dataset", "licence", "used_for", "status"])
 
@@ -373,10 +372,6 @@ def table_specs():
         spec("phase7_tests_39.csv", r7 + "39_test/tests_39.csv", sim, keys=("placement", "test"), cats=("verdict",)),
         spec("phase7_wards_39.csv", r7 + "39_test/wards_39.csv", sim, keys=("ward_no", "placement"), over={"trait": mea}),
         spec("phase7_sensitivity_40.csv", r7 + "40_sensitivity/sensitivity_40.csv", sim, keys=("variant", "placement"), cats=sens_cats),
-        spec("phase7_coverage_41.csv", r7 + "41_chennai/coverage_41.csv", "Assumed", keys=("city", "variant", "group"), over={"road_km": mea},
-             note="Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column"),
-        spec("phase7_contrasts_41.csv", r7 + "41_chennai/contrasts_41.csv", "Assumed", keys=("city", "variant", "contrast"),
-             note="Bengaluru rows are Measured on BMTC shapes; Chennai routes are Assumed; the weaker label holds for the column"),
         spec("phase4_road_km_by_ward.csv", "results/phase4_17_osm/road_km_by_ward.csv", mea, keys=("ward_no",)),
         spec("demo_tracks_45.csv", r8 + "tracks.csv", mea, keys=("drive", "track", "cell"), cats=("surface",), geo="pvs",
              over={"gps_ok": mea}, note="position rule Assumed; drive 9 time shift Assumed"),
@@ -398,5 +393,4 @@ def json_sources():
             ("phase6_summary_33.json", "results/phase6_33_schedule/summary_33.json", "Simulated"),
             ("phase7_summary_36.json", "results/phase7_36_measured/summary_36.json", "Measured"),
             ("phase7_summary_39.json", "results/phase7_39_test/summary_39.json", "Simulated"),
-            ("phase7_summary_41.json", "results/phase7_41_chennai/summary_41.json", "Assumed"),
             ("demo_summary_45.json", "results/phase8_45_demo/summary_45.json", "Demo")]
