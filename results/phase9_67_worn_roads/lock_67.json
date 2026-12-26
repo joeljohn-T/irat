@@ -1,0 +1,296 @@
+{
+  "script": "67",
+  "tuning_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "test_seeds": [
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340
+  ],
+  "settings": {
+    "locked": "(1000000.0, 1e-05)",
+    "strict": "(100.0, 0.7)"
+  },
+  "strict_on_tuning": {
+    "param": "(100.0, 0.7)",
+    "false_share": 0.09970757296137628,
+    "found_share": 0.6872264417018912
+  },
+  "headline": {
+    "case": "W50",
+    "setting": "locked",
+    "mistakes": [
+      "random",
+      0.1
+    ]
+  },
+  "cases": [
+    {
+      "worn": 0.5,
+      "good": 0.7,
+      "bad": 12.1,
+      "hit": 0.6206896551724138,
+      "mode": "P2",
+      "only_worn": false,
+      "fixed": 0.5,
+      "name": "W50"
+    },
+    {
+      "worn": 0.2,
+      "good": 0.7,
+      "bad": 12.1,
+      "hit": 0.6206896551724138,
+      "mode": "P2",
+      "only_worn": false,
+      "fixed": 0.5,
+      "name": "W20"
+    },
+    {
+      "worn": 0.8,
+      "good": 0.7,
+      "bad": 12.1,
+      "hit": 0.6206896551724138,
+      "mode": "P2",
+      "only_worn": false,
+      "fixed": 0.5,
+      "name": "W80"
+    },
+    {
+      "worn": 0.5,
+      "good": 2.4,
+      "bad": 12.1,
+      "hit": 0.6206896551724138,
+      "mode": "P2",
+      "only_worn": false,
+      "fixed": 0.5,
+      "name": "G"
+    },
+    {
+      "worn": 0.5,
+      "good": 0.7,
+      "bad": 12.1,
+      "hit": 0.4458438287153652,
+      "mode": "P2",
+      "only_worn": false,
+      "fixed": 0.5,
+      "name": "H"
+    },
+    {
+      "worn": 0.2,
+      "good": 0.7,
+      "bad": 12.1,
+      "hit": 0.6206896551724138,
+      "mode": "P2",
+      "only_worn": true,
+      "fixed": 0.5,
+      "name": "V20"
+    },
+    {
+      "worn": 0.5,
+      "good": 0.7,
+      "bad": 12.1,
+      "hit": 0.6206896551724138,
+      "mode": "P2",
+      "only_worn": true,
+      "fixed": 0.5,
+      "name": "V50"
+    },
+    {
+      "worn": 0.5,
+      "good": 0.7,
+      "bad": 12.1,
+      "hit": 0.6206896551724138,
+      "mode": "P1",
+      "only_worn": false,
+      "fixed": 0.5,
+      "name": "P1"
+    },
+    {
+      "worn": 0.5,
+      "good": 0.7,
+      "bad": 12.1,
+      "hit": 0.6206896551724138,
+      "mode": "P2",
+      "only_worn": false,
+      "fixed": 0.97,
+      "name": "F97"
+    },
+    {
+      "worn": 0.8,
+      "good": 2.4,
+      "bad": 12.1,
+      "hit": 0.4458438287153652,
+      "mode": "P2",
+      "only_worn": false,
+      "fixed": 0.5,
+      "name": "ALL"
+    }
+  ],
+  "mistakes": {
+    "W50": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ],
+      [
+        "repeat",
+        0.05
+      ]
+    ],
+    "W20": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ],
+    "W80": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ],
+    "G": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ],
+    "H": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ],
+    "V20": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ],
+    "V50": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ],
+    "P1": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ],
+    "F97": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ],
+    "ALL": [
+      [
+        "random",
+        0.1
+      ],
+      [
+        "repeat",
+        0.1
+      ]
+    ]
+  },
+  "believed": {
+    "false_per_km": 6.709711223348328,
+    "hit": 0.6206896551724138
+  },
+  "checks": 200,
+  "reopen_days": 180,
+  "recheck_days": 30,
+  "budget": 0.1,
+  "tolerance": 0.1,
+  "bar": 0.5,
+  "min_gain": 0.1,
+  "useful_rule": "a method is useful in a case if, on the test seeds and with the setting tuned for the 10% budget, mean false_share is at most 11% (the budget plus the 10% tolerance of script 60), mean found_share is at least 50%, and the 95% interval of found_share minus false_share lies above 0 (flagging the same number of cell-days at random gives 0); and the mean of found_share minus the found_share of the road-length rule at the same false_share is at least 10%, with its 95% interval above 0",
+  "tuning_rule": "strict setting: case W50 with repeating mistakes, tuning seeds, script 63's grid; among the settings with mean false_share at most 10% the highest found_share, then the lowest detect_route_never, then grid order",
+  "known_before": "a trial on tuning seeds 1 and 2 was seen before the margin and the cases were fixed",
+  "tuning_sha256": "2be49d19876019632686361528410b3bb6c1673f8da7f3941b4598a499300715",
+  "inputs_sha256": {
+    "data/processed/osm/road_pieces.csv.gz": "0714022192b7be89cc8787bca25e39a8e8152bd9c4b56cf8919b15a8d6f0eab5",
+    "data/processed/sim/piece_trips.csv.gz": "97802f00c5159716a15235a7044598ed6dec83faf43f6e71989c169f0066c12f",
+    "data/processed/sim/cover_cells_res9.csv.gz": "67d464d205e5cfa571879bfe4534a3ec14db7f15795f73aafff9584881336f4b",
+    "data/processed/sim/jitter_res9_sd5.csv.gz": "f8a7da9a51bad2770a4bf1bbeeff9f39c80f8082287fccdc50c915861648f404",
+    "data/processed/dashboard/tables/phase7_wards_35.csv": "7bcbd4fc210e9cb79e856dbf547a7eb322ee84630830eac653cc67735a9aec37",
+    "results/phase9_63_spot_map/lock_63.json": "52f1f47bd0ef7800a8639e454766f58fcc5d09fd095d909bf9b7d1efe1783fa8"
+  },
+  "code_sha256": {
+    "irat/worn_roads.py": "38bf66d76bbe3998f8c004abaae221d545f1842637a862bd2afa6dba7764d17a",
+    "scripts/67_worn_roads.py": "1317fc2cdae7234dbd92d39dcf967758807dd97ae450db35bd0141b2aebb389b",
+    "irat/spots.py": "fdfaa9e77d434d060cf91813036e5bda14b0d2e3b76d7db47bec72adcbd3d95f",
+    "irat/spots_fast.py": "1a3663f0da2dbb2bf106edddf3a9906350ccd0ec468ca534c34d3f3490b1aa68",
+    "irat/spot_test.py": "e3a86a110645cf7873102de8f28f4dcf9ab77951c0785b15197fafccc975d6af",
+    "irat/real_rates.py": "1931627607b1c9d6aea1d30b6dff84471d88c5c6f2627ea4a7b7d10ed0f1b7b1",
+    "irat/fair_baselines.py": "c57ab6ff8632f4724a9ad10f69bf3949688a97f5e83784d2b563e7693f4cad17",
+    "irat/hard_misses.py": "f4c6b52bfb6a51d4b0923d0c84a243dbdcc1b2df99650bc7aec92a144786d612",
+    "irat/sim_map.py": "eeb65af04535b72d0370891b315ca9025d7d26b5ffd64e2a3f9c01390b3213b4",
+    "irat/sim_passes.py": "c7b7615b03ca9dfbbaa13dec4f8864be83937b9c830a361a3de1f58fc9001395",
+    "irat/sim_run.py": "ba7364b263b0ac57749df41b51a5717ce6f648ad77f7773c71ad16113b5f51ab",
+    "irat/sim_truth.py": "d2413728b41c4b02912f240c2a206fc66a7bd2ac49c8d80e5eea9b32d0690d11",
+    "irat/sim_eval.py": "f5da2a37e2dcca4093a7d8a65bc47057f733340ad15515e1e6e0502e6dcaf5c4",
+    "irat/config.py": "e2c72ffa302a5abe7151c224cbd34f53c23e3b90db45cda2c0ed9ea5b7d34e83"
+  }
+}

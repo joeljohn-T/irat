@@ -1,0 +1,17 @@
+{
+  "script": "67",
+  "label": "Simulated, 20 test seeds",
+  "settings": {
+    "locked": "(1000000.0, 1e-05)",
+    "strict": "(100.0, 0.7)"
+  },
+  "answer": {
+    "headline_useful": true,
+    "rerun_fairness": false,
+    "locked_random": "all",
+    "locked_repeat": "W20",
+    "strict_random": "all",
+    "strict_repeat": "W20, W50"
+  },
+  "problems": []
+}
