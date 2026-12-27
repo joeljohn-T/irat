@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "app"))
 
 from irat import config as C
+from irat import dash
 from irat import demo as D
 from irat import replay as R
 
@@ -21,6 +22,7 @@ HAVE_DATA = not [p for p in R.data_files() if not p.exists() or p.stat().st_size
 HAVE_VIDEO = R.video_path() is not None
 need_data = pytest.mark.skipif(not HAVE_DATA, reason="the saved boxes, tracks and script 45 results are not on this computer")
 need_video = pytest.mark.skipif(not (HAVE_DATA and HAVE_VIDEO), reason="the road video is not on this computer")
+need_bundle = pytest.mark.skipif(bool(dash.missing_files()), reason="run scripts/46_dashboard_bundle.py first")
 
 
 def load(name, file):
@@ -365,6 +367,7 @@ def test_page_plays_to_the_end_and_equals_script_45(monkeypatch):
     assert "983 s of 983 s" in text or "982 s of 983 s" in text or "983 s of 982 s" in text
 
 
+@need_bundle
 def test_page_explains_what_is_missing_when_the_files_are_not_here(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
     monkeypatch.setattr(C, "DEMO_DIR", tmp_path / "demo")

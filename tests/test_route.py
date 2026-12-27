@@ -16,6 +16,7 @@ from irat import dashfig as F
 from irat import route as T
 
 need_saved = pytest.mark.skipif(bool([p for p in T.saved_files() if not p.exists()]), reason="run scripts/49_bangladesh_demo.py first")
+need_bundle = pytest.mark.skipif(bool(D.missing_files()), reason="run scripts/46_dashboard_bundle.py first")
 
 
 def rows(n=1001, lat0=10.0, lon0=20.0, step=1e-6):
@@ -106,6 +107,7 @@ def test_saved_demo_adds_up():
     assert (q["marks"], q["false"], q["clear"], q["found"]) == (104, 40, 68, 33)
 
 
+@need_bundle
 def test_page_says_what_to_run_when_the_results_are_missing(tmp_path, monkeypatch):
     from streamlit.testing.v1 import AppTest
     monkeypatch.setattr(C, "RS_ROUTE_RESULTS", tmp_path)
@@ -114,6 +116,7 @@ def test_page_says_what_to_run_when_the_results_are_missing(tmp_path, monkeypatc
 
 
 @need_saved
+@need_bundle
 def test_page_runs_for_every_drive_and_shows_no_codes():
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / "app" / "views" / "route.py"), default_timeout=60).run()

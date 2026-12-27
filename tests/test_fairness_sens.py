@@ -131,7 +131,6 @@ def test_calibration_with_the_central_target_reproduces_the_hazards_of_script_37
     assert set(cal) == set(C.FAIR_PLACEMENTS)
 
 
-@pytest.mark.skipif(not HAVE_DATA, reason="simulation inputs missing")
 def known(c, m):
     return int(c.loc[c["mode"] == m, "known"].iloc[0])
 
@@ -140,6 +139,7 @@ def fa(c, m):
     return int(c.loc[c["mode"] == m, "fa_cell_days"].iloc[0])
 
 
+@pytest.mark.skipif(not HAVE_DATA, reason="simulation inputs missing")
 def test_the_central_variant_equals_script_39_and_each_setting_moves_the_numbers_the_right_way():
     import json
     s21 = json.loads((C.RESULTS / "phase4_21_map" / "summary_21.json").read_text())

@@ -11,10 +11,12 @@ sys.path.insert(0, str(ROOT / "app"))
 
 from irat import clips as P
 from irat import config as C
+from irat import dash as D
 from irat import replay as R
 
 need_saved = pytest.mark.skipif(bool([p for p in P.saved_files() if not p.exists()]), reason="the saved boxes of the tracking test are not on this computer")
 need_clips = pytest.mark.skipif(bool(P.missing_inputs()), reason="run scripts/48_pothole_clips.py first")
+need_bundle = pytest.mark.skipif(bool(D.missing_files()), reason="run scripts/46_dashboard_bundle.py first")
 
 
 def load48():
@@ -186,6 +188,7 @@ def page():
     return AppTest.from_file(str(ROOT / "app" / "views" / "potholes.py"), default_timeout=120)
 
 
+@need_bundle
 def test_page_says_what_to_run_when_the_clips_are_missing(tmp_path, monkeypatch):
     monkeypatch.setattr(C, "RS_DEMO_DIR", tmp_path)
     at = page().run()
