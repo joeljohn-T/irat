@@ -13,8 +13,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-MIN_MATCHES = None
+MIN_MATCHES = 50
 MAX_MOVE = None
+CANDIDATE_MOVE = 6.0
 
 INPUT = Path("/kaggle/input")
 WORK = Path("/kaggle/working")
@@ -328,14 +329,14 @@ def look(images, split, out):
 
 
 def count(images, split, out):
-    if MIN_MATCHES < FLOOR or MAX_MOVE <= 0:
-        sys.exit(f"MIN_MATCHES must be at least {FLOOR} and MAX_MOVE above 0.")
+    if MIN_MATCHES < FLOOR or CANDIDATE_MOVE <= 0:
+        sys.exit(f"MIN_MATCHES must be at least {FLOOR} and CANDIDATE_MOVE above 0.")
     data = {part: read_images(split[part], images, part) for part in split}
     basis = vote_basis(data["train"]["desc"])
     tables = {part: vote_table(data[part]["desc"], basis) for part in ("train", "val")}
-    table, pair_rows, image_rows = [], [], []
+    table, pair_rows, image_rows, to_judge = [], [], [], []
     rng = random.Random(SEED)
-    fields = ["part", "image", "other_part", "other_image", "matches", "move_pct", "byte_identical", "near_identical", "same_road"]
+    fields = ["part", "image", "other_part", "other_image", "matches", "move_pct", "byte_identical", "candidate", "same_road"]
     for part, other in LINKS:
         a, b = data[part], data[other]
         size = len(a["names"])
@@ -347,43 +348,46 @@ def count(images, split, out):
         for (i, j), (m, move) in sorted(pairs.items()):
             road = (i, j) in exact or m >= MIN_MATCHES
             rows.append(dict(part=part, image=a["names"][i], other_part=other, other_image=b["names"][j], matches=m, move_pct=round(move, 3), byte_identical=int((i, j) in exact),
-                             near_identical=int((i, j) in exact or road and move < MAX_MOVE), same_road=int(road)))
+                             candidate=int((i, j) in exact or road and move < CANDIDATE_MOVE), same_road=int(road)))
         pair_rows += rows
         best = {}
         for r in rows:
-            rank = (r["byte_identical"], r["near_identical"], r["same_road"], r["matches"])
+            rank = (r["byte_identical"], r["same_road"], r["matches"])
             if r["same_road"] and (r["image"] not in best or rank > best[r["image"]][0]):
                 best[r["image"]] = (rank, r)
         best = [best[s][1] for s in sorted(best)]
         image_rows += best
-        near = [r for r in best if r["near_identical"]]
-        table.append(dict(part=part, other_part=other, images=size, too_few_points=a["few"], byte_identical=len({i for i, _ in exact}), near_identical=len(near), near_pct=round(100 * len(near) / size, 1),
+        near = [r for r in rows if r["candidate"]]
+        if other == "train":
+            to_judge += near
+        table.append(dict(part=part, other_part=other, images=size, too_few_points=a["few"], byte_identical=len({i for i, _ in exact}), candidate_images=len({r["image"] for r in near}), candidate_pairs=len(near),
                           same_road=len(best), same_road_pct=round(100 * len(best) / size, 1)))
-        for word, group in (("near", near), ("road_only", [r for r in best if not r["near_identical"]])):
-            shown = rng.sample(group, min(len(group), 2 * SHEET_PAIRS))
-            save_sheets([(images[r["image"]], images[r["other_image"]], f"{r['matches']} pts {r['move_pct']:.1f}%  {part} {r['image']} | {other} {r['other_image']}") for r in shown], out / "sheets", f"{part}_{other}_{word}")
+        shown = rng.sample(best, min(len(best), 2 * SHEET_PAIRS))
+        save_sheets([(images[r["image"]], images[r["other_image"]], f"{r['matches']} pts {r['move_pct']:.1f}%  {part} {r['image']} | {other} {r['other_image']}") for r in shown], out / "sheets", f"road_{part}_{other}")
+    rng.shuffle(to_judge)
+    save_sheets([(images[r["image"]], images[r["other_image"]], f"pair {k}") for k, r in enumerate(to_judge, 1)], out / "sheets", "candidates")
+    write_csv(out / "key_candidates_71b.csv", [dict(pair=k, **r) for k, r in enumerate(to_judge, 1)], ["pair"] + fields)
+    write_csv(out / "verdicts_candidates_71b.csv", [dict(pair=k, verdict="") for k in range(1, len(to_judge) + 1)], ["pair", "verdict"])
     write_csv(out / "pairs_71b.csv", pair_rows, fields)
     write_csv(out / "images_71b.csv", image_rows, fields)
     write_csv(out / "counts_71b.csv", table, list(table[0]))
-    check(all(r["byte_identical"] <= r["near_identical"] <= r["same_road"] <= r["images"] for r in table), "same file <= near-identical <= same road <= images")
+    check(all(r["byte_identical"] <= r["candidate_images"] <= r["same_road"] <= r["images"] for r in table), "same file <= candidates <= same road <= images")
     result = dict(run="count", counts=table)
 
     def report():
         print("\n\nSUMMARY (71b)  RUN 2 OF 2: THE SAME ROAD IN TWO PARTS OF THE SPLIT  [Measured]")
-        print(f"Limits: {MIN_MATCHES} matched points or more = same road; movement under {MAX_MOVE}% of the width as well = near-identical. Chosen on train pairs only.")
-        print(f"\n{'images in':<10}{'compared with':<15}{'images':>7}{'few points':>12}{'same file':>11}{'near-identical':>16}{'%':>7}{'same road':>11}{'%':>7}")
+        print(f"{MIN_MATCHES} matched points or more = same road, chosen on train pairs only. Near-identical is judged by eye among the pairs that also moved less than {CANDIDATE_MOVE}% of the width.")
+        print(f"\n{'images in':<10}{'compared with':<15}{'images':>7}{'few points':>12}{'same file':>11}{'same road':>11}{'%':>7}{'images to judge':>17}{'pairs to judge':>16}")
         for r in table:
-            print(f"{r['part']:<10}{r['other_part']:<15}{r['images']:>7}{r['too_few_points']:>12}{r['byte_identical']:>11}{r['near_identical']:>16}{r['near_pct']:>7}{r['same_road']:>11}{r['same_road_pct']:>7}")
+            print(f"{r['part']:<10}{r['other_part']:<15}{r['images']:>7}{r['too_few_points']:>12}{r['byte_identical']:>11}{r['same_road']:>11}{r['same_road_pct']:>7}{r['candidate_images']:>17}{r['candidate_pairs']:>16}")
         for r, word in zip(table, ("NUMBER TO LOOK FOR:", "The same for validation:")):
-            print(f"\n{word} {r['near_identical']} of the {r['images']} {r['part']} images have a near-identical train image; at least {r['same_road']} show a stretch of road that is also in train.")
+            print(f"\n{word} at least {r['same_road']} of the {r['images']} {r['part']} images show a stretch of road that is also in train. {r['candidate_images']} of them may have a near-identical train image: that is judged on the sheets.")
     return result, report
 
 
 def main():
     start = time.time()
     problems.clear()
-    if (MIN_MATCHES is None) != (MAX_MOVE is None):
-        sys.exit("Set both limits or neither.")
     run = "look" if MIN_MATCHES is None else "count"
     out = WORK / "same_road_71b"
     shutil.rmtree(out, ignore_errors=True)
@@ -394,7 +398,7 @@ def main():
     print(f"labels: {folders[0]}" + (f" (first of {len(folders)} copies)" if len(folders) > 1 else ""))
     images, split, sid = load_split(folders[0])
     result, report = (look if run == "look" else count)(images, split, out)
-    result.update(script="71b", split_sha256=sid, min_matches=MIN_MATCHES, max_move=MAX_MOVE, road_band=[ROAD_TOP, ROAD_BOTTOM], max_points=MAX_POINTS, ratio=RATIO, epipolar_px=EPIPOLAR_PX, floor=FLOOR,
+    result.update(script="71b", split_sha256=sid, min_matches=MIN_MATCHES, max_move=MAX_MOVE, candidate_move=CANDIDATE_MOVE, road_band=[ROAD_TOP, ROAD_BOTTOM], max_points=MAX_POINTS, ratio=RATIO, epipolar_px=EPIPOLAR_PX, floor=FLOOR,
                   shortlist=SHORTLIST, vote_points=VOTE_POINTS, vote_size=VOTE_SIZE, seed=SEED, opencv=cv2.__version__, numpy=np.__version__, minutes=round((time.time() - start) / 60, 1), problems=problems, label="Measured")
     (out / "summary_71b.json").write_text(json.dumps(result, indent=2))
     target = pack(out, f"same_road_71b_{run}.zip")

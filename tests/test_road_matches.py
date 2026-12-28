@@ -80,7 +80,7 @@ def test_split_is_the_one_used_in_training():
 
 def test_constants_match_the_module():
     names = [n for n in dir(R) if n.isupper() and n not in ("PASS_SHARE", "VERDICTS")]
-    assert len(names) == 18
+    assert len(names) == 19
     for name in names:
         assert getattr(d, name) == getattr(R, name), name
 
@@ -167,6 +167,24 @@ def test_bands_and_rules():
         R.choose_limits(m, [(50, 0.5, "")])
 
 
+def test_limits_come_from_the_judged_pairs():
+    verdicts = {r["pair"]: r["verdict"] for r in csv.DictReader(open(ROOT / "data" / "reference" / "same_road_verdicts_71b.csv", encoding="utf-8"))}
+    key = list(csv.DictReader(open(ROOT / "results" / "phase9_71b_same_road" / "key_71b.csv", encoding="utf-8")))
+    rows = {k: [(int(r["matches"]), float(r["move_pct"]), verdicts[r["pair"]]) for r in key if r["kind"] == k] for k in ("matches", "move")}
+    assert len(verdicts) == len(key) == 167
+    assert R.choose_limits(rows["matches"], rows["move"]) == (R.MIN_MATCHES, R.MAX_MOVE) == (50, None)
+
+
+def test_near_identical_images_need_a_same_verdict_or_the_same_file():
+    key = [dict(pair=1, part="test", image="a", byte_identical="0"), dict(pair=2, part="test", image="a", byte_identical="0"), dict(pair=3, part="test", image="b", byte_identical="1"),
+           dict(pair=4, part="val", image="c", byte_identical="0"), dict(pair=5, part="val", image="d", byte_identical="0")]
+    marks = [dict(pair=str(k), verdict=v) for k, v in enumerate(["nearby", "same", "nearby", "different", "same"], 1)]
+    assert R.near_identical_images(key, marks) == {"test": {"a", "b"}, "val": {"d"}}
+    for bad in (marks[:-1], marks[:-1] + [dict(pair="5", verdict="")], marks + [dict(pair="6", verdict="same")]):
+        with pytest.raises(ValueError):
+            R.near_identical_images(key, bad)
+
+
 def test_pick_pairs_uses_each_image_once():
     pairs = [(0, 1), (0, 2), (0, 3), (1, 2), (4, 5)]
     for seed in range(20):
@@ -211,21 +229,35 @@ def test_second_run_counts_planted_copies(small, monkeypatch, capsys):
     path = lambda name: img / f"{name}.jpg"
     path(s["test"][0]).write_bytes(path(s["train"][0]).read_bytes())
     save(path(s["test"][1]), photo(7, seed[s["train"][1]], 14))
+    half = photo(6, seed[s["train"][1]])
+    half[:, SIDE // 2:] = photo(6, 500)[:, SIDE // 2:]
+    save(path(s["train"][9]), half)
     save(path(s["test"][2]), photo(8, seed[s["train"][2]], 80))
     save(path(s["val"][0]), photo(9, seed[s["train"][3]], 14))
     save(path(s["val"][1]), photo(9, seed[s["test"][3]], 0))
     monkeypatch.setattr(d, "MIN_MATCHES", 30)
-    monkeypatch.setattr(d, "MAX_MOVE", 4.0)
     d.main()
     text = capsys.readouterr().out
-    assert "ALL CHECKS PASSED" in text and "NUMBER TO LOOK FOR: 2 of the 4 test images have a near-identical train image; at least 3 show" in text
+    assert "ALL CHECKS PASSED" in text and "RUN 2 OF 2" in text
+    assert "NUMBER TO LOOK FOR: at least 3 of the 4 test images show a stretch of road that is also in train. 2 of them may have" in text
     with zipfile.ZipFile(small["work"] / "same_road_71b_count.zip") as z:
-        counts = [(r["part"], r["other_part"], int(r["byte_identical"]), int(r["near_identical"]), int(r["same_road"])) for r in rows_in(z, "counts_71b.csv")]
-        best = {(r["part"], r["image"], r["other_part"]): (r["other_image"], int(r["near_identical"])) for r in rows_in(z, "images_71b.csv")}
-        assert any("test_train_near" in n for n in z.namelist()) and any("test_train_road_only" in n for n in z.namelist())
-    assert counts == [("test", "train", 1, 2, 3), ("val", "train", 0, 1, 1), ("test", "val", 0, 1, 1)]
+        counts = [tuple(r[k] for k in ("part", "other_part", "byte_identical", "candidate_images", "candidate_pairs", "same_road")) for r in rows_in(z, "counts_71b.csv")]
+        best = {(r["part"], r["image"], r["other_part"]): (r["other_image"], int(r["candidate"])) for r in rows_in(z, "images_71b.csv")}
+        key, verdicts = rows_in(z, "key_candidates_71b.csv"), rows_in(z, "verdicts_candidates_71b.csv")
+        sheets = [n for n in z.namelist() if n.endswith(".jpg")]
+    assert counts == [("test", "train", "1", "2", "3", "3"), ("val", "train", "0", "1", "1", "1"), ("test", "val", "0", "1", "1", "1")]
     assert best == {("test", s["test"][0], "train"): (s["train"][0], 1), ("test", s["test"][1], "train"): (s["train"][1], 1), ("test", s["test"][2], "train"): (s["train"][2], 0),
                     ("val", s["val"][0], "train"): (s["train"][3], 1), ("test", s["test"][3], "val"): (s["val"][1], 1)}
+    assert {(r["image"], r["other_image"]) for r in key} == {(s["test"][0], s["train"][0]), (s["test"][1], s["train"][1]), (s["test"][1], s["train"][9]), (s["val"][0], s["train"][3])}
+    assert [r["pair"] for r in key] == [r["pair"] for r in verdicts] == ["1", "2", "3", "4"] and not any(r["verdict"] for r in verdicts)
+    assert sum("candidates" in n for n in sheets) == 1 and sum("road_test_train" in n for n in sheets) == 1
+
+
+def test_second_run_with_nothing_to_find(small, monkeypatch, capsys):
+    monkeypatch.setattr(d, "MIN_MATCHES", 50)
+    d.main()
+    text = capsys.readouterr().out
+    assert "ALL CHECKS PASSED" in text and "at least 0 of the 4 test images" in text
 
 
 def test_blank_copies_count_by_file_and_as_too_few_points(small, monkeypatch, capsys):
@@ -233,12 +265,11 @@ def test_blank_copies_count_by_file_and_as_too_few_points(small, monkeypatch, ca
     for name in (s["test"][0], s["train"][0]):
         save(small["img"] / f"{name}.jpg", np.full((SIDE, SIDE), 128, np.uint8))
     monkeypatch.setattr(d, "MIN_MATCHES", 30)
-    monkeypatch.setattr(d, "MAX_MOVE", 4.0)
     d.main()
     capsys.readouterr()
     with zipfile.ZipFile(small["work"] / "same_road_71b_count.zip") as z:
         r = rows_in(z, "counts_71b.csv")[0]
-    assert (r["too_few_points"], r["byte_identical"], r["near_identical"], r["same_road"]) == ("1", "1", "1", "1")
+    assert (r["too_few_points"], r["byte_identical"], r["candidate_images"], r["same_road"]) == ("1", "1", "1", "1")
 
 
 def test_wrong_split_stops_before_any_image_is_opened(small, monkeypatch):
@@ -248,13 +279,10 @@ def test_wrong_split_stops_before_any_image_is_opened(small, monkeypatch):
         d.main()
 
 
-def test_stops_on_half_set_limits_and_broken_image(small, monkeypatch):
+def test_stops_on_a_bad_limit_and_a_broken_image(small, monkeypatch):
     (small["img"] / f"{small['split']['train'][5]}.jpg").write_bytes(b"")
     with pytest.raises(SystemExit, match="cannot be opened"):
         d.main()
     monkeypatch.setattr(d, "MIN_MATCHES", 5)
-    with pytest.raises(SystemExit, match="both limits"):
-        d.main()
-    monkeypatch.setattr(d, "MAX_MOVE", 4.0)
     with pytest.raises(SystemExit, match="at least 8"):
         d.main()

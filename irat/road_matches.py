@@ -13,8 +13,9 @@ QUERIES = 800
 MATCH_EDGES = [8, 10, 12, 15, 20, 30, 50, 100]
 MOVE_EDGES = [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0]
 PAIRS_PER_BIN = 12
-MIN_MATCHES = None
+MIN_MATCHES = 50
 MAX_MOVE = None
+CANDIDATE_MOVE = 6.0
 PASS_SHARE = 0.90
 VERDICTS = ("same", "nearby", "different")
 
@@ -55,3 +56,15 @@ def choose_limits(by_matches, by_move):
         raise ValueError(f"unknown verdict: {bad[:3]}")
     matches = choose_min_matches(by_matches)
     return matches, None if matches is None else choose_max_move(by_move, matches)
+
+
+def near_identical_images(key, verdicts):
+    marks = {str(r["pair"]): r["verdict"] for r in verdicts}
+    wrong = [r["pair"] for r in key if marks.get(str(r["pair"])) not in VERDICTS]
+    if wrong or len(marks) != len(key):
+        raise ValueError(f"every pair needs one verdict: {wrong[:3]}")
+    found = {}
+    for r in key:
+        if marks[str(r["pair"])] == "same" or int(r["byte_identical"]):
+            found.setdefault(r["part"], set()).add(r["image"])
+    return found

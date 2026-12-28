@@ -1,0 +1,171 @@
+{
+  "run": "look",
+  "train_images": 6164,
+  "searched": 800,
+  "few_points": 0,
+  "bands": {
+    "matches": [
+      {
+        "kind": "matches",
+        "band_from": 8,
+        "pairs": 8108,
+        "images": 4593,
+        "shown": 12
+      },
+      {
+        "kind": "matches",
+        "band_from": 10,
+        "pairs": 3150,
+        "images": 2743,
+        "shown": 12
+      },
+      {
+        "kind": "matches",
+        "band_from": 12,
+        "pairs": 1674,
+        "images": 1771,
+        "shown": 12
+      },
+      {
+        "kind": "matches",
+        "band_from": 15,
+        "pairs": 1570,
+        "images": 1653,
+        "shown": 12
+      },
+      {
+        "kind": "matches",
+        "band_from": 20,
+        "pairs": 1703,
+        "images": 1742,
+        "shown": 12
+      },
+      {
+        "kind": "matches",
+        "band_from": 30,
+        "pairs": 1156,
+        "images": 1405,
+        "shown": 12
+      },
+      {
+        "kind": "matches",
+        "band_from": 50,
+        "pairs": 845,
+        "images": 1185,
+        "shown": 12
+      },
+      {
+        "kind": "matches",
+        "band_from": 100,
+        "pairs": 253,
+        "images": 398,
+        "shown": 12
+      }
+    ],
+    "move": [
+      {
+        "kind": "move",
+        "band_from": 0.0,
+        "pairs": 0,
+        "images": 0,
+        "shown": 0
+      },
+      {
+        "kind": "move",
+        "band_from": 1.0,
+        "pairs": 3,
+        "images": 6,
+        "shown": 3
+      },
+      {
+        "kind": "move",
+        "band_from": 2.0,
+        "pairs": 11,
+        "images": 19,
+        "shown": 8
+      },
+      {
+        "kind": "move",
+        "band_from": 3.0,
+        "pairs": 44,
+        "images": 78,
+        "shown": 12
+      },
+      {
+        "kind": "move",
+        "band_from": 4.0,
+        "pairs": 100,
+        "images": 170,
+        "shown": 12
+      },
+      {
+        "kind": "move",
+        "band_from": 5.0,
+        "pairs": 142,
+        "images": 241,
+        "shown": 12
+      },
+      {
+        "kind": "move",
+        "band_from": 6.0,
+        "pairs": 448,
+        "images": 668,
+        "shown": 12
+      },
+      {
+        "kind": "move",
+        "band_from": 8.0,
+        "pairs": 661,
+        "images": 943,
+        "shown": 12
+      },
+      {
+        "kind": "move",
+        "band_from": 10.0,
+        "pairs": 17050,
+        "images": 5531,
+        "shown": 0
+      }
+    ]
+  },
+  "shortlist_check": {
+    "12": [
+      36,
+      0
+    ],
+    "20": [
+      32,
+      0
+    ],
+    "30": [
+      28,
+      0
+    ]
+  },
+  "images_with_a_match": {
+    "12": 705,
+    "20": 671,
+    "30": 622
+  },
+  "script": "71b",
+  "split_sha256": "ce7bd7818deff77b11bbc0708d2cf8f9639adf8df18cbdaa342def71294212b9",
+  "min_matches": null,
+  "max_move": null,
+  "road_band": [
+    0.5,
+    0.85
+  ],
+  "max_points": 800,
+  "ratio": 0.8,
+  "epipolar_px": 3.0,
+  "floor": 8,
+  "shortlist": 40,
+  "vote_points": 200,
+  "vote_size": 32,
+  "seed": 42,
+  "opencv": "4.14.0",
+  "numpy": "2.1.3",
+  "minutes": 48.8,
+  "problems": [],
+  "label": "Measured"
+}
