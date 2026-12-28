@@ -93,17 +93,18 @@ def test_notebook_holds_the_script_and_no_comments():
         assert not [t for t in tokenize.generate_tokens(io.StringIO(path.read_text(encoding="utf-8")).readline) if t.type == tokenize.COMMENT]
 
 
-def test_random_set_has_the_same_size_and_damage_mix():
+def test_random_set_has_the_same_size_and_the_same_boxes():
     rng = random.Random(3)
     train = [f"India_{k:06d}" for k in range(600)]
     classes = {s: [rng.randrange(3) for _ in range(rng.randrange(4))] for s in train}
     linked = set(train[:90]) | {s for s in train if 2 in classes[s]}
-    kind = lambda s: tuple(sorted(set(classes[s])))
+    kind = lambda s: tuple(classes[s].count(c) for c in range(3))
     draws = []
     for seed in range(5):
         arms = d.arm_images({"train": train}, linked, classes, seed)
         gone = set(train) - set(arms["random"])
         assert set(arms["separated"]) == set(train) - linked and len(arms["random"]) == len(arms["separated"])
+        assert d.boxes_by_type(arms["random"], classes) == d.boxes_by_type(arms["separated"], classes)
         assert Counter(map(kind, gone)) == Counter(map(kind, linked)) and arms == d.arm_images({"train": train}, linked, classes, seed)
         draws.append(frozenset(gone))
     assert len(set(draws)) == 5
@@ -112,10 +113,13 @@ def test_random_set_has_the_same_size_and_damage_mix():
 def test_arm_check_stops_on_a_leak(monkeypatch):
     monkeypatch.setattr(d, "problems", [])
     split = {"train": ["a", "b", "c", "e"], "val": ["v"], "test": ["t"]}
-    d.check_arms({"separated": ["b", "c"], "random": ["a", "b"]}, split, {"a", "e"}, 0)
+    classes = {"a": [2], "b": [], "c": [2], "e": [0], "t": [2], "v": []}
+    d.check_arms({"separated": ["b", "c"], "random": ["a", "b"]}, split, {"a", "e"}, classes, 0)
+    with pytest.raises(SystemExit, match="train set is wrong"):
+        d.check_arms({"separated": ["b", "c"], "random": ["b", "e"]}, split, {"a", "e"}, classes, 0)
     for arms in ({"separated": ["a", "c"], "random": ["a", "b"]}, {"separated": ["b", "t"], "random": ["a", "b"]}, {"separated": ["b", "c"], "random": ["a", "v"]}, {"separated": ["b", "c"], "random": ["a"]}, {"separated": ["b", "b"], "random": ["a", "c"]}):
         with pytest.raises(SystemExit, match="train set is wrong"):
-            d.check_arms(arms, split, {"a", "e"}, 0)
+            d.check_arms(arms, split, {"a", "e"}, classes, 0)
 
 
 def test_training_folder_is_checked_before_training(tmp_path, monkeypatch):
@@ -128,6 +132,103 @@ def test_training_folder_is_checked_before_training(tmp_path, monkeypatch):
     for stems, forbidden in ((["a"], set()), (["a", "b", "c"], set()), (["a", "b"], {"b"})):
         with pytest.raises(RuntimeError, match="wrong training folder"):
             d.check_folder(tmp_path / "dataset.yaml", stems, forbidden, "x")
+
+
+class TwoGpus:
+    def __init__(self):
+        self.started, self.count = False, None
+
+    def device_count(self):
+        if self.count is None:
+            seen = os.environ.get("CUDA_VISIBLE_DEVICES")
+            now = 2 if seen is None else len([x for x in seen.split(",") if x])
+            if not self.started:
+                return now
+            self.count = now
+        return self.count
+
+    def init(self):
+        self.started = True
+        self.device_count()
+
+    def is_available(self):
+        return self.device_count() > 0
+
+    def get_device_properties(self, index):
+        self.init()
+        return type("P", (), dict(name="Tesla T4", total_memory=16 * 2 ** 30))()
+
+
+@pytest.fixture
+def two_gpus(monkeypatch):
+    torch = pytest.importorskip("torch")
+    tools = pytest.importorskip("ultralytics.utils.torch_utils")
+    fake = TwoGpus()
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "x")
+    monkeypatch.delenv("CUDA_VISIBLE_DEVICES")
+    for name in ("device_count", "init", "is_available", "get_device_properties"):
+        monkeypatch.setattr(torch.cuda, name, getattr(fake, name))
+    if hasattr(tools.get_gpu_info, "cache_clear"):
+        tools.get_gpu_info.cache_clear()
+    return lambda device: tools.select_device(device, verbose=False)
+
+
+def test_scoring_first_hides_the_second_gpu_as_on_28_december(two_gpus):
+    two_gpus(0)
+    with pytest.raises(ValueError, match="Invalid CUDA 'device=0,1' requested"):
+        two_gpus([0, 1])
+
+
+def test_claimed_gpus_stay_visible_between_scoring_and_training(two_gpus):
+    d.claim_gpus()
+    for device in (0, [0, 1], 0, [0, 1], 0):
+        two_gpus(device)
+        if device != 0:
+            assert os.environ["CUDA_VISIBLE_DEVICES"] == "0,1"
+
+
+def test_stops_when_only_one_gpu_is_there(two_gpus, monkeypatch):
+    torch = pytest.importorskip("torch")
+    monkeypatch.setattr(torch.cuda, "device_count", lambda: 1)
+    with pytest.raises(SystemExit, match="GPU T4 x2"):
+        d.claim_gpus()
+
+
+def test_gpus_are_claimed_before_anything_else(tmp_path, monkeypatch):
+    pytest.importorskip("torch")
+    here, order = Path.cwd(), []
+    monkeypatch.setattr(d, "WORK", tmp_path / "work")
+    monkeypatch.setattr(d, "TMP", tmp_path / "tmp")
+    monkeypatch.setattr(d, "get_library", lambda: "x")
+    monkeypatch.setattr(d, "claim_gpus", lambda: order.append("claim"))
+    monkeypatch.setattr(d, "find_inputs", lambda: order.append("inputs") or sys.exit("enough"))
+    try:
+        with pytest.raises(SystemExit, match="enough"):
+            d.main()
+    finally:
+        os.chdir(here)
+    assert order == ["claim", "inputs"]
+
+
+def test_a_failed_rehearsal_stops_before_the_real_training(tmp_path, monkeypatch):
+    monkeypatch.setattr(d, "problems", [])
+    monkeypatch.setattr(d, "TMP", tmp_path)
+    monkeypatch.setattr(d, "RESAMPLES", 5)
+    kept, calls = fake_kept(1), []
+    monkeypatch.setattr(d, "score", lambda w, pool, part, name: (dict(map50=d.ORIGINAL["val"][0], map50_95=d.ORIGINAL["val"][1]), kept))
+    monkeypatch.setattr(d, "make_dataset", lambda pool, files, stems, name: tmp_path / name / "dataset.yaml")
+    monkeypatch.setattr(d, "check_folder", lambda *a: None)
+    monkeypatch.setattr(d, "train", lambda yaml, name, seed, out, epochs: calls.append((name, epochs)))
+    split = {"train": ["a"], "val": ["v"], "test": ["t"]}
+    d.rehearse("w", tmp_path, {}, split)
+    assert calls == [("rehearsal_1", 1), ("rehearsal_2", 1)]
+
+    def second_fails(yaml, name, seed, out, epochs):
+        if name == "rehearsal_2":
+            raise ValueError("Invalid CUDA")
+    monkeypatch.setattr(d, "train", second_fails)
+    with pytest.raises(SystemExit, match="before the real training"):
+        d.rehearse("w", tmp_path, {}, split)
 
 
 def test_average_precision_by_hand():
@@ -228,7 +329,7 @@ def test_the_whole_run_on_a_tiny_dataset(tmp_path, monkeypatch, capsys):
     small = dict(imgsz=64, batch=8, workers=0, optimizer="auto", plots=False)
     for name, value in dict(INPUT=tmp_path / "input", WORK=tmp_path / "work", TMP=tmp_path / "tmp", START_WEIGHTS=str(model), DEVICE="cpu", EPOCHS=2, IMG_SIZE=64, SETTINGS=small, TOLERANCE=100, RESAMPLES=20,
                             EXPECTED_IMAGES={k: len(v) for k, v in split.items()}, EXPECTED_BOXES={k: sum(boxes[s] for s in v) for k, v in split.items()}, SPLIT_ID=d.split_hash(split)[:16],
-                            LINKED_TRAIN=E.as_bits(split["train"][:20]), TEST_50=E.as_bits(split["test"][:4]), TEST_20=E.as_bits(split["test"][:6]),
+                            REHEARSAL_IMAGES=8, LINKED_TRAIN=E.as_bits(split["train"][:20]), TEST_50=E.as_bits(split["test"][:4]), TEST_20=E.as_bits(split["test"][:6]),
                             EXPECTED_LISTS=dict(zip(d.EXPECTED_LISTS, (20, 4, 6)))).items():
         monkeypatch.setattr(d, name, value)
     try:
@@ -246,7 +347,9 @@ def test_the_whole_run_on_a_tiny_dataset(tmp_path, monkeypatch, capsys):
         os.chdir(here)
     text = capsys.readouterr().out
     print(text[text.index("SUMMARY (72)"):])
-    assert text.count("holds exactly the planned 44 images") == 4
+    assert text.count("holds exactly the planned 44 images") == 4 and text.count("same boxes per damage type") == 2
+    assert text.index("rehearsal_2: 1 of 1 epochs finished") < text.index("REHEARSAL PASSED") < text.index("separated_seed0: the training folder")
+    assert all(f"{arm}_seed{seed}: 2 of 2 epochs finished" in text for arm in d.ARMS for seed in d.SEEDS)
     assert "ALL CHECKS PASSED" in text and "VERDICT: " in text and "NUMBER TO LOOK FOR: gap" in text
     with zipfile.ZipFile(tmp_path / "work" / "road_effect_72.zip") as z:
         info = json.loads(z.read("summary_72.json"))

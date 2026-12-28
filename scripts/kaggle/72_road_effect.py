@@ -24,6 +24,7 @@ RESAMPLES = 2000
 RESAMPLE_SEED = 72
 DRAW_SEED = 7200
 MAX_HOURS = 11.0
+REHEARSAL_IMAGES = 64
 
 INPUT = Path("/kaggle/input")
 WORK = Path("/kaggle/working")
@@ -218,7 +219,7 @@ def check_lists(split, linked, test50, test20):
 
 def matching_random_set(train, removed, classes, seed):
     rng = random.Random(DRAW_SEED + seed)
-    kind = lambda s: tuple(sorted(set(classes[s])))
+    kind = lambda s: tuple(classes[s].count(c) for c in range(len(NAMES)))
     members = defaultdict(list)
     for s in sorted(train):
         members[kind(s)].append(s)
@@ -233,11 +234,18 @@ def arm_images(split, linked, classes, seed):
     return {arm: [s for s in split["train"] if s not in gone[arm]] for arm in ARMS}
 
 
-def check_arms(arms, split, linked, seed):
+def boxes_by_type(stems, classes):
+    n = Counter(c for s in stems for c in classes[s])
+    return [n[c] for c in range(len(NAMES))]
+
+
+def check_arms(arms, split, linked, classes, seed):
     outside = set(split["val"]) | set(split["test"])
+    boxes = [boxes_by_type(arms[arm], classes) for arm in ARMS]
     good = [check(len(arms["separated"]) == len(arms["random"]) == len(split["train"]) - len(linked), f"seed {seed}: both sets have {len(arms['random'])} train images"),
             check(not set(arms["separated"]) & linked, f"seed {seed}: the separated set has no train image linked to a test image"),
-            check(all(not set(a) & outside and len(set(a)) == len(a) for a in arms.values()), f"seed {seed}: no validation or test image in either train set")]
+            check(all(not set(a) & outside and len(set(a)) == len(a) for a in arms.values()), f"seed {seed}: no validation or test image in either train set"),
+            check(boxes[0] == boxes[1], f"seed {seed}: both sets have the same boxes per damage type {boxes[0]}")]
     if not all(good):
         sys.exit("A train set is wrong. Stopped before training. Paste the lines above.")
 
@@ -270,20 +278,21 @@ def read_log(path):
     return [dict(zip(head, map(float, r))) for r in rows[1:]]
 
 
-def train(yaml, name, seed, out):
+def train(yaml, name, seed, out, epochs=None):
     import torch
     from ultralytics import YOLO
-    print(f"\n{'=' * 20} {name}: {EPOCHS} epochs {'=' * 20}", flush=True)
+    epochs = epochs or EPOCHS
+    print(f"\n{'=' * 20} {name}: {epochs} epochs {'=' * 20}", flush=True)
     start = time.time()
     shutil.rmtree(out / name, ignore_errors=True)
     weights = START_WEIGHTS if Path(START_WEIGHTS).is_absolute() else str(TMP / START_WEIGHTS)
     model = YOLO(weights)
-    model.train(data=str(yaml), epochs=EPOCHS, device=DEVICE, project=str(out), name=name, exist_ok=True, seed=seed, **SETTINGS)
+    model.train(data=str(yaml), epochs=epochs, device=DEVICE, project=str(out), name=name, exist_ok=True, seed=seed, **SETTINGS)
     del model
     if torch.cuda.is_available():
         torch.cuda.empty_cache()
     log = read_log(out / name / "results.csv")
-    check(len(log) == EPOCHS, f"{name}: {len(log)} of {EPOCHS} epochs finished")
+    check(len(log) == epochs, f"{name}: {len(log)} of {epochs} epochs finished")
     check(all(math.isfinite(v) for r in log for k, v in r.items() if "loss" in k), f"{name}: no loss became NaN")
     best = max(log, key=lambda r: r["metrics/mAP50-95(B)"])
     return dict(hours=(time.time() - start) / 3600, best_epoch=int(best["epoch"]), val_map50=best["metrics/mAP50(B)"] * 100)
@@ -409,13 +418,45 @@ def get_library():
     return ultralytics.__version__
 
 
+def claim_gpus():
+    if not isinstance(DEVICE, list):
+        return
+    import torch
+    os.environ["CUDA_VISIBLE_DEVICES"] = ",".join(map(str, DEVICE))
+    if torch.cuda.is_available():
+        torch.cuda.init()
+    if torch.cuda.device_count() != len(DEVICE):
+        sys.exit(f'Found {torch.cuda.device_count()} GPU(s). Set the accelerator to "GPU T4 x2" and run again.')
+
+
+def rehearse(original, pool, files, split):
+    print("\nREHEARSAL: the first YOLO11s on the validation images, then two short trainings with scoring in between", flush=True)
+    result, kept = score(original, pool, "val", "original")
+    for word, got, old in zip(("mAP@0.5", "mAP@0.5:0.95"), (result["map50"], result["map50_95"]), ORIGINAL["val"]):
+        check(abs(got - old) <= TOLERANCE, f"original: validation {word} {got:.2f}% (recorded {old:.2f}%)")
+    trial = compare({(arm, 0): kept for arm in ARMS}, sorted(kept)[::2], (0,))
+    check(trial["gap"] == trial["low"] == trial["high"] == 0, "a model compared with itself has a gap of 0")
+    try:
+        for name in ("rehearsal_1", "rehearsal_2"):
+            stems = split["train"][:REHEARSAL_IMAGES]
+            yaml = make_dataset(pool, files, stems, name)
+            check_folder(yaml, stems, set(split["val"]) | set(split["test"]), name)
+            train(yaml, name, 0, TMP / "rehearsal", epochs=1)
+            score(TMP / "rehearsal" / name / "weights" / "best.pt", pool, "val", name)
+            shutil.rmtree(yaml.parent, ignore_errors=True)
+    except Exception as e:
+        traceback.print_exc()
+        check(False, f"the rehearsal failed: {type(e).__name__}: {' '.join(str(e).split())[:300]}")
+    if problems:
+        sys.exit("Stopped after the rehearsal, before the real training. Paste the lines above.")
+
+
 def main():
     start = time.time()
     problems.clear()
     version = get_library()
     import torch
-    if isinstance(DEVICE, list) and torch.cuda.device_count() != len(DEVICE):
-        sys.exit(f'Found {torch.cuda.device_count()} GPU(s). Set the accelerator to "GPU T4 x2" and run again.')
+    claim_gpus()
     out, runs = WORK / "road_effect_72", WORK / "road_effect_72_weights"
     for folder in (out, runs):
         shutil.rmtree(folder, ignore_errors=True)
@@ -432,22 +473,14 @@ def main():
     plans, mix = {}, []
     for seed in SEEDS:
         plans[seed] = arm_images(split, linked, classes, seed)
-        check_arms(plans[seed], split, linked, seed)
+        check_arms(plans[seed], split, linked, classes, seed)
         for arm in ARMS:
-            n = Counter(c for s in plans[seed][arm] for c in classes[s])
-            mix.append(dict(seed=seed, train_set=arm, images=len(plans[seed][arm]), linked_images=len(set(plans[seed][arm]) & linked), **{NAMES[c]: n[c] for c in range(len(NAMES))}))
+            mix.append(dict(seed=seed, train_set=arm, images=len(plans[seed][arm]), linked_images=len(set(plans[seed][arm]) & linked), **dict(zip(NAMES, boxes_by_type(plans[seed][arm], classes)))))
     write_csv(out / "train_sets_72.csv", mix)
     (out / "train_lists_72.json").write_text(json.dumps({f"{arm}_seed{s}": sorted(plans[s][arm]) for s in SEEDS for arm in ARMS}))
 
-    print("\nREHEARSAL: the first YOLO11s on the validation images, before any training")
-    result, kept_val = score(original, pool, "val", "original")
-    for word, got, old in zip(("mAP@0.5", "mAP@0.5:0.95"), (result["map50"], result["map50_95"]), ORIGINAL["val"]):
-        check(abs(got - old) <= TOLERANCE, f"original: validation {word} {got:.2f}% (recorded {old:.2f}%)")
-    half = sorted(kept_val)[::2]
-    trial = compare({(arm, 0): kept_val for arm in ARMS}, half, (0,))
-    check(trial["gap"] == trial["low"] == trial["high"] == 0, "a model compared with itself has a gap of 0")
-    if problems:
-        sys.exit("Stopped before training. Paste the lines above.")
+    rehearse(original, pool, files, split)
+    print(f"\nREHEARSAL PASSED after {(time.time() - start) / 60:.0f} minutes. The real training starts now.", flush=True)
 
     scores, kept, info, done = [], {}, {}, []
     for seed in SEEDS:
@@ -473,7 +506,7 @@ def main():
             done.append(seed)
         except Exception as e:
             traceback.print_exc()
-            check(False, f"seed {seed} failed: {type(e).__name__}: {str(e)[:300]}")
+            check(False, f"seed {seed} failed: {type(e).__name__}: {' '.join(str(e).split())[:300]}")
         info["hours_per_seed"] = (time.time() - t) / 3600
         if not done:
             break
