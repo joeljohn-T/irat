@@ -1,0 +1,4 @@
+part,other_part,images,too_few_points,byte_identical,candidate_images,candidate_pairs,same_road,same_road_pct
+test,train,772,0,0,91,150,487,63.1
+val,train,770,0,0,94,145,470,61.0
+test,val,772,0,0,21,22,138,17.9

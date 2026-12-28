@@ -1,4 +1,5 @@
 import csv
+import gzip
 import importlib.util
 import io
 import json
@@ -183,6 +184,20 @@ def test_near_identical_images_need_a_same_verdict_or_the_same_file():
     for bad in (marks[:-1], marks[:-1] + [dict(pair="5", verdict="")], marks + [dict(pair="6", verdict="same")]):
         with pytest.raises(ValueError):
             R.near_identical_images(key, bad)
+
+
+def test_saved_result_of_the_second_run():
+    folder = ROOT / "results" / "phase9_71b_same_road"
+    rows = lambda p: list(csv.DictReader(io.StringIO(p.read_text(encoding="utf-8"))))
+    verdicts = rows(ROOT / "data" / "reference" / "near_identical_verdicts_71b.csv")
+    found = R.near_identical_images(rows(folder / "run2_key_candidates_71b.csv"), verdicts)
+    assert {k: len(v) for k, v in found.items()} == {"test": 2, "val": 3} and len(verdicts) == 295
+    pairs = list(csv.DictReader(io.StringIO(gzip.decompress((folder / "run2_pairs_71b.csv.gz").read_bytes()).decode("utf-8"))))
+    linked = {(p, o): len({r["image"] for r in pairs if (r["part"], r["other_part"]) == (p, o) and int(r["matches"]) >= R.MIN_MATCHES}) for p, o in d.LINKS}
+    assert linked == {("test", "train"): 487, ("val", "train"): 470, ("test", "val"): 138}
+    assert linked == {(r["part"], r["other_part"]): int(r["same_road"]) for r in rows(folder / "run2_counts_71b.csv")}
+    summary = json.loads((folder / "run2_summary_71b.json").read_text(encoding="utf-8"))
+    assert summary["split_sha256"].startswith(R.SPLIT_ID) and summary["min_matches"] == R.MIN_MATCHES and not summary["problems"]
 
 
 def test_pick_pairs_uses_each_image_once():

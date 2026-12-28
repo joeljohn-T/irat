@@ -1,0 +1,60 @@
+{
+  "run": "count",
+  "counts": [
+    {
+      "part": "test",
+      "other_part": "train",
+      "images": 772,
+      "too_few_points": 0,
+      "byte_identical": 0,
+      "candidate_images": 91,
+      "candidate_pairs": 150,
+      "same_road": 487,
+      "same_road_pct": 63.1
+    },
+    {
+      "part": "val",
+      "other_part": "train",
+      "images": 770,
+      "too_few_points": 0,
+      "byte_identical": 0,
+      "candidate_images": 94,
+      "candidate_pairs": 145,
+      "same_road": 470,
+      "same_road_pct": 61.0
+    },
+    {
+      "part": "test",
+      "other_part": "val",
+      "images": 772,
+      "too_few_points": 0,
+      "byte_identical": 0,
+      "candidate_images": 21,
+      "candidate_pairs": 22,
+      "same_road": 138,
+      "same_road_pct": 17.9
+    }
+  ],
+  "script": "71b",
+  "split_sha256": "ce7bd7818deff77b11bbc0708d2cf8f9639adf8df18cbdaa342def71294212b9",
+  "min_matches": 50,
+  "max_move": null,
+  "candidate_move": 6.0,
+  "road_band": [
+    0.5,
+    0.85
+  ],
+  "max_points": 800,
+  "ratio": 0.8,
+  "epipolar_px": 3.0,
+  "floor": 8,
+  "shortlist": 40,
+  "vote_points": 200,
+  "vote_size": 32,
+  "seed": 42,
+  "opencv": "4.14.0",
+  "numpy": "2.1.3",
+  "minutes": 38.2,
+  "problems": [],
+  "label": "Measured"
+}
