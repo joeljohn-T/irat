@@ -1,0 +1,708 @@
+{
+  "boxes": {
+    "bengaluru": [
+      77.44010252514884,
+      12.814012497918808,
+      77.80405145629756,
+      13.163666147874784
+    ],
+    "pvs": [
+      -51.13885120395851,
+      -27.727815346903867,
+      -51.088991973467074,
+      -27.675878474734247
+    ]
+  },
+  "code": [
+    {
+      "path": "irat\\sim_run.py",
+      "sha256": "ba7364b263b0ac57749df41b51a5717ce6f648ad77f7773c71ad16113b5f51ab"
+    },
+    {
+      "path": "irat\\sim_passes.py",
+      "sha256": "c7b7615b03ca9dfbbaa13dec4f8864be83937b9c830a361a3de1f58fc9001395"
+    },
+    {
+      "path": "irat\\sim_map.py",
+      "sha256": "eeb65af04535b72d0370891b315ca9025d7d26b5ffd64e2a3f9c01390b3213b4"
+    },
+    {
+      "path": "irat\\sim_truth.py",
+      "sha256": "d2413728b41c4b02912f240c2a206fc66a7bd2ac49c8d80e5eea9b32d0690d11"
+    },
+    {
+      "path": "irat\\bundle.py",
+      "sha256": "e4d7e3c6916244857467e24a0c56a12a5f21bd0e93ce2b09303c2af4c235361b"
+    },
+    {
+      "path": "irat\\config.py",
+      "sha256": "62c9b6dbfa6f16f780df4e0dda41dfa942a5c2b8e85c8bb285cbeb8d450d5861"
+    },
+    {
+      "path": "scripts\\46_dashboard_bundle.py",
+      "sha256": "011511516c9d4263823c83a1b5de4260dc7eabd7240eaa67308ab1dd0aa29947"
+    }
+  ],
+  "days": 365,
+  "label_set": [
+    "Measured",
+    "Simulated",
+    "Assumed",
+    "Demo"
+  ],
+  "labels_file": "labels.csv",
+  "meaning": {
+    "Assumed": "a setting chosen with a stated range",
+    "Demo": "the demo pipeline's priority and repair output",
+    "Measured": "computed on public data",
+    "Simulated": "computed from public inputs and a model"
+  },
+  "outputs": [
+    {
+      "bytes": 569177,
+      "kind": "city table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\city\\map_cells_101_P2.csv",
+      "rows": 4166,
+      "sha256": "3092ca86851abe452dc1a151de47310896c66634999bcecce786703d69240d6a"
+    },
+    {
+      "bytes": 675,
+      "kind": "city table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\city\\seed101_metrics.csv",
+      "rows": 2,
+      "sha256": "3562401a97c4f767bd7ca85853f442f83344f07bb2785f713b465b7cf57ab022"
+    },
+    {
+      "bytes": 1176663,
+      "kind": "city matrix",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\city\\posterior_101_P2.csv.gz",
+      "rows": 365,
+      "sha256": "085efda9ad98b3ad5d7038ce5fbe9df3e3ff8c90ab503a0bfa88a78dcb9764e9"
+    },
+    {
+      "bytes": 349393,
+      "kind": "city matrix",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\city\\potholes_101_P2.csv.gz",
+      "rows": 365,
+      "sha256": "3a02dae0d07807d3397706afe1089b9e681fb5d46d251d8d4008f3be5bb23757"
+    },
+    {
+      "bytes": 217298,
+      "kind": "geometry",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\geo\\wards.geojson",
+      "rows": 198,
+      "sha256": "834799ba11957ae86db37cce36dec7f5dcb987a82111a20aac5d1343c85fa0a0"
+    },
+    {
+      "bytes": 1719328,
+      "kind": "geometry",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\geo\\roads_main.geojson",
+      "rows": 2,
+      "sha256": "3da420db0a6cf7b870924a065fc593b43362cc1f458fc765dc28b4815b170eb9"
+    },
+    {
+      "bytes": 91967,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase4_methods_22.csv",
+      "rows": 1280,
+      "sha256": "c1e08370573ee758abf3c807311094682edfe9dd8624f3a58313fa59f820736c"
+    },
+    {
+      "bytes": 17527,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase4_compare_22.csv",
+      "rows": 192,
+      "sha256": "5b5857997f4d2725917bec4eb26331e389cf34f2cd522dfed6d7e40f628b5564"
+    },
+    {
+      "bytes": 602,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase4_breakeven_22.csv",
+      "rows": 12,
+      "sha256": "1520abeacc64dfd480126b09aa9d9b68c34730b0ad6c56692919f73cad8b4450"
+    },
+    {
+      "bytes": 2006,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase5_metrics_29.csv",
+      "rows": 7,
+      "sha256": "403bc98f517e50c9f148b70043b5d78905198c3d6df4c8e5c5d2cdec7fc8e1c8"
+    },
+    {
+      "bytes": 2433,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase5_differences_29.csv",
+      "rows": 30,
+      "sha256": "e58d169b56e2a5f4ae077434c496fc395ad81bf3916fe38b7a74dd21ee57fe15"
+    },
+    {
+      "bytes": 1013,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase5_metrics_30.csv",
+      "rows": 5,
+      "sha256": "9eb342d29e6fb2b61fb5601ca2e9c22cff474bf75bb7ad8db262ba97edcf1ebe"
+    },
+    {
+      "bytes": 1893,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase5_differences_30.csv",
+      "rows": 21,
+      "sha256": "999dfaa9e3ef7256034fd2c813ba5a67e1d40c261137dfd4465d64e5d22acedf"
+    },
+    {
+      "bytes": 93554,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase5_transfer_predictions_30.csv.gz",
+      "rows": 4752,
+      "sha256": "9c12cfc3f315e7306d51de61592105c8a190269ba8b3431320ad624d44f1158f"
+    },
+    {
+      "bytes": 377,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_comparison_32.csv",
+      "rows": 4,
+      "sha256": "4b826be8dade7783066eb5bb67d8b164f9344177ef61760fe8460e1221398471"
+    },
+    {
+      "bytes": 116,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_bands_32.csv",
+      "rows": 3,
+      "sha256": "d9a084a6e206e2f1aff3a095b1c1787598277120c69ac0698d606a560dc3c217"
+    },
+    {
+      "bytes": 5736,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_ward_top_32.csv",
+      "rows": 190,
+      "sha256": "367eff61ce8ba2ccc7a47ea71fa49f30ca085326c28a23fbb6a7690c62eeeb97"
+    },
+    {
+      "bytes": 2088,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_grid_33.csv",
+      "rows": 27,
+      "sha256": "435251fe82f46e2ddb219903d3ed94e87e967a617df8e10e944cdc8326210051"
+    },
+    {
+      "bytes": 799,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_zone_share_33.csv",
+      "rows": 24,
+      "sha256": "de014b756c84c6f48d641a4469c0244ae4a138464937845d41379bed6462e525"
+    },
+    {
+      "bytes": 310,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_solver_33.csv",
+      "rows": 9,
+      "sha256": "1c7745f5709af9be5b992f95e734586349cb00deba8aa60f4940b8aa92055ca1"
+    },
+    {
+      "bytes": 529,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_side_33.csv",
+      "rows": 5,
+      "sha256": "1ac23733e2fb9f5405ca943d71dcc0155ea6c07392f053eb4d2f57a88dc59230"
+    },
+    {
+      "bytes": 1701,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_seeds_33.csv",
+      "rows": 20,
+      "sha256": "52c5ced880913fa77543987cdd739a9e40111bfe0b9b9372227677fe70a165eb"
+    },
+    {
+      "bytes": 447,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_schedule_summary_34.csv",
+      "rows": 7,
+      "sha256": "08c29060097ab8095b3f70227b0ce1d0b862625cfebd17f849ae54153b47bea8"
+    },
+    {
+      "bytes": 2202,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_ranking_34.csv",
+      "rows": 48,
+      "sha256": "11935c2502b1743de8c8096cebd36a880cbbec7ee8044b9a4f4ba03227ca6ba5"
+    },
+    {
+      "bytes": 48226,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_selected_33.csv.gz",
+      "rows": 8422,
+      "sha256": "41c81064ba892eb21f9b041f966c4155519a20322b2830c6e82bb3d1ba6fdb48"
+    },
+    {
+      "bytes": 105178,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase7_wards_35.csv",
+      "rows": 198,
+      "sha256": "3f729564ce994ae77da678986d21bb93d304e1598959f67172290103815a191c"
+    },
+    {
+      "bytes": 10889,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase7_gaps_36.csv",
+      "rows": 44,
+      "sha256": "65be3e1bd39706af57c972561098dc7e2ef0b38a00fd1eeb1623fcf820383a6a"
+    },
+    {
+      "bytes": 930,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase7_moran_36.csv",
+      "rows": 15,
+      "sha256": "90f5bb912dbc61d403989ccf2ce388b7eb6161e09cd5fa4ac48e0c291f71a088"
+    },
+    {
+      "bytes": 1488,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase7_fixes_39.csv",
+      "rows": 8,
+      "sha256": "48cf48bd96fc1b339f447c0873284f6cf00b64f8a3b8ee27c4abcf7e468de015"
+    },
+    {
+      "bytes": 2555,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase7_modes_39.csv",
+      "rows": 12,
+      "sha256": "9d5f7ed97ee49a565dbe909411c47f36b2f75b5926e6bf6f5824c0a622bb1bb9"
+    },
+    {
+      "bytes": 993,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase7_tests_39.csv",
+      "rows": 8,
+      "sha256": "1d83eea3e58574c53c6771e4cfca343590d09000e02b731fd814e30270051454"
+    },
+    {
+      "bytes": 76763,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase7_wards_39.csv",
+      "rows": 396,
+      "sha256": "e51d5f08d0297552d49a717c7b1672572d8efcf3f8fecd4ae1e92d4fedbd61a8"
+    },
+    {
+      "bytes": 17396,
+      "kind": "table",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase7_sensitivity_40.csv",
+      "rows": 30,
+      "sha256": "5c3147b28b6bdf7c9af0f290bae157c6180bc8d9a7401247b353bf22b88662d4"
+    },
+    {
+      "bytes": 2304,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase4_road_km_by_ward.csv",
+      "rows": 198,
+      "sha256": "ad90d2959bd3d1376913bdf1dcc257ca8e9c671e7ad9f21d5385401c9d129ddc"
+    },
+    {
+      "bytes": 13303,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\demo_tracks_45.csv",
+      "rows": 88,
+      "sha256": "3e84200aa0b3323c75ac70899ba148464d4ecab21cac9ebca632b28fcbf46937"
+    },
+    {
+      "bytes": 5469,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\demo_cells_45.csv",
+      "rows": 27,
+      "sha256": "866c45a0b92380e330e2ad42a1f9b7200ad095a549129e201af225b1263dbbba"
+    },
+    {
+      "bytes": 811,
+      "kind": "table",
+      "label": "Demo",
+      "path": "data\\processed\\dashboard\\tables\\demo_priority_45.csv",
+      "rows": 7,
+      "sha256": "b6dfc4334cdc51aa16fd79979b398eed0b32a3e0bbb154483738c697c467465d"
+    },
+    {
+      "bytes": 904,
+      "kind": "table",
+      "label": "Demo",
+      "path": "data\\processed\\dashboard\\tables\\demo_repairs_45.csv",
+      "rows": 7,
+      "sha256": "13e0e5da5d790b68ea2bc8b9192806e1762f615edc6a805175d40df194207449"
+    },
+    {
+      "bytes": 3592,
+      "kind": "summary",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase4_summary_22.json",
+      "sha256": "eb1bf625144a5e1a48351eb4def901909266081a100a612efe52e639159426f6"
+    },
+    {
+      "bytes": 10312,
+      "kind": "summary",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase5_summary_29.json",
+      "sha256": "15e46a0cd0d6ca4f8dd755cfe67700340e2f9f8d8e075b46be62dbf47130be78"
+    },
+    {
+      "bytes": 7274,
+      "kind": "summary",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase5_summary_30.json",
+      "sha256": "ba505cfc3260979f2b323a8038b567688c7aae197ee2681fa03ff1d9e896523a"
+    },
+    {
+      "bytes": 2383,
+      "kind": "summary",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_summary_32.json",
+      "sha256": "4543a7f3da928bde0b631be296f3cbe1cb59afb50ab1f39f03b767417a04dd33"
+    },
+    {
+      "bytes": 1571,
+      "kind": "summary",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase6_summary_33.json",
+      "sha256": "6b6e588a9050a183ccd6f9fdca6e829f4c1853880a32214d79baa4f0ad78ab5b"
+    },
+    {
+      "bytes": 2007,
+      "kind": "summary",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\phase7_summary_36.json",
+      "sha256": "170b78bba2e54c32b603496ecf771e50c6926ae53a39e139e2db4998fcc35e77"
+    },
+    {
+      "bytes": 1466,
+      "kind": "summary",
+      "label": "Simulated",
+      "path": "data\\processed\\dashboard\\tables\\phase7_summary_39.json",
+      "sha256": "1f880aed42a89b69f018fb5ebf3c824f347d538eb4eae9eedfce322c2cb80731"
+    },
+    {
+      "bytes": 2523,
+      "kind": "summary",
+      "label": "Demo",
+      "path": "data\\processed\\dashboard\\tables\\demo_summary_45.json",
+      "sha256": "883dd6b98aeb5f5838f88b267cc58fb53e7d32eb94d3cb68f9d048e8bf816206"
+    },
+    {
+      "bytes": 1563,
+      "kind": "table",
+      "label": "Measured",
+      "path": "data\\processed\\dashboard\\tables\\licences.csv",
+      "rows": 15,
+      "sha256": "f9fa1dca1f2ecf1ae12f92b2c2f6a5f4e9d41eabcaf3f6fec041d8cd52df0f34"
+    }
+  ],
+  "placement": "P2",
+  "problems": [],
+  "script": "46",
+  "seed": 101,
+  "settings": {
+    "arrival_scale": 1.0,
+    "d": 0.4852941176470588,
+    "fa": 0.52,
+    "gps_sd": 5.0,
+    "map_d": null,
+    "map_fa": null,
+    "mode": "P2",
+    "monsoon_mult": 3.0,
+    "prior": 0.2,
+    "repair_median": 45,
+    "repeat_p": 0.3,
+    "repeat_share": 0.0,
+    "res": 9,
+    "share": 0.05
+  },
+  "sources": [
+    {
+      "bytes": 91967,
+      "path": "results\\phase4_22_test\\methods_22.csv",
+      "sha256": "c1e08370573ee758abf3c807311094682edfe9dd8624f3a58313fa59f820736c"
+    },
+    {
+      "bytes": 17527,
+      "path": "results\\phase4_22_test\\compare_22.csv",
+      "sha256": "5b5857997f4d2725917bec4eb26331e389cf34f2cd522dfed6d7e40f628b5564"
+    },
+    {
+      "bytes": 602,
+      "path": "results\\phase4_22_test\\breakeven_22.csv",
+      "sha256": "1520abeacc64dfd480126b09aa9d9b68c34730b0ad6c56692919f73cad8b4450"
+    },
+    {
+      "bytes": 2006,
+      "path": "results\\phase5_29_test\\metrics_29.csv",
+      "sha256": "403bc98f517e50c9f148b70043b5d78905198c3d6df4c8e5c5d2cdec7fc8e1c8"
+    },
+    {
+      "bytes": 2433,
+      "path": "results\\phase5_29_test\\differences_29.csv",
+      "sha256": "e58d169b56e2a5f4ae077434c496fc395ad81bf3916fe38b7a74dd21ee57fe15"
+    },
+    {
+      "bytes": 1013,
+      "path": "results\\phase5_30_transfer\\metrics_30.csv",
+      "sha256": "9eb342d29e6fb2b61fb5601ca2e9c22cff474bf75bb7ad8db262ba97edcf1ebe"
+    },
+    {
+      "bytes": 1893,
+      "path": "results\\phase5_30_transfer\\differences_30.csv",
+      "sha256": "999dfaa9e3ef7256034fd2c813ba5a67e1d40c261137dfd4465d64e5d22acedf"
+    },
+    {
+      "bytes": 93554,
+      "path": "data\\processed\\bengaluru\\transfer_predictions_30.csv.gz",
+      "sha256": "9c12cfc3f315e7306d51de61592105c8a190269ba8b3431320ad624d44f1158f"
+    },
+    {
+      "bytes": 377,
+      "path": "results\\phase6_32_rankings\\comparison_32.csv",
+      "sha256": "4b826be8dade7783066eb5bb67d8b164f9344177ef61760fe8460e1221398471"
+    },
+    {
+      "bytes": 116,
+      "path": "results\\phase6_32_rankings\\bands_32.csv",
+      "sha256": "d9a084a6e206e2f1aff3a095b1c1787598277120c69ac0698d606a560dc3c217"
+    },
+    {
+      "bytes": 5736,
+      "path": "results\\phase6_32_rankings\\ward_top_32.csv",
+      "sha256": "367eff61ce8ba2ccc7a47ea71fa49f30ca085326c28a23fbb6a7690c62eeeb97"
+    },
+    {
+      "bytes": 2088,
+      "path": "results\\phase6_33_schedule\\grid_33.csv",
+      "sha256": "435251fe82f46e2ddb219903d3ed94e87e967a617df8e10e944cdc8326210051"
+    },
+    {
+      "bytes": 799,
+      "path": "results\\phase6_33_schedule\\zone_share_33.csv",
+      "sha256": "de014b756c84c6f48d641a4469c0244ae4a138464937845d41379bed6462e525"
+    },
+    {
+      "bytes": 310,
+      "path": "results\\phase6_33_schedule\\solver_33.csv",
+      "sha256": "1c7745f5709af9be5b992f95e734586349cb00deba8aa60f4940b8aa92055ca1"
+    },
+    {
+      "bytes": 529,
+      "path": "results\\phase6_33_schedule\\side_33.csv",
+      "sha256": "1ac23733e2fb9f5405ca943d71dcc0155ea6c07392f053eb4d2f57a88dc59230"
+    },
+    {
+      "bytes": 1701,
+      "path": "results\\phase6_33_schedule\\seeds_33.csv",
+      "sha256": "52c5ced880913fa77543987cdd739a9e40111bfe0b9b9372227677fe70a165eb"
+    },
+    {
+      "bytes": 447,
+      "path": "results\\phase6_34_sensitivity\\schedule_summary_34.csv",
+      "sha256": "08c29060097ab8095b3f70227b0ce1d0b862625cfebd17f849ae54153b47bea8"
+    },
+    {
+      "bytes": 2202,
+      "path": "results\\phase6_34_sensitivity\\ranking_34.csv",
+      "sha256": "11935c2502b1743de8c8096cebd36a880cbbec7ee8044b9a4f4ba03227ca6ba5"
+    },
+    {
+      "bytes": 48226,
+      "path": "data\\processed\\decide\\selected_33.csv.gz",
+      "sha256": "41c81064ba892eb21f9b041f966c4155519a20322b2830c6e82bb3d1ba6fdb48"
+    },
+    {
+      "bytes": 105178,
+      "path": "data\\processed\\fairness\\wards_35.csv",
+      "sha256": "3f729564ce994ae77da678986d21bb93d304e1598959f67172290103815a191c"
+    },
+    {
+      "bytes": 10889,
+      "path": "results\\phase7_36_measured\\gaps_36.csv",
+      "sha256": "65be3e1bd39706af57c972561098dc7e2ef0b38a00fd1eeb1623fcf820383a6a"
+    },
+    {
+      "bytes": 930,
+      "path": "results\\phase7_36_measured\\moran_36.csv",
+      "sha256": "90f5bb912dbc61d403989ccf2ce388b7eb6161e09cd5fa4ac48e0c291f71a088"
+    },
+    {
+      "bytes": 1488,
+      "path": "results\\phase7_39_test\\fixes_39.csv",
+      "sha256": "48cf48bd96fc1b339f447c0873284f6cf00b64f8a3b8ee27c4abcf7e468de015"
+    },
+    {
+      "bytes": 2555,
+      "path": "results\\phase7_39_test\\modes_39.csv",
+      "sha256": "9d5f7ed97ee49a565dbe909411c47f36b2f75b5926e6bf6f5824c0a622bb1bb9"
+    },
+    {
+      "bytes": 993,
+      "path": "results\\phase7_39_test\\tests_39.csv",
+      "sha256": "1d83eea3e58574c53c6771e4cfca343590d09000e02b731fd814e30270051454"
+    },
+    {
+      "bytes": 76763,
+      "path": "results\\phase7_39_test\\wards_39.csv",
+      "sha256": "e51d5f08d0297552d49a717c7b1672572d8efcf3f8fecd4ae1e92d4fedbd61a8"
+    },
+    {
+      "bytes": 17396,
+      "path": "results\\phase7_40_sensitivity\\sensitivity_40.csv",
+      "sha256": "5c3147b28b6bdf7c9af0f290bae157c6180bc8d9a7401247b353bf22b88662d4"
+    },
+    {
+      "bytes": 2304,
+      "path": "results\\phase4_17_osm\\road_km_by_ward.csv",
+      "sha256": "ad90d2959bd3d1376913bdf1dcc257ca8e9c671e7ad9f21d5385401c9d129ddc"
+    },
+    {
+      "bytes": 13303,
+      "path": "results\\phase8_45_demo\\tracks.csv",
+      "sha256": "3e84200aa0b3323c75ac70899ba148464d4ecab21cac9ebca632b28fcbf46937"
+    },
+    {
+      "bytes": 5469,
+      "path": "results\\phase8_45_demo\\cells.csv",
+      "sha256": "866c45a0b92380e330e2ad42a1f9b7200ad095a549129e201af225b1263dbbba"
+    },
+    {
+      "bytes": 811,
+      "path": "results\\phase8_45_demo\\priority.csv",
+      "sha256": "b6dfc4334cdc51aa16fd79979b398eed0b32a3e0bbb154483738c697c467465d"
+    },
+    {
+      "bytes": 904,
+      "path": "results\\phase8_45_demo\\repairs.csv",
+      "sha256": "13e0e5da5d790b68ea2bc8b9192806e1762f615edc6a805175d40df194207449"
+    },
+    {
+      "bytes": 3592,
+      "path": "results\\phase4_22_test\\summary_22.json",
+      "sha256": "eb1bf625144a5e1a48351eb4def901909266081a100a612efe52e639159426f6"
+    },
+    {
+      "bytes": 10312,
+      "path": "results\\phase5_29_test\\summary_29.json",
+      "sha256": "15e46a0cd0d6ca4f8dd755cfe67700340e2f9f8d8e075b46be62dbf47130be78"
+    },
+    {
+      "bytes": 7274,
+      "path": "results\\phase5_30_transfer\\summary_30.json",
+      "sha256": "ba505cfc3260979f2b323a8038b567688c7aae197ee2681fa03ff1d9e896523a"
+    },
+    {
+      "bytes": 2383,
+      "path": "results\\phase6_32_rankings\\summary_32.json",
+      "sha256": "4543a7f3da928bde0b631be296f3cbe1cb59afb50ab1f39f03b767417a04dd33"
+    },
+    {
+      "bytes": 1571,
+      "path": "results\\phase6_33_schedule\\summary_33.json",
+      "sha256": "6b6e588a9050a183ccd6f9fdca6e829f4c1853880a32214d79baa4f0ad78ab5b"
+    },
+    {
+      "bytes": 2007,
+      "path": "results\\phase7_36_measured\\summary_36.json",
+      "sha256": "170b78bba2e54c32b603496ecf771e50c6926ae53a39e139e2db4998fcc35e77"
+    },
+    {
+      "bytes": 1466,
+      "path": "results\\phase7_39_test\\summary_39.json",
+      "sha256": "1f880aed42a89b69f018fb5ebf3c824f347d538eb4eae9eedfce322c2cb80731"
+    },
+    {
+      "bytes": 2523,
+      "path": "results\\phase8_45_demo\\summary_45.json",
+      "sha256": "883dd6b98aeb5f5838f88b267cc58fb53e7d32eb94d3cb68f9d048e8bf816206"
+    },
+    {
+      "bytes": 1898864,
+      "path": "data\\raw\\bbmp_wards_198.geojson",
+      "sha256": "d09f7a8b492224f3990d844497bf48561bebe55907f76e7eda388bd4b257c53c"
+    },
+    {
+      "bytes": 44544000,
+      "path": "data\\processed\\osm\\osm_roads.gpkg",
+      "sha256": "7e7ff9bd127ffd663e53db24ab645a2b6520bdb24fb1998a6d0979dbf9795ac1"
+    },
+    {
+      "bytes": 8626989,
+      "path": "data\\processed\\osm\\road_pieces.csv.gz",
+      "sha256": "0714022192b7be89cc8787bca25e39a8e8152bd9c4b56cf8919b15a8d6f0eab5"
+    },
+    {
+      "bytes": 1970811,
+      "path": "data\\processed\\sim\\piece_trips.csv.gz",
+      "sha256": "97802f00c5159716a15235a7044598ed6dec83faf43f6e71989c169f0066c12f"
+    },
+    {
+      "bytes": 67231,
+      "path": "data\\processed\\sim\\cover_cells_res9.csv.gz",
+      "sha256": "67d464d205e5cfa571879bfe4534a3ec14db7f15795f73aafff9584881336f4b"
+    },
+    {
+      "bytes": 454479,
+      "path": "data\\processed\\sim\\jitter_res9_sd5.csv.gz",
+      "sha256": "f8a7da9a51bad2770a4bf1bbeeff9f39c80f8082287fccdc50c915861648f404"
+    },
+    {
+      "bytes": 2715123,
+      "path": "data\\raw\\fix_my_street_clean_v2.csv",
+      "sha256": "625546c3080e6fe6d123f37585894386ba7b313d012c133996c2299ad3d8e0f3"
+    },
+    {
+      "bytes": 14044,
+      "path": "results\\phase4_22_test\\runs\\central.csv",
+      "sha256": "a2254ec54d310ad99693b28a0bdd472b1e5bd426c023c200e7b6b24f61f53529"
+    },
+    {
+      "bytes": 725,
+      "path": "results\\phase4_22_test\\runs\\central.json",
+      "sha256": "18807c2ca02b7506fa6b05ca3a07c65c1f85598a9c925824a1fa64e4bed07e54"
+    },
+    {
+      "bytes": 740,
+      "path": "results\\phase4_22_test\\lock_22.json",
+      "sha256": "cbc55b094b46fa4ffd84044b34d2f91f5e733829f58c26756f97d87e85ace0c2"
+    },
+    {
+      "bytes": 411,
+      "path": "data\\processed\\demo\\pvs_osm_roads.json",
+      "sha256": "9a29640c2b4de4fe9cc2108f0ce17c0599d322c40e34207baacf7af61fdbb7f5"
+    }
+  ],
+  "start_date": "2027-04-01"
+}

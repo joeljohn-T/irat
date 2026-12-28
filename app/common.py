@@ -20,13 +20,30 @@ APP_DIR = Path(__file__).resolve().parent
 
 
 @st.cache_data(show_spinner=False)
-def table(name):
+def bundle_table(name):
     return D.read_table(name)
 
 
 @st.cache_data(show_spinner=False)
-def jtable(name):
+def bundle_json(name):
     return D.read_json(name)
+
+
+def need_table(name):
+    if not (D.bundle_root() / name).exists():
+        warn(f'<b>This page needs data that is not in this copy.</b> Missing: <span class="mono">data/dashboard/{name}</span>. '
+             'Everything else still works. <span class="mono">python scripts/46_dashboard_bundle.py</span> makes the file once the earlier scripts have run.')
+        st.stop()
+
+
+def table(name):
+    need_table(name)
+    return bundle_table(name)
+
+
+def jtable(name):
+    need_table(name)
+    return bundle_json(name)
 
 
 @st.cache_resource(show_spinner=False)
@@ -124,8 +141,8 @@ def style():
 def need_bundle():
     gone = D.missing_files()
     if gone:
-        st.markdown('<div class="warn"><b>The data bundle is not built yet.</b> Run <span class="mono">python scripts\\46_dashboard_bundle.py</span> '
-                    "and reload this page. Missing: " + ", ".join(gone) + "</div>", unsafe_allow_html=True)
+        warn("<b>The dashboard data is not complete.</b> Download the repository again, or run <span class=\"mono\">python scripts/46_dashboard_bundle.py</span> "
+             "after the earlier scripts. Missing from <span class=\"mono\">data/dashboard</span>: " + ", ".join(gone) + ".")
         st.stop()
 
 
@@ -163,7 +180,7 @@ def result_json(name):
 
 
 def stop_without(name):
-    warn(f'<b>This page needs a saved result that is not on this computer.</b> Missing: <span class="mono">results/{name}</span>.')
+    warn(f'<b>This page needs a saved result that is not on this computer.</b> Missing: <span class="mono">results/{name}</span>. Everything else still works.')
     st.stop()
 
 

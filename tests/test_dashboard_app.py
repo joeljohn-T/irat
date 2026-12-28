@@ -24,9 +24,12 @@ from irat import visual as V
 VIEWS = ["overview", "demo", "city_map", "predict", "decide", "fairness", "evidence"]
 ALL_VIEWS = VIEWS[:1] + ["compare", "potholes", "route"] + VIEWS[1:2] + ["replay"] + VIEWS[2:]
 APP_FILES = [ROOT / "app" / "dashboard.py", ROOT / "app" / "common.py"] + [ROOT / "app" / "views" / f"{v}.py" for v in ALL_VIEWS]
-CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", ROOT / "irat" / "page_facts.py", ROOT / "scripts" / "69_page_facts.py", ROOT / "tests" / "test_page_facts.py", ROOT / "scripts" / "70_bus_coverage.py", ROOT / "tests" / "test_bus_coverage.py", Path(__file__)]
-HAVE_BUNDLE = not D.missing_files() and (Path(C.DASH_DIR) / "tables" / "phase7_tests_39.csv").exists()
+CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", ROOT / "irat" / "page_facts.py", ROOT / "scripts" / "69_page_facts.py", ROOT / "tests" / "test_page_facts.py", ROOT / "scripts" / "70_bus_coverage.py", ROOT / "tests" / "test_bus_coverage.py", ROOT / "tests" / "test_fresh_copy.py", ROOT / "tests" / "test_readme_numbers.py", Path(__file__)]
+HAVE_BUNDLE = not D.missing_files() and (D.bundle_root() / "tables" / "phase7_tests_39.csv").exists()
+HAVE_DEMO = HAVE_BUNDLE and (D.bundle_root() / "tables" / "demo_tracks_45.csv").exists()
 need_bundle = pytest.mark.skipif(not HAVE_BUNDLE, reason="the dashboard bundle is not built; run scripts/46_dashboard_bundle.py")
+need_demo = pytest.mark.skipif(not HAVE_DEMO, reason="the tables of the retired demo page are only in the full bundle; run scripts/46_dashboard_bundle.py")
+RUN_VIEWS = [pytest.param(v, marks=need_demo) if v == "demo" else v for v in VIEWS]
 
 
 def labels_frame():
@@ -550,14 +553,14 @@ def test_geojson_points():
 @need_bundle
 def test_bundle_labels_cover_every_column_of_every_table_the_pages_show():
     bk = D.Book.load()
-    for f in (Path(C.DASH_DIR) / "tables").glob("*.csv*"):
+    for f in (D.bundle_root() / "tables").glob("*.csv*"):
         df = pd.read_csv(f, nrows=3)
         assert D.missing_labels(df, bk, f.name) == [], f.name
     for f in ("map_cells_101_P2.csv", "seed101_metrics.csv"):
-        assert D.missing_labels(pd.read_csv(Path(C.DASH_DIR) / "city" / f, nrows=3), bk, f) == []
+        assert D.missing_labels(pd.read_csv(D.bundle_root() / "city" / f, nrows=3), bk, f) == []
 
 
-@need_bundle
+@need_demo
 def test_demo_summary_labels_cover_what_the_demo_page_uses():
     labels = D.read_json("tables/demo_summary_45.json")["labels"]
     for k in ("tracks", "km_per_cell", "flagged", "repair_list", "posterior", "video_time"):
@@ -630,7 +633,7 @@ def test_plain_answers_on_the_pages_hold_in_the_data():
     assert (sens["gain_over_ranked"] > 0).all()
 
 
-@need_bundle
+@need_demo
 def test_most_marks_on_the_brazil_drives_are_on_dirt_road_as_the_page_says():
     marks = D.paved_marks(D.read_table("tables/demo_tracks_45.csv"))
     assert marks == dict(all=88, asphalt=6, dirt=73)
@@ -684,7 +687,7 @@ def test_minor_and_major_numbers_come_from_the_saved_results():
 
 
 @need_bundle
-@pytest.mark.parametrize("view", [v for v in VIEWS if v != "evidence"])
+@pytest.mark.parametrize("view", [v for v in RUN_VIEWS if v != "evidence"])
 def test_pages_open_with_a_plain_answer_and_show_no_codes(view):
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / "app" / "views" / f"{view}.py"), default_timeout=90).run()
@@ -700,7 +703,7 @@ def test_pages_open_with_a_plain_answer_and_show_no_codes(view):
 
 
 @need_bundle
-@pytest.mark.parametrize("view", VIEWS)
+@pytest.mark.parametrize("view", RUN_VIEWS)
 def test_every_page_runs_and_every_stat_has_a_chip(view):
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / "app" / "views" / f"{view}.py"), default_timeout=90).run()
@@ -715,10 +718,11 @@ def test_every_page_runs_and_every_stat_has_a_chip(view):
 @need_bundle
 def test_controls_work_on_every_page_that_has_them():
     from streamlit.testing.v1 import AppTest
-    at = AppTest.from_file(str(ROOT / "app" / "views" / "demo.py"), default_timeout=90).run()
-    for n in (1, 2, 3):
-        at.select_slider[0].set_value(n).run()
-        assert not at.exception
+    if HAVE_DEMO:
+        at = AppTest.from_file(str(ROOT / "app" / "views" / "demo.py"), default_timeout=90).run()
+        for n in (1, 2, 3):
+            at.select_slider[0].set_value(n).run()
+            assert not at.exception
     at = AppTest.from_file(str(ROOT / "app" / "views" / "city_map.py"), default_timeout=90).run()
     for day in (0, 364):
         at.slider[0].set_value(day).run()

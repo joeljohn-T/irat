@@ -1,0 +1,16 @@
+dataset,licence,used_for,status
+RDD2022 road images,CC BY-SA 4.0 followed; DOI record says CC BY 4.0,training and testing the detectors,Checked
+PothRGBD close-up photos with depth,MIT (Kaggle); CC BY 4.0 (IEEE DataPort),pothole depth against size,Checked
+"CARD, German roads",CC BY 4.0; no military or surveillance use,pothole depth against size,Checked
+"OpenStreetMap (Bengaluru, Chicago, Rajshahi, PVS drive area)",ODbL,"road lines, road class, cells",Checked
+BMTC bus routes (Vonter/bmtc-gtfs),ODbL 1.0,"bus coverage; a timetable, not real runs",Checked
+"BBMP citizen grievances, Sahaaya (Vonter)",ODbL,complaints per ward,Checked
+BBMP Fix My Street (cleaned copy),Public domain (OpenCity),"pothole sizes, costs, ward counts",Checked
+Bengaluru ward census 2011 and ward map,CC BY-SA 3.0,"population, SC/ST share, literacy, polygons",Checked
+"BBMP work orders, categorised 2018 to 2023",Public domain (OpenCity),road spending per ward,Checked
+Bengaluru Traffic Police crash data,Public domain (OpenCity),harm score,Checked
+Open-Meteo (Chicago),CC BY 4.0,rain features,Checked
+RoadSens-4M,CC BY 4.0 (dataset record); videos hosted separately by the authors,"tracking and fusion tests, both demo pages",Checked
+"PVS drives 3, 6 and 9",CC BY-NC-ND 4.0,"early software test, not shown on this site",Reported
+Chicago Potholes Patched and 311,City of Chicago Data Terms of Use,training and testing the prediction,Checked
+IMD gridded rainfall (0.25 degree),"Free download from IMD Pune; research use, cite Pai et al. 2014",Bengaluru ward rain,Reported

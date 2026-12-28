@@ -39,10 +39,12 @@ K.fixed_table(rows[["column", "role", "label", "note"]].reset_index(drop=True), 
 st.markdown("## How the dashboard data was built")
 c = D.manifest_counts(manifest)
 K.stats([("Source files hashed", D.fmt(c["sources"], "int"), "Measured", "SHA-256 of each input"),
-         ("Output files", D.fmt(c["outputs"], "int"), "Measured", "all in the dashboard folder"),
+         ("Output files", D.fmt(c["outputs"], "int"), "Measured", "in the full data bundle" if D.shipped() else "all in the dashboard folder"),
          ("Code files hashed", D.fmt(c["code"], "int"), "Measured", "scripts and modules that built it")])
 K.note(f"Built by script {manifest['script']} for simulated year {manifest['seed']}, starting {manifest['start_date']}. "
        "The re-run of that year was compared with the saved results before anything was written.")
+if D.shipped():
+    K.note("This copy of the project holds only the files the pages read, in data/dashboard. The rest are made by script 46.")
 K.note("These fingerprints cover the data bundle only. The pages also read result files that were saved later. Those are kept in the project's version history and have no fingerprint here.")
 src = pd.DataFrame(manifest["sources"])
 K.fixed_table(src, "Measured", "Every input file and its SHA-256.")

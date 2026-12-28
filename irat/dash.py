@@ -233,12 +233,19 @@ COLUMN_NAMES = {
     "road_km": "Road km",
 }
 
+SHIPPED_DIR = C.ROOT / "data" / "dashboard"
 REQUIRED_FILES = ("manifest.json", "labels.csv", "city/map_cells_101_P2.csv", "city/posterior_101_P2.csv.gz", "city/potholes_101_P2.csv.gz",
                   "city/seed101_metrics.csv", "geo/wards.geojson", "geo/roads_main.geojson", "tables/licences.csv")
 
 
+def shipped(root=None):
+    return root is None and not (Path(C.DASH_DIR) / "manifest.json").exists()
+
+
 def bundle_root(root=None):
-    return Path(root) if root is not None else Path(C.DASH_DIR)
+    if root is not None:
+        return Path(root)
+    return Path(SHIPPED_DIR) if shipped() else Path(C.DASH_DIR)
 
 
 def missing_files(root=None):

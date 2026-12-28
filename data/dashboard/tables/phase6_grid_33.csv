@@ -1,0 +1,28 @@
+budget_share,crew,scheduler,central,repaired,total_score,spent,deep_repaired,mean_severity,wards_with_repair,binding
+0.1,1000,ranked list,False,707,578.953,2280946,707,0.9798,76,budget
+0.1,1000,greedy per rupee,False,1000,490.401,184962,226,0.4325,132,crew
+0.1,1000,OR-Tools CP-SAT,False,1000,787.404,2280756,986,0.9418,87,crew
+0.1,2000,ranked list,False,707,578.953,2280946,707,0.9798,76,budget
+0.1,2000,greedy per rupee,False,2000,980.452,614010,410,0.4389,157,crew
+0.1,2000,OR-Tools CP-SAT,False,2000,1324.577,2280928,1179,0.7091,153,crew
+0.1,4000,ranked list,False,707,578.953,2280946,707,0.9798,76,budget
+0.1,4000,greedy per rupee,False,3944,1919.023,2280615,814,0.446,180,budget
+0.1,4000,OR-Tools CP-SAT,False,3944,1919.147,2280946,815,0.4461,180,budget
+0.25,1000,ranked list,False,1000,792.569,3507302,1000,0.961,85,crew
+0.25,1000,greedy per rupee,False,1000,490.401,184962,226,0.4325,132,crew
+0.25,1000,OR-Tools CP-SAT,False,1000,792.569,3505725,1000,0.961,85,crew
+0.25,2000,ranked list,True,1536,1142.664,5702367,1405,0.866,118,budget
+0.25,2000,greedy per rupee,True,2000,980.452,614010,410,0.4389,157,crew
+0.25,2000,OR-Tools CP-SAT,True,2000,1408.84,5702244,1559,0.8,133,crew
+0.25,4000,ranked list,False,1536,1142.664,5702367,1405,0.866,118,budget
+0.25,4000,greedy per rupee,False,4000,1948.02,2357519,834,0.4468,180,crew
+0.25,4000,OR-Tools CP-SAT,False,4000,2312.949,5702361,1419,0.5749,170,crew+budget
+0.5,1000,ranked list,False,1000,792.569,3507302,1000,0.961,85,crew
+0.5,1000,greedy per rupee,False,1000,490.401,184962,226,0.4325,132,crew
+0.5,1000,OR-Tools CP-SAT,False,1000,792.569,3507302,1000,0.961,85,crew
+0.5,2000,ranked list,False,2000,1415.667,7252584,1637,0.8101,132,crew
+0.5,2000,greedy per rupee,False,2000,980.452,614010,410,0.4389,157,crew
+0.5,2000,OR-Tools CP-SAT,False,2000,1415.667,7252584,1637,0.8101,132,crew
+0.5,4000,ranked list,False,3353,2121.453,11404736,1639,0.6537,171,budget
+0.5,4000,greedy per rupee,False,4000,1948.02,2357519,834,0.4468,180,crew
+0.5,4000,OR-Tools CP-SAT,False,4000,2416.77,11404674,1639,0.6232,173,crew

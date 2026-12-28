@@ -127,6 +127,10 @@ if fusion is not None:
     gap = D.one_row(posthoc, part=in_all, what="camera minus everything")
     items.append(("Camera with motion sensor (score)", f"{D.fmt(f1['weighted'])} with, {D.fmt(f1['camera'])} without", "Measured", f"F-score from 0 to 1, same drives. Calling every 2 seconds a pothole scores {D.fmt(everything)}"))
 K.stats(items)
+split = K.result("phase9_71b_same_road/run2_counts_71b.csv")
+if detect is not None and split is not None:
+    shared = D.one_row(split, part="test", other_part="train")
+    K.note(f"Both detection scores are likely too high for new roads: at least {D.fmt(shared['same_road'] / shared['images'], 'pct0')} of the test images ({D.fmt(shared['same_road'], 'int')} of {D.fmt(shared['images'], 'int')}) show a stretch of road that is also in training. Label: " + D.chip_html("Measured"))
 if fusion is not None:
     K.note(f"The motion sensor added nothing. On these roughly marked drives the camera alone is not clearly better than calling everything a pothole: the difference is {D.fmt(gap['value'], 'signed2')}, with a likely range of {D.fmt(gap['low'], 'signed2')} to {D.fmt(gap['high'], 'signed2')}. Label: " + D.chip_html("Measured"))
 if base is not None:

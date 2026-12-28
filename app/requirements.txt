@@ -1,0 +1,5 @@
+numpy>=1.26
+pandas>=2.1
+h3>=4.0
+streamlit>=1.52
+plotly>=6.1
