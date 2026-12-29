@@ -1,0 +1,5 @@
+seed,train_set,images,linked_images,linear_crack,alligator_crack,pothole
+0,separated,3522,0,691,805,1348
+0,random,3522,1506,691,805,1348
+1,separated,3522,0,691,805,1348
+1,random,3522,1516,691,805,1348

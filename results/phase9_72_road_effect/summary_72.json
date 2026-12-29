@@ -1,0 +1,258 @@
+{
+  "script": "72",
+  "split_sha256": "ce7bd7818deff77b11bbc0708d2cf8f9639adf8df18cbdaa342def71294212b9",
+  "seeds": [
+    0,
+    1
+  ],
+  "seeds_done": [
+    0,
+    1
+  ],
+  "remove_from": 20,
+  "train_sets": [
+    {
+      "seed": 0,
+      "train_set": "separated",
+      "images": 3522,
+      "linked_images": 0,
+      "linear_crack": 691,
+      "alligator_crack": 805,
+      "pothole": 1348
+    },
+    {
+      "seed": 0,
+      "train_set": "random",
+      "images": 3522,
+      "linked_images": 1506,
+      "linear_crack": 691,
+      "alligator_crack": 805,
+      "pothole": 1348
+    },
+    {
+      "seed": 1,
+      "train_set": "separated",
+      "images": 3522,
+      "linked_images": 0,
+      "linear_crack": 691,
+      "alligator_crack": 805,
+      "pothole": 1348
+    },
+    {
+      "seed": 1,
+      "train_set": "random",
+      "images": 3522,
+      "linked_images": 1516,
+      "linear_crack": 691,
+      "alligator_crack": 805,
+      "pothole": 1348
+    }
+  ],
+  "training": {
+    "separated_seed0": {
+      "hours": 1.1884516340494156,
+      "best_epoch": 94,
+      "val_map50": 38.628
+    },
+    "random_seed0": {
+      "hours": 1.182012479967541,
+      "best_epoch": 100,
+      "val_map50": 42.019
+    },
+    "hours_per_seed": 2.386672628985511,
+    "separated_seed1": {
+      "hours": 1.1835749825504092,
+      "best_epoch": 97,
+      "val_map50": 39.482
+    },
+    "random_seed1": {
+      "hours": 1.1890697029564117,
+      "best_epoch": 96,
+      "val_map50": 41.659
+    }
+  },
+  "scores": [
+    {
+      "train_set": "original (6164 images)",
+      "seed": 0,
+      "weights": "best",
+      "map50": 45.76370098363823,
+      "map50_95": 19.742434476270923,
+      "ap50_linear_crack": 30.50218686926082,
+      "ap50_alligator_crack": 65.68230228828358,
+      "ap50_pothole": 41.10661379337027
+    },
+    {
+      "train_set": "separated",
+      "seed": 0,
+      "weights": "best",
+      "map50": 34.08916013644864,
+      "map50_95": 13.39649333644446,
+      "ap50_linear_crack": 18.420109710987948,
+      "ap50_alligator_crack": 50.90337992576834,
+      "ap50_pothole": 32.943990772589615
+    },
+    {
+      "train_set": "separated",
+      "seed": 0,
+      "weights": "last",
+      "map50": 34.37277755080334,
+      "map50_95": 13.495654362503274,
+      "ap50_linear_crack": 18.96479882807653,
+      "ap50_alligator_crack": 51.35124004749899,
+      "ap50_pothole": 32.80229377683451
+    },
+    {
+      "train_set": "random",
+      "seed": 0,
+      "weights": "best",
+      "map50": 36.222999598354136,
+      "map50_95": 14.343633004344614,
+      "ap50_linear_crack": 19.082334697743164,
+      "ap50_alligator_crack": 55.04983989625332,
+      "ap50_pothole": 34.53682420106593
+    },
+    {
+      "train_set": "random",
+      "seed": 0,
+      "weights": "last",
+      "map50": 36.222999598354136,
+      "map50_95": 14.343633004344614,
+      "ap50_linear_crack": 19.082334697743164,
+      "ap50_alligator_crack": 55.04983989625332,
+      "ap50_pothole": 34.53682420106593
+    },
+    {
+      "train_set": "separated",
+      "seed": 1,
+      "weights": "best",
+      "map50": 34.916906520794505,
+      "map50_95": 13.485764033163647,
+      "ap50_linear_crack": 18.305247073292502,
+      "ap50_alligator_crack": 52.44077805343523,
+      "ap50_pothole": 34.004694435655765
+    },
+    {
+      "train_set": "separated",
+      "seed": 1,
+      "weights": "last",
+      "map50": 34.26461690767315,
+      "map50_95": 13.38839749094417,
+      "ap50_linear_crack": 18.573327303248938,
+      "ap50_alligator_crack": 51.543235464081064,
+      "ap50_pothole": 32.67728795568945
+    },
+    {
+      "train_set": "random",
+      "seed": 1,
+      "weights": "best",
+      "map50": 37.76370375732738,
+      "map50_95": 15.568824642620127,
+      "ap50_linear_crack": 24.25301110079465,
+      "ap50_alligator_crack": 58.15402615651411,
+      "ap50_pothole": 30.884074014673363
+    },
+    {
+      "train_set": "random",
+      "seed": 1,
+      "weights": "last",
+      "map50": 37.55118170967047,
+      "map50_95": 15.084657782760678,
+      "ap50_linear_crack": 23.583659228219155,
+      "ap50_alligator_crack": 58.576728927793894,
+      "ap50_pothole": 30.49315697299837
+    }
+  ],
+  "gaps": [
+    {
+      "group": "all test images",
+      "original": 45.76370098363822,
+      "images": 772,
+      "boxes": 708,
+      "separated": 34.50303332862157,
+      "random": 36.99335144351209,
+      "gap": 2.490318114890524,
+      "low": 0.3007886958116574,
+      "high": 4.789403839217043,
+      "gaps": [
+        2.133838993248176,
+        2.846797236532872
+      ]
+    },
+    {
+      "group": "50+ points (road is in train)",
+      "original": 49.0313807896148,
+      "images": 487,
+      "boxes": 482,
+      "separated": 37.30463523742164,
+      "random": 39.287011373192755,
+      "gap": 1.982376135771112,
+      "low": -0.6036446357240967,
+      "high": 4.597601411568346,
+      "gaps": [
+        1.1186112035670845,
+        2.8461410679751395
+      ]
+    },
+    {
+      "group": "20 to 49 points (unsure)",
+      "original": 41.272944646351476,
+      "images": 183,
+      "boxes": 162,
+      "separated": 31.29879039667071,
+      "random": 36.13618478606564,
+      "gap": 4.8373943893949285,
+      "low": 0.5540173245970831,
+      "high": 8.898993968577198,
+      "gaps": [
+        5.416980889547222,
+        4.257807889242635
+      ]
+    },
+    {
+      "group": "under 20 points (no match found)",
+      "original": 41.35042614023462,
+      "images": 102,
+      "boxes": 64,
+      "separated": 37.6523711643812,
+      "random": 35.01334350339431,
+      "gap": -2.639027660986887,
+      "low": -9.80359740211212,
+      "high": 4.16528012958063,
+      "gaps": [
+        -3.344233487132996,
+        -1.9338218348407779
+      ]
+    }
+  ],
+  "verdict": "SEEN ROADS RAISE THE SCORE",
+  "epochs": 100,
+  "settings": {
+    "imgsz": 640,
+    "batch": 32,
+    "optimizer": "auto",
+    "patience": 0,
+    "degrees": 5,
+    "translate": 0.1,
+    "scale": 0.5,
+    "fliplr": 0.5,
+    "mosaic": 1.0,
+    "close_mosaic": 10,
+    "mixup": 0.1,
+    "copy_paste": 0.1,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4
+  },
+  "resamples": 2000,
+  "ultralytics": "8.4.26",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.1.3",
+  "hours": 4.83,
+  "problems": [
+    "separated_seed0: no loss became NaN",
+    "separated_seed1: no loss became NaN",
+    "random_seed1: no loss became NaN"
+  ],
+  "label": "Measured, post-hoc"
+}
