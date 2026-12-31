@@ -1,0 +1,10 @@
+source,class,boxes
+both,linear_crack,46
+both,alligator_crack,117
+both,pothole,124
+model_only,linear_crack,42
+model_only,alligator_crack,52
+model_only,pothole,70
+label_only,linear_crack,137
+label_only,alligator_crack,91
+label_only,pothole,210

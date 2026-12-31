@@ -1,0 +1,136 @@
+box,image,number,class,source,kind
+1,India_004340,2,pothole,label_only,nothing there
+2,India_004599,1,alligator_crack,both,matched
+3,India_009017,1,pothole,both,matched
+4,India_009719,2,alligator_crack,model_only,"overlaps, same class"
+5,India_000917,1,alligator_crack,model_only,"overlaps, same class"
+6,India_008772,1,alligator_crack,label_only,"overlaps, same class"
+7,India_009725,4,linear_crack,label_only,nothing there
+8,India_003886,3,pothole,label_only,nothing there
+9,India_004898,1,alligator_crack,both,matched
+10,India_002981,1,alligator_crack,both,matched
+11,India_002180,2,linear_crack,label_only,nothing there
+12,India_009785,2,linear_crack,both,matched
+13,India_008017,2,linear_crack,model_only,"overlaps, same class"
+14,India_007308,7,pothole,model_only,nothing there
+15,India_005611,1,pothole,both,matched
+16,India_004572,2,linear_crack,label_only,nothing there
+17,India_001494,4,linear_crack,both,matched
+18,India_008826,2,alligator_crack,label_only,nothing there
+19,India_008881,4,pothole,label_only,"same place, other class"
+20,India_004949,3,linear_crack,model_only,"overlaps, same class"
+21,India_004525,3,linear_crack,label_only,nothing there
+22,India_003946,1,alligator_crack,model_only,"overlaps, same class"
+23,India_009750,1,alligator_crack,label_only,nothing there
+24,India_001669,1,alligator_crack,label_only,nothing there
+25,India_006093,1,linear_crack,model_only,nothing there
+26,India_007171,1,alligator_crack,model_only,"overlaps, same class"
+27,India_009002,1,linear_crack,label_only,"overlaps, same class"
+28,India_000659,3,pothole,label_only,nothing there
+29,India_006020,1,linear_crack,model_only,"overlaps, same class"
+30,India_001604,1,alligator_crack,label_only,nothing there
+31,India_008609,1,pothole,model_only,"overlaps, same class"
+32,India_001104,3,alligator_crack,model_only,"overlaps, same class"
+33,India_009123,2,alligator_crack,model_only,"overlaps, other class"
+34,India_003558,1,linear_crack,label_only,nothing there
+35,India_004940,7,pothole,both,matched
+36,India_001627,2,linear_crack,label_only,nothing there
+37,India_001534,2,alligator_crack,model_only,"same place, other class"
+38,India_007116,1,linear_crack,label_only,nothing there
+39,India_007172,1,alligator_crack,model_only,"overlaps, same class"
+40,India_007172,2,alligator_crack,label_only,"overlaps, same class"
+41,India_000472,2,linear_crack,label_only,nothing there
+42,India_008948,2,pothole,model_only,nothing there
+43,India_007884,1,linear_crack,label_only,nothing there
+44,India_000102,2,linear_crack,label_only,nothing there
+45,India_008558,1,alligator_crack,both,matched
+46,India_002795,2,pothole,both,matched
+47,India_004987,1,alligator_crack,model_only,"overlaps, same class"
+48,India_006607,3,alligator_crack,label_only,"overlaps, other class"
+49,India_000659,5,pothole,label_only,nothing there
+50,India_000014,1,alligator_crack,model_only,"overlaps, same class"
+51,India_005844,2,alligator_crack,label_only,nothing there
+52,India_008762,5,pothole,label_only,nothing there
+53,India_005589,1,linear_crack,model_only,nothing there
+54,India_006167,1,alligator_crack,label_only,nothing there
+55,India_004060,1,alligator_crack,label_only,nothing there
+56,India_003702,2,pothole,model_only,"same place, same class"
+57,India_006269,3,pothole,model_only,nothing there
+58,India_008971,2,linear_crack,label_only,"overlaps, other class"
+59,India_003587,3,alligator_crack,both,matched
+60,India_008374,1,linear_crack,label_only,nothing there
+61,India_009268,1,pothole,model_only,"overlaps, same class"
+62,India_004944,2,pothole,model_only,"overlaps, same class"
+63,India_007810,2,alligator_crack,model_only,"same place, other class"
+64,India_008826,6,pothole,model_only,"overlaps, same class"
+65,India_007231,1,alligator_crack,label_only,"overlaps, same class"
+66,India_008263,1,pothole,model_only,"overlaps, same class"
+67,India_002318,1,pothole,label_only,nothing there
+68,India_008317,3,pothole,label_only,nothing there
+69,India_003475,1,pothole,label_only,nothing there
+70,India_000494,3,alligator_crack,model_only,nothing there
+71,India_005088,1,pothole,both,matched
+72,India_002875,2,alligator_crack,label_only,nothing there
+73,India_004627,3,pothole,both,matched
+74,India_008374,2,alligator_crack,label_only,nothing there
+75,India_000316,3,pothole,label_only,nothing there
+76,India_003045,1,alligator_crack,both,matched
+77,India_007368,1,alligator_crack,both,matched
+78,India_005589,2,pothole,model_only,nothing there
+79,India_001604,3,pothole,model_only,"same place, same class"
+80,India_003045,2,linear_crack,both,matched
+81,India_005486,3,pothole,label_only,nothing there
+82,India_002450,1,pothole,model_only,nothing there
+83,India_009148,5,linear_crack,model_only,"overlaps, same class"
+84,India_005496,1,pothole,model_only,"overlaps, same class"
+85,India_002846,1,pothole,label_only,"same place, other class"
+86,India_007398,2,linear_crack,label_only,"overlaps, other class"
+87,India_004949,2,linear_crack,model_only,"same place, same class"
+88,India_009607,1,alligator_crack,label_only,"overlaps, same class"
+89,India_001949,1,linear_crack,both,matched
+90,India_006614,4,alligator_crack,model_only,"overlaps, same class"
+91,India_008971,3,linear_crack,label_only,nothing there
+92,India_004299,2,linear_crack,model_only,nothing there
+93,India_008762,1,pothole,model_only,"overlaps, same class"
+94,India_002675,1,linear_crack,model_only,nothing there
+95,India_008017,1,linear_crack,both,matched
+96,India_008154,3,pothole,label_only,nothing there
+97,India_009478,3,linear_crack,model_only,"overlaps, other class"
+98,India_003432,1,alligator_crack,label_only,nothing there
+99,India_007308,3,linear_crack,model_only,"overlaps, same class"
+100,India_008976,2,linear_crack,both,matched
+101,India_006822,1,alligator_crack,both,matched
+102,India_003178,1,linear_crack,both,matched
+103,India_009750,1,pothole,model_only,nothing there
+104,India_008800,2,linear_crack,model_only,"overlaps, other class"
+105,India_000102,1,pothole,model_only,"same place, other class"
+106,India_002009,1,alligator_crack,both,matched
+107,India_006378,1,linear_crack,both,matched
+108,India_007001,1,pothole,label_only,nothing there
+109,India_007308,8,alligator_crack,model_only,"same place, same class"
+110,India_009725,2,pothole,label_only,nothing there
+111,India_006148,1,pothole,model_only,"overlaps, same class"
+112,India_003081,2,linear_crack,label_only,nothing there
+113,India_004727,1,alligator_crack,label_only,"overlaps, same class"
+114,India_004898,2,alligator_crack,model_only,nothing there
+115,India_003941,4,alligator_crack,model_only,"overlaps, same class"
+116,India_003151,1,pothole,both,matched
+117,India_001949,2,linear_crack,both,matched
+118,India_009123,1,pothole,model_only,"overlaps, same class"
+119,India_007974,4,linear_crack,model_only,"same place, same class"
+120,India_001986,1,linear_crack,model_only,nothing there
+121,India_005420,4,pothole,both,matched
+122,India_001604,3,linear_crack,label_only,"overlaps, other class"
+123,India_001051,5,pothole,label_only,nothing there
+124,India_002562,4,pothole,label_only,nothing there
+125,India_008037,1,alligator_crack,model_only,"overlaps, same class"
+126,India_009559,1,linear_crack,model_only,nothing there
+127,India_003810,2,linear_crack,model_only,"overlaps, same class"
+128,India_002984,3,alligator_crack,label_only,"overlaps, other class"
+129,India_000780,1,linear_crack,model_only,"overlaps, same class"
+130,India_000316,6,alligator_crack,label_only,nothing there
+131,India_005611,4,pothole,both,matched
+132,India_006952,1,linear_crack,label_only,nothing there
+133,India_004525,1,pothole,label_only,nothing there
+134,India_006202,1,alligator_crack,model_only,"same place, same class"
+135,India_005844,1,linear_crack,model_only,nothing there

@@ -1,0 +1,452 @@
+image,number,class,x1,y1,x2,y2,conf,source,kind
+India_000014,1,alligator_crack,8.3,474.6,656.8,712.7,0.6084,model_only,"overlaps, same class"
+India_000102,1,pothole,440.9,558.2,599.0,715.1,0.3817,model_only,"same place, other class"
+India_000222,1,alligator_crack,49.1,467.3,720.0,664.6,0.5029,both,matched
+India_000222,2,linear_crack,381.5,422.6,468.8,638.5,0.3005,model_only,"overlaps, other class"
+India_000286,1,pothole,228.7,434.4,327.4,479.6,0.3702,model_only,nothing there
+India_000298,1,alligator_crack,0.0,508.3,277.5,716.9,0.3645,both,matched
+India_000316,1,pothole,121.2,488.9,190.4,526.8,0.6479,model_only,"overlaps, same class"
+India_000316,2,pothole,0.3,474.3,430.7,717.3,0.3165,model_only,"overlaps, same class"
+India_000317,1,alligator_crack,38.0,477.0,654.8,714.8,0.403,model_only,"overlaps, same class"
+India_000402,1,pothole,0.0,497.6,229.7,671.4,0.4806,both,matched
+India_000436,1,alligator_crack,11.0,483.1,681.8,712.2,0.704,both,matched
+India_000472,1,alligator_crack,0.0,474.3,575.3,717.0,0.6583,both,matched
+India_000494,1,linear_crack,252.4,564.6,328.5,697.0,0.365,both,matched
+India_000494,2,linear_crack,243.3,582.3,322.3,711.8,0.3263,model_only,"same place, same class"
+India_000494,3,alligator_crack,0.0,567.6,591.9,719.3,0.312,model_only,nothing there
+India_000524,1,alligator_crack,54.5,346.4,720.0,719.0,0.5565,both,matched
+India_000548,1,alligator_crack,82.0,507.7,552.7,670.3,0.4367,both,matched
+India_000556,1,alligator_crack,312.4,463.7,516.3,661.0,0.6708,both,matched
+India_000556,2,alligator_crack,507.0,473.9,720.0,642.7,0.3065,both,matched
+India_000575,1,pothole,289.2,587.9,377.5,661.6,0.6302,both,matched
+India_000592,1,alligator_crack,4.1,541.4,677.8,720.0,0.574,both,matched
+India_000659,1,alligator_crack,0.0,552.8,632.1,719.8,0.4581,both,matched
+India_000683,1,linear_crack,331.2,474.4,370.9,623.5,0.3382,both,matched
+India_000739,1,linear_crack,332.1,479.1,389.6,623.6,0.4716,both,matched
+India_000780,1,linear_crack,50.6,564.2,194.0,693.2,0.5057,model_only,"overlaps, same class"
+India_000781,1,pothole,389.7,505.6,696.8,654.1,0.7299,model_only,"overlaps, same class"
+India_000802,1,pothole,510.5,616.6,720.0,720.0,0.3537,both,matched
+India_000848,1,alligator_crack,459.9,595.4,714.9,712.3,0.5884,both,matched
+India_000850,1,alligator_crack,256.9,470.9,491.7,691.1,0.6929,both,matched
+India_000850,2,linear_crack,554.3,610.1,677.6,693.1,0.3404,model_only,"same place, other class"
+India_000861,1,alligator_crack,528.7,492.6,720.0,656.0,0.569,both,matched
+India_000917,1,alligator_crack,0.0,496.8,670.7,719.8,0.552,model_only,"overlaps, same class"
+India_000917,2,alligator_crack,0.0,516.8,240.0,719.5,0.3125,both,matched
+India_000933,1,alligator_crack,0.0,475.4,610.7,716.3,0.8104,both,matched
+India_000965,1,alligator_crack,5.5,480.6,618.3,718.1,0.8154,both,matched
+India_001051,1,alligator_crack,223.4,372.0,628.8,573.0,0.4483,model_only,nothing there
+India_001104,1,alligator_crack,320.0,513.8,598.7,718.0,0.3867,both,matched
+India_001104,2,alligator_crack,336.4,567.5,607.9,719.5,0.3258,model_only,"same place, same class"
+India_001104,3,alligator_crack,303.9,503.9,498.6,630.1,0.3169,model_only,"overlaps, same class"
+India_001187,1,alligator_crack,0.0,489.1,644.1,713.4,0.7344,both,matched
+India_001244,1,alligator_crack,348.7,478.7,629.8,698.7,0.6873,both,matched
+India_001266,1,pothole,381.3,469.5,438.7,504.6,0.6268,both,matched
+India_001266,2,pothole,385.2,532.8,477.3,595.4,0.5377,both,matched
+India_001266,3,pothole,473.5,545.3,564.1,594.7,0.4049,model_only,nothing there
+India_001266,4,pothole,512.2,466.6,552.9,504.2,0.3582,model_only,"overlaps, other class"
+India_001494,1,alligator_crack,307.6,480.7,526.1,647.3,0.6467,both,matched
+India_001494,2,pothole,450.9,449.2,574.1,501.0,0.642,both,matched
+India_001494,3,pothole,442.2,509.1,487.0,532.5,0.5533,both,matched
+India_001494,4,linear_crack,552.2,535.8,662.7,637.6,0.4122,both,matched
+India_001494,5,linear_crack,0.0,536.3,221.0,719.4,0.332,both,matched
+India_001503,1,pothole,473.4,485.2,717.0,612.4,0.7206,both,matched
+India_001503,2,alligator_crack,279.5,535.3,486.5,654.9,0.4253,both,matched
+India_001503,3,linear_crack,41.9,502.9,261.4,706.2,0.3597,both,matched
+India_001534,1,pothole,0.0,366.7,336.8,669.7,0.6297,both,matched
+India_001534,2,alligator_crack,349.0,398.4,657.0,648.6,0.4068,model_only,"same place, other class"
+India_001574,1,alligator_crack,127.5,565.0,720.0,719.8,0.5748,both,matched
+India_001590,1,alligator_crack,10.3,471.5,615.0,710.8,0.5404,both,matched
+India_001590,2,linear_crack,348.7,539.7,397.5,657.3,0.3822,both,matched
+India_001604,1,pothole,440.8,620.9,498.9,681.4,0.5959,both,matched
+India_001604,2,alligator_crack,519.3,567.1,720.0,718.2,0.307,both,matched
+India_001604,3,pothole,430.9,615.1,507.5,687.5,0.3029,model_only,"same place, same class"
+India_001623,1,alligator_crack,389.9,554.4,481.1,652.4,0.3598,both,matched
+India_001660,1,alligator_crack,490.3,520.4,720.0,713.4,0.3947,model_only,"overlaps, same class"
+India_001673,1,pothole,360.5,490.5,704.9,606.0,0.4031,model_only,"overlaps, same class"
+India_001697,1,pothole,519.0,582.5,580.8,617.0,0.6595,both,matched
+India_001854,1,pothole,319.6,467.9,469.2,514.0,0.337,both,matched
+India_001949,1,linear_crack,370.2,499.8,415.6,642.8,0.708,both,matched
+India_001949,2,linear_crack,186.1,497.4,332.2,701.8,0.4348,both,matched
+India_001986,1,linear_crack,546.9,547.8,652.6,689.2,0.4466,model_only,nothing there
+India_002009,1,alligator_crack,93.5,472.3,641.6,688.0,0.7269,both,matched
+India_002024,1,alligator_crack,468.7,526.7,598.1,669.3,0.4163,both,matched
+India_002219,1,alligator_crack,32.6,522.6,661.2,714.9,0.6379,both,matched
+India_002246,1,pothole,90.3,536.7,188.1,594.9,0.3033,model_only,nothing there
+India_002305,1,pothole,522.9,531.3,592.7,569.3,0.3125,both,matched
+India_002318,1,pothole,458.2,505.4,576.5,569.6,0.5677,model_only,"overlaps, same class"
+India_002429,1,pothole,213.2,636.3,305.9,720.0,0.8243,both,matched
+India_002429,2,pothole,481.9,465.6,519.1,494.3,0.4593,model_only,"overlaps, same class"
+India_002450,1,pothole,307.0,409.2,350.0,439.4,0.3885,model_only,nothing there
+India_002450,2,alligator_crack,383.9,423.5,654.1,573.3,0.387,both,matched
+India_002522,1,alligator_crack,265.2,521.9,548.5,719.0,0.6079,both,matched
+India_002562,1,pothole,579.5,542.8,634.8,571.6,0.6172,both,matched
+India_002562,2,pothole,209.5,544.0,381.8,604.1,0.4502,model_only,"overlaps, same class"
+India_002562,3,pothole,186.2,586.0,313.0,663.2,0.4364,both,matched
+India_002566,1,alligator_crack,105.5,501.4,527.2,719.0,0.7661,both,matched
+India_002605,1,alligator_crack,0.0,457.7,640.9,673.9,0.6067,both,matched
+India_002675,1,linear_crack,349.2,513.8,403.2,661.9,0.3523,model_only,nothing there
+India_002703,1,linear_crack,168.5,472.6,379.5,720.0,0.5019,both,matched
+India_002725,1,linear_crack,419.1,532.3,449.4,605.2,0.4597,both,matched
+India_002725,2,linear_crack,258.2,625.4,312.4,716.8,0.4471,both,matched
+India_002795,1,pothole,517.2,634.9,572.1,667.2,0.6578,both,matched
+India_002795,2,pothole,465.2,581.1,498.8,609.1,0.5257,both,matched
+India_002846,1,linear_crack,235.2,531.1,404.8,710.3,0.4913,model_only,"same place, other class"
+India_002846,2,pothole,243.8,609.5,331.4,667.3,0.4071,model_only,"overlaps, same class"
+India_002981,1,alligator_crack,156.5,445.0,720.0,714.3,0.7928,both,matched
+India_002984,1,linear_crack,417.6,461.8,507.0,645.3,0.5979,both,matched
+India_002984,2,linear_crack,359.1,505.9,410.8,643.6,0.3609,model_only,"overlaps, same class"
+India_003039,1,alligator_crack,312.9,520.7,719.7,719.1,0.3806,model_only,"same place, same class"
+India_003039,2,alligator_crack,470.7,525.6,720.0,720.0,0.3558,both,matched
+India_003045,1,alligator_crack,187.4,468.7,716.8,697.4,0.4734,both,matched
+India_003045,2,linear_crack,521.8,528.8,631.8,689.6,0.3575,both,matched
+India_003048,1,pothole,245.9,495.8,302.0,541.1,0.3219,model_only,"overlaps, same class"
+India_003081,1,linear_crack,330.6,422.1,383.9,592.5,0.3204,both,matched
+India_003118,1,pothole,146.9,656.2,196.9,689.0,0.3795,both,matched
+India_003121,1,pothole,15.0,476.3,451.7,713.6,0.5325,both,matched
+India_003142,1,pothole,31.9,515.8,182.5,563.4,0.539,model_only,nothing there
+India_003143,1,pothole,0.0,484.7,465.0,719.7,0.4638,both,matched
+India_003143,2,pothole,303.0,607.6,415.9,672.5,0.4196,model_only,nothing there
+India_003151,1,pothole,0.9,576.5,91.3,652.4,0.3472,both,matched
+India_003172,1,pothole,182.0,606.2,307.4,658.5,0.6525,model_only,"overlaps, same class"
+India_003172,2,pothole,166.7,570.9,304.2,659.4,0.4565,both,matched
+India_003178,1,linear_crack,381.2,496.4,442.3,686.4,0.7366,both,matched
+India_003272,1,pothole,0.5,413.2,434.9,720.0,0.7093,model_only,"overlaps, same class"
+India_003309,1,alligator_crack,11.3,489.4,557.0,713.0,0.3615,both,matched
+India_003362,1,pothole,509.8,480.6,658.5,542.6,0.6627,both,matched
+India_003362,2,pothole,313.0,399.8,382.8,433.0,0.3924,both,matched
+India_003362,3,pothole,246.5,504.8,314.5,541.3,0.3227,both,matched
+India_003378,1,alligator_crack,91.9,462.7,678.0,709.0,0.8075,both,matched
+India_003385,1,pothole,377.0,385.0,720.0,683.1,0.4644,model_only,nothing there
+India_003391,1,pothole,411.5,566.7,502.8,685.4,0.3137,both,matched
+India_003401,1,linear_crack,502.8,436.3,595.3,511.6,0.327,model_only,nothing there
+India_003452,1,alligator_crack,20.5,505.3,559.5,719.3,0.7714,both,matched
+India_003547,1,pothole,342.2,549.3,387.0,575.7,0.4609,both,matched
+India_003578,1,pothole,271.1,518.2,389.7,604.1,0.3063,model_only,nothing there
+India_003587,1,alligator_crack,117.5,476.7,389.5,699.9,0.4024,both,matched
+India_003632,1,alligator_crack,52.7,276.0,665.0,690.6,0.585,both,matched
+India_003652,1,alligator_crack,1.1,500.9,553.2,717.0,0.8385,both,matched
+India_003660,1,alligator_crack,0.0,453.5,603.7,641.6,0.5003,both,matched
+India_003660,2,alligator_crack,108.5,441.6,592.4,625.1,0.4687,model_only,"same place, same class"
+India_003660,3,pothole,334.3,429.1,373.8,453.8,0.3668,both,matched
+India_003660,4,pothole,151.3,487.5,202.1,519.3,0.3117,model_only,"overlaps, same class"
+India_003702,1,alligator_crack,0.0,469.5,649.1,717.8,0.7417,both,matched
+India_003702,2,pothole,167.5,662.0,269.4,720.0,0.4985,model_only,"same place, same class"
+India_003702,3,pothole,195.2,667.3,263.0,719.0,0.334,both,matched
+India_003806,1,pothole,344.1,328.7,456.3,374.0,0.5018,both,matched
+India_003806,2,linear_crack,451.1,370.5,511.7,532.7,0.4231,both,matched
+India_003810,1,linear_crack,403.9,431.4,435.8,604.8,0.5951,model_only,"overlaps, same class"
+India_003810,2,linear_crack,399.9,430.0,445.7,608.4,0.536,model_only,"overlaps, same class"
+India_003810,3,pothole,296.2,388.9,364.4,421.5,0.3584,model_only,nothing there
+India_003810,4,linear_crack,407.0,465.5,437.2,605.9,0.3418,model_only,"overlaps, same class"
+India_003886,1,pothole,470.8,357.8,528.1,395.1,0.5295,both,matched
+India_003941,1,pothole,310.5,631.4,389.9,714.5,0.5355,both,matched
+India_003941,2,alligator_crack,283.5,573.1,704.5,720.0,0.4869,both,matched
+India_003941,3,alligator_crack,293.3,526.3,488.9,618.3,0.449,model_only,"overlaps, same class"
+India_003941,4,alligator_crack,282.8,615.5,682.1,719.7,0.4277,model_only,"overlaps, same class"
+India_003946,1,alligator_crack,157.8,563.7,720.0,719.9,0.3289,model_only,"overlaps, same class"
+India_003946,2,alligator_crack,524.3,563.5,719.9,719.4,0.3232,model_only,nothing there
+India_004006,1,pothole,279.5,469.8,427.6,531.0,0.737,model_only,nothing there
+India_004060,1,pothole,345.4,518.9,404.2,564.3,0.4996,both,matched
+India_004170,1,pothole,339.3,593.8,413.1,627.7,0.4969,model_only,nothing there
+India_004209,1,pothole,0.2,454.4,324.3,710.4,0.7243,model_only,"same place, same class"
+India_004209,2,pothole,0.0,401.8,383.3,712.4,0.4029,both,matched
+India_004209,3,pothole,98.1,388.0,394.0,685.6,0.37,model_only,"same place, same class"
+India_004285,1,alligator_crack,369.7,580.1,509.5,677.6,0.6205,both,matched
+India_004285,2,alligator_crack,375.2,509.1,456.7,578.2,0.3614,both,matched
+India_004285,3,pothole,356.6,458.6,456.3,511.8,0.3216,model_only,nothing there
+India_004299,1,pothole,419.1,509.6,490.4,563.2,0.7857,both,matched
+India_004299,2,linear_crack,252.5,377.9,321.0,653.4,0.3099,model_only,nothing there
+India_004310,1,alligator_crack,90.6,419.4,711.3,609.5,0.6602,both,matched
+India_004340,1,pothole,269.9,425.1,477.6,504.1,0.757,both,matched
+India_004340,2,pothole,530.0,475.3,584.1,507.6,0.3989,both,matched
+India_004340,3,pothole,318.5,566.2,389.9,620.6,0.3442,both,matched
+India_004340,4,linear_crack,541.3,502.0,606.5,657.0,0.3341,model_only,nothing there
+India_004365,1,pothole,277.7,382.9,373.1,419.6,0.4953,model_only,"overlaps, same class"
+India_004365,2,pothole,266.1,377.0,484.4,444.1,0.4725,model_only,"overlaps, same class"
+India_004365,3,pothole,406.9,393.8,475.8,426.1,0.3301,both,matched
+India_004411,1,linear_crack,414.2,584.6,455.6,672.6,0.3409,model_only,nothing there
+India_004430,1,pothole,211.6,602.5,482.7,720.0,0.3228,both,matched
+India_004459,1,pothole,121.8,435.0,266.1,534.5,0.8091,both,matched
+India_004483,1,pothole,318.6,623.3,450.0,719.8,0.5074,both,matched
+India_004508,1,alligator_crack,299.1,489.7,532.0,671.2,0.5606,both,matched
+India_004555,1,alligator_crack,408.7,457.8,554.7,556.4,0.4536,model_only,nothing there
+India_004599,1,alligator_crack,294.2,498.7,556.2,699.8,0.6478,both,matched
+India_004627,1,pothole,169.5,421.3,201.3,441.2,0.4225,both,matched
+India_004627,2,pothole,301.7,437.8,366.5,463.3,0.3925,both,matched
+India_004637,1,alligator_crack,78.0,451.9,720.0,683.8,0.6285,both,matched
+India_004658,1,alligator_crack,63.3,447.8,720.0,671.4,0.6825,both,matched
+India_004686,1,linear_crack,226.8,500.1,324.8,603.7,0.4431,both,matched
+India_004686,2,pothole,323.9,466.3,406.6,509.5,0.3935,both,matched
+India_004686,3,linear_crack,118.6,600.9,241.1,706.7,0.3157,both,matched
+India_004727,1,alligator_crack,16.5,529.1,661.7,720.0,0.462,model_only,"overlaps, same class"
+India_004832,1,pothole,491.5,587.0,595.8,644.8,0.4876,model_only,"overlaps, same class"
+India_004853,1,alligator_crack,6.3,483.0,519.7,710.1,0.6452,both,matched
+India_004898,1,alligator_crack,465.8,547.0,575.2,703.7,0.471,both,matched
+India_004898,2,alligator_crack,585.4,601.6,706.5,719.2,0.3446,model_only,nothing there
+India_004904,1,linear_crack,345.3,489.8,369.8,535.6,0.4563,model_only,nothing there
+India_004940,1,pothole,400.9,499.5,478.4,528.9,0.5122,both,matched
+India_004940,2,pothole,389.0,473.4,428.4,499.2,0.4823,both,matched
+India_004940,3,pothole,249.3,543.0,365.3,604.0,0.3429,both,matched
+India_004940,4,pothole,0.1,553.6,245.1,720.0,0.3168,both,matched
+India_004943,1,alligator_crack,320.2,553.7,575.0,720.0,0.4172,model_only,nothing there
+India_004944,1,pothole,436.7,601.8,626.4,695.4,0.5437,both,matched
+India_004944,2,pothole,85.5,669.1,208.8,720.0,0.4195,model_only,"overlaps, same class"
+India_004944,3,pothole,112.8,607.5,297.1,677.6,0.3681,model_only,"overlaps, same class"
+India_004944,4,alligator_crack,0.0,475.9,660.2,715.3,0.3067,model_only,"overlaps, other class"
+India_004949,1,linear_crack,216.7,421.2,376.2,616.6,0.5265,both,matched
+India_004949,2,linear_crack,166.7,398.4,377.7,611.5,0.3939,model_only,"same place, same class"
+India_004949,3,linear_crack,69.5,391.8,349.9,629.5,0.3809,model_only,"overlaps, same class"
+India_004987,1,alligator_crack,118.3,427.3,720.0,619.2,0.4818,model_only,"overlaps, same class"
+India_005016,1,pothole,276.1,536.6,410.6,600.6,0.4878,model_only,"overlaps, same class"
+India_005016,2,pothole,599.2,578.0,720.0,720.0,0.4259,both,matched
+India_005086,1,linear_crack,386.0,531.4,446.5,703.6,0.3426,both,matched
+India_005088,1,pothole,359.9,466.0,458.9,555.8,0.3021,both,matched
+India_005133,1,alligator_crack,412.9,544.8,587.7,698.0,0.3225,both,matched
+India_005135,1,pothole,471.1,452.4,720.0,577.4,0.3521,model_only,"overlaps, same class"
+India_005151,1,alligator_crack,0.0,470.1,667.2,707.6,0.6389,both,matched
+India_005163,1,pothole,86.8,611.8,308.4,720.0,0.365,both,matched
+India_005163,2,linear_crack,442.1,563.4,494.7,720.0,0.3062,model_only,"overlaps, other class"
+India_005210,1,alligator_crack,97.2,482.1,720.0,705.3,0.622,both,matched
+India_005247,1,alligator_crack,0.0,445.6,556.9,698.4,0.6174,both,matched
+India_005247,2,pothole,314.2,593.7,407.2,659.0,0.5205,both,matched
+India_005316,1,alligator_crack,95.7,464.2,720.0,712.4,0.7723,both,matched
+India_005348,1,alligator_crack,149.2,490.8,243.3,567.2,0.488,model_only,"overlaps, other class"
+India_005348,2,pothole,184.6,507.5,226.9,535.6,0.4095,model_only,"same place, same class"
+India_005348,3,pothole,178.4,504.5,232.1,544.9,0.3097,both,matched
+India_005420,1,pothole,25.1,540.3,122.1,594.8,0.3447,model_only,"overlaps, same class"
+India_005420,2,pothole,305.4,425.5,355.9,455.5,0.334,both,matched
+India_005439,1,pothole,379.6,323.4,469.5,359.7,0.5732,both,matched
+India_005439,2,pothole,110.7,440.3,303.8,545.5,0.5193,both,matched
+India_005486,1,alligator_crack,484.8,457.2,720.0,688.3,0.6334,both,matched
+India_005490,1,pothole,426.9,673.8,527.1,719.9,0.4957,both,matched
+India_005490,2,pothole,295.2,684.0,351.1,711.3,0.386,model_only,"overlaps, same class"
+India_005496,1,pothole,213.2,576.7,719.0,719.4,0.3386,model_only,"overlaps, same class"
+India_005589,1,linear_crack,538.5,499.5,633.7,613.9,0.5375,model_only,nothing there
+India_005589,2,pothole,493.0,437.4,532.9,461.8,0.4499,model_only,nothing there
+India_005611,1,pothole,414.5,483.3,542.6,533.1,0.68,both,matched
+India_005611,2,pothole,295.5,539.4,392.0,595.8,0.5886,both,matched
+India_005611,3,pothole,514.5,580.7,670.3,681.8,0.3611,both,matched
+India_005611,4,pothole,569.8,542.1,642.4,584.7,0.3149,both,matched
+India_005619,1,linear_crack,272.4,464.8,367.4,667.8,0.6702,both,matched
+India_005619,2,alligator_crack,54.4,501.6,720.0,700.6,0.5525,both,matched
+India_005680,1,alligator_crack,1.0,442.6,612.1,664.1,0.6829,both,matched
+India_005704,1,pothole,362.0,421.3,451.0,460.8,0.6112,both,matched
+India_005706,1,linear_crack,191.6,389.1,347.2,707.8,0.4073,both,matched
+India_005777,1,pothole,301.9,673.1,339.9,703.4,0.4035,both,matched
+India_005810,1,alligator_crack,61.6,493.8,689.3,720.0,0.5254,both,matched
+India_005820,1,pothole,296.1,472.8,542.1,671.3,0.416,model_only,nothing there
+India_005844,1,linear_crack,218.7,484.1,373.2,707.8,0.5191,model_only,nothing there
+India_005844,2,linear_crack,512.7,580.5,586.6,680.9,0.5096,both,matched
+India_005871,1,linear_crack,226.3,468.6,284.3,612.2,0.4432,model_only,"overlaps, other class"
+India_005938,1,pothole,244.7,327.4,400.5,386.3,0.5282,both,matched
+India_005994,1,alligator_crack,74.9,471.4,720.0,682.5,0.6272,both,matched
+India_006020,1,linear_crack,224.7,481.6,298.7,657.0,0.4905,model_only,"overlaps, same class"
+India_006032,1,pothole,373.2,436.9,425.4,480.0,0.4829,model_only,nothing there
+India_006062,1,alligator_crack,0.0,542.3,646.6,720.0,0.6601,both,matched
+India_006093,1,linear_crack,325.4,529.0,361.5,614.0,0.319,model_only,nothing there
+India_006106,1,alligator_crack,495.7,543.6,719.6,719.2,0.3809,model_only,nothing there
+India_006128,1,alligator_crack,237.6,467.4,697.5,706.1,0.6635,both,matched
+India_006148,1,pothole,137.8,414.2,285.6,477.4,0.4303,model_only,"overlaps, same class"
+India_006202,1,alligator_crack,0.0,423.4,692.7,707.9,0.5141,model_only,"same place, same class"
+India_006202,2,alligator_crack,29.6,430.1,607.2,659.5,0.3405,both,matched
+India_006202,3,pothole,0.8,623.1,165.5,720.0,0.3266,both,matched
+India_006248,1,pothole,222.2,467.0,484.8,554.3,0.3541,both,matched
+India_006248,2,pothole,398.1,412.6,482.0,467.9,0.3069,both,matched
+India_006269,1,alligator_crack,142.6,357.1,573.1,711.0,0.435,both,matched
+India_006269,2,pothole,260.7,312.7,316.6,356.5,0.3621,model_only,nothing there
+India_006269,3,pothole,268.5,319.0,314.6,354.4,0.3375,model_only,nothing there
+India_006322,1,pothole,345.0,410.4,454.6,474.1,0.6774,both,matched
+India_006362,1,alligator_crack,0.0,457.4,594.5,716.0,0.7022,both,matched
+India_006362,2,pothole,122.1,504.5,180.8,536.9,0.6712,both,matched
+India_006362,3,pothole,52.0,530.2,115.4,563.1,0.4737,both,matched
+India_006363,1,alligator_crack,13.4,496.2,670.3,704.0,0.5347,both,matched
+India_006378,1,pothole,345.6,429.9,463.4,479.7,0.5641,both,matched
+India_006378,2,linear_crack,446.1,517.4,490.8,658.8,0.4662,both,matched
+India_006395,1,alligator_crack,0.0,442.2,351.9,644.9,0.4968,both,matched
+India_006395,2,alligator_crack,0.0,444.2,309.2,717.9,0.337,model_only,"same place, same class"
+India_006463,1,linear_crack,519.2,491.3,632.1,614.1,0.4243,model_only,nothing there
+India_006519,1,linear_crack,466.4,568.1,509.1,645.9,0.3647,model_only,nothing there
+India_006580,1,pothole,204.2,498.2,268.7,537.9,0.7208,both,matched
+India_006580,2,alligator_crack,80.6,502.9,559.2,673.0,0.6354,both,matched
+India_006607,1,linear_crack,65.6,477.9,337.3,720.0,0.4324,both,matched
+India_006607,2,linear_crack,353.8,511.1,400.6,674.4,0.4261,model_only,"overlaps, same class"
+India_006607,3,linear_crack,590.9,631.2,640.2,690.0,0.3135,model_only,"overlaps, other class"
+India_006614,1,pothole,441.3,541.3,515.7,577.1,0.6914,both,matched
+India_006614,2,pothole,250.1,433.7,327.9,477.0,0.3687,both,matched
+India_006614,3,alligator_crack,352.9,477.1,710.3,638.0,0.3633,model_only,"overlaps, same class"
+India_006614,4,alligator_crack,222.9,460.5,693.8,645.7,0.3029,model_only,"overlaps, same class"
+India_006692,1,alligator_crack,18.6,442.8,587.7,687.8,0.7914,both,matched
+India_006794,1,pothole,156.6,496.6,298.3,555.8,0.5984,both,matched
+India_006794,2,pothole,84.8,555.2,138.1,588.4,0.4003,both,matched
+India_006794,3,pothole,407.0,392.4,458.7,423.4,0.3926,model_only,nothing there
+India_006822,1,alligator_crack,281.8,456.3,619.3,648.8,0.5022,both,matched
+India_006822,2,alligator_crack,458.5,483.2,604.8,636.9,0.4,model_only,"overlaps, same class"
+India_006938,1,pothole,245.0,515.4,360.7,590.3,0.41,model_only,"overlaps, same class"
+India_006938,2,pothole,297.6,520.1,355.5,587.2,0.3656,both,matched
+India_006938,3,linear_crack,239.9,558.0,318.0,693.6,0.361,both,matched
+India_006938,4,linear_crack,332.9,448.2,393.4,539.5,0.3556,model_only,"overlaps, same class"
+India_006938,5,linear_crack,239.4,583.2,297.4,694.8,0.3173,model_only,"same place, same class"
+India_006968,1,alligator_crack,1.6,467.3,690.2,666.5,0.6037,model_only,"overlaps, same class"
+India_006995,1,alligator_crack,0.0,504.1,371.9,720.0,0.5228,both,matched
+India_006995,2,pothole,348.2,438.8,398.9,460.5,0.389,model_only,nothing there
+India_007001,1,linear_crack,353.3,537.7,401.9,686.4,0.4541,both,matched
+India_007066,1,pothole,165.4,435.9,376.4,520.6,0.7255,both,matched
+India_007066,2,pothole,365.3,426.1,452.8,467.0,0.6531,both,matched
+India_007171,1,alligator_crack,67.6,450.9,568.4,710.7,0.587,model_only,"overlaps, same class"
+India_007171,2,alligator_crack,407.6,490.7,577.5,699.6,0.44,both,matched
+India_007172,1,alligator_crack,74.6,491.5,406.0,705.8,0.4446,model_only,"overlaps, same class"
+India_007194,1,alligator_crack,501.3,528.5,720.0,716.0,0.4555,both,matched
+India_007213,1,alligator_crack,199.3,494.1,683.5,719.0,0.6942,both,matched
+India_007226,1,pothole,215.4,534.1,324.5,601.4,0.3046,both,matched
+India_007231,1,alligator_crack,87.0,541.6,687.7,715.7,0.5701,model_only,"overlaps, same class"
+India_007308,1,pothole,480.5,445.2,565.9,480.1,0.5993,both,matched
+India_007308,2,pothole,217.0,471.6,301.5,524.6,0.559,model_only,"overlaps, same class"
+India_007308,3,linear_crack,210.4,400.1,408.8,559.9,0.5265,model_only,"overlaps, same class"
+India_007308,4,pothole,291.6,498.8,361.2,535.7,0.4901,both,matched
+India_007308,5,alligator_crack,0.0,465.0,353.5,714.7,0.486,both,matched
+India_007308,6,pothole,136.1,504.2,218.8,546.5,0.4763,both,matched
+India_007308,7,pothole,272.9,405.3,338.6,446.2,0.3479,model_only,nothing there
+India_007308,8,alligator_crack,1.7,445.1,377.2,662.2,0.3302,model_only,"same place, same class"
+India_007368,1,alligator_crack,222.4,503.1,631.6,669.8,0.6719,both,matched
+India_007398,1,alligator_crack,182.4,540.0,479.7,697.1,0.7033,both,matched
+India_007464,1,pothole,394.7,599.8,528.4,699.6,0.4502,model_only,"overlaps, same class"
+India_007539,1,alligator_crack,518.0,512.3,720.0,687.2,0.5559,both,matched
+India_007604,1,pothole,314.6,606.9,439.3,717.6,0.6027,both,matched
+India_007604,2,alligator_crack,305.2,450.9,688.0,720.0,0.5671,model_only,"overlaps, other class"
+India_007604,3,pothole,388.6,388.3,421.7,409.7,0.5365,model_only,"overlaps, same class"
+India_007604,4,pothole,446.7,385.8,495.7,420.7,0.3269,both,matched
+India_007667,1,alligator_crack,39.3,505.1,651.2,710.3,0.7874,both,matched
+India_007697,1,pothole,442.8,364.3,719.8,521.1,0.5826,both,matched
+India_007697,2,pothole,0.8,354.8,376.4,547.4,0.4576,model_only,"overlaps, same class"
+India_007697,3,pothole,0.0,362.5,361.9,623.9,0.4528,model_only,"overlaps, same class"
+India_007704,1,alligator_crack,0.0,511.7,574.4,717.4,0.7521,both,matched
+India_007706,1,alligator_crack,383.3,440.6,540.4,604.1,0.6343,both,matched
+India_007706,2,alligator_crack,0.4,465.3,347.0,712.0,0.3948,model_only,"same place, same class"
+India_007706,3,alligator_crack,1.5,443.9,393.0,658.1,0.3221,both,matched
+India_007745,1,linear_crack,409.0,457.0,452.2,609.9,0.58,both,matched
+India_007745,2,linear_crack,500.4,462.6,606.8,620.8,0.5591,both,matched
+India_007745,3,pothole,274.5,391.6,361.1,431.4,0.5511,both,matched
+India_007745,4,alligator_crack,497.0,460.3,618.0,622.0,0.3121,model_only,"same place, other class"
+India_007761,1,alligator_crack,18.1,416.0,588.6,647.8,0.7565,both,matched
+India_007810,1,pothole,232.3,532.1,279.3,562.3,0.5512,both,matched
+India_007810,2,alligator_crack,395.4,489.4,615.6,654.4,0.4954,model_only,"same place, other class"
+India_007831,1,linear_crack,110.6,475.5,140.8,514.5,0.4767,both,matched
+India_007884,1,alligator_crack,155.5,501.6,719.5,693.7,0.5508,both,matched
+India_007895,1,alligator_crack,263.3,430.5,620.7,649.2,0.3635,model_only,nothing there
+India_007972,1,pothole,139.3,451.0,334.1,576.6,0.4944,both,matched
+India_007972,2,pothole,378.7,550.0,461.9,612.5,0.3054,both,matched
+India_007974,1,pothole,444.8,543.4,512.8,583.3,0.8096,both,matched
+India_007974,2,pothole,264.4,488.1,315.4,518.6,0.5085,both,matched
+India_007974,3,linear_crack,407.7,571.3,454.1,668.5,0.4124,both,matched
+India_007974,4,linear_crack,402.9,535.5,453.2,671.3,0.3463,model_only,"same place, same class"
+India_007974,5,alligator_crack,201.7,489.0,413.7,578.7,0.3216,model_only,"overlaps, same class"
+India_007981,1,linear_crack,353.1,515.7,383.7,570.2,0.4366,both,matched
+India_007991,1,alligator_crack,341.5,435.2,505.9,597.8,0.4162,model_only,"same place, same class"
+India_007991,2,alligator_crack,267.8,412.6,507.2,607.2,0.3697,both,matched
+India_007998,1,alligator_crack,410.3,498.3,564.5,619.6,0.5435,both,matched
+India_007998,2,alligator_crack,5.6,421.4,395.6,648.9,0.4743,both,matched
+India_007999,1,alligator_crack,8.4,465.9,643.7,686.4,0.7659,both,matched
+India_008017,1,linear_crack,425.8,455.0,613.2,672.4,0.5312,both,matched
+India_008017,2,linear_crack,307.3,433.8,381.3,543.1,0.4626,model_only,"overlaps, same class"
+India_008017,3,alligator_crack,266.2,555.8,610.3,672.8,0.3836,both,matched
+India_008037,1,alligator_crack,23.1,524.4,597.5,719.6,0.6317,model_only,"overlaps, same class"
+India_008068,1,alligator_crack,286.4,542.2,719.4,719.9,0.5637,both,matched
+India_008070,1,alligator_crack,416.3,446.2,606.6,615.6,0.4582,both,matched
+India_008070,2,alligator_crack,268.3,505.2,434.8,615.8,0.3596,model_only,"overlaps, other class"
+India_008103,1,alligator_crack,19.9,473.0,665.2,675.7,0.6513,both,matched
+India_008154,1,pothole,251.7,628.3,417.8,719.9,0.3249,both,matched
+India_008190,1,alligator_crack,137.6,557.1,720.0,719.9,0.5155,both,matched
+India_008263,1,pothole,188.9,260.2,331.9,379.6,0.3431,model_only,"overlaps, same class"
+India_008263,2,pothole,581.1,239.3,640.9,270.9,0.3289,both,matched
+India_008301,1,alligator_crack,314.8,525.3,397.4,659.0,0.5854,both,matched
+India_008301,2,linear_crack,409.0,540.1,441.1,631.7,0.575,both,matched
+India_008301,3,pothole,9.4,490.9,130.6,538.3,0.5315,both,matched
+India_008301,4,pothole,283.8,494.3,369.0,534.3,0.452,model_only,"overlaps, same class"
+India_008317,1,pothole,361.6,479.8,565.1,558.0,0.6853,both,matched
+India_008317,2,pothole,0.0,578.9,212.3,682.5,0.469,both,matched
+India_008345,1,alligator_crack,153.4,528.9,559.0,707.0,0.4987,model_only,nothing there
+India_008359,1,alligator_crack,335.1,533.6,515.8,719.0,0.3947,both,matched
+India_008435,1,linear_crack,310.5,451.2,396.9,644.6,0.4717,both,matched
+India_008486,1,alligator_crack,376.5,552.4,681.1,720.0,0.4354,model_only,"overlaps, same class"
+India_008548,1,pothole,0.3,485.5,360.2,717.0,0.7713,both,matched
+India_008558,1,alligator_crack,177.8,471.2,720.0,659.8,0.5864,both,matched
+India_008609,1,pothole,0.0,450.1,400.4,689.9,0.6664,model_only,"overlaps, same class"
+India_008649,1,linear_crack,296.8,492.1,403.7,673.8,0.4998,both,matched
+India_008703,1,pothole,284.5,477.1,379.0,514.1,0.5695,both,matched
+India_008703,2,pothole,470.3,530.4,720.0,669.9,0.4687,both,matched
+India_008703,3,pothole,473.7,555.0,595.7,655.1,0.4252,both,matched
+India_008762,1,pothole,107.0,489.0,441.5,632.1,0.3997,model_only,"overlaps, same class"
+India_008772,1,linear_crack,160.9,533.5,266.0,665.0,0.3483,both,matched
+India_008772,2,alligator_crack,446.2,485.9,655.4,644.2,0.3359,model_only,"overlaps, same class"
+India_008772,3,pothole,273.7,589.3,299.5,621.3,0.3057,both,matched
+India_008780,1,alligator_crack,346.5,400.1,677.1,553.4,0.4528,both,matched
+India_008798,1,alligator_crack,3.2,530.8,637.6,719.9,0.7095,both,matched
+India_008800,1,alligator_crack,28.9,494.5,714.9,687.7,0.658,both,matched
+India_008800,2,linear_crack,438.5,485.1,585.3,673.4,0.3257,model_only,"overlaps, other class"
+India_008809,1,linear_crack,445.2,516.6,475.6,595.3,0.6915,both,matched
+India_008826,1,pothole,142.2,651.0,267.9,719.7,0.7337,both,matched
+India_008826,2,pothole,366.7,602.9,443.7,648.5,0.7085,both,matched
+India_008826,3,pothole,298.6,522.7,351.9,554.1,0.5743,both,matched
+India_008826,4,pothole,165.8,484.8,213.8,515.9,0.3923,both,matched
+India_008826,5,pothole,101.6,478.2,222.8,540.3,0.3793,model_only,"overlaps, same class"
+India_008826,6,pothole,463.7,586.3,511.4,652.0,0.3224,model_only,"overlaps, same class"
+India_008846,1,alligator_crack,5.6,516.5,544.5,720.0,0.5425,both,matched
+India_008881,1,alligator_crack,458.7,471.3,644.6,600.8,0.5127,both,matched
+India_008881,2,pothole,285.4,560.1,341.5,596.4,0.382,model_only,nothing there
+India_008881,3,linear_crack,92.3,556.3,269.6,718.5,0.3716,model_only,"same place, other class"
+India_008881,4,pothole,53.0,485.5,133.9,520.0,0.3114,both,matched
+India_008881,5,linear_crack,0.0,505.8,209.4,633.1,0.3102,both,matched
+India_008886,1,alligator_crack,233.1,483.1,590.0,683.0,0.4721,both,matched
+India_008927,1,pothole,0.0,458.0,396.1,718.9,0.3929,model_only,"overlaps, other class"
+India_008927,2,pothole,510.8,487.1,715.0,626.0,0.3748,both,matched
+India_008948,1,pothole,397.2,640.8,493.7,699.8,0.7393,both,matched
+India_008948,2,pothole,520.1,526.6,570.4,564.0,0.507,model_only,nothing there
+India_008948,3,alligator_crack,523.7,646.3,720.0,719.5,0.4468,model_only,"same place, other class"
+India_008948,4,pothole,541.0,652.8,720.0,719.9,0.3116,both,matched
+India_008971,1,alligator_crack,64.8,427.9,465.1,720.0,0.4649,both,matched
+India_008976,1,linear_crack,354.8,594.8,386.1,681.1,0.5492,both,matched
+India_008976,2,linear_crack,40.8,476.1,335.2,720.0,0.4168,both,matched
+India_008982,1,alligator_crack,98.3,197.6,720.0,666.0,0.6515,both,matched
+India_008982,2,alligator_crack,30.2,217.4,686.3,596.9,0.4577,model_only,"same place, same class"
+India_008993,1,alligator_crack,168.2,482.3,713.8,687.5,0.7356,both,matched
+India_009001,1,alligator_crack,0.0,531.1,611.4,719.6,0.5948,model_only,"overlaps, same class"
+India_009001,2,pothole,0.0,595.9,41.3,676.2,0.4012,both,matched
+India_009002,1,linear_crack,161.1,397.2,390.2,619.3,0.7918,model_only,"overlaps, same class"
+India_009017,1,pothole,313.7,483.5,450.4,544.1,0.7363,both,matched
+India_009017,2,pothole,0.0,479.9,145.5,560.5,0.5073,both,matched
+India_009017,3,pothole,282.6,422.5,362.5,458.4,0.3772,both,matched
+India_009122,1,pothole,292.3,532.4,331.1,560.8,0.4477,both,matched
+India_009123,1,pothole,611.7,588.1,684.0,650.3,0.4875,model_only,"overlaps, same class"
+India_009123,2,alligator_crack,440.3,475.6,719.8,669.9,0.4241,model_only,"overlaps, other class"
+India_009148,1,pothole,106.5,618.8,177.5,663.0,0.7078,both,matched
+India_009148,2,pothole,316.2,540.2,402.2,580.5,0.6993,both,matched
+India_009148,3,linear_crack,416.7,485.5,475.8,630.0,0.6468,both,matched
+India_009148,4,pothole,410.1,405.4,455.9,429.6,0.4875,model_only,"overlaps, same class"
+India_009148,5,linear_crack,93.9,489.9,317.9,595.4,0.3811,model_only,"overlaps, same class"
+India_009148,6,linear_crack,92.9,501.2,260.3,600.6,0.361,model_only,"overlaps, same class"
+India_009148,7,pothole,249.0,486.3,314.2,519.3,0.3293,both,matched
+India_009268,1,pothole,267.3,276.1,338.4,312.6,0.3718,model_only,"overlaps, same class"
+India_009268,2,alligator_crack,3.6,381.0,577.5,720.0,0.3108,model_only,"overlaps, same class"
+India_009339,1,alligator_crack,195.5,391.8,720.0,719.2,0.6563,both,matched
+India_009421,1,alligator_crack,184.8,464.0,720.0,704.9,0.8343,both,matched
+India_009437,1,pothole,439.6,487.8,594.3,545.1,0.5543,model_only,nothing there
+India_009478,1,pothole,383.7,508.3,429.8,528.7,0.5333,both,matched
+India_009478,2,alligator_crack,441.4,521.6,626.8,649.2,0.4348,both,matched
+India_009478,3,linear_crack,438.7,531.6,507.1,652.1,0.3831,model_only,"overlaps, other class"
+India_009478,4,linear_crack,416.6,517.0,508.9,645.0,0.3505,model_only,"overlaps, other class"
+India_009541,1,alligator_crack,199.1,465.9,718.7,711.0,0.8044,both,matched
+India_009559,1,linear_crack,442.8,642.6,488.7,710.7,0.3177,model_only,nothing there
+India_009568,1,alligator_crack,0.2,416.4,644.7,621.6,0.6602,both,matched
+India_009607,1,alligator_crack,146.4,461.0,625.5,647.3,0.4029,model_only,"overlaps, same class"
+India_009618,1,linear_crack,375.7,478.6,484.3,688.0,0.7354,both,matched
+India_009618,2,alligator_crack,233.7,540.4,489.4,694.6,0.534,both,matched
+India_009692,1,linear_crack,383.7,437.0,440.0,539.5,0.5205,model_only,nothing there
+India_009719,1,alligator_crack,232.0,449.4,624.6,665.3,0.5005,both,matched
+India_009719,2,alligator_crack,12.7,445.1,663.7,678.3,0.4031,model_only,"overlaps, same class"
+India_009725,1,alligator_crack,30.2,438.8,546.5,623.7,0.3881,both,matched
+India_009725,2,pothole,376.0,410.7,410.7,435.8,0.3873,both,matched
+India_009750,1,pothole,158.4,387.3,193.9,414.6,0.36,model_only,nothing there
+India_009755,1,alligator_crack,103.5,510.9,606.7,704.3,0.6432,both,matched
+India_009785,1,pothole,325.6,428.7,411.1,468.8,0.5707,both,matched
+India_009785,2,linear_crack,0.0,449.6,254.9,684.0,0.3491,both,matched
+India_009847,1,linear_crack,495.0,396.1,636.3,676.2,0.3134,both,matched

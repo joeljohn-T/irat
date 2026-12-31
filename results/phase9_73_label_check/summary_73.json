@@ -1,0 +1,91 @@
+{
+  "script": "73",
+  "label": "Measured",
+  "split_sha256": "ce7bd7818deff77b11bbc0708d2cf8f9639adf8df18cbdaa342def71294212b9",
+  "val_images": 770,
+  "val_labels": 725,
+  "photos_without_labels": 439,
+  "photos": 120,
+  "photo_labels": 110,
+  "boxes": 135,
+  "map50": 47.53,
+  "conf": 0.3,
+  "match_iou": 0.5,
+  "counts": [
+    {
+      "source": "both",
+      "class": "linear_crack",
+      "boxes": 46
+    },
+    {
+      "source": "both",
+      "class": "alligator_crack",
+      "boxes": 117
+    },
+    {
+      "source": "both",
+      "class": "pothole",
+      "boxes": 124
+    },
+    {
+      "source": "model_only",
+      "class": "linear_crack",
+      "boxes": 42
+    },
+    {
+      "source": "model_only",
+      "class": "alligator_crack",
+      "boxes": 52
+    },
+    {
+      "source": "model_only",
+      "class": "pothole",
+      "boxes": 70
+    },
+    {
+      "source": "label_only",
+      "class": "linear_crack",
+      "boxes": 137
+    },
+    {
+      "source": "label_only",
+      "class": "alligator_crack",
+      "boxes": 91
+    },
+    {
+      "source": "label_only",
+      "class": "pothole",
+      "boxes": 210
+    }
+  ],
+  "kinds": {
+    "model_only": {
+      "same place, same class": 18,
+      "same place, other class": 8,
+      "overlaps, same class": 77,
+      "overlaps, other class": 14,
+      "nothing there": 47
+    },
+    "label_only": {
+      "same place, same class": 1,
+      "same place, other class": 7,
+      "overlaps, same class": 78,
+      "overlaps, other class": 43,
+      "nothing there": 309
+    }
+  },
+  "flags": {
+    "two names": 6
+  },
+  "other_codes": {
+    "D44": 92,
+    "D11": 3,
+    "D01": 10,
+    "D43": 2
+  },
+  "sample_seed": 73,
+  "ultralytics": "8.4.26",
+  "opencv": "4.14.0",
+  "minutes": 11.7,
+  "problems": []
+}
