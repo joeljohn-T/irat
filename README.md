@@ -40,6 +40,8 @@ Every result has a label. **Measured** means computed from real data. **Simulate
 | Result | Label |
 |---|---|
 | mAP@0.5 on 772 test images: YOLOv8s 45.6, YOLO11s 45.8, RT-DETR-l 47.3. **These scores are likely too high for new roads:** at least 63% of the test images (487 of 772) show a stretch of road that is also in training | Measured |
+| Training on road that is also in the test images raises mAP@0.5 by about 2.5 points (95% interval 0.3 to 4.8). Training sets with and without such images, 3,522 images each, were compared in two runs. The gain is clear only for alligator cracks, and no gain was found for potholes | Measured |
+| About 7% to 14% of the validation labels are wrong. In 120 random photos, 8 of 110 labels were wrong, 5 damaged places had no label and 28 labels could not be judged from the photo. A separate blind check gave the 14% | Measured by eye, one judge, no second check |
 | YOLO11s was chosen for its speed: 54 images a second against 14 for RT-DETR-l on a Tesla T4 | Measured |
 | On ordinary roads, one drive past finds 62% of the clear potholes (36 of 58). Boxes at random moments would match 32% | Measured |
 | False alarms: 0.7 per km on good roads, 12.1 per km on worn roads | Measured |
@@ -83,7 +85,7 @@ The last two results hold if the photo checker's mistakes are random. If one spo
 
 ## What to keep in mind
 - The software, detection tests, complaints, repair costs and census data are real. The bus passes, the crews and the potholes on the city map are simulated.
-- The detector's train, validation and test images were split at random. No image file is in two parts, but many test images show road that is also in training, as noted beside the mAP scores. By how much this raises the scores is not known.
+- The detector's train, validation and test images were split at random. No image file is in two parts, but many test images show road that is also in training, as noted beside the mAP scores. A test made after the scores were known put the gain at about 2.5 points. It used smaller training sets, so it must not be subtracted from the scores above.
 - The drive-past, false alarm and tracking results come from a different dataset, road video from Bangladesh, so that overlap does not affect them.
 - The repair plan is a test on the city's 2022 pothole list. The city had already marked 34% of the picked potholes as done.
 - The prediction is about complaints, not potholes. Places that complain less look better than they are.
@@ -132,7 +134,7 @@ This installs everything the scripts use, PyTorch included, so it is a large dow
 | Scripts | Step |
 |---|---|
 | `00` to `02` | Check the setup, get the data, build the ward table |
-| `kaggle/03` to `05`, `71`, `71b` | Retest the earlier detector, train and compare new ones, check the image split |
+| `kaggle/03` to `05`, `71` to `73` | Retest the earlier detector, train and compare new ones, check the image split and the labels |
 | `06`, `06b`, `16`, `58`, `59`, `62`, `kaggle/06a` to `06f`, `54` | Track potholes in video, measure hits and false alarms |
 | `08`, `09`, `kaggle/07`, `09a` | Pothole size against real depth |
 | `10` to `13b`, `68`, `kaggle/11` to `15b` | Camera with motion sensor |
@@ -141,7 +143,7 @@ This installs everything the scripts use, PyTorch included, so it is a large dow
 | `23` to `30`, `66`, `kaggle/28` | Chicago and weather data, prediction models, test on Bengaluru |
 | `31` to `34` | Repair costs, crash data, rankings and repair plan |
 | `35` to `40`, `64`, `70` | Fairness: ward data, measured gaps, simulated complaints, tests, bus coverage |
-| `42` to `51`, `65`, `69` | Dashboard, demo drives and checks of the numbers it shows |
+| `42` to `51`, `65`, `69`, `74` | Dashboard, demo drives and checks of the numbers it shows |
 
 Road videos, model weights and large downloads are not included, because of their size or their licence. Many of the numbered scripts need those files, so they do not all run from a fresh copy.
 

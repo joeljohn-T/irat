@@ -143,3 +143,28 @@ def test_every_script_group_in_the_readme_exists():
     assert len(names) > 40
     for n in names:
         assert n.replace("kaggle/", "") in laptop | kaggle, n
+
+
+def test_the_effect_of_shared_roads():
+    g = table("phase9_72_road_effect/gaps_72.csv").set_index("group").loc["all test images"]
+    row = line_with("Training on road that is also in the test images")
+    assert g["low"] > 0 and f"by about {g['gap']:.1f} points (95% interval {g['low']:.1f} to {g['high']:.1f})" in row
+    said(f"put the gain at about {g['gap']:.1f} points")
+    s = table("phase9_72_road_effect/scores_72.csv")
+    s = s[s["weights"] == "best"]
+    size = json.loads((ROOT / "results" / "phase9_72_road_effect" / "summary_72.json").read_text())["train_sets"]
+    assert {x["images"] for x in size} == {3522} and len({x["seed"] for x in size}) == 2 and "3,522 images" in row and "compared in two runs" in row
+    mean = s.groupby("train_set")[["ap50_alligator_crack", "ap50_pothole"]].mean()
+    more = mean.loc["random"] - mean.loc["separated"]
+    assert more["ap50_alligator_crack"] > 0 > more["ap50_pothole"]
+    assert "raises the scores is not known" not in README
+
+
+def test_the_label_check():
+    r = json.loads((ROOT / "results" / "phase9_73_label_check" / "result_73.json").read_text())
+    a, blind = r["rates"]["all"], r["blind_wrong_labels"]["wrong_share"]
+    row = line_with("of the validation labels are wrong")
+    assert f"About {a['wrong_share']:.0%} to {blind:.0%} of the validation labels" in row and f"gave the {blind:.0%}" in row
+    photos = json.loads((ROOT / "results" / "phase9_73_label_check" / "summary_73.json").read_text())["photos"]
+    assert f"In {photos} random photos, {a['wrong']} of {a['labels']} labels were wrong, {a['missing']} damaged places had no label and {a['unsure']} labels could not be judged" in row
+    assert "one judge" in row

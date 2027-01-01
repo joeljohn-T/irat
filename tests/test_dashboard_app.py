@@ -24,7 +24,7 @@ from irat import visual as V
 VIEWS = ["overview", "demo", "city_map", "predict", "decide", "fairness", "evidence"]
 ALL_VIEWS = VIEWS[:1] + ["compare", "potholes", "route"] + VIEWS[1:2] + ["replay"] + VIEWS[2:]
 APP_FILES = [ROOT / "app" / "dashboard.py", ROOT / "app" / "common.py"] + [ROOT / "app" / "views" / f"{v}.py" for v in ALL_VIEWS]
-CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", ROOT / "irat" / "page_facts.py", ROOT / "scripts" / "69_page_facts.py", ROOT / "tests" / "test_page_facts.py", ROOT / "scripts" / "70_bus_coverage.py", ROOT / "tests" / "test_bus_coverage.py", ROOT / "tests" / "test_fresh_copy.py", ROOT / "tests" / "test_readme_numbers.py", Path(__file__)]
+CODE_FILES = APP_FILES + [ROOT / "irat" / "dash.py", ROOT / "irat" / "dashfig.py", ROOT / "irat" / "visual.py", ROOT / "irat" / "replay.py", ROOT / "irat" / "clips.py", ROOT / "irat" / "route.py", ROOT / "irat" / "compare.py", ROOT / "scripts" / "50_minor_vs_major.py", ROOT / "irat" / "checks.py", ROOT / "scripts" / "51_claim_checks.py", ROOT / "scripts" / "49_bangladesh_demo.py", ROOT / "scripts" / "48_pothole_clips.py", ROOT / "scripts" / "47a_visual_check.py", ROOT / "irat" / "page_facts.py", ROOT / "scripts" / "69_page_facts.py", ROOT / "tests" / "test_page_facts.py", ROOT / "scripts" / "70_bus_coverage.py", ROOT / "tests" / "test_bus_coverage.py", ROOT / "tests" / "test_fresh_copy.py", ROOT / "tests" / "test_readme_numbers.py", ROOT / "irat" / "checked_map.py", ROOT / "scripts" / "74_checked_map_year.py", ROOT / "tests" / "test_checked_map.py", Path(__file__)]
 HAVE_BUNDLE = not D.missing_files() and (D.bundle_root() / "tables" / "phase7_tests_39.csv").exists()
 HAVE_DEMO = HAVE_BUNDLE and (D.bundle_root() / "tables" / "demo_tracks_45.csv").exists()
 need_bundle = pytest.mark.skipif(not HAVE_BUNDLE, reason="the dashboard bundle is not built; run scripts/46_dashboard_bundle.py")
@@ -727,9 +727,11 @@ def test_controls_work_on_every_page_that_has_them():
     for day in (0, 364):
         at.slider[0].set_value(day).run()
         assert not at.exception
-    at.radio[0].set_value("Belief").run()
-    assert not at.exception
     at.checkbox[1].check().run()
+    assert not at.exception
+    at.radio(key="which_map").set_value("First map, good roads").run()
+    assert not at.exception
+    at.radio(key="cell_colour").set_value("Belief").run()
     assert not at.exception
     at = AppTest.from_file(str(ROOT / "app" / "views" / "predict.py"), default_timeout=90).run()
     for r in at.radio:

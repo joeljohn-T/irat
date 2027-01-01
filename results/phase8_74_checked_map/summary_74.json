@@ -1,0 +1,15 @@
+{
+  "script": "74",
+  "label": "Simulated",
+  "seed": 321,
+  "case": "W50",
+  "setting": "locked",
+  "mistakes": "random",
+  "cells": 4166,
+  "days": 365,
+  "found_share": 0.7049868598560918,
+  "false_share": 0.06646487781388216,
+  "fa_cell_days": 16425,
+  "flagged_cell_days": 626288,
+  "problems": []
+}

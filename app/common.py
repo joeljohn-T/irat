@@ -9,6 +9,7 @@ if str(ROOT) not in sys.path:
 import pandas as pd
 import streamlit as st
 
+from irat import checked_map as M
 from irat import clips as P
 from irat import compare as V
 from irat import config as C
@@ -93,8 +94,8 @@ def page_facts():
     return saved_json("phase8_69_page_facts/summary_69.json")
 
 
-def fair_table():
-    fixed_table(D.fair_frame(fair_test()), "Simulated", "Every method set to about the same number of false alarms. Average of 20 simulated years, not the same years as the first test. "
+def fair_table(map_name=D.FAIR_NAMES["map"]):
+    fixed_table(D.fair_frame(fair_test()).replace({"Method": {D.FAIR_NAMES["map"]: map_name}}), "Simulated", "Every method set to about the same number of false alarms. Average of 20 simulated years, not the same years as the first test. "
                 "The simple rule flags a cell when enough of the recent passes saw a pothole: 2 passes and 30% of all passes in 14 days, or 2 passes and 25% in 3 days. Only potholes a bus can see are counted. Lower is better, but a method that flags very little also has few flag changes.",
                 formats={"False alarm cell-days": "int", "Potholes never found (%)": "dec1", "Repaired cells never cleared (%)": "dec1", "Pothole cell-days not flagged (%)": "dec1", "Flag changes per cell per year": "dec1"})
 
@@ -121,6 +122,18 @@ def old_flags():
 @st.cache_resource(show_spinner=False)
 def new_flags():
     return D.frozen(posterior()[1] >= C.MATCH_FA_THRESHOLD)
+
+
+@st.cache_resource(show_spinner=False)
+def checked_codes():
+    return D.frozen(M.from_table(D.read_result(f"{M.RESULTS.name}/{M.YEAR}"), table("city/map_cells_101_P2.csv")["cell"].tolist()))
+
+
+def checked_year():
+    name = f"{M.RESULTS.name}/{M.YEAR}"
+    if not (C.RESULTS / name).exists():
+        stop_without(name)
+    return checked_codes()
 
 
 @st.cache_resource(show_spinner="Reading the saved detections")
