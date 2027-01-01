@@ -168,3 +168,34 @@ def test_the_label_check():
     photos = json.loads((ROOT / "results" / "phase9_73_label_check" / "summary_73.json").read_text())["photos"]
     assert f"In {photos} random photos, {a['wrong']} of {a['labels']} labels were wrong, {a['missing']} damaged places had no label and {a['unsure']} labels could not be judged" in row
     assert "one judge" in row
+
+
+def test_the_measured_complaint_gap():
+    g = table("phase7_36_measured/gaps_36.csv")
+    g = g[g["trait"] == "sc_st_share"].set_index("measure")
+    r = g.loc["underreport_ratio"]
+    assert r["verdict"] == "GAP" and r["hi"] < 0 and r["holm_p"] < 0.05
+    row = line_with("Wards with a higher SC/ST share complain less")
+    assert f"on average {1 - r['fifths_ratio']:.0%} fewer complaints per pothole" in row
+    assert f"(ratio {r['fifths_ratio']:.2f}, 95% interval {r['fifths_lo']:.2f} to {r['fifths_hi']:.2f})" in row and row.endswith("| Measured |")
+    assert g.loc["complaints_per_1000", "verdict"] == "NO GAP FOUND"
+    said("Per 1,000 residents, no gap was found")
+    near = table("phase7_36_measured/moran_36.csv").set_index("variable").loc["underreport_ratio"]
+    assert near["I"] > 0 and near["p"] < 0.05
+    said("Neighbouring wards are alike, so the interval is probably too narrow")
+
+
+def test_the_complaint_gap_from_the_ward_table():
+    path = ROOT / "data" / "processed" / "fairness" / "wards_35.csv"
+    if not path.exists():
+        pytest.skip("the ward table of script 35 is not on this computer")
+    w = pd.read_csv(path)
+    w = w[w["fms_potholes"] > 0].sort_values("sc_st_share", kind="stable")
+    k = round(len(w) / 5)
+    lowest, highest = w.head(k), w.tail(k)
+    each = [(x["complaints_2022"] / x["fms_potholes"]).mean() for x in (highest, lowest)]
+    total = [x["complaints_2022"].sum() / x["fms_potholes"].sum() for x in (highest, lowest)]
+    assert each[1] > 0 and total[1] > 0
+    row = line_with("Wards with a higher SC/ST share complain less")
+    assert f"on average {1 - each[0] / each[1]:.0%} fewer" in row
+    assert f"instead of averaging the wards gives {1 - total[0] / total[1]:.0%} fewer" in row

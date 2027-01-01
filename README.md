@@ -78,6 +78,7 @@ The last two results hold if the photo checker's mistakes are random. If one spo
 | Result | Label |
 |---|---|
 | Bus routes pass 99% of main road length, 75% of medium roads and 8% of small roads | Measured on published routes |
+| Wards with a higher SC/ST share complain less about the potholes they have. The fifth of wards with the highest share made on average 61% fewer complaints per pothole on the city's list than the fifth with the lowest (ratio 0.39, 95% interval 0.21 to 0.60). Adding up all potholes instead of averaging the wards gives 51% fewer | Measured |
 | Complaints reveal 5% of potholes before repair. Bus cameras with 200 photo checks a day confirm 15% to 16% at their own spot | Simulated |
 | Complaints leave a gap between wards. Whether bus cameras close it depends on where the potholes are: yes in one layout, not clear in the other | Simulated |
 
@@ -88,6 +89,7 @@ The last two results hold if the photo checker's mistakes are random. If one spo
 - The detector's train, validation and test images were split at random. No image file is in two parts, but many test images show road that is also in training, as noted beside the mAP scores. A test made after the scores were known put the gain at about 2.5 points. It used smaller training sets, so it must not be subtracted from the scores above.
 - The drive-past, false alarm and tracking results come from a different dataset, road video from Bangladesh, so that overlap does not affect them.
 - The repair plan is a test on the city's 2022 pothole list. The city had already marked 34% of the picked potholes as done.
+- The gap in complaints between wards is measured against the city's 2022 pothole list, which was not equally thorough everywhere. Per 1,000 residents, no gap was found. Neighbouring wards are alike, so the interval is probably too narrow.
 - The prediction is about complaints, not potholes. Places that complain less look better than they are.
 
 ## Run the dashboard
